@@ -28,8 +28,6 @@ Panel {
   property string externalMonitor: ""
   property string focusedMonitor: ""
   property bool internalEnabled: false
-  // Collie's mirror toggle is on, so Extend can turn it back off.
-  property bool mirrorManaged: false
   property string monitorScale: ""
   property string displaysJson: ""
   property var displays: []
@@ -53,8 +51,6 @@ Panel {
   //                  to offer.
   //   "refresh"    - the refresh rates its resolution offers, when one is
   //                  faster than 60Hz.
-  //   "mirror"     - Mirror or Extend, when there's a built-in display and an
-  //                  external one to mirror it on.
   //   "layout"     - the arrangement of the displays; ctrl+h/j/k/l places
   //                  the shown one left of, below, above or right of the rest.
   // Every section is one row: j/k steps between them, h/l moves a slider or
@@ -63,7 +59,7 @@ Panel {
   // Mouse hover on a target updates root state via the components' `hovered`
   // signal so keyboard cursor and pointer share one highlight.
   readonly property var scalePresets: ["1", "1.25", "1.6", "2", "3", "4"]
-  // One entry per display that's on, in Hyprland's order, with the scales its
+  // One entry per display that's on, in Niri's order, with the scales its
   // mode can reach and the resolutions it offers. Brightness stays out of it,
   // in brightnessLevels, so a slider moving doesn't rebuild the picker.
   readonly property var segments: {
@@ -105,82 +101,24 @@ Panel {
   readonly property int currentIndex: segments.indexOf(current)
   readonly property int currentBrightness: current ? brightnessOf(current.name) : -1
 
-  // The displays that are on and not mirroring another, where they sit.
-  // Switching to Mirror reloads Hyprland, and a read can come back from
-  // before it lands, so the map shows the stack as soon as Mirror is clicked:
-  // every external display mirroring the built-in one, as
-  // collie-hyprland-monitor-internal-mirror sets it up. "on" or "off" while
-  // a switch is on its way; Extend keeps the stack until the real layout,
-  // with the external back in its own place, comes in.
-  property string pendingMirror: ""
-  readonly property var layoutDisplays: {
-    if (pendingMirror !== "on") return displays
-    var internal = ""
-    for (var i = 0; i < displays.length; i++) {
-      var display = displays[i]
-      if (display && display.enabled && /^(eDP|LVDS|DSI)-/.test(display.name)) { internal = display.name; break }
-    }
-    if (!internal) return displays
-    var list = []
-    for (var j = 0; j < displays.length; j++) {
-      var entry = displays[j]
-      if (entry && entry.enabled && !/^(eDP|LVDS|DSI)-/.test(entry.name)) {
-        var copy = {}
-        for (var key in entry) copy[key] = entry[key]
-        copy.mirrorOf = internal
-        entry = copy
-      }
-      list.push(entry)
-    }
-    return list
-  }
-
+  // The displays that are on, where they sit in Niri's output layout.
   readonly property var layoutRects: {
     var list = []
-    for (var i = 0; i < layoutDisplays.length; i++) {
-      var display = layoutDisplays[i]
+    for (var i = 0; i < displays.length; i++) {
+      var display = displays[i]
       if (!display || !display.enabled || !(display.width > 0)) continue
-      if (display.mirrorOf && display.mirrorOf !== "none") continue
       list.push(Model.logicalRect(display))
     }
     return list
   }
 
-  // The displays showing each layout rect's picture, keyed by the rect's name.
-  // With one box in the map, a lone display or a mirrored stack, there's
-  // nothing to move it against: no dragging, hover or keyboard stop, and no
-  // accent marking the shown display. Right-clicking it still rotates it.
+  // With one box in the map there's nothing to move it against: no dragging,
+  // hover or keyboard stop, and no accent marking the shown display.
+  // Right-clicking it still rotates it.
   readonly property bool layoutMovable: layoutRects.length > 1
-  // The section shows when there's something to arrange or to mirror onto,
-  // not for a lone display; r still rotates that one.
-  readonly property bool layoutShown: layoutMovable || mirrorAvailable
-
-  readonly property var mirroredBy: {
-    var map = {}
-    for (var i = 0; i < layoutDisplays.length; i++) {
-      var display = layoutDisplays[i]
-      if (!display || !display.enabled || !display.mirrorOf || display.mirrorOf === "none") continue
-      if (!map[display.mirrorOf]) map[display.mirrorOf] = []
-      map[display.mirrorOf].push(display.name)
-    }
-    return map
-  }
-
-  // Some display is showing another's picture, or is about to.
-  readonly property bool mirroredNow: {
-    for (var i = 0; i < displays.length; i++) {
-      var display = displays[i]
-      if (display && display.enabled && display.mirrorOf && display.mirrorOf !== "none") return true
-    }
-    return false
-  }
-  readonly property bool mirrorEnabled: pendingMirror !== "" ? pendingMirror === "on" : mirroredNow
-  // collie-hyprland-monitor-internal-mirror puts the built-in display's
-  // picture on every external one, so it needs the built-in display on, not
-  // shut in clamshell, and an external one. A mirror set up in
-  // the user's own monitors.lua is theirs to undo, so Extend isn't offered.
-  readonly property bool mirrorAvailable: internalEnabled && externalMonitor !== "" && (!mirrorEnabled || mirrorManaged || pendingMirror !== "")
-  readonly property var mirrorModes: ["mirror", "extend"]
+  // The section shows when there's something to arrange, not for a lone
+  // display; r still rotates that one.
+  readonly property bool layoutShown: layoutMovable
 
   function displayGlyph(entry) {
     return entry && entry.builtIn ? "󰌢" : "󰍹"
@@ -238,7 +176,6 @@ Panel {
     if (current && current.scales.length > 0) list.push("scale")
     if (current && current.resolutions.length > 0) list.push("resolution")
     if (current && current.refreshes.length > 0) list.push("refresh")
-    if (mirrorAvailable) list.push("mirror")
     if (layoutMovable) list.push("layout")
     return list
   }
@@ -248,7 +185,6 @@ Panel {
     if (section === "scale") return current ? current.scales.length : 0
     if (section === "resolution") return current ? current.resolutions.length : 0
     if (section === "refresh") return current ? current.refreshes.length : 0
-    if (section === "mirror") return mirrorModes.length
     if (section === "layout") return 1
     return 0  // sliders: only the sentinel at -1
   }
@@ -256,8 +192,6 @@ Panel {
   function sectionFirstIndex(section) {
     if (isSliderSection(section)) return -1
     if (section === "displays") return Math.max(0, currentIndex)
-    // The other choice, so arriving shows as it turns bold, and Enter switches.
-    if (section === "mirror") return mirrorEnabled ? 1 : 0
     return 0
   }
 
@@ -292,16 +226,12 @@ Panel {
       var next = Math.max(0, Math.min(segments.length - 1, currentIndex + delta))
       selectDisplay(segments[next].name)
       selectedIndex = next
-    } else if (focusSection === "scale" || focusSection === "resolution" || focusSection === "refresh" || focusSection === "mirror") {
+    } else if (focusSection === "scale" || focusSection === "resolution" || focusSection === "refresh") {
       selectedIndex = Math.max(0, Math.min(sectionCount(focusSection) - 1, selectedIndex + delta))
     }
   }
 
   function activateCursor() {
-    if (focusSection === "mirror" && selectedIndex >= 0 && selectedIndex < mirrorModes.length) {
-      setMirror(mirrorModes[selectedIndex] === "mirror")
-      return
-    }
     if (!current) return
     if (focusSection === "scale" && selectedIndex >= 0 && selectedIndex < current.scales.length)
       setScale(current.name, current.scales[selectedIndex])
@@ -523,22 +453,15 @@ Panel {
   }
 
   function setScale(name, scale) {
-    runAction(["collie-hyprland-monitor-scaling", "--monitor", name, scale])
+    runAction(["collie-wm-monitor-scaling", "--monitor", name, scale])
   }
 
   function setResolution(name, resolution) {
-    runAction(["collie-hyprland-monitor-resolution", "--monitor", name, resolution])
-  }
-
-  function setMirror(enabled) {
-    if (enabled === mirrorEnabled) return
-    pendingMirror = enabled ? "on" : "off"
-    mirrorSettle.restart()
-    runAction(["collie-hyprland-monitor-internal-mirror", enabled ? "on" : "off"])
+    runAction(["collie-wm-monitor-resolution", "--monitor", name, resolution])
   }
 
   function setRotation(name, degrees) {
-    runAction(["collie-hyprland-monitor-rotate", "--monitor", name, String(degrees)])
+    runAction(["collie-wm-monitor-rotate", "--monitor", name, String(degrees)])
   }
 
   // The layout map's right-click menu: the display it's for, where it opened
@@ -606,7 +529,7 @@ Panel {
   }
 
   function layoutCommand(rects) {
-    var args = ["collie-hyprland-monitor-layout"]
+    var args = ["collie-wm-monitor-layout"]
     for (var i = 0; i < rects.length; i++)
       args.push(rects[i].name + "=" + rects[i].x + "x" + rects[i].y)
     return args
@@ -704,24 +627,17 @@ Panel {
         root.internalMonitor = String(lines[1] || "").trim()
         root.externalMonitor = String(lines[2] || "").trim()
         root.internalEnabled = String(lines[3] || "").trim() !== ""
-        root.focusedMonitor = String(lines[5] || "").trim()
-        root.monitorScale = root.normalizeScale(String(lines[6] || "").trim())
-        root.updateDisplays(String(lines[7] || "[]").trim())
+        root.focusedMonitor = String(lines[4] || "").trim()
+        root.monitorScale = root.normalizeScale(String(lines[5] || "").trim())
+        root.updateDisplays(String(lines[6] || "[]").trim())
         // A queued move waits for a read that started after the last command;
         // an older one reads again once this process has stopped.
         if (root.awaitingFreshState) {
           if (root.readAfterActions === root.actionsDone) root.placeQueuedLayout()
           else root.rereadState = true
         }
-        // A mirror switch has landed once a read shows it; until then, look
-        // again shortly instead of waiting for the next regular read.
-        if (root.pendingMirror !== "" && !root.actionBusy) {
-          if (root.mirroredNow === (root.pendingMirror === "on")) root.pendingMirror = ""
-          else mirrorRecheck.restart()
-        }
         // The move has landed once a read after it comes back.
         if (!root.actionBusy) root.pendingRects = null
-        root.mirrorManaged = String(lines[8] || "").trim() === "on"
       }
     }
   }
@@ -749,19 +665,6 @@ Panel {
         root.setDisplayBrightness(root.pendingBrightnessMonitor, root.pendingBrightnessPercent)
       }
     }
-  }
-
-  Timer {
-    id: mirrorRecheck
-    interval: 400
-    onTriggered: root.refresh()
-  }
-
-  // Never hold a mirror switch that didn't happen.
-  Timer {
-    id: mirrorSettle
-    interval: 6000
-    onTriggered: root.pendingMirror = ""
   }
 
   Process {
@@ -941,9 +844,9 @@ Panel {
               }
             }
 
-            // One icon per display, named in its tooltip. Plain glyphs like
-            // Mirror and Extend: the shown one in the accent, the rest dim until
-            // hovered or picked, and no box either way.
+            // One icon per display, named in its tooltip. Plain glyphs: the
+            // shown one in the accent, the rest dim until hovered or picked,
+            // and no box either way.
             Row {
               id: picker
               visible: root.segments.length > 1
@@ -1308,7 +1211,7 @@ Panel {
 
             Item {
               width: parent.width
-              implicitHeight: Math.max(layoutHeader.implicitHeight, mirrorRow.visible ? mirrorRow.implicitHeight : 0)
+              implicitHeight: layoutHeader.implicitHeight
 
               PanelSectionHeader {
                 id: layoutHeader
@@ -1317,18 +1220,6 @@ Panel {
                 fontFamily: root.bar.fontFamily
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-              }
-
-              Row {
-                id: mirrorRow
-                visible: root.mirrorAvailable
-                spacing: Style.space(14)
-                anchors.right: parent.right
-                anchors.rightMargin: Style.space(6)
-                anchors.verticalCenter: parent.verticalCenter
-
-                MirrorLink { mode: "mirror"; modeIndex: 0 }
-                MirrorLink { mode: "extend"; modeIndex: 1 }
               }
             }
 
@@ -1363,12 +1254,12 @@ Panel {
             }
 
             // The keys the map takes, while it's hovered or the keyboard is on
-            // it; a lone or mirrored map isn't a stop, so the row above shows
-            // its hint instead. Its room stays reserved and it appears without
-            // a fade, so nothing shifts as the pointer crosses the map.
+            // it; a lone map isn't a stop, so the row above shows its hint
+            // instead. Its room stays reserved and it appears without a fade,
+            // so nothing shifts as the pointer crosses the map.
             Text {
               readonly property bool shown: layoutHover.hovered || (root.cursorActive &&
-                (root.focusSection === "layout" || (!root.layoutMovable && root.focusSection === "mirror")))
+                root.focusSection === "layout")
               width: parent.width
               horizontalAlignment: Text.AlignHCenter
               wrapMode: Text.WordWrap
@@ -1503,39 +1394,6 @@ Panel {
     onHovered: function(isHovered) { if (isHovered) root.pointAt("refresh", refreshPill.refreshIndex) }
   }
 
-  // Extend puts each display beside the others; Mirror shows the built-in
-  // display's picture on the external one too. Plain text like the agents
-  // panel's Autoswitch: the current choice in bold accent, the other dim
-  // until hovered or picked, when it turns bold. The current one, already
-  // bold, takes a soft underline when picked.
-  component MirrorLink: Text {
-    id: mirrorLink
-    property string mode: ""
-    property int modeIndex: 0
-    readonly property bool current: root.mirrorEnabled === (mode === "mirror")
-    readonly property bool picked: root.cursorActive && root.focusSection === "mirror" && root.selectedIndex === modeIndex
-    readonly property bool hot: linkMouse.containsMouse || picked
-    onPickedChanged: if (picked) root.ensureCursorVisible(mirrorLink)
-
-    text: mode === "mirror" ? Commons.I18n.t("monitor.mirror") : Commons.I18n.t("monitor.extend")
-    textFormat: Text.PlainText
-    color: current ? Commons.Color.accent : (hot ? root.bar.foreground : Qt.darker(root.bar.foreground, 1.55))
-    font.family: root.bar.fontFamily
-    font.pixelSize: Style.font.caption
-    font.bold: current || hot
-    font.underline: current && picked
-
-    MouseArea {
-      id: linkMouse
-      anchors.fill: parent
-      anchors.margins: -Style.space(4)
-      hoverEnabled: true
-      cursorShape: Qt.PointingHandCursor
-      onClicked: root.setMirror(mirrorLink.mode === "mirror")
-      onContainsMouseChanged: if (containsMouse) root.pointAt("mirror", mirrorLink.modeIndex)
-    }
-  }
-
   // The displays drawn where they sit, at their relative sizes. Drag one
   // against another's side to move it there; it lines up with that display's
   // start, center or end when dropped near one. Clicking one shows it above.
@@ -1565,18 +1423,9 @@ Panel {
     // Room either side for a display dragged past the arrangement's edge, and
     // no taller than a slider row or two.
     readonly property real ratio: Math.min(width * 0.8 / bounds.w, Style.space(100) / bounds.h)
-    // A display that others mirror is drawn as a stack: one card behind it,
-    // up and to the right, per display showing the same picture.
-    readonly property real stackStep: Style.space(6)
-    readonly property int stackDepth: {
-      var depth = 0
-      for (var i = 0; i < root.shownRects.length; i++)
-        depth = Math.max(depth, (root.mirroredBy[root.shownRects[i].name] || []).length)
-      return depth
-    }
-    implicitHeight: bounds.h * ratio + stackDepth * stackStep
-    readonly property real offsetX: (width - bounds.w * ratio - stackDepth * stackStep) / 2
-    readonly property real offsetY: (height - bounds.h * ratio + stackDepth * stackStep) / 2
+    implicitHeight: bounds.h * ratio
+    readonly property real offsetX: (width - bounds.w * ratio) / 2
+    readonly property real offsetY: (height - bounds.h * ratio) / 2
 
     Repeater {
       model: root.shownRects
@@ -1613,36 +1462,12 @@ Panel {
           color: Commons.Color.popups.background
         }
 
-        // The displays mirroring this one, stacked behind it.
-        Repeater {
-          model: root.mirroredBy[screenRect.modelData.name] || []
-
-          Rectangle {
-            required property int index
-            x: (index + 1) * map.stackStep
-            y: -(index + 1) * map.stackStep
-            z: -2 - index
-            width: screenRect.width
-            height: screenRect.height
-            radius: screenRect.radius
-            color: Commons.Color.popups.background
-            border.width: 1
-            border.color: Qt.darker(root.bar.foreground, 1.6)
-
-            Rectangle {
-              anchors.fill: parent
-              radius: parent.radius
-              color: Style.hoverFillFor(root.bar.foreground, Commons.Color.accent)
-            }
-          }
-        }
-
         Text {
           anchors.centerIn: parent
           width: parent.width - Style.space(6)
           horizontalAlignment: Text.AlignHCenter
           textFormat: Text.PlainText
-          text: [screenRect.modelData.name].concat(root.mirroredBy[screenRect.modelData.name] || []).join(" + ")
+          text: screenRect.modelData.name
           color: root.bar.foreground
           font.family: root.bar.fontFamily
           font.pixelSize: Style.font.caption
@@ -1651,7 +1476,7 @@ Panel {
         }
 
         MouseArea {
-          // A lone display, or a mirrored stack, has nothing to move against.
+          // A lone display has nothing to move against.
           readonly property bool canDrag: root.layoutMovable && !root.pendingRects
           anchors.fill: parent
           hoverEnabled: true

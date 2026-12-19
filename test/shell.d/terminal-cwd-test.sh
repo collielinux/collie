@@ -55,12 +55,14 @@ wait_for_shell "$pty_script_pid" "$test_tmp"
 pty_browser_pid=$ready_shell
 wait_for_shell "$pty_browser_pid" "$downloads_dir"
 
-cat >"$stub_bin/hyprctl" <<'SH'
+cat >"$stub_bin/niri" <<'SH'
 #!/bin/bash
-[[ -n ${ACTIVE_PID:-} ]] && printf 'Window 1 -> terminal:\n\tpid: %s\n' "$ACTIVE_PID"
+if [[ $1 == "msg" && $2 == "--json" && $3 == "windows" ]]; then
+  [[ -n ${ACTIVE_PID:-} ]] && printf '[{"id":1,"pid":%s,"is_focused":true}]\n' "$ACTIVE_PID"
+fi
 exit 0
 SH
-chmod +x "$stub_bin/hyprctl"
+chmod +x "$stub_bin/niri"
 
 cwd=$(ACTIVE_PID="$terminal_pid" PATH="$stub_bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" "$ROOT/bin/collie-cmd-terminal-cwd")
 [[ $cwd == "$work_dir" ]] || fail "a new terminal opens in the focused terminal's shell directory" "got: $cwd"
@@ -70,17 +72,17 @@ output=$(PATH="$stub_bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" HOME="$test_tmp" "$R
 [[ $output == "$test_tmp" ]] || fail "with no focused terminal the new one opens in HOME" "got: $output"
 pass "with no focused terminal the new one opens in HOME, quietly"
 
-# The Super+Return binding hands over the focused window's pid, so Hyprland is
-# not asked again; a hyprctl that fails the test proves it goes unasked.
-cat >"$stub_bin/hyprctl" <<'SH'
+# A terminal pid passed in is used directly; a niri that fails the test proves
+# the compositor is not asked for it again.
+cat >"$stub_bin/niri" <<'SH'
 #!/bin/bash
-echo "hyprctl was asked for the active window" >&2
+echo "niri was asked for the focused window" >&2
 exit 1
 SH
 
 cwd=$(PATH="$stub_bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" "$ROOT/bin/collie-cmd-terminal-cwd" "$terminal_pid" 2>&1)
-[[ $cwd == "$work_dir" ]] || fail "a terminal pid passed in finds its shell directory without hyprctl" "got: $cwd"
-pass "a terminal pid passed in finds its shell directory without hyprctl"
+[[ $cwd == "$work_dir" ]] || fail "a terminal pid passed in finds its shell directory without asking Niri" "got: $cwd"
+pass "a terminal pid passed in finds its shell directory without asking Niri"
 
 cwd=$(PATH="$stub_bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" HOME="$test_tmp" "$ROOT/bin/collie-cmd-terminal-cwd" "$browser_pid" 2>&1)
 [[ $cwd == "$test_tmp" ]] || fail "a focused app that is not a terminal opens a new terminal in HOME, not its helper shell's directory" "got: $cwd"

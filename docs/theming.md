@@ -10,7 +10,7 @@ Beyond `colors.toml` and hand-written config overrides, a first-party theme can 
 
 A theme can pair a still background with a silent intro video using matching filenames: `backgrounds/0-winding-road.webp` and `backgrounds/intros/0-winding-road.mp4`. The video plays automatically at login, when switching to that theme with this background selected, and when this background is chosen within the current theme (`collie-theme-bg-set`, `collie-theme-bg-next`, the background picker, or reselecting the theme). No registration, checksum file or manual setting is needed. Supported video extensions are `mp4`, `m4v`, `mov`, `webm`, `mkv` and `avi`. Intro videos stay inside the nested `intros/` directory so the background picker does not list them as looping wallpapers. An image selected from another directory looks for its intro in that directory's own `intros/`, so a same-named custom image cannot inherit a theme's video.
 
-Aim for a video between five and seven seconds long that opens on its scene setup and ends on the matching still. The shell provides the opening crossfade, so an added fade from black is unnecessary. OWE owns decoding, mute and the handoff back to that image. The theme picker prepares the highlighted theme's remembered intro offscreen, paused at its opening frame. OWE keeps one prepared clip and an idle renderer for up to one minute, then releases them. A theme switch also starts preparation while its templates render; OWE compares the selected video with the prepared clip before resuming it. Older OWE versions use the ordinary startup path. Hyprland and the SDDM greeter use a black compositor background. On a fresh login, the persistent shell host keeps an opaque black cover above the bar and wallpaper until the bar has loaded and OWE has a moving video frame, then fades both in together over 420 ms. Hyprland initializes with a transparent cursor so its visibility polling cannot expose a pointer in the first frames. The temporary Xcursor theme stays private to the compositor; applications inherit the normal cursor environment. The opening fade restores the selected cursor and settings. Shell restarts and a fifteen-second compositor timeout recover a cursor left hidden by an interrupted startup. With intros disabled or unavailable, it waits for the still to be ready instead. A ten-second deadline releases the cover if a missing wallpaper or failed plugin never becomes ready. Ordinary shell restarts preload the selected still alongside the bar without mapping that login cover. Login intros use the Hyprland instance signature, so logging out and back in plays the intro again. The launcher consumes the current session before waiting up to five seconds for OWE. Shell restarts and a daemon starting after that window cannot play a delayed intro. The shell's `BackgroundSwitch` service sequences every change that involves an intro: `collie-theme-set` puts up its cover and hands the rest over with `collie-shell shell playThemeIntro`, and `collie-theme-bg-set` hands a whole background change over with `collie-shell shell switchBackground`. Each step waits on the event that allows it: the background link moves once the cover is on screen, the new still goes in under the cover before OWE starts the clip in its first-frame mode, and the cover fades once the clip is moving. An interrupted video supplies its currently playing frame as the outgoing snapshot. Rapid selections wait for the previous opening fade to finish before capturing it. Theme replacement and playback wait for the outgoing cover to decode and reach the compositor on every screen. A persistent layer holds that outgoing wallpaper until OWE hides the shell background and reports a ready video with an advancing playback position and no outgoing still transition, then crossfades it over 420 ms while applying the new bar palette. The shell retains its background service and decoded wallpaper while it is hidden, so handing the still back does not recreate them. App retints wait until the opening crossfade completes, with a three-second bound, so they do not compete with its first frames. The compositor reload waits until playback finishes because reloading Hyprland pauses video presentation. A switch superseded during its intro carries its reload over until no intro plays. Failed playback releases the pending palette, and a newer theme invalidates the older handoff. A background change uses the same cover and crossfade with the unchanged palette and no compositor reload; reselecting the background already shown plays nothing. A change to a still without an intro of its own, made while an intro plays, holds the playing frame under the cover and opens it with the ordinary slanted cut once OWE hands the desktop back. Refreshing a theme and headless setup do not trigger intros. Appearance > Animations suppresses playback along with the other animations. The `collie theme bg intro toggle` command can toggle intros separately.
+Aim for a video between five and seven seconds long that opens on its scene setup and ends on the matching still. The shell provides the opening crossfade, so an added fade from black is unnecessary. OWE owns decoding, mute and the handoff back to that image. The theme picker prepares the highlighted theme's remembered intro offscreen, paused at its opening frame. OWE keeps one prepared clip and an idle renderer for up to one minute, then releases them. A theme switch also starts preparation while its templates render; OWE compares the selected video with the prepared clip before resuming it. Older OWE versions use the ordinary startup path. Niri and the SDDM greeter use a black compositor background. On a fresh login, the persistent shell host keeps an opaque black cover above the bar and wallpaper until the bar has loaded and OWE has a moving video frame, then fades both in together over 420 ms. The opening fade restores the selected cursor and settings. With intros disabled or unavailable, it waits for the still to be ready instead. A ten-second deadline releases the cover if a missing wallpaper or failed plugin never becomes ready. Ordinary shell restarts preload the selected still alongside the bar without mapping that login cover. Login intros use the Niri socket path, so logging out and back in plays the intro again. The launcher consumes the current session before waiting up to five seconds for OWE. Shell restarts and a daemon starting after that window cannot play a delayed intro. The shell's `BackgroundSwitch` service sequences every change that involves an intro: `collie-theme-set` puts up its cover and hands the rest over with `collie-shell shell playThemeIntro`, and `collie-theme-bg-set` hands a whole background change over with `collie-shell shell switchBackground`. Each step waits on the event that allows it: the background link moves once the cover is on screen, the new still goes in under the cover before OWE starts the clip in its first-frame mode, and the cover fades once the clip is moving. An interrupted video supplies its currently playing frame as the outgoing snapshot. Rapid selections wait for the previous opening fade to finish before capturing it. Theme replacement and playback wait for the outgoing cover to decode and reach the compositor on every screen. A persistent layer holds that outgoing wallpaper until OWE hides the shell background and reports a ready video with an advancing playback position and no outgoing still transition, then crossfades it over 420 ms while applying the new bar palette. The shell retains its background service and decoded wallpaper while it is hidden, so handing the still back does not recreate them. App retints wait until the opening crossfade completes, with a three-second bound, so they do not compete with its first frames. The compositor reload waits until playback finishes because reloading Niri pauses video presentation. A switch superseded during its intro carries its reload over until no intro plays. Failed playback releases the pending palette, and a newer theme invalidates the older handoff. A background change uses the same cover and crossfade with the unchanged palette and no compositor reload; reselecting the background already shown plays nothing. A change to a still without an intro of its own, made while an intro plays, holds the playing frame under the cover and opens it with the ordinary slanted cut once OWE hands the desktop back. Refreshing a theme and headless setup do not trigger intros. Appearance > Animations suppresses playback along with the other animations. The `collie theme bg intro toggle` command can toggle intros separately.
 
 A theme installed from a git repo is held to a much shorter list; see [What an installed theme may not ship](#what-an-installed-theme-may-not-ship).
 
@@ -29,14 +29,14 @@ A theme installed from a git repo is held to a much shorter list; see [What an i
 
 Template rendering only happens when the staged theme has `colors.toml`.
 Existing files are never overwritten by a template, so a hand-written
-`themes/<name>/shell.toml` or `hyprland.lua` wins over
-`default/themed/shell.toml.tpl` or `hyprland.lua.tpl`.
+`themes/<name>/shell.toml` or `niri.kdl` wins over
+`default/themed/shell.toml.tpl` or `niri.kdl.tpl`.
 
 User templates in `~/.config/collie/themed/*.tpl` are processed before the
 built-in templates. If a user template has the same output filename as a
 built-in template, the built-in output is skipped.
 
-After activation, `collie-theme-set` retints what is on screen first: the terminals and the programs inside them (`visible_theme_commands`), plus the Hyprland reload when no background intro is playing (an intro reloads after playback). Those run in parallel and the command waits for them. The rest of the apps — GTK, the browser policy, editors, agents, the keyboard backlight (`other_theme_commands`) — then retint in parallel, followed by the `theme-set` hook (`~/.config/collie/hooks/theme-set*`, theme name in `$1`). During an intro they wait for its reveal first.
+After activation, `collie-theme-set` retints what is on screen first: the terminals and the programs inside them (`visible_theme_commands`), plus the Niri reload when no background intro is playing (an intro reloads after playback). Those run in parallel and the command waits for them. The rest of the apps — GTK, the browser policy, editors, agents, the keyboard backlight (`other_theme_commands`) — then retint in parallel, followed by the `theme-set` hook (`~/.config/collie/hooks/theme-set*`, theme name in `$1`). During an intro they wait for its reveal first.
 
 A switch from the theme picker, the menu or a script does not wait for that second group: the command returns and the group finishes in the background, writing its output to `~/.local/state/collie/theme-set.log` and naming any retint that failed in a notification. Run in a terminal, or with `COLLIE_THEME_WAIT=1`, it waits for everything and reports failures on stderr, so a browser policy update can ask for a sudo password there. A systemd service or timer that sets the theme should set `COLLIE_THEME_WAIT=1` as well: when a oneshot unit finishes, systemd stops whatever is left in its cgroup, and the background group with it. A failed retint never changes the exit status. Batches from quick successive switches run one at a time, and a batch whose theme was replaced before it got its turn skips the retints (its hook still runs), so an older theme's slow write can't land after a newer one. Making a new app follow theme changes means adding its restart/retint command to one of the two lists in `bin/collie-theme-set`. Runs serialize on a `flock`, so scripted theme changes queue instead of racing.
 
@@ -53,7 +53,7 @@ The helper holds the theme-switch staging lock while it reads and publishes, so 
 
 `collie theme install <url>` is different. It clones a stranger's git repo straight into that same directory, so the contents are whatever the theme author pushed. `collie-theme-set` tells the two apart the way `collie-theme-extras` already does — a `.git` directory means it was cloned, while a plain directory or a symlink to a working copy is the user's own — and from a cloned one it drops only what can run code:
 
-- any `*.lua` — Hyprland `require`s a theme's `hyprland.lua` and `gum_env.lua` at login, and Neovim loads its `neovim.lua` at startup
+- any `*.lua` — the shell loads a theme's `gum_env.lua` at login, and Neovim loads its `neovim.lua` at startup
 - `alacritty.toml`, `foot.ini`, `ghostty.conf`, `kitty.conf` — each names the program the terminal launches
 - `vscode.json` — names the extension `collie-theme-set-vscode` installs, and a VS Code extension is arbitrary JavaScript
 
@@ -158,7 +158,7 @@ percentage:
 
 ### Gradient helpers
 
-Some theme keys can be either a solid color or a Hyprland-style gradient:
+Some theme keys can be either a solid color or a gradient:
 
 ```toml
 hyprland_active_border = "rgba(33ccffee) rgba(00ff99ee) 45deg"
@@ -168,14 +168,16 @@ Gradient helper placeholders understand those values:
 
 | Helper | Use | Example output |
 |--------|-----|----------------|
-| `{{ hypr_gradient hyprland_active_border accent }}` | Hyprland Lua config | `{ colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 }` |
+| `{{ hypr_gradient hyprland_active_border accent }}` | legacy templates | `{ colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 }` |
 | `{{ shell_gradient hyprland_active_border accent }}` | shell border tokens | `rgba(33ccffee) rgba(00ff99ee) 45deg` |
-| `{{ gradient_start hyprland_active_border accent }}` | flat-color-only consumers | `#33ccff` |
+| `{{ gradient_start hyprland_active_border accent }}` | first color, flat consumers | `#33ccff` |
+| `{{ gradient_end hyprland_active_border accent }}` | last color, Niri gradients | `#00ff99` |
+| `{{ gradient_angle hyprland_active_border accent }}` | Niri `angle=` suffix | ` angle=45` |
 
 The second argument is a fallback. For example,
 `{{ shell_gradient hyprland_active_border accent }}` means: use
 `hyprland_active_border` if the theme defines it; otherwise use `accent`.
-The helper does not choose the first color unless you use `gradient_start`.
+`gradient_start` and `gradient_end` choose the first and last colors; `gradient_angle` emits the angle only when the theme defines one.
 
 ## `shell.toml`
 
@@ -352,27 +354,27 @@ shared controls, and `Border.flat(color, width)` for a deliberate local border
 that should not be overridden by the active theme. `Commons.Color.<section>.border` is the
 flat first-stop color for consumers that cannot render full border specs.
 
-## Hyprland templates
+## Niri templates
 
-Hyprland theme output is generated from `default/themed/hyprland.lua.tpl`.
-Use `hypr_gradient` for border values because Hyprland's Lua config wants a
-Lua string for solid colors and a Lua table for gradients:
+Niri theme output is generated from `default/themed/niri.kdl.tpl` into
+`~/.local/state/collie/current/theme/niri.kdl`. It sets the active and
+inactive border gradients from `hyprland_active_border` (falling back to
+`accent`) and `hyprland_inactive_border` (falling back to `#595959`):
 
-```lua
-local active_border_color = {{ hypr_gradient hyprland_active_border accent }}
+```kdl
+layout {
+    border {
+        on
+        width 2
+        active-gradient from="{{ gradient_start hyprland_active_border accent }}" to="{{ gradient_end hyprland_active_border accent }}"{{ gradient_angle hyprland_active_border accent }}
+        inactive-gradient from="{{ gradient_start hyprland_inactive_border #595959 }}" to="{{ gradient_end hyprland_inactive_border #595959 }}"{{ gradient_angle hyprland_inactive_border #595959 }}
+    }
+}
 ```
 
-For a solid fallback this renders:
-
-```lua
-local active_border_color = "#7aa2f7"
-```
-
-For a gradient it renders:
-
-```lua
-local active_border_color = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 }
-```
+The `hypr_gradient` helper is kept for compatibility with older user
+templates; new Niri templates use `gradient_start`, `gradient_end` and
+`gradient_angle`.
 
 ## Fcitx candidate window
 

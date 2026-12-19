@@ -125,15 +125,14 @@ int main(int argc, char *argv[]) {
 ## `src/theme.h` and `src/theme.cpp`
 
 Follows the Collie accent live, hands QML a readable color to put on it, and
-tracks Hyprland's window rounding as `radius`. Tests construct it with a temp
-directory and a fake `hyprctl`.
+tracks Collie's corner rounding as `radius`. Tests construct it with a temp
+state directory.
 
 ```cpp
 #pragma once
 
 #include <QFileSystemWatcher>
 #include <QObject>
-#include <QProcess>
 #include <QTimer>
 
 class Theme : public QObject {
@@ -143,7 +142,7 @@ class Theme : public QObject {
     Q_PROPERTY(int radius READ radius NOTIFY changed)
 
 public:
-    explicit Theme(const QString &currentDirectory = {}, QObject *parent = nullptr, const QString &hyprctl = {});
+    explicit Theme(const QString &currentDirectory = {}, QObject *parent = nullptr, const QString &toggleDirectory = {});
     ~Theme() override;
 
     QString accent() const { return m_accent; }
@@ -163,10 +162,8 @@ private:
     QString m_accent = "#FFD60A";
     QFileSystemWatcher m_watcher;
     QTimer m_debounce;
-    QString m_hyprctl;
+    QString m_toggleDirectory;
     int m_radius = 0;
-    QProcess m_roundingProcess;
-    QTimer m_roundingPoll, m_roundingTimeout;
 };
 ```
 
@@ -184,54 +181,31 @@ private:
 #include <QStandardPaths>
 #include <cmath>
 
-Theme::Theme(const QString &directory, QObject *parent, const QString &hyprctl)
+Theme::Theme(const QString &directory, QObject *parent, const QString &toggleDirectory)
     : QObject(parent),
-      m_directory(directory.isEmpty() ? QDir::homePath() + "/.local/state/collie/current" : directory) {
+      m_directory(directory.isEmpty() ? QDir::homePath() + "/.local/state/collie/current" : directory),
+      m_toggleDirectory(toggleDirectory.isEmpty()
+          ? QDir::homePath() + "/.local/state/collie/toggles/wm" : toggleDirectory) {
     m_debounce.setSingleShot(true);
     m_debounce.setInterval(80);
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, [this] { m_debounce.start(); });
     connect(&m_watcher, &QFileSystemWatcher::fileChanged, this, [this] { m_debounce.start(); });
-    connect(&m_debounce, &QTimer::timeout, this, &Theme::reload);
+    connect(&m_debounce, &QTimer::timeout, this, [this] { refreshRounding(); reload(); });
 
-    // Corners follow Hyprland's effective rounding, which themes and personal
-    // overrides can both set, so ask hyprctl rather than reading its config.
-    // Without Hyprland the corners stay sharp, like Collie's default.
-    m_hyprctl = !hyprctl.isEmpty() ? hyprctl
-              : directory.isEmpty() && !qEnvironmentVariableIsEmpty("HYPRLAND_INSTANCE_SIGNATURE")
-                  ? QStandardPaths::findExecutable("hyprctl") : QString();
-    m_roundingTimeout.setSingleShot(true);
-    m_roundingTimeout.setInterval(500);
-    connect(&m_roundingTimeout, &QTimer::timeout, &m_roundingProcess, &QProcess::kill);
-    connect(&m_roundingProcess, &QProcess::errorOccurred, this, [this] { m_roundingTimeout.stop(); });
-    connect(&m_roundingProcess, &QProcess::finished, this, [this](int code, QProcess::ExitStatus status) {
-        m_roundingTimeout.stop();
-        const auto value = QJsonDocument::fromJson(m_roundingProcess.readAllStandardOutput()).object().value("int");
-        if (code != 0 || status != QProcess::NormalExit || !value.isDouble() || value.toInt(-1) < 0)
-            return;
-        if (value.toInt() != m_radius) {
-            m_radius = value.toInt();
-            emit changed();
-        }
-    });
-    m_roundingPoll.setInterval(1000);
-    connect(&m_roundingPoll, &QTimer::timeout, this, &Theme::refreshRounding);
-    if (!m_hyprctl.isEmpty())
-        m_roundingPoll.start();
+    // Collie rounds windows by default; the sharp-corners toggle squares them.
+    m_watcher.addPath(m_toggleDirectory);
+    refreshRounding();
     reload();
 }
 
-Theme::~Theme() {
-    if (m_roundingProcess.state() != QProcess::NotRunning) {
-        m_roundingProcess.kill();
-        m_roundingProcess.waitForFinished(1000);
-    }
-}
+Theme::~Theme() = default;
 
 void Theme::refreshRounding() {
-    if (m_hyprctl.isEmpty() || m_roundingProcess.state() != QProcess::NotRunning)
-        return;
-    m_roundingProcess.start(m_hyprctl, {"-j", "getoption", "decoration:rounding"});
-    m_roundingTimeout.start();
+    const int next = QFileInfo::exists(m_toggleDirectory + "/corners-sharp.kdl") ? 0 : 10;
+    if (next != m_radius) {
+        m_radius = next;
+        emit changed();
+    }
 }
 
 QString Theme::readAccent(const QString &path) {
@@ -651,22 +625,19 @@ private slots:
         QCOMPARE(theme.accentForeground(), QString("white"));
     }
 
-    void themeFollowsHyprlandRounding()
+    void themeFollowsRoundingToggle()
     {
-        QTemporaryDir dir;
-        const QString response = dir.filePath("response.json"), command = dir.filePath("hyprctl");
+        QTemporaryDir dir, toggles;
+        Theme theme(dir.path(), nullptr, toggles.path());
+        QCOMPARE(theme.radius(), 10);
         auto write = [](const QString &path, const QByteArray &data) {
             QFile file(path);
             return file.open(QIODevice::WriteOnly) && file.write(data) == data.size();
         };
-        QVERIFY(write(command, "#!/bin/sh\ncat '" + response.toUtf8() + "'\n"));
-        QVERIFY(QFile::setPermissions(command, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
-        QVERIFY(write(response, "{\"int\":0}"));
-
-        Theme theme(dir.path(), nullptr, command);
-        QCOMPARE(theme.radius(), 0);
-        QVERIFY(write(response, "{\"int\":6}"));
-        QTRY_COMPARE(theme.radius(), 6);
+        QVERIFY(write(toggles.filePath("corners-sharp.kdl"), "window-rule {}\n"));
+        QTRY_COMPARE(theme.radius(), 0);
+        QVERIFY(QFile::remove(toggles.filePath("corners-sharp.kdl")));
+        QTRY_COMPARE(theme.radius(), 10);
     }
 
     void translatorFallsBackToEnglish()

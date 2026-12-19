@@ -3,6 +3,7 @@
 from collections import Counter
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -37,10 +38,21 @@ def keyboard_catalog():
 
 
 def keyboard_selection():
-  layouts = json.loads(setup.run(["hyprctl", "-j", "getoption", "input:kb_layout"]))["str"].split(",")
-  variants = json.loads(setup.run(["hyprctl", "-j", "getoption", "input:kb_variant"]))["str"].split(",")
+  output = setup.run(["collie-wm-config", "--keyboard"])
+  def field(name):
+    match = re.search(r'^\s*' + name + r'\s+"([^"]*)"', output, re.M)
+    return match.group(1) if match else ""
+  layouts = (field("layout") or "us").split(",")
+  variants = field("variant").split(",") if field("variant") else [""]
   return [layout + (":" + variants[index] if index < len(variants) and variants[index] else "")
           for index, layout in enumerate(layouts)]
+
+
+def niri_validate_errors():
+  result = subprocess.run(["niri", "validate"], text=True, capture_output=True)
+  if result.returncode == 0:
+    return ""
+  return (result.stdout + result.stderr).strip()
 
 
 def picker_rows(catalog, selected):
@@ -180,13 +192,14 @@ def save_keyboard(selected):
   original = setup.read(path) if path.exists() else None
   group, old_layout, before = setup.live_group()
   group_changed = False
-  previous_errors = setup.run(["hyprctl", "configerrors"])
+  previous_errors = niri_validate_errors()
   try:
     setup.atomic_write(path, f"XKBLAYOUT={layouts}\nXKBVARIANT={variants}\n")
-    setup.run(["hyprctl", "reload"])
-    errors = setup.run(["hyprctl", "configerrors"])
+    setup.run(["collie-wm-config"])
+    errors = niri_validate_errors()
     if errors and errors != previous_errors:
       raise RuntimeError(errors)
+    subprocess.run(["niri", "msg", "action", "load-config-file"], capture_output=True)
     expected = [layout + (":" + variant if variant else "")
                 for layout, variant in zip(layouts.split(","), variants.split(","))]
     if keyboard_selection() != expected:
@@ -213,7 +226,8 @@ def save_keyboard(selected):
     else:
       setup.atomic_write(path, original)
     try:
-      setup.run(["hyprctl", "reload"])
+      setup.run(["collie-wm-config"])
+      subprocess.run(["niri", "msg", "action", "load-config-file"], capture_output=True)
     finally:
       if group_changed:
         setup.live_set(group, old_layout, before)

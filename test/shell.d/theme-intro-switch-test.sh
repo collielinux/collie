@@ -34,9 +34,9 @@ chmod +x "$commands/noop"
 # a no-op except the compositor reload, whose timing it checks.
 for command in "$ROOT"/bin/collie-restart-* "$ROOT"/bin/collie-theme-set-* collie-hook collie-theme-bg-cache; do
   command=${command##*/}
-  [[ $command == collie-restart-hyprctl ]] || ln -sf noop "$commands/$command"
+  [[ $command == collie-restart-niri ]] || ln -sf noop "$commands/$command"
 done
-cat >"$commands/collie-restart-hyprctl" <<'STUB'
+cat >"$commands/collie-restart-niri" <<'STUB'
 #!/bin/bash
 echo "hypr-reload" >>"$TEST_LOG"
 STUB
@@ -106,7 +106,7 @@ if [[ $1 == intro && -n ${TEST_RELEASE:-} ]]; then
   exit 1
 fi
 STUB
-chmod +x "$commands/collie-restart-hyprctl" "$commands/hyprctl" "$commands/collie-shell" "$commands/owe"
+chmod +x "$commands/collie-restart-niri" "$commands/hyprctl" "$commands/collie-shell" "$commands/owe"
 
 # COLLIE_THEME_WAIT=1 keeps the retints from running on behind the switch,
 # where they would still be writing into $test_tmp as it is removed.

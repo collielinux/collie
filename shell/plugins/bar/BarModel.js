@@ -576,10 +576,10 @@ function parseCutouts(text) {
 }
 
 // The cutout at the top of this screen, in logical pixels, or 0. `mode` is the
-// output's physical mode as Hyprland reports it ({ width, height, transform }).
+// output's physical mode as Niri reports it ({ width, height, transform }).
 // Qt's devicePixelRatio is a whole number even at a fractional scale, so the
 // logical size times it rebuilds the mode only at whole scales; that stands in
-// just until Hyprland's answer arrives. A mode Hyprland reports that matches no
+// just until Niri's answer arrives. A mode Niri reports that matches no
 // panel has no cutout.
 function cutoutTop(cutouts, screenName, logicalWidth, logicalHeight, devicePixelRatio, mode) {
   var name = String(screenName || "")
@@ -626,7 +626,7 @@ function centerBesideRight(cutouts, position, screenName, logicalWidth, logicalH
   return position === "top" && cutoutTop(cutouts, screenName, logicalWidth, logicalHeight, devicePixelRatio, mode) > 0
 }
 
-// Whether a top bar can't tell its floor yet: Hyprland hasn't reported the
+// Whether a top bar can't tell its floor yet: Niri hasn't reported the
 // screen's mode, the logical size times Qt's ratio matched no panel (as at a
 // fractional scale), and a described panel's connector matches the screen, so
 // the mode may still bring a cutout. Such a bar waits for the mode before it
@@ -672,9 +672,9 @@ function nextPeekEdge(edge, measured, held) {
 }
 
 // Whether a workspace holds a real fullscreen window, which fades the bar out
-// and has to take the clicks along its edge. Hyprland reports a maximized
-// window as fullscreen 1 and a real one with bit 2 set; only the latter hides
-// the bar. `toplevels` are Quickshell's Hyprland toplevels.
+// and has to take the clicks along its edge. Niri maps a maximized window to
+// fullscreen 1 and a real one with bit 2 set; only the latter hides the bar.
+// `toplevels` are the Niri toplevels from Commons/Niri.qml.
 function fullscreenOn(toplevels, workspaceId) {
   var list = toplevels || []
   for (var i = 0; i < list.length; i++) {

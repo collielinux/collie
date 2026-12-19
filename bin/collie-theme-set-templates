@@ -15,7 +15,7 @@ COLORS_FILE="$NEXT_THEME_DIR/colors.toml"
 declare -A THEME_COLORS
 
 MIX_TOKEN_PATTERN='\{\{[[:space:]]*mix(_strip|_rgb)?[[:space:]]+[A-Za-z0-9_]+[[:space:]]+[A-Za-z0-9_]+[[:space:]]+[0-9]+([.][0-9]+)?%?[[:space:]]*\}\}'
-GRADIENT_TOKEN_PATTERN='\{\{[[:space:]]*(hypr_gradient|gradient_start|shell_gradient)[[:space:]]+[^}]+[[:space:]]*\}\}'
+GRADIENT_TOKEN_PATTERN='\{\{[[:space:]]*(hypr_gradient|gradient_start|gradient_end|gradient_angle|shell_gradient)[[:space:]]+[^}]+[[:space:]]*\}\}'
 
 # Convert hex color to decimal RGB (e.g., "#1e1e2e" -> "30,30,46")
 hex_to_rgb() {
@@ -136,6 +136,34 @@ gradient_start_value() {
   fi
 }
 
+gradient_end_value() {
+  local spec
+
+  resolve_theme_ref "$1" "${2:-}"
+  spec="$REPLY"
+  parse_gradient "$spec"
+
+  if (( ${#GRADIENT_COLORS[@]} == 0 )); then
+    color_to_shell_hex "$spec"
+  else
+    color_to_shell_hex "${GRADIENT_COLORS[${#GRADIENT_COLORS[@]} - 1]}"
+  fi
+}
+
+gradient_angle_value() {
+  local spec
+
+  resolve_theme_ref "$1" "${2:-}"
+  spec="$REPLY"
+  parse_gradient "$spec"
+
+  if [[ -n $GRADIENT_ANGLE ]]; then
+    REPLY=" angle=$GRADIENT_ANGLE"
+  else
+    REPLY=""
+  fi
+}
+
 shell_gradient_value() {
   local spec index value=""
 
@@ -204,6 +232,12 @@ add_gradient_function_value() {
       ;;
     gradient_start)
       gradient_start_value "$key" "$fallback"
+      ;;
+    gradient_end)
+      gradient_end_value "$key" "$fallback"
+      ;;
+    gradient_angle)
+      gradient_angle_value "$key" "$fallback"
       ;;
     shell_gradient)
       shell_gradient_value "$key" "$fallback"

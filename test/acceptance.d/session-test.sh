@@ -5,7 +5,7 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 # The compositor reports at least one monitor
-monitors=$(hyprctl -j monitors | jq 'length')
+monitors=$(niri msg --json outputs | jq 'length')
 (( monitors >= 1 )) || fail "compositor reports a monitor"
 pass "compositor reports a monitor"
 

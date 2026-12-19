@@ -34,7 +34,7 @@ if [[ -f $backend_config && $(< "$backend_config") == "superwhisper" ]]; then
 fi
 
 collie-shell -q shell rescanPlugins
-collie-restart-hyprctl
+collie-restart-niri
 if systemctl --user -q is-active collie-fcitx5.service; then
   systemctl --user restart collie-fcitx5.service
 fi

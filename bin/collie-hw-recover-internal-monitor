@@ -2,8 +2,8 @@
 
 # collie:summary=Clear the internal-monitor-disable toggle if no external display is connected.
 
-TOGGLE="$HOME/.local/state/collie/toggles/hypr/internal-monitor-disable.lua"
+TOGGLE="$HOME/.local/state/collie/toggles/wm/internal-monitor-disable"
 
 if [[ -f $TOGGLE ]] && ! collie-hw-external-monitors; then
-  rm -f "$TOGGLE"
+  collie-wm-monitor-internal on >/dev/null 2>&1 || rm -f "$TOGGLE"
 fi

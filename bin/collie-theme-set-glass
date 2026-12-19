@@ -4,16 +4,16 @@
 # collie:args=[theme-dir]
 # collie:hidden=true
 
-# A Hyprland opacity rule fades a terminal's text along with its background,
+# A compositor opacity rule fades a terminal's text along with its background,
 # and foot turns compositor blur down unless its own config asks for it, so the
 # glass belongs in each terminal's theme file, as in the glassy Starship
 # (#14726). The lines sit between markers so leaving glassy takes them out
 # again, and a theme that sets its own opacity keeps it.
 
 THEME_DIR="${1:-$HOME/.local/state/collie/current/theme}"
-TOGGLES_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/collie/toggles/hypr"
+TOGGLES_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/collie/toggles/wm"
 GLASSY=false
-[[ -f $TOGGLES_DIR/window-glassy.lua ]] && GLASSY=true
+[[ -f $TOGGLES_DIR/window-glassy.kdl ]] && GLASSY=true
 status=0
 
 # A literal for a sed address, whose delimiter is /.
@@ -89,7 +89,7 @@ glass() {
   append_block "$file" "#" "" "${section:+$section$'\n'}$lines"
 }
 
-# Alacritty's own blur works only on macOS and KDE; Hyprland blurs it anyway.
+# Alacritty's own blur works only on macOS and KDE; Niri blurs it anyway.
 glass alacritty.toml '[window]' \
   '^[[:space:]]*opacity[[:space:]]*=' 'opacity = 0.65' || status=1
 glass foot.ini '[colors-dark]' \
@@ -102,7 +102,7 @@ glass kitty.conf '' \
 # block restores the theme's colour without changing btop's user config.
 glass btop.theme '' \
   '^[[:space:]]*theme\[main_bg\][[:space:]]*=[[:space:]]*""' 'theme[main_bg]=""' || status=1
-# GTK only asks Hyprland for blur under a CSS backdrop-filter, which Ghostty
+# GTK only asks the compositor for blur under a CSS backdrop-filter, which Ghostty
 # takes as custom CSS and reloads live; its background-blur speaks only KDE's
 # blur protocol.
 glass ghostty.conf '' \

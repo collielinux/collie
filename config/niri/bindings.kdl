@@ -1,0 +1,14 @@
+// Keep only your personal keybinding overrides here.
+//
+// See current bindings and descriptions:
+//   collie menu keybindings --print
+//
+// Binds in this file load after Collie's defaults, so defining the same chord
+// replaces the default action. Bindings use Niri's KDL syntax:
+//
+//   binds {
+//       Super+Shift+R hotkey-overlay-title="SSH" { spawn-sh "alacritty -e ssh your-server"; }
+//       Super+Shift+F hotkey-overlay-title="File manager" { spawn-sh "collie-launch-flea"; }
+//   }
+//
+// Every bindable action is listed by `niri msg action --help`.

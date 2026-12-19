@@ -22,14 +22,14 @@ entry "$HOME/.local/share/applications/user-hidden.desktop" 'Hidden=true'
 entry "$scratch/system/applications/user-hidden.desktop" 'Name=Visible system entry'
 entry "$scratch/system/applications/nested/space name.desktop" 'NoDisplay=true'
 entry "$scratch/system/applications/nested/deeper/app.desktop" 'OnlyShowIn=GNOME;'
-entry "$scratch/system/applications/visible.desktop" 'OnlyShowIn=Hyprland;GNOME;'
-entry "$scratch/system/applications/not-hyprland.desktop" 'NotShowIn=Hyprland;'
+entry "$scratch/system/applications/visible.desktop" 'OnlyShowIn=niri;GNOME;'
+entry "$scratch/system/applications/not-hyprland.desktop" 'NotShowIn=niri;'
 entry "$scratch/system/applications/other-section.desktop" $'Name=Visible\n[Desktop Action Hidden]\nHidden=true'
 entry "$scratch/system/applications/quote\" app.desktop" 'NoDisplay=true'
 entry "$scratch/ven[dor]*/applications/vendor.desktop" 'Hidden=true'
 entry "$HOME/.nix-profile/share/applications/nix.desktop" 'NoDisplay=true'
 
-actual=$(bash "$ROOT/shell/services/hidden-entries.sh" 'Hyprland:Collie')
+actual=$(bash "$ROOT/shell/services/hidden-entries.sh" 'niri:Collie')
 expected=$'user-hidden\nnested-deeper-app\nnested-space name\nnot-hyprland\nquote" app\nvendor\nnix'
 [[ $actual == "$expected" ]] || fail "hidden entries changed IDs, directory precedence, or desktop visibility: $actual"
 pass "hidden entries preserve nested IDs, unusual filenames, overrides, and desktop filters"

@@ -18,45 +18,30 @@ usage() {
   exit 1
 }
 
-hypr_dispatch() {
-  local lua="$1"
-  shift
-
-  hyprctl dispatch "$lua" >/dev/null 2>&1 || hyprctl dispatch "$@" >/dev/null
-}
-
 action=${1:-}
 case $action in
 smaller | larger | reset | small | medium | large) ;;
 *) usage ;;
 esac
 
-if ! client=$(hyprctl clients -j 2>/dev/null | jq -cer 'first(.[] | select(.title == "WebcamOverlay")) // empty' 2>/dev/null); then
+if ! client=$(niri msg --json windows 2>/dev/null | jq -cer 'first(.[] | select(.title == "WebcamOverlay")) // empty' 2>/dev/null); then
   exit 0
 fi
 
-read -r address current_width current_height monitor_id < <(
-  jq -r '[.address, .size[0], .size[1], .monitor] | @tsv' <<<"$client"
+read -r window_id current_width current_height workspace_id < <(
+  jq -r '[.id, .layout.window_size[0], .layout.window_size[1], (.workspace_id // 0)] | @tsv' <<<"$client"
 )
 
-[[ -n $address && $current_width =~ ^[0-9]+$ && $current_height =~ ^[0-9]+$ && $monitor_id =~ ^[0-9]+$ ]] || exit 0
+[[ -n $window_id && $current_width =~ ^[0-9]+$ && $current_height =~ ^[0-9]+$ && $workspace_id =~ ^[0-9]+$ ]] || exit 0
 ((current_width > 0 && current_height > 0)) || exit 0
 
-if ! monitor=$(hyprctl monitors -j 2>/dev/null | jq -cer --argjson id "$monitor_id" 'first(.[] | select(.id == $id)) // empty' 2>/dev/null); then
+output=$(niri msg --json workspaces 2>/dev/null | jq -r --argjson id "$workspace_id" '.[] | select(.id == $id) | .output // empty' | head -n 1)
+if ! monitor=$(niri msg --json outputs 2>/dev/null | jq -cer --arg o "$output" '.[$o].logical // empty' 2>/dev/null); then
   exit 0
 fi
 
 read -r monitor_x monitor_y monitor_width monitor_height < <(
-  jq -r '
-    . as $monitor |
-    (($monitor.transform // 0) % 2 == 1) as $rotated |
-    [
-      .x,
-      .y,
-      (((if $rotated then .height else .width end) / .scale) | floor),
-      (((if $rotated then .width else .height end) / .scale) | floor)
-    ] | @tsv
-  ' <<<"$monitor"
+  jq -r '[.x, .y, .width, .height] | @tsv' <<<"$monitor"
 )
 
 [[ $monitor_x =~ ^-?[0-9]+$ && $monitor_y =~ ^-?[0-9]+$ && $monitor_width =~ ^[0-9]+$ && $monitor_height =~ ^[0-9]+$ ]] || exit 0
@@ -143,10 +128,6 @@ target_y=$((anchor_y + anchor_height - target_height - MARGIN))
 ((target_x < anchor_x + MARGIN)) && target_x=$((anchor_x + MARGIN))
 ((target_y < anchor_y + MARGIN)) && target_y=$((anchor_y + MARGIN))
 
-window="address:$address"
-hypr_dispatch \
-  "hl.dsp.window.resize({ window = \"$window\", x = $target_width, y = $target_height })" \
-  resizewindowpixel "exact $target_width $target_height,$window"
-hypr_dispatch \
-  "hl.dsp.window.move({ window = \"$window\", x = $target_x, y = $target_y })" \
-  movewindowpixel "exact $target_x $target_y,$window"
+niri msg action set-window-width --id "$window_id" "$target_width" >/dev/null 2>&1 || true
+niri msg action set-window-height --id "$window_id" "$target_height" >/dev/null 2>&1 || true
+niri msg action move-floating-window --id "$window_id" --x "$target_x" --y "$target_y" >/dev/null 2>&1 || true

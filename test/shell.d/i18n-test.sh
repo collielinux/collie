@@ -243,11 +243,20 @@ cat >"$work/stubs/locale" <<'STUB'
 #!/bin/bash
 if [[ $1 == "-a" ]]; then echo "en_US.utf8"; else echo "LANG=en_US.UTF-8"; fi
 STUB
-# A fake Hyprland session: the compositor and the shell restart record what
-# they were asked, so the test never touches a desktop it runs inside.
-cat >"$work/stubs/hyprctl" <<'STUB'
+# A fake session: the systemd user manager, D-Bus activation environment and
+# the shell restart record what they were asked, so the test never touches a
+# desktop it runs inside.
+cat >"$work/stubs/systemctl" <<'STUB'
 #!/bin/bash
-echo "$@" >>"$SESSION_ENV_LOG"
+if [[ $1 == "--user" && $2 == "set-environment" ]]; then
+  echo "systemctl set-environment $3" >>"$SESSION_ENV_LOG"
+  exit 0
+fi
+exit 1
+STUB
+cat >"$work/stubs/dbus-update-activation-environment" <<'STUB'
+#!/bin/bash
+echo "dbus-update-activation-environment $*" >>"$SESSION_ENV_LOG"
 STUB
 cat >"$work/stubs/collie-restart-shell" <<'STUB'
 #!/bin/bash
@@ -278,7 +287,7 @@ STUB
 chmod +x "$work/stubs/"*
 export PATH="$work/stubs:$PATH"
 export LOCALE_GEN_LOG=$work/locale-gen.log NOTIFY_LOG=$work/notify.log ELEVATE_LOG=$work/elevate.log SESSION_ENV_LOG=$work/session-env.log
-export HYPRLAND_INSTANCE_SIGNATURE=test
+export NIRI_SOCKET=test
 : >"$LOCALE_GEN_LOG"; : >"$NOTIFY_LOG"; : >"$ELEVATE_LOG"; : >"$SESSION_ENV_LOG"
 
 assert_bash_equal() {
@@ -294,7 +303,7 @@ assert_bash_equal "$(collie-language)" "en" "collie-language falls back to Engli
 rm -f "$COLLIE_LANGUAGE_FILE"
 
 list=$(collie-language list)
-assert_bash_equal "$(printf '%s\n' "$list" | wc -l)" "$(jq length "$ROOT/default/i18n/locales.json")" "collie-language list prints a row for every registered language"
+assert_bash_equal "$(printf '%s\n' "$list" | wc -l | tr -d ' ')" "$(jq length "$ROOT/default/i18n/locales.json")" "collie-language list prints a row for every registered language"
 assert_bash_equal "$(printf '%s\n' "$list" | head -n 1 | cut -f2)" "en" "collie-language list puts English first"
 assert_bash_equal "$(collie-language locale da)" "da_DK.UTF-8" "collie-language locale maps da to its glibc locale"
 
@@ -305,7 +314,7 @@ assert_bash_equal "$(cat "$ELEVATE_LOG")" "pkexec collie-locale-generate da" "wi
 assert_bash_equal "$(cat "$COLLIE_LANGUAGE_FILE")" "da" "collie-language persists the choice"
 assert_bash_equal "$(collie-language)" "da" "collie-language reads the persisted choice"
 assert_bash_equal "$(grep '^export LANG=' "$session_env")" "export LANG=da_DK.UTF-8" "collie-language sets the session LANG through uwsm for the next login"
-assert_bash_equal "$(cat "$SESSION_ENV_LOG")" $'eval hl.env("LANG", "da_DK.UTF-8", true)\nrestart' "collie-language hands the new LANG to Hyprland and services, then respawns the shell from it"
+assert_bash_equal "$(cat "$SESSION_ENV_LOG")" $'systemctl set-environment LANG=da_DK.UTF-8\ndbus-update-activation-environment --systemd LANG\nrestart' "collie-language hands the new LANG to the user manager and services, then respawns the shell"
 assert_bash_equal "$(grep '^da_DK.UTF-8' "$COLLIE_LOCALE_GEN")" "da_DK.UTF-8 UTF-8" "collie-language enables the locale in locale.gen"
 assert_bash_equal "$(cat "$LOCALE_GEN_LOG")" "da_DK.UTF-8" "collie-language generates the locale"
 
@@ -364,7 +373,7 @@ collie-language da </dev/null
 assert_bash_equal "$(cat "$COLLIE_LANGUAGE_FILE")" "da" "already-applied locale switches without elevating"
 assert_bash_equal "$(cat "$LOCALE_GEN_LOG")" "" "already-generated locale is not regenerated"
 assert_bash_equal "$(cat "$ELEVATE_LOG")" "" "no password prompt when nothing privileged is needed"
-assert_bash_equal "$(head -n 1 "$SESSION_ENV_LOG")" 'eval hl.env("LANG", "da_DK.UTF-8", true)' "an already-generated locale still reaches the session"
+assert_bash_equal "$(head -n 1 "$SESSION_ENV_LOG")" 'systemctl set-environment LANG=da_DK.UTF-8' "an already-generated locale still reaches the session"
 
 # Switching back writes the new LANG over the old one rather than adding to it.
 collie-language en </dev/null
@@ -433,7 +442,7 @@ fi
 
 extract_candidates=$(python3 "$ROOT/scripts/i18n-sync.py" extract-scan | jq -c '.candidates | length')
 keybindings_stale=$(python3 "$ROOT/scripts/i18n-sync.py" extract-scan | jq -c '.keybindingsCatalogStale')
-assert_bash_equal "$keybindings_stale" "false" "the English keybindings catalog matches the Hyprland bindings"
+assert_bash_equal "$keybindings_stale" "false" "the English keybindings catalog matches the Niri bindings"
 assert_bash_equal "$extract_candidates" "0" "no embedded English literals await extraction"
 
 # A miniature tree exercises staleness: one key changed in English, one
@@ -469,22 +478,20 @@ assert_bash_equal "$scan_strings" '["Brand new string"]' "extract-scan finds emb
 # Keybinding descriptions come from the bind calls: plain strings, a
 # concatenation becomes a %1 pattern, bind_hold describes press and release,
 # and a nil description or a commented-out bind adds nothing.
-mkdir -p "$fix/default/hypr/bindings"
-cat >"$fix/default/hypr/bindings/test.lua" <<'LUA'
-o.bind("SUPER + K", "Keybindings", "collie-menu-keybindings")
-for workspace = 1, 9 do
-  o.bind("SUPER + " .. tostring(workspace), "Switch to workspace " .. workspace, hl.dsp.focus({ workspace = tostring(workspace) }))
-end
-o.bind_hold("F9", "Start dictation", "collie-dictation start", "Stop dictation", "collie-dictation stop")
-o.bind_toggle("SUPER + CTRL + N", "Toggle nightlight", "nightlight")
-o.bind(
-  "SUPER + CTRL + code:10",
-  "Bar panel " .. panel,
-  "collie-shell -q shell togglePanelAt right " .. panel
-)
-o.bind("switch:on:Lid Switch", nil, "collie-system-lid-close", { locked = true })
--- o.bind("SUPER + X", "Commented out", "true")
-LUA
+mkdir -p "$fix/default/niri"
+cat >"$fix/default/niri/binds.kdl" <<'KDL'
+binds {
+    Super+K hotkey-overlay-title="Keybindings" { spawn-sh "collie-menu-keybindings"; }
+    Super+1 hotkey-overlay-title="Switch to workspace 1" { focus-workspace 1; }
+    Super+2 hotkey-overlay-title="Switch to workspace 2" { focus-workspace 2; }
+    Alt+Space hotkey-overlay-title="Start dictation" { spawn-sh "collie-dictation start"; }
+    Alt+Shift+Space hotkey-overlay-title="Stop dictation" { spawn-sh "collie-dictation stop"; }
+    Super+Ctrl+N hotkey-overlay-title="Toggle nightlight" { spawn-sh "collie-toggle-nightlight"; }
+    Super+Ctrl+1 hotkey-overlay-title="Bar panel 1" { spawn-sh "collie-shell -q shell togglePanelAt right 1"; }
+    Super+X { spawn-sh "true"; }
+    // Super+Z hotkey-overlay-title="Commented out" { spawn-sh "true"; }
+}
+KDL
 keybinding_texts=$(cd "$fix" && python3 -c 'import importlib.util,json,sys; from pathlib import Path; spec=importlib.util.spec_from_file_location("s", sys.argv[1]); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); print(json.dumps(sorted(m.keybinding_descriptions(Path(".")))))' "$ROOT/scripts/i18n-sync.py")
 assert_bash_equal "$keybinding_texts" '["Bar panel %1", "Keybindings", "Start dictation", "Stop dictation", "Switch to workspace %1", "Toggle nightlight"]' "keybinding descriptions are extracted from the bind calls"
 

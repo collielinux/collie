@@ -433,9 +433,8 @@ var GUARD_READERS = [
   "collie-dns",
   "collie-dock autohide",
   "collie-dock position",
-  "collie-hyprland-corners",
-  "collie-hyprland-window-transparency",
-  "collie-hyprland-workspace-layout-default",
+  "collie-wm-corners",
+  "collie-wm-window-transparency",
   "collie-shell notifications isDnd",
   "collie-toggle-nightlight --status"
 ]

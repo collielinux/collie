@@ -56,11 +56,6 @@ gvfs-mtp
 gvfs-nfs
 gvfs-smb
 hype
-hyprland
-hyprland-guiutils
-hyprland-preview-share-picker
-hyprpicker
-hyprsunset
 imagemagick
 imv
 inetutils
@@ -87,6 +82,7 @@ gnome-disk-utility
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
+niri
 nss-mdns
 nvim
 collie-keyring
@@ -94,7 +90,6 @@ collie-nvim
 shear
 snip
 tally
-omarchy-hyprland-titlebars
 # Local model recipes and their engine; Podman comes when a model is set up.
 # Stock power-profiles-daemon has no cppc_cpufreq driver, so profiles do nothing
 # on ARM laptops. Back to stock once upstream merges MR !236 and !239.
@@ -148,12 +143,14 @@ whois
 wireless-regdb
 wireplumber
 wl-clipboard
+wlsunset
 wtype
 woff2-font-awesome
+xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
-xdg-desktop-portal-hyprland
 xdg-terminal-exec
 xorg-xsetroot
+xwayland-satellite
 yaru-icon-theme
 yay
 zbar

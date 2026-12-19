@@ -582,7 +582,7 @@ keyboard_xkb_settings() {
 
 # Load the layout on the live VT and persist it for the installed system, or
 # fail. systemd-firstboot writes both the console KEYMAP and the XKB layout
-# Hyprland reads, matching what the ISO's configure_keyboard does at install
+# collie-wm-config reads, matching what the ISO's configure_keyboard does at install
 # time. The boot files ask for the disk password in the layout vconsole.conf
 # names, so a keymap localectl doesn't know, a failed loadkeys, or a file that
 # does not read back as the chosen keymap with an XKB layout is a failure.
@@ -610,7 +610,7 @@ apply_keyboard() {
   fi
 
   # systemd-firstboot writes an XKB layout only for keymaps in kbd-model-map,
-  # and several the form offers are not, so Hyprland would come up in US.
+  # and several the form offers are not, so the desktop would come up in US.
   if ! grep -q '^XKBLAYOUT=.' /etc/vconsole.conf 2>/dev/null; then
     keyboard_xkb_settings "$keymap" >>/etc/vconsole.conf 2>>"$LOG_FILE" ||
       log_step "no XKB layout known for keymap $keymap"

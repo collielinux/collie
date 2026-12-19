@@ -133,9 +133,10 @@ Item {
       contrast: -0.08
     }
 
-    // Day and date above a large mono clock, top center. The clock shows the
-    // locale's own time format, seconds included, so the ticker runs every
-    // second rather than assuming minute granularity.
+    // Collie's pixel mark, then the day and date above a large mono clock,
+    // top center. The clock shows the locale's own time format, seconds
+    // included, so the ticker runs every second rather than assuming minute
+    // granularity.
     WallClock {
       id: lockClock
       readonly property var locale: Qt.locale(Commons.I18n.formatLocale)
@@ -149,6 +150,16 @@ Item {
       anchors.left: parent.left
       anchors.right: parent.right
       spacing: Style.space(12)
+
+      Text {
+        textFormat: Text.PlainText
+        width: parent.width
+        text: "\ue900"
+        color: Commons.Color.accent
+        font.family: "collie"
+        font.pixelSize: Math.round(Style.font.displayLarge * 1.25)
+        horizontalAlignment: Text.AlignHCenter
+      }
 
       Text {
         textFormat: Text.PlainText
@@ -264,7 +275,7 @@ Item {
 
       // Fingerprint hint pinned inside the field's right edge when a sensor is
       // enrolled, so the user knows they can touch to unlock instead of typing.
-      // Matches hyprlock, which draws its fingerprint icon in the same spot.
+      // Draws the fingerprint icon in the same spot as other lock screens.
       // A reader the shell cannot reach crosses out rather than disappears, so
       // it stops inviting touches that can never unlock.
       Text {

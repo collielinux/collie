@@ -122,8 +122,8 @@ default/**                     ──►  omarchy-settings    /usr/share/collie/
   │                                                       (sourced by every shell/session entry point; see "Env bootstrap")
   ├─ bashrc                                             /usr/share/collie/etc-overrides/dot.bashrc
   │                                                       → /etc/skel/.bashrc (post_install cp -f)
-  ├─ hypr/toggles/*.lua (flags,
-  │    single-window-aspect-ratio, window-no-gaps)      /etc/skel/.local/state/collie/toggles/hypr/
+  ├─ niri/config.kdl, binds.kdl, ...                   /usr/share/collie/default/niri/
+  ├─ niri/toggles/*.kdl (flags, window-no-gaps)       /usr/share/collie/default/niri/toggles/
   ├─ nautilus-python/extensions/*.py                    /etc/skel/.local/share/nautilus-python/extensions/
   ├─ uwsm/env.d/10-collie                              /usr/share/uwsm/env.d/
   ├─ environment.d/*.conf                               /usr/lib/environment.d/
@@ -139,7 +139,7 @@ default/**                     ──►  omarchy-settings    /usr/share/collie/
   ├─ systemd/timesyncd.conf.d/10-collie.conf          /usr/lib/systemd/timesyncd.conf.d/
   ├─ fonts/collie/collie.ttf                          /usr/share/fonts/collie/
   ├─ sddm/collie/                                      /usr/share/sddm/themes/collie/
-  ├─ sddm/hyprland.lua                                  /usr/share/sddm/hyprland.lua
+  ├─ sddm/niri.kdl                                      /usr/share/sddm/niri.kdl
   ├─ wayland-sessions/collie.desktop                   /usr/local/share/wayland-sessions/
   └─ plymouth/                                          /usr/share/plymouth/themes/collie/
 
@@ -239,7 +239,7 @@ Sourced by every entry point that needs the env set:
 ```
 /etc/profile.d/collie.sh                      (system login shells)
 /etc/skel/.bashrc                              (interactive shells)
-/usr/share/uwsm/env.d/10-collie               (Hyprland session via uwsm)
+/usr/share/uwsm/env.d/10-collie               (Niri session via uwsm)
 /usr/share/collie/default/bash/envs           (SSH / non-login bash)
 ```
 
@@ -269,8 +269,9 @@ It only does the things `/etc/skel` can't:
 - Skill symlinks into `~/.agents/skills/<name>`, `~/.claude/skills/<name>`, `~/.codex/skills/<name>`, `~/.pi/agent/skills/<name>`, `~/.gemini/config/skills/<name>` (Antigravity), `~/.hermes/skills/<name>`, and each existing `~/.hermes/profiles/*/skills/<name>` → `$COLLIE_PATH/default/agents/skills/<name>`, looping over every skill directory there (currently `collie` and `diagnose-crash`) so new skills need no edit. Symlinks (not copies) so `collie dev link` against a dev checkout repoints them correctly. Hermes profile dirs are only linked when they already exist — provision does not create Hermes profiles.
 - `xdg-user-dirs-update` (Templates/Public/Desktop folded back into `$HOME`)
   and `~/.config/gtk-3.0/bookmarks` (needs `$HOME` expansion).
-- Hyprland's package-owned default input reads `XKBLAYOUT` / `XKBVARIANT`
-  from `/etc/vconsole.conf`; no per-user Hyprland config rewrite is needed.
+- `collie-wm-config` writes `~/.config/niri/config.kdl` and the generated
+  fragments (keyboard layout from `/etc/vconsole.conf`, conditional bindings,
+  session environment, monitor choices, toggles).
 - `xdg-settings set default-web-browser chromium.desktop` and
   browser defaults (XDG-aware paths).
 - `collie-refresh-applications` (composes generated `.desktop` launchers).
@@ -409,7 +410,7 @@ When an existing user wants to reset to shipped defaults:
 
 Replaying `/etc/skel` over `$HOME` is exactly what `useradd -m` does for a
 brand-new user, so this one copy resyncs `.bashrc`, `.config/**`,
-`.local/share/applications/`, the nautilus-python extensions, hypr toggles,
+`.local/share/applications/`, the nautilus-python extensions, Niri configs,
 branding files, and the shipped migration markers in a single pass.
 
 Then it runs `collie-refresh-limine`, `collie-refresh-plymouth`, and the

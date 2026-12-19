@@ -2,7 +2,7 @@
 
 A single long-running [Quickshell](https://quickshell.org/) instance
 that hosts the Collie desktop. The bar, panels, overlays, menus, and
-services all run inside as plugins. Hyprland autostart launches the
+services all run inside as plugins. Niri autostart launches the
 shell via `collie-launch-shell`; restart it with `collie-restart-shell`.
 IPC is the canonical way for CLIs to talk to a running shell —
 `collie-shell` forwards a call and fails when the shell is not running
@@ -47,7 +47,7 @@ wait).
 
 Only one full bar option is active at a time. The built-in `collie.bar` is
 used when `bar.id` is omitted or when a selected third-party bar cannot load.
-Panels, overlays, and menus are loaded when summoned. Plugins can set the top-level manifest key `keepLoaded: true` to survive between summons, and to keep a service mounted across plugin hot-reload (so `collie.lock` is not destroyed while Hyprland still holds the session lock). The kept service instance is not replaced, so changes to its code take effect on a shell restart. First-party services are loaded at startup.
+Panels, overlays, and menus are loaded when summoned. Plugins can set the top-level manifest key `keepLoaded: true` to survive between summons, and to keep a service mounted across plugin hot-reload (so `collie.lock` is not destroyed while Niri still holds the session lock). The kept service instance is not replaced, so changes to its code take effect on a shell restart. First-party services are loaded at startup.
 
 Entry points are QML `Item`s. Panel, overlay, and menu entry points expose `open(payloadJson)` and `close()` for summon/hide; on load the host injects `colliePath`, `shell`, `manifest`, and the registries (`pluginRegistry` / `barWidgetRegistry`) as properties. Built-in plugins receive the trusted host objects. Third-party plugins receive capability-scoped facades instead: ordinary plugins may look up and control only their own service and lifecycle, built-in clones retain narrow source-specific configuration and UI compatibility, menu plugins receive an application-library facade, and plugins can read detached scalar bar state. A full-bar plugin additionally receives detached bar configuration and widget-catalog snapshots, narrow proxies for the non-authentication services used by built-in bar widgets, and lifecycle control over configured non-authentication UI plugins. Authentication capabilities are stamped from trusted first-party manifests, authentication services are kept out of the host's public service map and QML object tree, and third-party registry/configuration snapshots can be changed only locally without mutating host state. The facades are API boundaries, not same-process QML sandboxes: a visual widget shares the host bar's scene and can walk its parent hierarchy to ordinary host objects. Sensitive state must not rely on the facade alone for isolation.
 
@@ -233,11 +233,11 @@ The shell exposes these tokens to QML via three singletons in
   `Commons.Color.polkit.*`, `Commons.Color.lock.*`, `Commons.Color.imagePicker.*`). Clipboard
   and emojis share `Commons.Color.menu.*`; the `[launcher]` section is consumed
   by the launcher outside shell QML.
-- `Style` — structural tokens (`cornerRadius`), shared interactive
+- `Style` — structural tokens (`cornerRadius`, 10 by default and following the sharp-corners toggle), shared interactive
   state tokens/helpers, spacing (`Style.spacing.*` / `Style.space(px)`),
   the type scale (`Style.font.*`), bar dimensions
   (`Style.bar.sizeHorizontal` / `Style.bar.sizeVertical`), and motion:
-  `Style.duration(ms)`, which every animation length goes through and which returns 0 when `collie toggle animations` has turned Hyprland's animations off (`Style.reduceMotion`), and `Style.easeOut`, the strong ease-out curve (`cubic-bezier(0.23, 1, 0.32, 1)`) for movement and entrances, used as `easing.type: Easing.Bezier; easing.bezierCurve: Style.easeOut`. [`agents/skills/motion.md`](../agents/skills/motion.md) has the rules for using them.
+  `Style.duration(ms)`, which every animation length goes through and which returns 0 when `collie toggle animations` has turned Niri's animations off (`Style.reduceMotion`), and `Style.easeOut`, the strong ease-out curve (`cubic-bezier(0.23, 1, 0.32, 1)`) for movement and entrances, used as `easing.type: Easing.Bezier; easing.bezierCurve: Style.easeOut`. [`agents/skills/motion.md`](../agents/skills/motion.md) has the rules for using them.
 - `Border` — border-spec helpers for QML surfaces. Use with
   `BorderSurface` from `qs.Ui` when a border should honor shell theme
   gradients or per-side widths. `Commons.Color.<section>.border` is only the
@@ -323,10 +323,9 @@ QML components should prefer semantic tokens where possible:
 | `Style.spacing.panelGap` / `panelPadding` | Panel section spacing and interior padding |
 | `Style.spacing.popupPadding` | Popout interior padding |
 
-Popout placement deliberately follows Hyprland's `general:gaps_out`
-(`Style.gapsOut`) so panels align with tiled windows. Use a theme's
-`hyprland.lua` to change that outer alignment; `[spacing]` controls the
-interior breathing room.
+Popout placement deliberately follows Collie's outer gap (`Style.gapsOut`,
+read from the `window-no-gaps` toggle and the default layout gap) so panels
+align with tiled windows. `[spacing]` controls the interior breathing room.
 
 For one-off proportional constants, use `Style.space(px)` to preserve the
 old default at scale `1.0` and `base-size = 12` while still responding to
@@ -398,8 +397,8 @@ of top/bottom and left/right bars respectively, measured at the default
 ```toml
 [bar]
 scale-with-font = true
-size-horizontal = 26   # top/bottom bar height at base-size 12
-size-vertical   = 28   # left/right bar width at base-size 12
+size-horizontal = 30   # top/bottom bar height at base-size 12
+size-vertical   = 30   # left/right bar width at base-size 12
 ```
 
 Set `scale-with-font = false` to keep those bar sizes as fixed pixels.
@@ -410,9 +409,9 @@ A panel with a camera cutout (a notch) at its top keeps a top bar out of it: the
 { "panels": [ { "connector": "eDP", "width": 3024, "height": 1964, "top": 64 } ] }
 ```
 
-A panel matches a screen whose connector name starts with `connector` and whose mode, as `hyprctl monitors` reports it, is `width` x `height` physical pixels, at any scale; `top` is the physical rows the cutout covers. On such a panel, `[bar] notch-height` (logical pixels, not scaled with the font) sets the floor by hand. The bar reads the file when the shell starts and whenever it changes; a file installed where its directory didn't exist yet (the platform root itself, on a first install) is read at the next shell start.
+A panel matches a screen whose connector name starts with `connector` and whose mode, as `niri msg --json outputs` reports it, is `width` x `height` physical pixels, at any scale; `top` is the physical rows the cutout covers. On such a panel, `[bar] notch-height` (logical pixels, not scaled with the font) sets the floor by hand. The bar reads the file when the shell starts and whenever it changes; a file installed where its directory didn't exist yet (the platform root itself, on a first install) is read at the next shell start.
 
-Until Hyprland reports a screen's mode, a top bar there waits to appear if a description names the screen's connector, unless the logical size times Qt's whole-number scale already matches a panel. It then appears at its floor rather than growing once windows are laid out, and never guesses a floor for a panel nothing describes. After two seconds without a mode it appears without a floor. Notifications clear the bar as thick as it is on their screen. A plugin's `shell.bar` gives the same through `barSizeFor(screenName)` and the `barSizes` map (screen name to thickness); its `barSize` stays the configured size, which the widgets are drawn at.
+Until Niri reports a screen's mode, a top bar there waits to appear if a description names the screen's connector, unless the logical size times Qt's whole-number scale already matches a panel. It then appears at its floor rather than growing once windows are laid out, and never guesses a floor for a panel nothing describes. After two seconds without a mode it appears without a floor. Notifications clear the bar as thick as it is on their screen. A plugin's `shell.bar` gives the same through `barSizeFor(screenName)` and the `barSizes` map (screen name to thickness); its `barSize` stays the configured size, which the widgets are drawn at.
 
 ## Custom bar modules
 

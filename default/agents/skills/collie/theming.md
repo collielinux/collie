@@ -26,8 +26,8 @@ Additional user backgrounds for any theme (stock or custom) go in
 
 A theme the user wrote by hand in `~/.config/collie/themes` is unrestricted, as
 are Collie's own themes. From a theme cloned by `collie theme install`, Collie
-drops only what runs code: any `*.lua` (Hyprland requires a theme's
-`hyprland.lua` and `gum_env.lua` at login, Neovim loads `neovim.lua` at startup),
+drops only what runs code: any `*.lua` (gum_env.lua styles the shell, Neovim loads
+`neovim.lua` at startup),
 the terminal configs `alacritty.toml`, `foot.ini`, `ghostty.conf` and
 `kitty.conf` (each names the program the terminal launches), and `vscode.json`
 (names a VS Code extension to install). Those are regenerated from `colors.toml`

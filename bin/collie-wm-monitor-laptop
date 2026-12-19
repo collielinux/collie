@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# collie:summary=Print the name of the built-in laptop display, including disabled outputs.
+
+source "$(dirname "$0")/collie-wm-common"
+
+wm_outputs_json | jq -r 'keys[] | select(test("^(eDP|LVDS|LVDS|DSI)-"))' | head -n 1

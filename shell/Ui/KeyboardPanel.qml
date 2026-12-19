@@ -14,10 +14,10 @@ import qs.Commons as Commons
 // click/hover routes focus through their parent surface — so keyboard-summoned
 // popups fell flat without it.
 //
-// Exclusive would also grant map-time focus, but it makes Hyprland route
-// *every* pointer event to the exclusive surface no matter which output
-// the cursor is over, which leaves clicks on any other monitor unable to
-// reach the dismissal surfaces below.
+// Exclusive would also grant map-time focus, but it makes the compositor
+// route *every* pointer event to the exclusive surface no matter which
+// output the cursor is over, which leaves clicks on any other monitor unable
+// to reach the dismissal surfaces below.
 //
 // API is a subset of Common.PopupCard: anchorItem, owner, bar, open,
 // padding, margin, contentWidth/Height, centerOnBar, default contentItem.
@@ -133,8 +133,8 @@ PanelWindow {
   // animate, but keyboard/click ownership must release the moment the
   // logical close fires — otherwise the user is locked out until it ends.
   //
-  // Prime with Exclusive on every open, then settle on OnDemand. Hyprland
-  // focuses OnDemand when a surface first maps, but not when an already-mapped
+  // Prime with Exclusive on every open, then settle on OnDemand. The
+  // compositor focuses OnDemand when a surface first maps, but not when an already-mapped
   // fade-out surface changes from None back to OnDemand. Exclusive also takes
   // focus when the previously focused application has constrained the pointer.
   // The brief prime covers both cases; OnDemand then releases compositor-wide
@@ -450,8 +450,8 @@ PanelWindow {
     onPositionChanged: function(mouse) { hoveringBar = inBarRegion(mouse.x, mouse.y) }
     onExited: hoveringBar = false
     onClicked: function(mouse) {
-      // While Exclusive is priming, Hyprland may route a click from another
-      // output here with translated coordinates. Never interpret that as a
+      // While Exclusive is priming, the compositor may route a click from
+      // another output here with translated coordinates. Never interpret that as a
       // click on this output's bar.
       if (root.focusPrimed && inBarRegion(mouse.x, mouse.y) && forwardBarClick(mouse.x, mouse.y, mouse.button)) return
       root.close()

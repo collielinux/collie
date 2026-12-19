@@ -80,8 +80,8 @@ fi
 [[ -f $background_path ]] || fallback
 
 if [[ -z $screen_size ]]; then
-  if collie-cmd-present hyprctl && collie-cmd-present jq; then
-    screen_size=$(hyprctl monitors -j 2>/dev/null | jq -r '.[0] | "\(.width)x\(.height)"' 2>/dev/null || true)
+  if collie-cmd-present niri && collie-cmd-present jq; then
+    screen_size=$(niri msg --json outputs 2>/dev/null | jq -r '[to_entries[] | select(.value.logical != null) | .value.logical][0] | "\(.width)x\(.height)"' 2>/dev/null || true)
   fi
 fi
 [[ $screen_size =~ ^([0-9]+)x([0-9]+)$ ]] || fallback

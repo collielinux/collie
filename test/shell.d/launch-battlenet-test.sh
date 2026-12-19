@@ -31,15 +31,19 @@ write_registry() {
 REG
 }
 
-cat >"$tmp_dir/bin/hyprctl" <<SCRIPT
+cat >"$tmp_dir/bin/niri" <<SCRIPT
 #!/bin/bash
-printf '[{"name":"DP-1","focused":false,"scale":1},{"name":"HDMI-A-1","focused":true,"scale":%s}]\n' "\$(cat "$tmp_dir/scale")"
+if [[ \$1 == "msg" && \$2 == "--json" && \$3 == "outputs" ]]; then
+  printf '{"DP-1":{"logical":{"scale":%s}}}\n' "\$(cat "$tmp_dir/scale")"
+elif [[ \$1 == "msg" && \$2 == "--json" && \$3 == "workspaces" ]]; then
+  printf '[{"is_focused":true,"output":"DP-1"}]\n'
+fi
 SCRIPT
 cat >"$tmp_dir/bin/umu-run" <<'SCRIPT'
 #!/bin/bash
 printf 'umu-run:%s\n' "$*" >>"$TEST_LOG"
 SCRIPT
-chmod +x "$tmp_dir/bin/hyprctl" "$tmp_dir/bin/umu-run"
+chmod +x "$tmp_dir/bin/niri" "$tmp_dir/bin/umu-run"
 
 # A fractional scale rounds to the nearest DPI: 1.6 x 96 = 153.6, so 154.
 write_registry

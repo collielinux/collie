@@ -1,0 +1,265 @@
+// Collie's default keybindings for Niri.
+//
+// These keep the chords Collie used under Hyprland and map each to the
+// nearest Niri action. Binds that had no Niri equivalent (split, pseudo,
+// scratchpad, quake console, workspace layout cycling, window minimize/pop,
+// universal clipboard shortcuts, cursor zoom) were dropped; see
+// docs/niri.md.
+//
+// hotkey-overlay-title is the description shown by Niri's own hotkey overlay
+// and by `collie menu keybindings`.
+//
+// Personal bindings belong in ~/.config/niri/bindings.kdl, included after
+// this file; a later bind on the same chord overrides an earlier one.
+
+binds {
+    // ------------------------------------------------------------ applications
+
+    Super+Return hotkey-overlay-title="Terminal" { spawn-sh "collie-launch-terminal"; }
+    Super+Shift+Return hotkey-overlay-title="Browser" { spawn-sh "collie-launch-browser"; }
+    Super+Shift+F hotkey-overlay-title="File manager" { spawn-sh "collie-launch-nautilus"; }
+    Super+Alt+Shift+F hotkey-overlay-title="File manager (cwd)" { spawn-sh "collie-launch-nautilus-cwd"; }
+    Super+Shift+B hotkey-overlay-title="Browser" { spawn-sh "collie-launch-browser"; }
+    Super+Shift+Alt+B hotkey-overlay-title="Browser (private)" { spawn-sh "collie-launch-browser --private"; }
+    Super+Shift+N hotkey-overlay-title="Editor" { spawn-sh "collie-launch-editor"; }
+
+    // -------------------------------------------------------------- utilities
+
+    Super+Space hotkey-overlay-title="Collie menu" { spawn-sh "collie-menu toggle root"; }
+    Super+Alt+Space hotkey-overlay-title="Apps" { spawn-sh "collie-shell collie.dock apps"; }
+    Super+Ctrl+E hotkey-overlay-title="Emojis" { spawn-sh "collie-shell shell toggle collie.emojis"; }
+    Super+Ctrl+C hotkey-overlay-title="Capture menu" { spawn-sh "collie-menu toggle capture"; }
+    Super+Ctrl+O hotkey-overlay-title="Toggle menu" { spawn-sh "collie-menu toggle toggle"; }
+    Super+Ctrl+H hotkey-overlay-title="Hardware menu" { spawn-sh "collie-menu toggle hardware"; }
+    Super+Escape hotkey-overlay-title="System menu" { spawn-sh "collie-menu toggle system"; }
+    XF86PowerOff allow-when-locked=true hotkey-overlay-title="Power menu" { spawn-sh "collie-menu toggle system"; }
+    Super+K hotkey-overlay-title="Keybindings" { spawn-sh "collie-menu-keybindings"; }
+    Super+Alt+K hotkey-overlay-title="Tmux keybindings" { spawn-sh "collie-menu-tmux-keybindings"; }
+    Super+Shift+Space hotkey-overlay-title="Toggle top bar" { spawn-sh "collie-toggle-bar"; }
+    Super+Ctrl+Space hotkey-overlay-title="Background switcher" { spawn-sh "collie-menu toggle background"; }
+    Super+Ctrl+W hotkey-overlay-title="Background switcher" { spawn-sh "collie-menu toggle background"; }
+    Super+Shift+Ctrl+Space hotkey-overlay-title="Theme menu" { spawn-sh "collie-menu toggle theme"; }
+    Super+Ctrl+T hotkey-overlay-title="Theme menu" { spawn-sh "collie-menu toggle theme"; }
+    Super+BackSpace hotkey-overlay-title="Toggle transparency on a window" { spawn-sh "collie-wm-window-transparency-toggle"; }
+    Super+Shift+BackSpace hotkey-overlay-title="Toggle window gaps" { spawn-sh "collie-wm-window-gaps-toggle"; }
+    Super+Ctrl+Alt+F hotkey-overlay-title="Toggle full screen desktop" { spawn-sh "collie-toggle-fullscreen-desktop"; }
+
+    // Notifications
+    Super+Comma hotkey-overlay-title="Dismiss, invoke, or focus last notification" { spawn-sh "collie-shell notifications act"; }
+    Super+Shift+Comma hotkey-overlay-title="Dismiss all notifications" { spawn-sh "collie-shell notifications dismissAll"; }
+    Super+Ctrl+Comma hotkey-overlay-title="Control notifications with the keyboard" { spawn-sh "collie-shell notifications keyboard"; }
+    Super+Alt+Comma hotkey-overlay-title="Dismiss last notification" { spawn-sh "collie-shell notifications dismissOne"; }
+    Super+Shift+Alt+Comma hotkey-overlay-title="Open notification history" { spawn-sh "collie-shell notifications showHistory"; }
+    Super+Ctrl+Alt+Comma hotkey-overlay-title="Toggle silencing notifications" { spawn-sh "collie-toggle-notification-silencing"; }
+    Super+Ctrl+I hotkey-overlay-title="Toggle locking on idle" { spawn-sh "collie-toggle-idle"; }
+
+    // Displays
+    Super+Ctrl+Delete hotkey-overlay-title="Toggle laptop display" { spawn-sh "collie-wm-monitor-internal toggle"; }
+
+    // Capture
+    Print hotkey-overlay-title="Screenshot" { spawn-sh "collie-capture-screenshot"; }
+    Super+Ctrl+Alt+C hotkey-overlay-title="Screenshot" { spawn-sh "collie-capture-screenshot"; }
+    Alt+Print hotkey-overlay-title="Screenrecording" { spawn-sh "collie-capture-screenrecording --stop-recording || collie-menu toggle trigger.capture.screenrecord"; }
+    Super+Alt+G hotkey-overlay-title="Make webcam overlay smaller" { spawn-sh "collie-capture-webcam-resize smaller"; }
+    Super+Alt+H hotkey-overlay-title="Make webcam overlay larger" { spawn-sh "collie-capture-webcam-resize larger"; }
+    Super+Print hotkey-overlay-title="Color picker" { spawn-sh "collie-capture-color"; }
+    Super+Ctrl+Print hotkey-overlay-title="Extract text (OCR) from screenshot" { spawn-sh "collie-capture-text"; }
+    Super+Ctrl+S hotkey-overlay-title="Share" { spawn-sh "collie-menu toggle share"; }
+
+    // Tools
+    Super+Ctrl+Period hotkey-overlay-title="Transcode" { spawn-sh "collie-transcode"; }
+    Super+Ctrl+R hotkey-overlay-title="Set reminder" { spawn-sh "collie-menu toggle reminder-set"; }
+    Super+Ctrl+Alt+R hotkey-overlay-title="Show reminders" { spawn-sh "collie-reminder show"; }
+    Super+Shift+Ctrl+R hotkey-overlay-title="Clear reminders" { spawn-sh "collie-reminder clear"; }
+    Super+Ctrl+Alt+T hotkey-overlay-title="Show time" { spawn-sh "collie-notification-time"; }
+    Super+Ctrl+Alt+B hotkey-overlay-title="Show battery remaining" { spawn-sh "collie-notification-battery"; }
+    Super+Ctrl+Alt+W hotkey-overlay-title="Toggle weather" { spawn-sh "collie-notification-weather"; }
+    Super+Shift+Ctrl+A hotkey-overlay-title="Agent" { spawn-sh "collie-agent --pick"; }
+
+    // Bar panels
+    Super+Ctrl+A hotkey-overlay-title="Audio" { spawn-sh "collie-shell shell toggle collie.audio"; }
+    Super+Ctrl+B hotkey-overlay-title="Bluetooth" { spawn-sh "collie-shell shell toggle collie.bluetooth"; }
+    Super+Ctrl+D hotkey-overlay-title="Display" { spawn-sh "collie-shell shell toggle collie.monitor"; }
+    Super+Ctrl+Alt+D hotkey-overlay-title="Calendar" { spawn-sh "collie-shell shell toggle collie.clock"; }
+    Super+Ctrl+Alt+E hotkey-overlay-title="World clock" { spawn-sh "collie-shell shell toggle collie.elsewhen"; }
+    Super+Ctrl+N hotkey-overlay-title="Network" { spawn-sh "collie-shell shell toggle collie.network"; }
+    Super+Ctrl+P hotkey-overlay-title="Power" { spawn-sh "collie-shell shell toggle collie.power"; }
+    Super+Shift+T hotkey-overlay-title="Activity" { spawn-sh "collie-launch-tui btop"; }
+
+    Super+Ctrl+1 hotkey-overlay-title="Bar panel 1" { spawn-sh "collie-shell -q shell togglePanelAt right 1"; }
+    Super+Ctrl+2 hotkey-overlay-title="Bar panel 2" { spawn-sh "collie-shell -q shell togglePanelAt right 2"; }
+    Super+Ctrl+3 hotkey-overlay-title="Bar panel 3" { spawn-sh "collie-shell -q shell togglePanelAt right 3"; }
+    Super+Ctrl+4 hotkey-overlay-title="Bar panel 4" { spawn-sh "collie-shell -q shell togglePanelAt right 4"; }
+    Super+Ctrl+5 hotkey-overlay-title="Bar panel 5" { spawn-sh "collie-shell -q shell togglePanelAt right 5"; }
+    Super+Ctrl+6 hotkey-overlay-title="Bar panel 6" { spawn-sh "collie-shell -q shell togglePanelAt right 6"; }
+    Super+Ctrl+7 hotkey-overlay-title="Bar panel 7" { spawn-sh "collie-shell -q shell togglePanelAt right 7"; }
+    Super+Ctrl+8 hotkey-overlay-title="Bar panel 8" { spawn-sh "collie-shell -q shell togglePanelAt right 8"; }
+    Super+Ctrl+9 hotkey-overlay-title="Bar panel 9" { spawn-sh "collie-shell -q shell togglePanelAt right 9"; }
+
+    // Clipboard manager (the universal SUPER+A/C/V/X shortcuts are dropped)
+    Super+Ctrl+V hotkey-overlay-title="Clipboard manager" { spawn-sh "collie-shell shell toggle collie.clipboard"; }
+
+    // Input language
+    Super+I hotkey-overlay-title="Switch input language" { spawn-sh "collie-input-method cycle"; }
+    Super+Shift+I hotkey-overlay-title="Switch input language back" { spawn-sh "collie-input-method cycle back"; }
+
+    // Lock
+    Super+Ctrl+L hotkey-overlay-title="Lock system" { spawn-sh "collie-system-lock"; }
+
+    // ------------------------------------------------------------ media keys
+
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume up" { spawn-sh "collie-audio-output-volume raise"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume down" { spawn-sh "collie-audio-output-volume lower"; }
+    XF86AudioMute allow-when-locked=true hotkey-overlay-title="Mute" { spawn-sh "collie-audio-output-volume mute-toggle"; }
+    XF86AudioMicMute allow-when-locked=true hotkey-overlay-title="Mute microphone" { spawn-sh "collie-audio-input-mute"; }
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness up" { spawn-sh "collie-brightness-display +5%"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness down" { spawn-sh "collie-brightness-display 5%-"; }
+    Shift+XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness maximum" { spawn-sh "collie-brightness-display 100%"; }
+    Shift+XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness minimum" { spawn-sh "collie-brightness-display 1%"; }
+    XF86KbdBrightnessUp allow-when-locked=true hotkey-overlay-title="Keyboard brightness up" { spawn-sh "collie-brightness-keyboard up"; }
+    XF86KbdBrightnessDown allow-when-locked=true hotkey-overlay-title="Keyboard brightness down" { spawn-sh "collie-brightness-keyboard down"; }
+    Ctrl+XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Keyboard brightness down" { spawn-sh "collie-brightness-keyboard down"; }
+    Ctrl+XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Keyboard brightness up" { spawn-sh "collie-brightness-keyboard up"; }
+    XF86KbdLightOnOff allow-when-locked=true hotkey-overlay-title="Keyboard backlight cycle" { spawn-sh "collie-brightness-keyboard cycle"; }
+    XF86TouchpadToggle allow-when-locked=true hotkey-overlay-title="Toggle touchpad" { spawn-sh "collie-toggle-touchpad"; }
+    XF86TouchpadOn allow-when-locked=true hotkey-overlay-title="Enable touchpad" { spawn-sh "collie-toggle-touchpad on"; }
+    XF86TouchpadOff allow-when-locked=true hotkey-overlay-title="Disable touchpad" { spawn-sh "collie-toggle-touchpad off"; }
+
+    Alt+XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume up precise" { spawn-sh "collie-audio-output-volume +1"; }
+    Alt+XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume down precise" { spawn-sh "collie-audio-output-volume -1"; }
+    Alt+XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness up precise" { spawn-sh "collie-brightness-display +1%"; }
+    Alt+XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness down precise" { spawn-sh "collie-brightness-display 1%-"; }
+
+    XF86AudioNext allow-when-locked=true hotkey-overlay-title="Next track" { spawn-sh "collie-shell media next"; }
+    Alt+XF86AudioPlay allow-when-locked=true hotkey-overlay-title="Next track" { spawn-sh "collie-shell media next"; }
+    XF86AudioPause allow-when-locked=true hotkey-overlay-title="Pause" { spawn-sh "collie-shell media playPause"; }
+    XF86AudioPlay allow-when-locked=true hotkey-overlay-title="Play" { spawn-sh "collie-shell media playPause"; }
+    XF86AudioPrev allow-when-locked=true hotkey-overlay-title="Previous track" { spawn-sh "collie-shell media previous"; }
+    Alt+Shift+XF86AudioPlay allow-when-locked=true hotkey-overlay-title="Previous track" { spawn-sh "collie-shell media previous"; }
+    XF86Eject allow-when-locked=true hotkey-overlay-title="Eject media" { spawn-sh "eject"; }
+    Shift+XF86AudioMute allow-when-locked=true hotkey-overlay-title="Switch audio output" { spawn-sh "collie-audio-output-switch"; }
+    Shift+XF86AudioPause allow-when-locked=true hotkey-overlay-title="Switch media source" { spawn-sh "collie-audio-source-switch"; }
+    Shift+XF86AudioPlay allow-when-locked=true hotkey-overlay-title="Switch media source" { spawn-sh "collie-audio-source-switch"; }
+
+    // --------------------------------------------------------------- windows
+
+    Super+W hotkey-overlay-title="Close window" { close-window; }
+    Super+Q hotkey-overlay-title="Close window" { close-window; }
+    Ctrl+Alt+Delete hotkey-overlay-title="Close all windows" { spawn-sh "collie-wm-window-close-all"; }
+
+    Super+T hotkey-overlay-title="Toggle window floating/tiling" { toggle-window-floating; }
+    Super+F hotkey-overlay-title="Full screen" { fullscreen-window; }
+    Super+Ctrl+F hotkey-overlay-title="Tiled full screen" { toggle-windowed-fullscreen; }
+    Super+Alt+F hotkey-overlay-title="Full width" { maximize-column; }
+    Super+Alt+Home hotkey-overlay-title="Save window width" { switch-preset-column-width-back; }
+    Super+Home hotkey-overlay-title="Restore window width" { switch-preset-column-width; }
+
+    // Focus
+    Super+Left hotkey-overlay-title="Focus on left window" { focus-column-left; }
+    Super+Right hotkey-overlay-title="Focus on right window" { focus-column-right; }
+    Super+Up hotkey-overlay-title="Focus on above window" { focus-window-up; }
+    Super+Down hotkey-overlay-title="Focus on below window" { focus-window-down; }
+
+    // Workspaces: Niri's dynamic workspaces, addressed by position.
+    Super+1 hotkey-overlay-title="Switch to workspace 1" { focus-workspace 1; }
+    Super+2 hotkey-overlay-title="Switch to workspace 2" { focus-workspace 2; }
+    Super+3 hotkey-overlay-title="Switch to workspace 3" { focus-workspace 3; }
+    Super+4 hotkey-overlay-title="Switch to workspace 4" { focus-workspace 4; }
+    Super+5 hotkey-overlay-title="Switch to workspace 5" { focus-workspace 5; }
+    Super+6 hotkey-overlay-title="Switch to workspace 6" { focus-workspace 6; }
+    Super+7 { focus-workspace 7; }
+    Super+8 { focus-workspace 8; }
+    Super+9 { focus-workspace 9; }
+    Super+0 { focus-workspace 10; }
+
+    Super+Shift+1 hotkey-overlay-title="Move window to workspace 1" { move-window-to-workspace 1; }
+    Super+Shift+2 { move-window-to-workspace 2; }
+    Super+Shift+3 { move-window-to-workspace 3; }
+    Super+Shift+4 { move-window-to-workspace 4; }
+    Super+Shift+5 { move-window-to-workspace 5; }
+    Super+Shift+6 { move-window-to-workspace 6; }
+    Super+Shift+7 { move-window-to-workspace 7; }
+    Super+Shift+8 { move-window-to-workspace 8; }
+    Super+Shift+9 { move-window-to-workspace 9; }
+    Super+Shift+0 { move-window-to-workspace 10; }
+
+    Super+Shift+Alt+1 hotkey-overlay-title="Move window silently to workspace 1" { move-window-to-workspace 1 focus=false; }
+    Super+Shift+Alt+2 { move-window-to-workspace 2 focus=false; }
+    Super+Shift+Alt+3 { move-window-to-workspace 3 focus=false; }
+    Super+Shift+Alt+4 { move-window-to-workspace 4 focus=false; }
+    Super+Shift+Alt+5 { move-window-to-workspace 5 focus=false; }
+    Super+Shift+Alt+6 { move-window-to-workspace 6 focus=false; }
+    Super+Shift+Alt+7 { move-window-to-workspace 7 focus=false; }
+    Super+Shift+Alt+8 { move-window-to-workspace 8 focus=false; }
+    Super+Shift+Alt+9 { move-window-to-workspace 9 focus=false; }
+    Super+Shift+Alt+0 { move-window-to-workspace 10 focus=false; }
+
+    Super+Tab hotkey-overlay-title="Next workspace" { focus-workspace-down; }
+    Super+Shift+Tab hotkey-overlay-title="Previous workspace" { focus-workspace-up; }
+    Super+Ctrl+Tab hotkey-overlay-title="Former workspace" { focus-workspace-previous; }
+
+    // Monitor movement
+    Super+Shift+Alt+Left hotkey-overlay-title="Move workspace to left monitor" { move-workspace-to-monitor-left; }
+    Super+Shift+Alt+Right hotkey-overlay-title="Move workspace to right monitor" { move-workspace-to-monitor-right; }
+    Super+Shift+Alt+Up hotkey-overlay-title="Move workspace to up monitor" { move-workspace-to-monitor-up; }
+    Super+Shift+Alt+Down hotkey-overlay-title="Move workspace to down monitor" { move-workspace-to-monitor-down; }
+
+    Super+Shift+Ctrl+Left hotkey-overlay-title="Move window to left monitor" { move-window-to-monitor-left; }
+    Super+Shift+Ctrl+Right hotkey-overlay-title="Move window to right monitor" { move-window-to-monitor-right; }
+    Super+Shift+Ctrl+Up hotkey-overlay-title="Move window to up monitor" { move-window-to-monitor-up; }
+    Super+Shift+Ctrl+Down hotkey-overlay-title="Move window to down monitor" { move-window-to-monitor-down; }
+
+    // Move/swap windows
+    Super+Shift+Left hotkey-overlay-title="Swap window to the left" { swap-window-left; }
+    Super+Shift+Right hotkey-overlay-title="Swap window to the right" { swap-window-right; }
+    Super+Shift+Up hotkey-overlay-title="Swap window up" { move-window-up; }
+    Super+Shift+Down hotkey-overlay-title="Swap window down" { move-window-down; }
+
+    Alt+Tab hotkey-overlay-title="Focus on next window" { focus-window-previous; }
+    Ctrl+Alt+Tab hotkey-overlay-title="Focus on next monitor" { focus-monitor-next; }
+    Ctrl+Alt+Shift+Tab hotkey-overlay-title="Focus on previous monitor" { focus-monitor-previous; }
+
+    // Resize
+    Super+Minus hotkey-overlay-title="Expand window left" { set-column-width "-100"; }
+    Super+Equal hotkey-overlay-title="Shrink window left" { set-column-width "+100"; }
+    Super+Shift+Minus hotkey-overlay-title="Shrink window up" { set-window-height "-100"; }
+    Super+Shift+Equal hotkey-overlay-title="Expand window down" { set-window-height "+100"; }
+
+    Super+Alt+Minus hotkey-overlay-title="Expand window left a little" { set-column-width "-25"; }
+    Super+Alt+Equal hotkey-overlay-title="Shrink window left a little" { set-column-width "+25"; }
+    Super+Shift+Alt+Minus hotkey-overlay-title="Shrink window up a little" { set-window-height "-25"; }
+    Super+Shift+Alt+Equal hotkey-overlay-title="Expand window down a little" { set-window-height "+25"; }
+
+    Super+Ctrl+Minus hotkey-overlay-title="Expand window left a lot" { set-column-width "-300"; }
+    Super+Ctrl+Equal hotkey-overlay-title="Shrink window left a lot" { set-column-width "+300"; }
+    Super+Ctrl+Shift+Minus hotkey-overlay-title="Shrink window up a lot" { set-window-height "-300"; }
+    Super+Ctrl+Shift+Equal hotkey-overlay-title="Expand window down a lot" { set-window-height "+300"; }
+
+    // Wheel scroll
+    Super+WheelScrollDown hotkey-overlay-title="Scroll active workspace forward" { focus-workspace-down; }
+    Super+WheelScrollUp hotkey-overlay-title="Scroll active workspace backward" { focus-workspace-up; }
+
+    // Tabbed columns replace Hyprland window groups
+    Super+G hotkey-overlay-title="Toggle window grouping" { toggle-column-tabbed-display; }
+    Super+Alt+Left hotkey-overlay-title="Move window to group on left" { consume-or-expel-window-left; }
+    Super+Alt+Right hotkey-overlay-title="Move window to group on right" { consume-or-expel-window-right; }
+    Super+Alt+Up hotkey-overlay-title="Move window to group on top" { move-window-up; }
+    Super+Alt+Down hotkey-overlay-title="Move window to group on bottom" { move-window-down; }
+
+    Super+Alt+Tab hotkey-overlay-title="Next window in group" { focus-window-down; }
+    Super+Alt+Shift+Tab hotkey-overlay-title="Previous window in group" { focus-window-up; }
+    Super+Ctrl+Left hotkey-overlay-title="Move grouped window focus left" { focus-window-up; }
+    Super+Ctrl+Right hotkey-overlay-title="Move grouped window focus right" { focus-window-down; }
+    Super+Alt+WheelScrollDown hotkey-overlay-title="Next window in group" { focus-window-down; }
+    Super+Alt+WheelScrollUp hotkey-overlay-title="Previous window in group" { focus-window-up; }
+
+    Super+Alt+1 hotkey-overlay-title="Switch to group window 1" { focus-window-in-column 1; }
+    Super+Alt+2 { focus-window-in-column 2; }
+    Super+Alt+3 { focus-window-in-column 3; }
+    Super+Alt+4 { focus-window-in-column 4; }
+    Super+Alt+5 { focus-window-in-column 5; }
+
+    // Monitor scaling
+    Super+Slash hotkey-overlay-title="Monitor scaling up" { spawn-sh "collie-wm-monitor-scaling up"; }
+    Super+Alt+Slash hotkey-overlay-title="Monitor scaling down" { spawn-sh "collie-wm-monitor-scaling down"; }
+}

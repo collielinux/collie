@@ -1,13 +1,11 @@
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import qs.Commons
 import "DockModel.js" as DockModel
 
-// An app dock that shows on floating workspaces. A floating workspace has no
-// tiles to hand the apps out, so the dock gives back a place to find them:
-// pinned apps, running apps, and a grid of every app.
+// An app dock shown on every workspace: pinned apps, running apps, and a grid
+// of every app. It steps aside behind a fullscreen window.
 Item {
   id: root
 
@@ -60,7 +58,7 @@ Item {
     })
 
     var windows = []
-    var toplevels = Hyprland.toplevels.values
+    var toplevels = Niri.toplevels.values
     for (var i = 0; i < toplevels.length; i++) {
       var toplevel = toplevels[i].wayland
       if (!toplevel || !toplevel.appId || toplevel.parent) continue
@@ -70,7 +68,6 @@ Item {
         key: entry ? entry.id : toplevel.appId,
         hasEntry: !!entry && !entry.noDisplay,
         workspaceId: workspace ? workspace.id : -1,
-        minimized: !!workspace && DockModel.isMinimizedWorkspace(workspace.name),
         address: toplevels[i].address,
         toplevel: toplevel
       })
@@ -176,41 +173,21 @@ Item {
       root.launch(item)
       return
     }
-    var monitor = Hyprland.focusedMonitor
-    var workspaceId = monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : -1
-    var index = DockModel.pickWindow(item.windows.map(function(window) {
-      return { workspaceId: window.workspaceId, minimized: window.minimized, activated: window.toplevel.activated }
-    }), workspaceId)
+    var index = 0
+    for (var i = 0; i < item.windows.length; i++) {
+      if (item.windows[i].toplevel.activated) { index = i; break }
+    }
     root.bringForward(item.windows[index])
   }
 
-  // A window the dock brings forward lands on top of the others, focused; a
-  // minimized one first comes back to the workspace in front of the user.
+  // A window the dock brings forward lands focused on its workspace.
   function bringForward(window) {
-    var address = String(window.address || "")
-    if (!address) {
+    if (!window) return
+    if (window.address !== undefined && window.address !== "") {
+      Niri.focusWindowById(window.address)
+    } else {
       window.toplevel.activate()
-      return
     }
-    if (address.indexOf("0x") !== 0) address = "0x" + address
-    var target = "window = \"address:" + address + "\""
-    var steps = []
-    var after = []
-    if (window.minimized) {
-      var monitor = Hyprland.focusedMonitor
-      var workspace = monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : -1
-      if (!(workspace >= 1)) return
-      // A restored window is simply there again, without animating in.
-      steps.push("hl.dsp.window.set_prop({ prop = \"no_anim\", value = \"1\", " + target + " })")
-      steps.push("hl.dsp.window.move({ workspace = \"" + workspace + "\", " + target + " })")
-      after.push("hl.dsp.window.set_prop({ prop = \"no_anim\", value = \"unset\", " + target + " })")
-    }
-    steps.push("hl.dsp.focus({ " + target + " })")
-    steps.push("hl.dsp.window.alter_zorder({ mode = \"top\", " + target + " })")
-    var dispatch = function(step) { return "hyprctl dispatch " + Util.shellQuote(step) }
-    var command = steps.map(dispatch).join(" && ")
-    if (after.length > 0) command += "; sleep 0.4; " + after.map(dispatch).join("; ")
-    Util.execDetached(command)
   }
 
   function quit(item) {
@@ -269,86 +246,19 @@ Item {
     }
   }
 
-  // Each workspace's layout is read once and cached. It only changes through
-  // the layout commands, which ask the dock to refresh, or a config reload.
-  property var modes: ({})
-  property var pendingModes: []
-  property int modeGeneration: 0
-  property int modeProcWorkspace: -1
-  property int modeProcGeneration: 0
-
-  function isFloating(workspaceId) {
-    return root.modes[workspaceId] === "floating"
-  }
-
-  function readMode(workspaceId) {
-    if (!(workspaceId >= 1) || root.modes[workspaceId] !== undefined) return
-    if (root.pendingModes.indexOf(workspaceId) === -1) root.pendingModes.push(workspaceId)
-    root.readNextMode()
-  }
-
-  function readNextMode() {
-    if (modeProc.running || root.pendingModes.length === 0) return
-    root.modeProcWorkspace = root.pendingModes.shift()
-    root.modeProcGeneration = root.modeGeneration
-    modeProc.command = ["collie-hyprland-workspace-layout-current", String(root.modeProcWorkspace)]
-    modeProc.running = true
-  }
-
-  function refresh() {
-    root.modes = ({})
-    root.pendingModes = []
-    root.modeGeneration++
-    var monitors = Hyprland.monitors.values
-    for (var i = 0; i < monitors.length; i++) {
-      if (monitors[i].activeWorkspace) root.readMode(monitors[i].activeWorkspace.id)
-    }
-    // Read the rest ahead of time, so the dock shows or hides the moment the
-    // user switches to one.
-    var workspaces = Hyprland.workspaces.values
-    for (var j = 0; j < workspaces.length; j++) root.readMode(workspaces[j].id)
-  }
-
   Component.onCompleted: {
-    refresh()
     syncItemModel()
   }
 
-  Process {
-    id: modeProc
-    stdout: StdioCollector {
-      onStreamFinished: {
-        var mode = text.trim()
-        // A read that started before a refresh may predate the change.
-        if (!mode || root.modeProcGeneration !== root.modeGeneration) return
-        var next = Object.assign({}, root.modes)
-        next[root.modeProcWorkspace] = mode
-        root.modes = next
-      }
-    }
-    // Deferred: the process still reports running while it signals exit.
-    onExited: Qt.callLater(root.readNextMode)
-  }
-
   Connections {
-    target: Hyprland
-    function onRawEvent(event) {
-      var name = event ? String(event.name) : ""
-      if (name === "configreloaded") root.refresh()
-      // Hyprland's window and workspace lists do not follow fullscreen on
-      // their own.
-      else if (name === "fullscreen") {
-        Hyprland.refreshWorkspaces()
-        Hyprland.refreshToplevels()
-      }
-    }
+    target: Niri
+    function onWindowsChanged() { root.syncItemModel() }
+    function onWorkspacesChanged() { root.syncItemModel() }
   }
 
   ShellIpc {
     target: "collie.dock"
 
-    // The layout commands call this after changing a workspace's mode.
-    function refresh(): void { root.refresh() }
     function apps(): void { appGrid.toggle() }
   }
 

@@ -50,7 +50,7 @@ exit_session() {
   fi
 
   # Proceed as soon as apps exit, with a bound for unresponsive windows.
-  timeout 2s collie-hyprland-window-close-all --wait
+  timeout 2s collie-wm-window-close-all --wait
   "${command[@]}"
 }
 
@@ -73,7 +73,7 @@ elif [[ ${2:-} == "--execute" ]]; then
 elif [[ -z ${2:-} ]]; then
   # Survive closing the terminal that requested the session exit.
   systemd-run --user --collect --quiet --property=Type=exec --property=RuntimeMaxSec=30s \
-    --setenv=PATH --setenv=HYPRLAND_INSTANCE_SIGNATURE --setenv=COLLIE_PATH \
+    --setenv=PATH --setenv=NIRI_SOCKET --setenv=COLLIE_PATH \
     "$0" "$action" --execute
 else
   echo "$usage" >&2

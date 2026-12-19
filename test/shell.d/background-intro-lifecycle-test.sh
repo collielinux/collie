@@ -95,7 +95,7 @@ cat >"$switch/bin/hyprctl" <<'SH'
 #!/bin/bash
 echo '{"bool":true}'
 SH
-cat >"$switch/bin/collie-restart-hyprctl" <<'SH'
+cat >"$switch/bin/collie-restart-niri" <<'SH'
 #!/bin/bash
 printf 'reload\n' >>"$SWITCH_LOG"
 SH

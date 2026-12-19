@@ -1,11 +1,12 @@
 #!/bin/bash
 
-# collie:summary=Enable, disable, or toggle a Hyprland input device
+# collie:summary=Enable, disable, or toggle a Niri input device
 # collie:args=<touchpad|touchscreen> [on|off|toggle|cycle]
 # collie:hidden=true
 
 KIND="${1:-}"
 ACTION="${2:-toggle}"
+TOGGLES_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/collie/toggles/wm"
 
 usage() {
   echo "Usage: collie-toggle-input-device <touchpad|touchscreen> [on|off|toggle|cycle]" >&2
@@ -20,12 +21,8 @@ case "$KIND" in
     ;;
 esac
 
-# The persisted disable is the device name stored as plain data; on every
-# reload default/hypr/disabled-input-device.lua reads it back and disables the
-# device. Names come from USB descriptors and must not be interpolated into
-# shell or Lua. The path is hardcoded to ~/.local/state like the sibling
-# toggle tools, so it keeps working when XDG_STATE_HOME diverges.
-NAME_FILE="$HOME/.local/state/collie/toggles/hypr/$KIND-disabled-name"
+NAME_FILE="$HOME/.local/state/collie/toggles/wm/$KIND-disabled-name"
+FRAGMENT="$TOGGLES_DIR/input-$KIND-off.kdl"
 
 device="$("collie-hw-$KIND")"
 
@@ -41,19 +38,25 @@ require_device() {
   fi
 }
 
-apply_device() {
-  local enabled=$1
-  local quoted=${device//\\/\\\\}
-  quoted=${quoted//\"/\\\"}
-  hyprctl eval "hl.device({ name = \"$quoted\", enabled = $enabled })" >/dev/null
+apply_off() {
+  mkdir -p "$TOGGLES_DIR"
+  if [[ $KIND == "touchpad" ]]; then
+    printf 'input {\n    touchpad {\n        off\n    }\n}\n' >"$FRAGMENT"
+  else
+    printf 'input {\n    touch {\n        off\n    }\n}\n' >"$FRAGMENT"
+  fi
+  collie-restart-niri
+}
+
+apply_on() {
+  rm -f "$FRAGMENT"
+  collie-restart-niri
 }
 
 enable() {
-  # Clear the persisted state before requiring a usable device, so a device
-  # that stops reporting a valid name can never wedge the disable in place.
   rm -f "$NAME_FILE"
   require_device
-  apply_device true
+  apply_on
   if [[ $KIND == "touchpad" ]]; then
     collie-osd -i "$ICON" -m "$(collie-i18n input.touchpadEnabled)"
   else
@@ -63,9 +66,9 @@ enable() {
 
 disable() {
   require_device
-  apply_device false
   mkdir -p "$(dirname "$NAME_FILE")"
   printf '%s\n' "$device" >"$NAME_FILE"
+  apply_off
   if [[ $KIND == "touchpad" ]]; then
     collie-osd -i "$ICON" -m "$(collie-i18n input.touchpadDisabled)"
   else
@@ -78,8 +81,9 @@ disable() {
 cycle() {
   if [[ ! -f $NAME_FILE ]]; then
     require_device
-    apply_device false
-    apply_device true
+    apply_off
+    sleep 0.1
+    apply_on
   fi
 }
 

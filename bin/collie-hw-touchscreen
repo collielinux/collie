@@ -1,6 +1,16 @@
 #!/bin/bash
 
-# collie:summary=Print the detected Hyprland touchscreen or tablet device name
+# collie:summary=Print the detected touchscreen or tablet device name
 
-device=$(hyprctl devices -j | jq -r '[.touch[]?.name, .tablets[]?.name] | first // empty')
-[[ -n $device ]] && echo "$device"
+input_class="${COLLIE_INPUT_CLASS_PATH:-/sys/class/input}"
+for event in "$input_class"/event*; do
+  [[ -r $event/device/name ]] || continue
+  props=$(udevadm info --query=property "$event" 2>/dev/null)
+  if grep -q '^ID_INPUT_TOUCHSCREEN=1$' <<<"$props" || grep -q '^ID_INPUT_TABLET=1$' <<<"$props"; then
+    raw=$(<"$event/device/name")
+    name=${raw,,}
+    name=${name//[ ,$'\n']/-}
+    printf '%s\n' "$name"
+    exit 0
+  fi
+done

@@ -19,7 +19,7 @@ drm_path="${COLLIE_DRM_PATH:-/sys/class/drm}"
 cgroup_path="${COLLIE_CGROUP_PATH:-/proc/self/cgroup}"
 
 # Connected connectors of the external types logind does not count, by the name
-# Hyprland gives them (card2-USB-2 is USB-2). DVI-A and Composite are on its
+# Niri gives them (card2-USB-2 is USB-2). DVI-A and Composite are on its
 # list, but a missing comma there fuses them into one entry. An internal panel
 # has a type of its own, so a connected Unknown connector is external.
 uncounted_outputs() {
@@ -46,16 +46,16 @@ held() {
 in_use=0
 outputs=$(uncounted_outputs)
 
-# In use means enabled in Hyprland: a display switched off in the monitor config
+# In use means enabled in Niri: a display switched off in the monitor config
 # should not keep a closed laptop awake, while one blanked by DPMS still should,
 # and the connector's own "enabled" flag cannot tell the two apart on every
 # driver. A compositor that does not answer, as while it reconfigures outputs
 # around a lid close, changes nothing: releasing then would suspend a closed lid.
 if [[ -n $outputs ]]; then
-  monitors=$(hyprctl monitors all -j 2>/dev/null) || exit 0
+  monitors=$(niri msg --json outputs 2>/dev/null) || exit 0
   [[ -n $monitors ]] || exit 0
   jq -e --arg outputs "$outputs" \
-    '($outputs | split("\n")) as $names | any(.[]; .disabled == false and (.name | IN($names[])))' \
+    '($outputs | split("\n")) as $names | any(to_entries[]; .value.logical != null and (.key | IN($names[])))' \
     <<<"$monitors" >/dev/null 2>&1
   case $? in
     0) in_use=1 ;;

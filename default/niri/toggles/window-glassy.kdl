@@ -1,0 +1,33 @@
+// Frosted glass from the glassy Starship (#14726): whatever is behind a
+// see-through window or shell surface is blurred. Terminals get the see-through
+// background itself from collie-theme-set-glass, which keeps their text crisp.
+window-rule {
+    match app-id="(Alacritty|kitty|com.mitchellh.ghostty|foot|org\\.codeberg\\.dnkl\\.foot|wezterm|org\\.collie\\..*|TUI\\..*)"
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id="(1[pP]assword|com\\.onepassword\\.OnePassword)"
+    background-effect {
+        blur true
+    }
+}
+
+// GTK apps fade as a whole, since GTK draws their backgrounds solid, and get
+// their blur from the backdrop-filter Glassy adds to the user's gtk.css.
+window-rule {
+    match app-id="org\\.gnome\\.Nautilus"
+    opacity 0.75
+    background-effect {
+        blur true
+    }
+}
+
+layer-rule {
+    match namespace="^(collie-bar|collie-dock|collie-menu|collie-notifications|collie-osd|collie-polkit|collie-reminders|collie-clipboard|collie-emojis|collie-image-selector|collie-keyboard-panel|collie-network-qr)$"
+    background-effect {
+        blur true
+    }
+}

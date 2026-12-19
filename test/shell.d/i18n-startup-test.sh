@@ -98,7 +98,7 @@ class Probe:
         self.log_path = self.path / 'quickshell.log'
         self.log = self.log_path.open('w')
         env = os.environ.copy()
-        for key in ('WAYLAND_DISPLAY', 'HYPRLAND_INSTANCE_SIGNATURE', 'DISPLAY'):
+        for key in ('WAYLAND_DISPLAY', 'NIRI_SOCKET', 'DISPLAY'):
             env.pop(key, None)
         env.update({
             'COLLIE_PATH': str(self.path / 'install'), 'COLLIE_LANGUAGE_FILE': str(self.language),

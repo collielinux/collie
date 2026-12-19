@@ -1,0 +1,21 @@
+// Keep only your personal input overrides here. Uncommented settings below
+// replace Collie's defaults from ~/.config/niri/config.kdl.
+//
+// Keyboard layout and options. The layout itself comes from
+// /etc/vconsole.conf via collie-wm-config; override it here if you like.
+// input {
+//     keyboard {
+//         xkb {
+//             layout "us,dk,eu"
+//             options "collie:shift_caps_compose,grp:alts_toggle"
+//             variant "intl"
+//         }
+//         repeat-rate 40
+//         repeat-delay 250
+//     }
+//
+//     touchpad {
+//         click-method "clickfinger"
+//         scroll-factor 0.4
+//     }
+// }

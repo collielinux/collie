@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# collie:summary=Check if a window-manager toggle is currently enabled.
+# collie:args=<flag-name>
+
+[[ -f "${XDG_STATE_HOME:-$HOME/.local/state}/collie/toggles/wm/$1.kdl" ]]

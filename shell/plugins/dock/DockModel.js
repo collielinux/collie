@@ -31,21 +31,10 @@ function pinnedIds(dockConfig, defaultsConfig) {
 }
 
 // Only app windows on regular workspaces belong in the dock. Helpers without a
-// visible desktop entry, such as the agent window, and anything parked on a
-// special workspace, such as the scratchpad, stay out of it. A minimized window
-// always belongs, entry or not, since the dock is the only way back to it.
+// visible desktop entry, such as the agent window, stay out of it.
 function isDockWindow(window) {
   if (!window || !window.key) return false
-  if (window.minimized === true) return true
   return window.hasEntry === true && window.workspaceId >= 1
-}
-
-// Minimizing moves a window to this special workspace, and the dock brings it
-// back.
-var MINIMIZED_WORKSPACE = "special:minimized"
-
-function isMinimizedWorkspace(name) {
-  return String(name || "") === MINIMIZED_WORKSPACE
 }
 
 // A terminal app's window carries the app id its launcher gave the terminal,
@@ -148,17 +137,15 @@ function pinsInOrder(order, pinned, allPinned) {
 }
 
 // The window a click on an app brings forward. Windows on the workspace in
-// front of the user come first, then minimized ones, which come back to it,
-// and only then those on other workspaces. Clicking again while one of them
-// is focused moves on to the next in that order. Windows are
-// { workspaceId, minimized, activated }.
+// front of the user come first, and only then those on other workspaces.
+// Clicking again while one of them is focused moves on to the next in that
+// order. Windows are { workspaceId, activated }.
 function pickWindow(windows, workspaceId) {
   var list = windows || []
   if (list.length === 0) return -1
 
   function rank(window) {
-    if (window.minimized) return 1
-    return window.workspaceId === workspaceId ? 0 : 2
+    return window.workspaceId === workspaceId ? 0 : 1
   }
 
   var order = list.map(function(window, index) { return index })
@@ -178,7 +165,6 @@ if (typeof module !== "undefined") {
     normalizeId: normalizeId,
     pinnedIds: pinnedIds,
     isDockWindow: isDockWindow,
-    isMinimizedWorkspace: isMinimizedWorkspace,
     claimingEntryId: claimingEntryId,
     buildItems: buildItems,
     orderItems: orderItems,

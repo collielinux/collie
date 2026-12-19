@@ -1,0 +1,21 @@
+// Collie's default input settings. The keyboard layout itself is generated
+// from /etc/vconsole.conf into input.generated.kdl so the installer's choice
+// carries into the desktop. Personal overrides belong in
+// ~/.config/niri/input.kdl, which is included after this file.
+
+input {
+    keyboard {
+        repeat-rate 40
+        repeat-delay 250
+        numlock
+        track-layout "global"
+    }
+
+    touchpad {
+        click-method "clickfinger"
+        scroll-factor 0.4
+    }
+
+    mod-key "Super"
+    mod-key-nested "Super"
+}

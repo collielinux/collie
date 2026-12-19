@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# collie:summary=Overwrite all the user Niri configs in ~/.config/niri with the Collie defaults.
+
+for file in bindings input looknfeel monitors autostart environment; do
+  collie-refresh-config "niri/$file.kdl"
+done
+
+collie-wm-config

@@ -300,81 +300,32 @@ def scan_candidates(root):
 
 # ------------------------------------------------------------- keybindings
 
-BIND_CALL = re.compile(r"\b(o\.(?:bind|rebind|bind_toggle|bind_hold)|hl\.bind)\(")
-LUA_STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
-
-
-def lua_call_args(text, start):
-    """Top-level arguments of the call whose "(" is at start, as source text."""
-    args, depth, current, i, quote = [], 0, "", start + 1, None
-    while i < len(text):
-        char = text[i]
-        if quote:
-            current += char
-            if char == "\\":
-                current += text[i + 1]
-                i += 1
-            elif char == quote:
-                quote = None
-        elif char in "\"'":
-            quote = char
-            current += char
-        elif char in "({[":
-            depth += 1
-            current += char
-        elif char in ")}]":
-            if depth == 0:
-                args.append(current.strip())
-                return args
-            depth -= 1
-            current += char
-        elif char == "," and depth == 0:
-            args.append(current.strip())
-            current = ""
-        else:
-            current += char
-        i += 1
-    return args
-
-
-def lua_description(expression):
-    """A description argument as catalog text: literals kept, every other
-    term of a .. concatenation becomes %1, %2, ...; None when not text."""
-    parts = [part.strip() for part in expression.split("..")]
-    if not parts or not any(LUA_STRING.fullmatch(part) for part in parts):
-        return None
-    text, hole = "", 0
-    for part in parts:
-        literal = LUA_STRING.fullmatch(part)
-        if literal:
-            text += literal.group(1)
-        else:
-            hole += 1
-            text += f"%{hole}"
-    return text
+KDL_BIND = re.compile(r'^\s*([A-Za-z0-9_+.:-]+)\s+.*?hotkey-overlay-title="((?:\\.|[^"\\])*)"')
+NUMBER = re.compile(r"\d+")
 
 
 def keybinding_descriptions(root):
-    """Every description the shipped Hyprland bindings show in the
-    keybindings menu (Super+K), in English."""
+    """Every description the shipped Niri bindings show in the keybindings
+    menu (Super+K), in English. Numbers in a description become %1-style
+    placeholders so one catalog entry covers a numbered family."""
     found = set()
-    for path in sorted((root / "default/hypr/bindings").glob("*.lua")):
-        source = path.read_text(encoding="utf-8")
-        source = re.sub(r"--[^\n]*", "", source)
-        for match in BIND_CALL.finditer(source):
-            args = lua_call_args(source, match.end() - 1)
-            if match.group(1) == "hl.bind":
-                options = args[-1] if args else ""
-                described = re.search(r'description\s*=\s*("(?:[^"\\]|\\.)*"(?:\s*\.\.\s*[^,}]+)*)', options)
-                expressions = [described.group(1)] if described else []
-            elif match.group(1) == "o.bind_hold":
-                expressions = [args[i] for i in (1, 3) if i < len(args)]
-            else:
-                expressions = args[1:2]
-            for expression in expressions:
-                text = lua_description(expression)
-                if text:
-                    found.add(text)
+    paths = [root / "default/niri/binds.kdl", root / "bin/collie-wm-config"]
+    for path in paths:
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            match = KDL_BIND.search(line)
+            if not match:
+                continue
+            text = match.group(2).replace('\\"', '"').replace('\\\\', '\\')
+            if not text:
+                continue
+            hole = 0
+            def replace_number(_m):
+                nonlocal hole
+                hole += 1
+                return f"%{hole}"
+            found.add(NUMBER.sub(replace_number, text))
     return {text: text for text in sorted(found)}
 
 
@@ -656,7 +607,7 @@ def cmd_extract_apply(args):
     keybindings = keybinding_descriptions(root)
     if keybindings != read_json(root / "default/i18n/en/keybindings.json", {}):
         write_json(root / "default/i18n/en/keybindings.json", keybindings)
-        print("refreshed default/i18n/en/keybindings.json from the Hyprland bindings")
+        print("refreshed default/i18n/en/keybindings.json from the Niri bindings")
     candidates = scan_candidates(root)
     if not candidates:
         print("no embedded English literals found")

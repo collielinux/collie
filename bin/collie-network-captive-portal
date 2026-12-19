@@ -35,7 +35,7 @@ restore_exit_node() {
 }
 
 # The portal signs in inside a floating web app window (see
-# default/hypr/apps/captive-portal.lua), named by Chromium after the URL's
+# default/niri/window-rules.kdl), named by Chromium after the URL's
 # host, which closes once the internet is reachable. Launched in the
 # background: with no browser running to take the handoff, the launcher stays
 # in the foreground until the browser exits, and the wait for the sign-in
@@ -74,9 +74,9 @@ close_portal_window() {
   # The browser handoff can return before the window maps, so an online
   # check that wins the race still waits a moment for it to appear.
   for (( i = 0; i < 20; i++ )); do
-    if hyprctl clients -j | jq -e --arg class "$class" 'any(.[]; .class | test($class))' >/dev/null; then
+    if niri msg --json windows 2>/dev/null | jq -e --arg class "$class" 'any(.[]; (.app_id // "") | test($class))' >/dev/null; then
       seen=1
-      hyprctl dispatch "hl.dsp.window.close({ window = \"class:$class\" })" >/dev/null
+      niri msg --json windows 2>/dev/null | jq -r --arg class "$class" '.[] | select((.app_id // "") | test($class)) | .id' | while read -r id; do niri msg action close-window --id "$id" >/dev/null; done
     elif (( seen )); then
       break
     fi

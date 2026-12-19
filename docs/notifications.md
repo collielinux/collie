@@ -26,13 +26,13 @@ A collapsed deck draws its cards at the front card's height; hovering opens it. 
 
 Live `Notification` objects are kept in a plain JS map (`refs`), never a ListModel role, which would dangle once the server destroys the object. At most 100 are live.
 
-The surface is one fixed-width `WlrLayer.Overlay` window per output (namespace `collie-notifications`), input-masked to the deck. It stays mapped while idle, because a layer surface coming and going makes Hyprland re-evaluate focus and drags a scrolling layout's viewport. The exception is a fullscreen window: the surface unmaps over it when nothing is showing so the window can be scanned out directly.
+The surface is one fixed-width `WlrLayer.Overlay` window per output (namespace `collie-notifications`), input-masked to the deck. It stays mapped while idle, because a layer surface coming and going makes the compositor re-evaluate focus and drags a scrolling layout's viewport. The exception is a fullscreen window: the surface unmaps over it when nothing is showing so the window can be scanned out directly.
 
 ## Toast lifecycle
 
 A card stays at least 5s (low), 8s (normal), or until dismissed (critical), stretched up to 30s by a longer `expire_timeout`. Its time pauses while the deck is open; a content update restarts it. Left-click activates; right-click, middle-click, or the close mark on hover dismisses.
 
-A click tries, in order: the card's `collie-exec-argv` command; the sender's `default` action; the sender's window by pid; a window showing the source (exact class, then for a site a browser window whose title names it); the site itself; the first link in the text; `collie-hyprland-focus-app` by app name.
+A click tries, in order: the card's `collie-exec-argv` command; the sender's `default` action; the sender's window by pid; a window showing the source (exact class, then for a site a browser window whose title names it); the site itself; the first link in the text; `collie-wm-focus-app` by app name.
 
 ## Persistence
 
@@ -79,7 +79,7 @@ Silenced notifications are recorded in history, so `showHistory` can put them ba
 
 ## Appearance
 
-Notifications have no settings of their own. A new deck lands on the focused display and stays there until it empties. Everything else follows the desktop: text size, the theme's outer gap, the locale's time format. Colours come from the theme's `[notifications]` in `shell.toml`, and corners from Hyprland's `decoration:rounding`.
+Notifications have no settings of their own. A new deck lands on the focused display and stays there until it empties. Everything else follows the desktop: text size, the theme's outer gap, the locale's time format. Colours come from the theme's `[notifications]` in `shell.toml`, and corners from Collie's corner setting.
 
 ## The sender contract
 
@@ -118,7 +118,7 @@ keeps with the popup, which the persistence files preserve: a restored toast
 clicks through exactly like a live one, and oneshot senders can exit
 immediately. For third-party clients the click falls back to the libnotify
 `default` action while the sender is alive, then to focusing the sender's
-window by class via `collie-hyprland-focus-app` — chat apps rarely register
+window by class via `collie-wm-focus-app` — chat apps rarely register
 an action and just expect click-to-jump.
 
 ### Click commands are argv, never shell strings
@@ -194,7 +194,7 @@ The buttons ride as the `collie-actions` hint (`[{"label", "argv"}]`, each argv 
 - `collie-notification-weather` — despite the name, not a sender: it toggles
   the `collie.weather` shell panel.
 
-Keybindings live in `default/hypr/bindings/utilities.lua`: `Super+comma` variants map to the IPC methods `dismissOne`, `dismissAll`, `invokeLast`, `showHistory` (put the last few back on screen), `keyboard`, and the silencing toggle.
+Keybindings live in `default/niri/binds.kdl`: `Super+Comma` variants map to the IPC methods `dismissOne`, `dismissAll`, `invokeLast`, `showHistory` (put the last few back on screen), `keyboard`, and the silencing toggle.
 
 `keyboard` (`Super+Ctrl+comma`) is the only way the notifications take the keyboard: a card that grabbed focus as it arrived would swallow whatever you were typing. It selects the newest card and opens its deck, and the surface on that display takes exclusive keyboard focus. Arrows (or `j`/`k`, `Tab`) move through the cards deck by deck, `1`–`9` press a button in `Delivery.deeds` order (the card numbers them), `Enter` clicks the card, `Delete` dismisses it and selects the next, and `Escape`, any choice, or ten idle seconds end it. While it lasts the deck stays open and new cards wait, as under the pointer. `invokeAction <n>` presses button `n` on the newest card without the mode.
 

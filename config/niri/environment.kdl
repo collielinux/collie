@@ -1,0 +1,4 @@
+// Extra environment variables for processes Niri starts.
+// environment {
+//     SOME_VARIABLE "value"
+// }

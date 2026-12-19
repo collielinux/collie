@@ -13,13 +13,13 @@ active           = "{{ red }}"
 # top/bottom bars; size-vertical is the width of left/right bars. With
 # scale-with-font enabled, these grow/shrink with [font] base-size.
 scale-with-font  = true
-size-horizontal  = 26
-size-vertical    = 28
+size-horizontal  = 30
+size-vertical    = 30
 
-[hyprland]
-# Shared Hyprland-derived border tokens. Surface sections reference these so
-# lock, notifications, popups, and menu-style cards stay aligned with the
-# current Hyprland active-border gradient.
+[niri]
+# Shared active-border tokens. Surface sections reference these so lock,
+# notifications, popups, and menu-style cards stay aligned with the current
+# Niri active-border gradient.
 active-border            = "{{ shell_gradient hyprland_active_border accent }}"
 active-border-foreground = "{{ shell_gradient hyprland_active_border foreground }}"
 
@@ -30,7 +30,7 @@ active-border-foreground = "{{ shell_gradient hyprland_active_border foreground 
 # Normal: idle control chrome. Border widths accept one CSS-style scalar/list:
 # N, "Y X", "T X B", or "T R B L". Per-side keys like
 # normal-border-width-left override the list. Each *-border accepts either a
-# solid color or a Hyprland-style gradient, e.g. "rgba(...) rgba(...) 45deg".
+# solid color or a gradient, e.g. "rgba(...) rgba(...) 45deg".
 normal-color        = "{{ foreground }}"
 normal-fill-alpha   = 0.04
 normal-border       = "{{ foreground }}"
@@ -44,17 +44,17 @@ hover-cursor-border       = "{{ foreground }}"
 hover-cursor-border-width = 1
 hover-cursor-border-alpha = 0.25
 
-# Focus: Qt activeFocus. Mirror the hover-cursor values by default so
-# mouse hover, keyboard cursor, and tab focus all read as the same state
-# — themes that want focus to stand out override these four lines.
-focus-color        = "{{ foreground }}"
+# Focus: Qt activeFocus. Mirrors hover-cursor for the fill, while the border
+# takes the accent so keyboard focus stands out.
+focus-color        = "{{ accent }}"
 focus-fill-alpha   = 0.08
-focus-border       = "{{ foreground }}"
+focus-border       = "{{ accent }}"
 focus-border-width = 1
-focus-border-alpha = 0.25
+focus-border-alpha = 0.6
 
-# Selected: persistent chosen/current state.
-selected-color        = "{{ foreground }}"
+# Selected: persistent chosen/current state. Collie marks the active choice
+# in its accent color rather than a monochrome highlight.
+selected-color        = "{{ accent }}"
 selected-fill-alpha   = 0.18
 selected-border       = "{{ foreground }}"
 selected-border-width = 0
@@ -121,13 +121,13 @@ base-size = 12
 
 [popups]
 # Shared by every bar flyout (dropdowns, OSD, popup cards).
-# Border accepts either a solid color or a Hyprland-style gradient. Border
+# Border accepts either a solid color or a gradient. Border
 # widths accept one CSS-style scalar/list: N, "Y X", "T X B", or "T R B L";
 # individual border-width-top/right/bottom/left keys override the list.
 background       = "{{ background }}"
 background-alpha = 1.0
 text             = "{{ foreground }}"
-border           = "hyprland.active-border"
+border           = "niri.active-border"
 border-alpha     = 1.0
 # border-width     = 2
 
@@ -137,16 +137,16 @@ border-alpha     = 1.0
 background       = "{{ background }}"
 background-alpha = 0.97
 text             = "{{ foreground }}"
-border           = "hyprland.active-border-foreground"
+border           = "niri.active-border-foreground"
 border-alpha     = 1.0
 
 [notifications]
 background       = "{{ background }}"
 background-alpha = 1.0
 text             = "{{ foreground }}"
-# Conventionally matches the Hyprland active-window border. Border accepts
+# Conventionally matches the Niri active-window border. Border accepts
 # either a solid color or the full active-border gradient.
-border           = "hyprland.active-border"
+border           = "niri.active-border"
 border-alpha     = 1.0
 # border-width     = 2
 countdown        = "{{ accent }}"
@@ -159,14 +159,14 @@ countdown        = "{{ accent }}"
 background                = "{{ background }}"
 background-alpha          = 0.95
 text                      = "{{ foreground }}"
-border                    = "hyprland.active-border-foreground"
+border                    = "niri.active-border-foreground"
 border-alpha              = 1.0
 scrim                     = "{{ background }}"
 scrim-alpha               = 0.5
-selected-background       = "{{ foreground }}"
-selected-background-alpha = 0.08
+selected-background       = "{{ accent }}"
+selected-background-alpha = 0.16
 selected-text             = "{{ accent }}"
-selected-border           = "hyprland.active-border-foreground"
+selected-border           = "niri.active-border-foreground"
 selected-border-alpha     = 0.25
 
 [menu]
@@ -176,14 +176,14 @@ selected-border-alpha     = 0.25
 background                = "{{ background }}"
 background-alpha          = 1.0
 text                      = "{{ foreground }}"
-border                    = "hyprland.active-border-foreground"
+border                    = "niri.active-border-foreground"
 border-alpha              = 1.0
 scrim                     = "{{ background }}"
 scrim-alpha               = 0.5
-selected-background       = "{{ foreground }}"
-selected-background-alpha = 0.08
+selected-background       = "{{ accent }}"
+selected-background-alpha = 0.16
 selected-text             = "{{ accent }}"
-selected-border           = "hyprland.active-border-foreground"
+selected-border           = "niri.active-border-foreground"
 selected-border-alpha     = 0.25
 
 [polkit]
@@ -196,7 +196,7 @@ background       = "{{ background }}"
 background-alpha = 1.0
 text             = "{{ foreground }}"
 text-error       = "{{ red }}"
-border           = "hyprland.active-border"
+border           = "niri.active-border"
 border-error     = "{{ red }}"
 border-alpha     = 1.0
 scrim            = "{{ background }}"
@@ -215,8 +215,8 @@ background-alpha = 0.8
 text             = "{{ foreground }}"
 placeholder      = "{{ mix foreground background 34% }}"
 text-error       = "{{ red }}"
-border           = "hyprland.active-border"
-border-active    = "hyprland.active-border"
+border           = "niri.active-border"
+border-active    = "niri.active-border"
 border-error     = "{{ red }}"
 border-alpha     = 1.0
 # selection is the text-selection tint inside the input field.

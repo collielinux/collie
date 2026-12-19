@@ -2,7 +2,7 @@
 
 # collie:summary=Open a config file in the user's editor and surface a toast
 # collie:args=<path>
-# collie:examples=collie launch config-editor ~/.config/hypr/hyprland.lua
+# collie:examples=collie launch config-editor ~/.config/niri/config.kdl
 
 path="${1-}"
 

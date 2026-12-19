@@ -45,10 +45,7 @@ assertDeepEqual(
 )
 
 assert(!dock.isDockWindow(app('foot', 6, { workspaceId: 0 })), 'dock leaves out windows without a regular workspace')
-assert(
-  dock.isDockWindow(app('xeyes', 7, { hasEntry: false, workspaceId: -99, minimized: true })),
-  'dock keeps a minimized window without a desktop entry, so it can come back'
-)
+assert(!dock.isDockWindow(app('xeyes', 7, { hasEntry: false, workspaceId: 3 })), 'dock leaves out windows without a desktop entry')
 assertEqual(dock.dropIndex(2, 0, 40, 6), 2, 'dock keeps a barely dragged app in its slot')
 assertEqual(dock.dropIndex(2, 85, 40, 6), 4, 'dock lands a dragged app as many slots on as the pointer went')
 assertEqual(dock.dropIndex(2, -500, 40, 6), 0, 'dock lands an app dragged past the start in the first slot')
@@ -100,13 +97,13 @@ assertDeepEqual(
   'dock keeps its own order, with apps that join going at the end'
 )
 const foot = [
-  { workspaceId: 2, minimized: false, activated: false },
-  { workspaceId: -99, minimized: true, activated: false },
-  { workspaceId: 4, minimized: false, activated: false }
+  { workspaceId: 2, activated: false },
+  { workspaceId: 4, activated: false },
+  { workspaceId: 5, activated: false }
 ]
-assertEqual(dock.pickWindow(foot, 4), 2, 'dock brings forward the window on the workspace in front of the user first')
-assertEqual(dock.pickWindow(foot, 3), 1, 'dock restores a minimized window before leaving for another workspace')
-assertEqual(dock.pickWindow(foot.map((w, i) => Object.assign({}, w, { activated: i === 2 })), 4), 1, 'dock cycles from the window here to the minimized one')
+assertEqual(dock.pickWindow(foot, 4), 1, 'dock brings forward the window on the workspace in front of the user first')
+assertEqual(dock.pickWindow(foot, 3), 0, 'dock falls back to the first window on another workspace')
+assertEqual(dock.pickWindow(foot.map((w, i) => Object.assign({}, w, { activated: i === 1 })), 4), 0, 'dock cycles from the window here to the next one')
 assertEqual(dock.pickWindow([], 4), -1, 'dock has no window to pick for an app that is not running')
 
 JS
@@ -158,62 +155,3 @@ if collie_dock autohide sometimes 2>/dev/null; then
   fail "dock auto-hide takes only on, off, or toggle"
 fi
 pass "dock auto-hide is set through collie-dock autohide"
-
-# Minimizing moves a window to the dock's hidden workspace without following
-# it, then focuses the workspace it left, so the next window opens there and
-# not beside the minimized one.
-cat >"$mock_bin/hyprctl" <<STUB
-#!/bin/bash
-case "\$1" in
-  clients) printf '[{"address":"0xabc","workspace":{"id":3}}]\n' ;;
-  activewindow) printf '{"address":"0xdef","workspace":{"id":5}}\n' ;;
-  dispatch) printf '%s\n' "\$2" >>"$TMPDIR/hyprctl.log" ;;
-esac
-STUB
-chmod +x "$mock_bin/hyprctl"
-printf '#!/bin/bash\n[[ $1 == 9 ]] && echo dwindle || echo floating\n' >"$mock_bin/collie-hyprland-workspace-layout-current"
-chmod +x "$mock_bin/collie-hyprland-workspace-layout-current"
-minimize() { PATH="$mock_bin:$ROOT/bin:$PATH" collie-hyprland-window-minimize "$@"; }
-
-minimize 0xabc
-grep -qxF 'hl.dsp.window.tag({ tag = "+collie-minimized-from-3", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
-  fail "minimize remembers the workspace the window left" "$(cat "$TMPDIR/hyprctl.log")"
-grep -qxF 'hl.dsp.window.move({ workspace = "special:minimized", follow = false, window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
-  fail "minimize moves the window to the dock's hidden workspace" "$(cat "$TMPDIR/hyprctl.log")"
-[[ $(tail -1 "$TMPDIR/hyprctl.log") == 'hl.dsp.focus({ workspace = "3" })' ]] ||
-  fail "minimize focuses the workspace the window left" "$(cat "$TMPDIR/hyprctl.log")"
-: >"$TMPDIR/hyprctl.log"
-minimize
-grep -qF 'hl.dsp.window.tag({ tag = "+collie-minimized-from-5", window = "address:0xdef" })' "$TMPDIR/hyprctl.log" &&
-  grep -qF 'address:0xdef' "$TMPDIR/hyprctl.log" && [[ $(tail -1 "$TMPDIR/hyprctl.log") == 'hl.dsp.focus({ workspace = "5" })' ]] ||
-  fail "minimize takes the active window when given none" "$(cat "$TMPDIR/hyprctl.log")"
-pass "minimize sends a window to the dock and keeps focus on its workspace"
-
-cat >"$mock_bin/hyprctl" <<STUB
-#!/bin/bash
-case "\$1" in
-  clients) printf '[{"address":"0xabc","workspace":{"id":7},"tags":["collie-minimized-from-3"]}]\n' ;;
-  dispatch) printf '%s\n' "\$2" >>"$TMPDIR/hyprctl.log" ;;
-esac
-STUB
-: >"$TMPDIR/hyprctl.log"
-minimize 0xabc
-grep -qxF 'hl.dsp.window.tag({ tag = "-collie-minimized-from-3", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
-  fail "minimize forgets the previous workspace" "$(cat "$TMPDIR/hyprctl.log")"
-grep -qxF 'hl.dsp.window.tag({ tag = "+collie-minimized-from-7", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
-  fail "minimize remembers the workspace it leaves this time" "$(cat "$TMPDIR/hyprctl.log")"
-pass "minimize remembers only the workspace the window is leaving"
-
-# A tiled workspace has no dock to bring a window back from, so nothing there
-# is minimized.
-cat >"$mock_bin/hyprctl" <<STUB
-#!/bin/bash
-case "\$1" in
-  activewindow) printf '{"address":"0x999","workspace":{"id":9}}\n' ;;
-  dispatch) printf '%s\n' "\$2" >>"$TMPDIR/hyprctl.log" ;;
-esac
-STUB
-: >"$TMPDIR/hyprctl.log"
-minimize
-[[ ! -s $TMPDIR/hyprctl.log ]] || fail "minimize leaves windows on a tiled workspace alone" "$(cat "$TMPDIR/hyprctl.log")"
-pass "minimize leaves windows on a tiled workspace alone"

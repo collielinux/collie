@@ -59,9 +59,6 @@
   "learn.collie": {
     "label": "Collie"
   },
-  "learn.hyprland": {
-    "label": "Hyprland"
-  },
   "learn.arch": {
     "label": "Arch"
   },
@@ -209,12 +206,6 @@
   "appearance.windows.transparency.glassy": {
     "label": "Glassy Windows"
   },
-  "appearance.windows.one-window-ratio-on": {
-    "label": "1-Window Ratio On"
-  },
-  "appearance.windows.one-window-ratio-off": {
-    "label": "1-Window Ratio Off"
-  },
   "appearance.branding": {
     "label": "Branding"
   },
@@ -265,19 +256,6 @@
   },
   "appearance.dock.position.right": {
     "label": "Right Dock"
-  },
-  "appearance.workspace-layout": {
-    "label": "Workspace Layout",
-    "title": "Default Workspace Layout"
-  },
-  "appearance.workspace-layout.dwindle": {
-    "label": "Tiling"
-  },
-  "appearance.workspace-layout.scrolling": {
-    "label": "Scrolling"
-  },
-  "appearance.workspace-layout.floating": {
-    "label": "Floating"
   },
   "appearance.animations-on": {
     "label": "Animations On"
@@ -377,12 +355,6 @@
   },
   "trigger.hardware.laptop-display-off": {
     "label": "Laptop Display Off"
-  },
-  "trigger.hardware.mirror-display-on": {
-    "label": "Display Mirroring On"
-  },
-  "trigger.hardware.mirror-display-off": {
-    "label": "Display Mirroring Off"
   },
   "trigger.hardware.hybrid-gpu-on": {
     "label": "Switch to Hybrid GPU"
@@ -667,12 +639,6 @@
   },
   "setup.config.git": {
     "label": "Git"
-  },
-  "setup.config.hyprland": {
-    "label": "Hyprland"
-  },
-  "setup.config.hyprsunset": {
-    "label": "Hyprsunset"
   },
   "setup.config.xcompose": {
     "label": "XCompose"
@@ -1193,17 +1159,8 @@
   "update.channel.dev": {
     "label": "Dev"
   },
-  "update.process.hyprsunset": {
-    "label": "Hyprsunset"
-  },
   "update.process.shell": {
     "label": "Shell"
-  },
-  "update.config.hyprland": {
-    "label": "Hyprland"
-  },
-  "update.config.hyprsunset": {
-    "label": "Hyprsunset"
   },
   "update.config.plymouth": {
     "label": "Plymouth"
@@ -1231,5 +1188,14 @@
   },
   "update.password.user": {
     "label": "User"
+  },
+  "learn.niri": {
+    "label": "Niri"
+  },
+  "setup.config.niri": {
+    "label": "Niri"
+  },
+  "update.config.niri": {
+    "label": "Niri"
   }
 }

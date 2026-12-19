@@ -10,9 +10,9 @@ if [[ -z $config_file ]]; then
   Usage: $0 [config_file]
 
   Must provide a file path relative to .config to be refreshed.
-  To copy $COLLIE_PATH/config/hypr/hyprland.lua to ~/.config/hypr/hyprland.lua:
+  
 
-    $0 hypr/hyprland.lua
+    $0 niri/input.kdl
 USAGE
   exit 1
 fi

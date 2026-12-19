@@ -1,0 +1,5 @@
+// Square window corners, whatever the theme sets.
+window-rule {
+    match app-id=".*"
+    geometry-corner-radius 0
+}

@@ -1,7 +1,7 @@
 # Single source of truth for COLLIE_PATH + PATH adjustments. Sourced by:
 #   /etc/profile.d/collie.sh                 (system login shells)
 #   /etc/skel/.bashrc                         (interactive shells)
-#   /usr/share/uwsm/env.d/10-collie          (Hyprland session via uwsm)
+#   /usr/share/uwsm/env.d/10-collie          (Niri session via uwsm)
 #   /usr/share/collie/default/bash/envs      (bash rc chain; SSH/non-login)
 
 # /etc/collie.conf is written by collie-dev-link and reset by

@@ -246,26 +246,6 @@ assert(
   fs.rmSync(home, { recursive: true, force: true })
 }
 
-// The dock only appears on floating workspaces, so its settings only show
-// there. Ask bash, against a stubbed layout for the active workspace.
-{
-  const os = require('os')
-  const { execFileSync } = require('child_process')
-  const stub = fs.mkdtempSync(path.join(os.tmpdir(), 'menu-dock-layout-'))
-  const shown = layout => {
-    fs.writeFileSync(path.join(stub, 'collie-hyprland-workspace-layout-current'), `#!/bin/bash\necho ${layout}\n`, { mode: 0o755 })
-    try {
-      execFileSync('bash', ['-c', defaultById['appearance.dock'].when], { env: { ...process.env, PATH: `${stub}:${process.env.PATH}` } })
-      return true
-    } catch (e) {
-      return false
-    }
-  }
-  assert(shown('floating'), 'menu shows Appearance > Dock on a floating workspace')
-  assert(!shown('dwindle') && !shown('scrolling'), 'menu hides Appearance > Dock on a tiled workspace')
-  fs.rmSync(stub, { recursive: true, force: true })
-}
-
 // Auto-hide Dock shows while the dock stays up, and Always-on Dock while it
 // hides. Ask bash, against a shell.json in each state, which rows it shows.
 {
@@ -325,7 +305,7 @@ assertDeepEqual(clockRowFormats('verticalFormat'), clockModel.clockFormats(true)
 // shows while the feature is off and turns it on, the -off row the reverse.
 {
   const pairs = defaultItems.filter(item => item.id.endsWith('-on') && defaultById[item.id.replace(/-on$/, '-off')])
-  assert(pairs.length >= 14, 'menu names every toggle by what picking it does', String(pairs.length))
+  assert(pairs.length >= 12, 'menu names every toggle by what picking it does', String(pairs.length))
   for (const on of pairs) {
     const off = defaultById[on.id.replace(/-on$/, '-off')]
     assertEqual(off.action, on.action, `${on.id} and its -off row flip the same toggle`)

@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
@@ -54,11 +53,11 @@ Item {
   property bool requestedTransparent: false
   property bool useTransparentForeground: false
   property bool transparent: false
-  // A see-through bar that Hyprland blurs behind (the bar-glassy toggle), so
-  // its theme background stays faintly. A transparent bar wins over it.
+  // A see-through bar that Niri blurs behind (the bar-glassy toggle), so its
+  // theme background stays faintly. A transparent bar wins over it.
   property bool glassy: false
   // The look the blur behind the bar was last synced for. A background set by
-  // editing shell.json skips the CLI, so the bar syncs Hyprland's blur itself.
+  // editing shell.json skips the CLI, so the bar syncs Niri's blur toggle itself.
   property string glassSyncedLook: ""
   // One bar surface exists per monitor and each reports into this count, so a
   // pointer crossing from one monitor's bar to another's stays counted however
@@ -746,10 +745,10 @@ Item {
     onFileChanged: reload()
   }
 
-  // The physical mode Hyprland reports for a screen, as hyprctl monitors does.
+  // The physical mode Niri reports for a screen.
   // Qt's whole-number devicePixelRatio can't rebuild it at a fractional scale.
   function panelModeFor(screen) {
-    var monitor = screen ? Hyprland.monitorFor(screen) : null
+    var monitor = screen ? Niri.monitorFor(screen) : null
     return monitor ? ({
       width: monitor.width,
       height: monitor.height,
@@ -922,11 +921,11 @@ Item {
     return window && window.screen ? String(window.screen.name || "") : ""
   }
 
-  // The output Hyprland has focused, which is where a keyboard-summoned panel
-  // belongs. Empty until Hyprland reports one, which leaves panel routing on
+  // The output Niri has focused, which is where a keyboard-summoned panel
+  // belongs. Empty until Niri reports one, which leaves panel routing on
   // its per-monitor fallback rather than guessing at an output.
   function focusedScreenName() {
-    var monitor = Hyprland.focusedMonitor
+    var monitor = Niri.focusedMonitor
     return monitor ? String(monitor.name || "") : ""
   }
 
@@ -1042,7 +1041,7 @@ Item {
   }
 
   // Steps the bar background from clear to glassy to opaque and around. Through
-  // collie-bar, which keeps Hyprland's blur behind a glassy bar in step.
+  // collie-bar, which keeps Niri's blur behind a glassy bar in step.
   function cycleBackground() {
     Util.execDetached("collie-bar background cycle")
   }
@@ -1660,13 +1659,12 @@ Item {
     }
   }
 
-  // Hyprland's window list does not follow fullscreen on its own, and each
-  // BarPanel reads it to drop its input under a fullscreen window.
+  // Each BarPanel reads the window list to drop its input under a fullscreen
+  // window; Niri announces layout changes as window updates.
   Connections {
-    target: Hyprland
-    function onRawEvent(event) {
-      if (event && String(event.name) === "fullscreen") Hyprland.refreshToplevels()
-    }
+    target: Niri
+    function onWindowsChanged() {}
+    function onWorkspacesChanged() {}
   }
 
   Variants {
@@ -1716,7 +1714,7 @@ Item {
     // textures — which measures ~150ms against ~20ms to tear down. Parking
     // keeps the surface alive, so showing is only a margin change.
     //
-    // A top bar that can't tell its notch floor yet waits for Hyprland's mode
+    // A top bar that can't tell its notch floor yet waits for Niri's mode
     // before it maps (see BarModel.cutoutPending), so it maps at its floor
     // instead of growing once the windows are laid out. The wait ends once, for
     // good: when the mode settles it, or after two seconds without one.
@@ -1730,7 +1728,7 @@ Item {
     // takes input (mask below), so the pointer never leaves the bar surface
     // however far the drag goes. That is what keeps the gesture alive: while
     // nothing on the workspace holds keyboard focus (an empty workspace),
-    // Hyprland picks a pointer target again on a surface commit, and a
+    // the compositor picks a pointer target again on a surface commit, and a
     // pointer that has strayed onto another surface is pulled off the bar
     // mid-drag, ending the gesture with a synthesized release.
     // sameWindow, not identity: the drag records the QsWindow interface of
@@ -1784,8 +1782,8 @@ Item {
     // the new size until the next frame lands, and the size can't come from
     // anchoring all four edges either, which would void the exclusive zone
     // (layer-shell reserves space from the one anchored edge) and drop tiled
-    // windows behind the bar. Glassy blur stays on the strip: Hyprland's
-    // ignore_alpha leaves the clear rest of the surface unblurred.
+    // windows behind the bar. Glassy blur stays on the strip: Niri's layer
+    // rule leaves the clear rest of the surface unblurred.
     implicitWidth: root.vertical ? (screen ? screen.width : thickness) : 0
     implicitHeight: root.vertical ? 0 : (screen ? screen.height : thickness)
     color: "transparent"
@@ -1796,18 +1794,18 @@ Item {
     // Whether the active workspace on this screen holds a real fullscreen
     // window, which fades the bar out.
     readonly property bool underFullscreen: {
-      var monitor = Hyprland.monitorFor(screen)
+      var monitor = Niri.monitorFor(screen)
       var workspace = monitor ? monitor.activeWorkspace : null
-      return !!workspace && BarModel.fullscreenOn(Hyprland.toplevels.values, workspace.id)
+      return !!workspace && BarModel.fullscreenOn(Niri.toplevels.values, workspace.id)
     }
 
     // Idle, only the strip takes input, so the clear expanse passes clicks
     // through to the windows and desktop below. Under a fullscreen window
-    // nothing does: Hyprland 0.56 passes the pointer through a faded top
-    // layer only while it holds the layer below fullscreen, and it lifts
-    // every layer on the monitor back above whenever a window on any other
-    // workspace leaves fullscreen, or the layer remaps. The invisible strip
-    // would then take the clicks meant for the top of the fullscreen window.
+    // nothing does: a compositor can pass the pointer through a faded top
+    // layer only while it holds the layer below fullscreen, and lift every
+    // layer on the monitor back above whenever a window on any other workspace
+    // leaves fullscreen, or the layer remaps. The invisible strip would then
+    // take the clicks meant for the top of the fullscreen window.
     mask: dragActive ? null : (underFullscreen ? noInputRegion : stripInputRegion)
 
     Region {

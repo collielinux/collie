@@ -43,7 +43,7 @@ fi
 # qs matches instances by display, and a caller from outside the session (an
 # ssh or TTY collie-restart-shell, and the migrations it runs for) has none,
 # so recover it from the compositor socket. A display whose socket is gone is
-# no better: a second Hyprland session, say one started from a TTY, leaves its
+# no better: a second Niri session, say one started from a TTY, leaves its
 # own in the systemd user environment, and services started after it would
 # otherwise never reach the shell.
 # A display may also be an absolute path to its socket.

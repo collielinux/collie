@@ -1,0 +1,67 @@
+#!/bin/bash
+
+# collie:summary=Arrange monitors by placing each at a position in the layout
+# collie:args=NAME=XxY [NAME=XxY...] | --resized NAME OLD_SIZE OLD_SCALE NEW_SIZE NEW_SCALE [MODE [TRANSFORM]]
+# collie:examples=collie wm monitor layout eDP-1=0x0 DP-1=1280x0 | collie wm monitor layout --resized DP-1 6016x3384 2 5120x2880 2
+# collie:hidden=true
+
+source "$(dirname "$0")/collie-wm-common"
+
+usage() {
+  echo "Usage: collie-wm-monitor-layout NAME=XxY [NAME=XxY...]"
+  echo "       collie-wm-monitor-layout --resized NAME OLD_SIZE OLD_SCALE NEW_SIZE NEW_SCALE [MODE [TRANSFORM]]"
+}
+
+if [[ ${1:-} == "--resized" ]]; then
+  if (( $# < 6 || $# > 8 )) || [[ ! $3 =~ ^[0-9]+x[0-9]+$ || ! $5 =~ ^[0-9]+x[0-9]+$ ]] ||
+    [[ ! $4 =~ ^[0-9]+([.][0-9]+)?$ || ! $6 =~ ^[0-9]+([.][0-9]+)?$ ]] ||
+    [[ -n ${7:-} && ! $7 =~ ^[0-9]+x[0-9]+(@[0-9.]+)?$ ]] ||
+    [[ -n ${8:-} && ! $8 =~ ^[0-7]$ ]]; then
+    usage >&2
+    exit 1
+  fi
+  name="$2"
+  if ! wm_output_exists "$name"; then
+    echo "No such monitor: $name" >&2
+    exit 1
+  fi
+  info=$(wm_output_json "$name")
+  mode="${7:-$(wm_output_field "$info" mode)}"
+  transform="${8:+$(wm_normalize_transform "$8")}"
+  transform="${transform:-$(wm_output_field "$info" transform)}"
+  position=$(wm_output_field "$info" position)
+  settings=(scale="$6")
+  [[ -n $mode ]] && settings+=(mode="$mode")
+  [[ -n $transform ]] && settings+=(transform="$transform")
+  [[ -n $position ]] && settings+=(position="$position")
+  wm_output_apply "$name" "${settings[@]}"
+  collie-wm-monitor-persist "$name" "$6" "" "" "${8:-}"
+  exit 0
+fi
+
+if (( $# == 0 )); then
+  usage >&2
+  exit 1
+fi
+
+for arg in "$@"; do
+  if [[ ! $arg =~ ^([A-Za-z0-9._-]+)=(-?[0-9]+x-?[0-9]+)$ ]]; then
+    usage >&2
+    exit 1
+  fi
+  name="${BASH_REMATCH[1]}"
+  position="${BASH_REMATCH[2]}"
+
+  if ! wm_output_exists "$name"; then
+    echo "No such monitor: $name" >&2
+    exit 1
+  fi
+
+  info=$(wm_output_json "$name")
+  scale=$(wm_output_field "$info" scale)
+  scale=${scale:-1}
+  wm_output_state_set "$name" position "$position"
+  collie-wm-monitor-persist "$name" "$scale" "" "$position"
+done
+
+wm_render_monitors

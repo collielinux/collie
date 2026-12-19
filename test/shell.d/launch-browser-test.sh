@@ -40,7 +40,7 @@ cat >"$mock_bin/systemd-run" <<'SH'
 printf '%s\n' "$*" >"$COLLIE_TEST_BROWSER_LAUNCH"
 SH
 cp "$mock_bin/systemd-run" "$mock_bin/uwsm-app"
-cat >"$mock_bin/collie-hyprland-focus-app" <<'SH'
+cat >"$mock_bin/collie-wm-focus-app" <<'SH'
 #!/bin/bash
 printf '%s\n' "$1" >"$COLLIE_TEST_BROWSER_FOCUS"
 SH
@@ -49,19 +49,19 @@ chmod +x "$mock_bin"/*
 launch_log="$test_tmp/launch"
 focus_log="$test_tmp/focus"
 xdg_settings_browser="$test_tmp/xdg-settings-browser"
-HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
+HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NIRI_SOCKET=test \
   COLLIE_TEST_BROWSER_LAUNCH="$launch_log" COLLIE_TEST_BROWSER_FOCUS="$focus_log" \
   bash "$ROOT/bin/collie-launch-browser"
 
 [[ ! -e $focus_log ]] || fail "browser launcher leaves a new window on the current workspace"
 
-HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
+HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NIRI_SOCKET=test \
   COLLIE_TEST_BROWSER_LAUNCH="$launch_log" COLLIE_TEST_BROWSER_FOCUS="$focus_log" \
   bash "$ROOT/bin/collie-launch-browser" --private
 
 [[ ! -e $focus_log ]] || fail "private browser launcher leaves a new window on the current workspace"
 
-HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
+HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NIRI_SOCKET=test \
   COLLIE_TEST_BROWSER_LAUNCH="$launch_log" COLLIE_TEST_BROWSER_FOCUS="$focus_log" \
   bash "$ROOT/bin/collie-launch-browser" "https://example.test/authorize"
 
@@ -70,7 +70,7 @@ grep -Fx '^chromium.*$' "$focus_log" >/dev/null || fail "browser launcher focuse
 
 rm -f "$focus_log" "$xdg_settings_browser"
 
-HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
+HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NIRI_SOCKET=test \
   BROWSER=collie-launch-browser COLLIE_TEST_XDG_SETTINGS_EMPTY=1 \
   COLLIE_TEST_BROWSER_LAUNCH="$launch_log" COLLIE_TEST_BROWSER_FOCUS="$focus_log" \
   COLLIE_TEST_XDG_SETTINGS_BROWSER="$xdg_settings_browser" \

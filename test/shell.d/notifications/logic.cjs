@@ -319,20 +319,20 @@ function runIn(scope, ...names) {
   return scope
 }
 
-{ // Hostile compositor metadata must not become Lua; only a hex address dispatches.
-  const calls = [], s = runIn({ Hyprland: { dispatch: x => calls.push(x) } }, 'focusWindow')
+{ // Hostile compositor metadata must not become a window id; only a hex address dispatches.
+  const calls = [], s = runIn({ Niri: { focusWindowAddress: x => calls.push(x) } }, 'focusWindow')
   s.focusWindow({ wmClass: 'x\\"}); os.execute("bad") --' })
   s.focusWindow({ address: '0x123);bad()', wmClass: 'x' })
   assert.equal(calls.length, 0)
   s.focusWindow({ address: '0x123abc' })
-  assert.deepEqual(calls, ['hl.dsp.focus({window = hl.get_window("address:0x123abc")})'])
+  assert.deepEqual(calls, ['0x123abc'])
 }
 
 { // An app name of several words finds the class that ends in them, and only that.
   // The decoy was focused last, so it would win any match it wrongly made.
   const windows = ['telegram-desktop-notes', 'org.telegram.desktop', 'brave-browser', 'desktop']
     .map((c, i) => ({ lastIpcObject: { class: c, title: '', address: '0x' + (i + 1), pid: 0, focusHistoryID: i } }))
-  const s = runIn({ Hyprland: { toplevels: { values: windows } } }, 'openWindows', 'mostRecent', 'windowForSource')
+  const s = runIn({ Niri: { toplevels: { values: windows } } }, 'openWindows', 'mostRecent', 'windowForSource')
   const at = name => (s.windowForSource(name) || {}).wmClass
   assert.equal(at('Telegram Desktop'), 'org.telegram.desktop')
   assert.equal(at('Brave Browser'), 'brave-browser')
@@ -365,9 +365,9 @@ function newCapacityScope() {
     liveEntries: [], historyEntries: [], unsaved: {}, liveLoaded: false,
     saveTimer: { running: false, start() {} },
     deckDisplayName: '',
-    hyprRevision: 0,
+    fullscreenRevision: 0,
     displayNames: ['fixture-display'], focusedDisplayName: 'fixture-display',
-    Quickshell: { screens: [] }, Hyprland: { monitorFor: screen => screen.monitor },
+    Quickshell: { screens: [] }, Niri: { monitorFor: screen => screen.monitor, toplevels: { values: [] } },
     lowDuration: 5000, normalDuration: 8000, maxDuration: 30000,
     Security: S, Delivery, Store, Markup: M,
     NotificationUrgency: { Critical: 2, Normal: 1, Low: 0 },
@@ -422,9 +422,10 @@ const summaries = rows => Array.from(rows, row => row.summary)
 
 { // Step aside for fullscreen windows, but not merely maximised ones.
   const s = newCapacityScope()
-  const game = { lastIpcObject: { fullscreen: 1, class: 'steam_app_31' } }
+  const game = { workspace: { id: 7 }, lastIpcObject: { fullscreen: 1, class: 'steam_app_31' } }
+  s.Niri.toplevels = { values: [game] }
   s.Quickshell.screens = [{ name: 'game',
-    monitor: { activeWorkspace: { hasFullscreen: true, toplevels: { values: [game] } } } }]
+    monitor: { activeWorkspace: { id: 7 } } }]
   assert.equal(s.fullscreenOn('game'), false)
   game.lastIpcObject.fullscreen = 2
   assert.equal(s.fullscreenOn('game'), true)
@@ -493,8 +494,8 @@ const summaries = rows => Array.from(rows, row => row.summary)
 
   // A native app with no actions at all still has its own window to go to.
   const focused = []
-  s.Hyprland.toplevels = { values: [{ lastIpcObject: { class: 'signal', pid: 42, address: '0xabc' } }] }
-  s.Hyprland.dispatch = x => focused.push(x)
+  s.Niri.toplevels = { values: [{ lastIpcObject: { class: 'signal', pid: 42, address: '0xabc' } }] }
+  s.Niri.focusWindowAddress = x => focused.push(x)
   const native = s.fakeNotification(6)
   native.actions = []
   native.hints = { 'sender-pid': 42 }

@@ -14,7 +14,7 @@ hl = {
   dsp = { window = { center = function(args) return args end } },
 }
 
-dofile(os.getenv("COLLIE_PATH") .. "/default/hypr/bootstrap.lua")
+dofile(os.getenv("COLLIE_PATH") .. "/default/niri/bootstrap.lua")
 require("default.hypr.pop")
 
 local left, right = { id = 0 }, { id = 1 }

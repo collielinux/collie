@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Collie (Hyprland uwsm)
-Comment=Collie Hyprland session managed by uwsm
-Exec=uwsm start -g -1 -e -D Hyprland hyprland.desktop
+Name=Collie (Niri uwsm)
+Comment=Collie Niri session managed by uwsm
+Exec=uwsm start -g -1 -e -D niri niri.desktop
 TryExec=uwsm
 Type=Application

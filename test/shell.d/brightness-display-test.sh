@@ -12,12 +12,12 @@ call_log="$test_tmp/calls"
 runtime_dir="$test_tmp/runtime"
 mkdir -p "$mock_bin" "$runtime_dir"
 
-cat >"$mock_bin/collie-hyprland-monitor-focused-apple" <<'SH'
+cat >"$mock_bin/collie-wm-monitor-focused-apple" <<'SH'
 #!/bin/bash
 exit 1
 SH
 
-cat >"$mock_bin/collie-hyprland-monitor-focused" <<'SH'
+cat >"$mock_bin/collie-wm-monitor-focused" <<'SH'
 #!/bin/bash
 printf '%s\n' "${FOCUSED_MONITOR:-eDP-1}"
 SH
@@ -165,18 +165,22 @@ grep -F 'ddcutil --bus 7 --skip-ddc-checks --noverify setvcp 10 5' "$call_log" >
   fail "external low brightness writes the one-percent target"
 pass "external low brightness uses a one-percent step"
 
-cat >"$mock_bin/hyprctl" <<'SH'
+cat >"$mock_bin/niri" <<'SH'
 #!/bin/bash
-printf '%s\n' '[
-  {"name":"DP-1","focused":true,"make":"HPN","model":"OMEN X 25f"},
-  {"name":"DP-2","focused":false,"make":"Apple Computer Inc","model":"StudioDisplay"}
-]'
+if [[ $1 == "msg" && $2 == "--json" && $3 == "outputs" ]]; then
+  printf '%s\n' '{
+    "DP-1":{"make":"HPN","model":"OMEN X 25f","logical":{"x":0,"y":0,"width":1920,"height":1080,"scale":1,"transform":"Normal"}},
+    "DP-2":{"make":"Apple Computer Inc","model":"StudioDisplay","logical":{"x":1920,"y":0,"width":2560,"height":1440,"scale":1,"transform":"Normal"}}
+  }'
+elif [[ $1 == "msg" && $2 == "--json" && $3 == "workspaces" ]]; then
+  printf '[{"id":1,"output":"DP-1","is_focused":true}]\n'
+fi
 SH
-chmod +x "$mock_bin/hyprctl"
+chmod +x "$mock_bin/niri"
 
-PATH="$mock_bin:$PATH" "$ROOT/bin/collie-hyprland-monitor-focused-apple" DP-2 || \
+PATH="$mock_bin:$PATH" "$ROOT/bin/collie-wm-monitor-focused-apple" DP-2 || \
   fail "named Apple display is detected independently of focus"
-if PATH="$mock_bin:$PATH" "$ROOT/bin/collie-hyprland-monitor-focused-apple"; then
+if PATH="$mock_bin:$PATH" "$ROOT/bin/collie-wm-monitor-focused-apple"; then
   fail "focused non-Apple display is not detected as Apple"
 fi
 pass "named Apple display is detected independently of focus"

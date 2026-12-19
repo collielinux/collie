@@ -28,50 +28,36 @@ def snapshot(bus):
   return {"methods": methods, "current": info[0], "name": info[1], "label": info[4], "language": info[5]}
 
 
-def layout_keyboard(keyboards):
-  typed = [keyboard for keyboard in keyboards if not re.match(
-    r"^(hl-virtual-keyboard|power-button|sleep-button|lid-switch|video-bus)", keyboard.get("name", ""))]
-  typed = [item for item in typed if len(item.get("layout", "").split(",")) > 1]
-  if not typed:
-    return None
-  # Consumer controls also carry the seat layout. Its frequency keeps an
-  # individually configured keyboard from taking over the desktop shortcut.
-  counts = Counter(item.get("layout", "") for item in keyboards)
-  layout = max((item["layout"] for item in typed), key=lambda layout: counts[layout])
-  keyboard = max((item for item in typed if item["layout"] == layout),
-                 key=lambda item: item.get("active_layout_index", 0))
-  return keyboard
+def keyboard_layouts():
+  result = subprocess.run(["niri", "msg", "--json", "keyboard-layouts"],
+                          check=True, text=True, capture_output=True)
+  data = json.loads(result.stdout or "{}")
+  names = [item.get("name", "") if isinstance(item, dict) else str(item)
+           for item in data.get("names", [])]
+  return names, int(data.get("current_idx", 0) or 0)
 
 
-def layout_switches(keyboards, index=None, step=1):
-  keyboard = layout_keyboard(keyboards)
-  if keyboard is None:
+def layout_switches(layouts, current=0, index=None, step=1):
+  if len(layouts) < 2:
     return []
-  layout = keyboard["layout"]
-  following = index if index is not None else (keyboard.get("active_layout_index", 0) + step) % len(layout.split(","))
-  return [["hyprctl", "switchxkblayout", item["name"], str(following)]
-          for item in keyboards if item.get("layout") == layout and item.get("name")]
+  following = index if index is not None else (current + step) % len(layouts)
+  return [["niri", "msg", "action", "switch-layout", str(following)]]
 
 
-def cycle_choice(state, keyboards, step=1):
+def cycle_choice(state, layouts, current_index=0, step=1):
   methods = state.get("methods", [])
-  keyboard = layout_keyboard(keyboards)
   primary = next((method for method in methods if method.startswith("keyboard-")), None)
-  if keyboard is None or primary is None:
+  if not layouts or primary is None:
     current = state.get("current")
     if len(methods) > 1 and current in methods:
       return methods[(methods.index(current) + step) % len(methods)], None
     return None, None
   # One direct-input method represents all compositor layouts. Composition
   # engines follow them in the user's configured order.
-  choices = []
-  for method in methods:
-    if method == primary:
-      choices.extend((method, index) for index in range(len(keyboard["layout"].split(","))))
-    else:
-      choices.append((method, None))
+  choices = [(primary, index) for index in range(len(layouts))]
+  choices.extend((method, None) for method in methods if method != primary)
   current = state.get("current") or primary
-  position = (current, keyboard.get("active_layout_index", 0) if current == primary else None)
+  position = (current, current_index if current == primary else None)
   if position not in choices:
     return None, None
   return choices[(choices.index(position) + step) % len(choices)]
@@ -85,25 +71,23 @@ class Indicator:
     self.entries = {}
 
   def select_next(self, step=1):
-    devices = subprocess.run(["hyprctl", "-j", "devices"], check=True, text=True, capture_output=True)
-    keyboards = json.loads(devices.stdout).get("keyboards", [])
+    layouts, current_index = keyboard_layouts()
     try:
       state = snapshot(self.bus)
     except GLib.Error:
       # Without Fcitx, Super+I still cycles the compositor layouts.
-      for command in layout_switches(keyboards, step=step):
+      for command in layout_switches(layouts, current_index, step=step):
         subprocess.run(command, check=True, capture_output=True)
       return
     methods = state["methods"]
     current = self.pending or state["current"] or self.last
     state["current"] = current if current in methods else next(iter(methods), "")
-    following, index = cycle_choice(state, keyboards, step)
+    following, index = cycle_choice(state, layouts, current_index, step)
     if following is None:
-      return
-    self.pending = following
-    for command in layout_switches(keyboards, index) if index is not None else []:
-      subprocess.run(command, check=True, capture_output=True)
-    self.refresh()
+      self.pending = following
+      for command in layout_switches(layouts, current_index, index=index) if index is not None else []:
+        subprocess.run(command, check=True, capture_output=True)
+      self.refresh()
 
   def refresh(self):
     state = snapshot(self.bus)

@@ -4,8 +4,8 @@ import Quickshell
 // Drives the real remote-session service against a stub gliff-server on PATH:
 // idle at start, active with the ssh peer once a server runs, idle again after
 // it exits. The service is never refreshed by hand: a one-shot grim capture
-// raises the same Hyprland screencast event that gliff-server does, so the
-// event path is what gets exercised.
+// raises the same Niri cast event that gliff-server does, so the event path is
+// what gets exercised.
 ShellRoot {
   id: root
 

@@ -54,7 +54,7 @@ NOTIFICATIONS = [
   dict(app="Messages", icon="org.gnome.Messages", summary="Jill",
        body="seriously, you are going to want to see this one"),
   dict(app="Collie", icon="system-software-update", summary="Updates available",
-       body="14 packages, including linux 7.2.8 and hyprland 0.56.2"),
+       body="14 packages, including linux 7.2.8 and niri 26.04"),
   dict(app="Snapshots", icon="LimineSnapperSync", summary="Snapshot complete",
        body="pre-update root snapshot written in 4s"),
   dict(app="ApexShot", icon="apexshot", summary="Screenshot saved",

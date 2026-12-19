@@ -1,0 +1,100 @@
+// Collie's default look and behaviour. Personal overrides belong in
+// ~/.config/niri/looknfeel.kdl, which is included after this file.
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+clipboard {
+    disable-primary
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+cursor {
+    hide-when-typing
+}
+
+overview {
+    backdrop-color "#181414"
+}
+
+// Blur parameters used by the Glassy toggles. Blur itself only runs where a
+// window or layer rule asks for it.
+blur {
+    passes 2
+    offset 3
+    noise 0.01
+    saturation 1.5
+}
+
+layout {
+    // Hyprland's 5px inner and 10px outer gaps: 5 everywhere, plus 5 of strut
+    // around the outside.
+    gaps 5
+    struts {
+        left 5
+        right 5
+        top 5
+        bottom 5
+    }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        on
+        width 2
+        active-color "#f38d70"
+        inactive-color "#72696a"
+    }
+
+    shadow {
+        off
+    }
+
+    center-focused-column "never"
+    default-column-width {
+        proportion 0.49
+    }
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    background-color "#181414"
+}
+
+animations {
+    window-open {
+        duration-ms 200
+        curve "cubic-bezier" 0.23 1 0.32 1
+    }
+    window-close {
+        duration-ms 120
+        curve "linear"
+    }
+    horizontal-view-movement {
+        duration-ms 250
+        curve "cubic-bezier" 0.23 1 0.32 1
+    }
+    window-movement {
+        duration-ms 250
+        curve "cubic-bezier" 0.23 1 0.32 1
+    }
+    window-resize {
+        duration-ms 250
+        curve "cubic-bezier" 0.23 1 0.32 1
+    }
+    workspace-switch {
+        duration-ms 250
+        curve "cubic-bezier" 0.65 0.05 0.36 1
+    }
+    overview-open-close {
+        duration-ms 250
+        curve "cubic-bezier" 0.23 1 0.32 1
+    }
+}

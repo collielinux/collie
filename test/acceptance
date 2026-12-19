@@ -38,22 +38,17 @@ if [[ -z ${LANG:-} ]]; then
   export LANG="${locale_name:-C.UTF-8}"
 fi
 
-# First boot may still be settling; wait for Hyprland to come up.
+# First boot may still be settling; wait for Niri to come up.
 boot_deadline=$((SECONDS + ${COLLIE_ACCEPTANCE_BOOT_TIMEOUT:-300}))
 
 wait_for_session() {
-  local signature
-
   while true; do
-    signature=$(ls -t "$XDG_RUNTIME_DIR/hypr" 2>/dev/null | head -1)
-
-    if [[ -n $signature ]]; then
-      export HYPRLAND_INSTANCE_SIGNATURE="$signature"
-      hyprctl -j monitors >/dev/null 2>&1 && return 0
+    if [[ -n ${NIRI_SOCKET:-} ]] && niri msg --json outputs >/dev/null 2>&1; then
+      return 0
     fi
 
     if ((SECONDS >= boot_deadline)); then
-      echo "not ok - Hyprland session never came up" >&2
+      echo "not ok - Niri session never came up" >&2
       exit 1
     fi
 
@@ -62,7 +57,7 @@ wait_for_session() {
 }
 
 wait_for_session
-printf 'ok - Hyprland session is up (signature %s)\n' "$HYPRLAND_INSTANCE_SIGNATURE"
+printf 'ok - Niri session is up\n' 
 
 if [[ -z ${WAYLAND_DISPLAY:-} ]]; then
   display=$(find "$XDG_RUNTIME_DIR" -maxdepth 1 -name "wayland-*" ! -name "*.lock" -printf '%f\n' 2>/dev/null | head -1)

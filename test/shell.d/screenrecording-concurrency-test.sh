@@ -74,7 +74,7 @@ cat >"$tmp/bin/collie-cmd-present" <<'SH'
 #!/bin/bash
 [[ $1 == "wf-recorder" ]]
 SH
-cat >"$tmp/bin/collie-hyprland-monitor-focused" <<'SH'
+cat >"$tmp/bin/collie-wm-monitor-focused" <<'SH'
 #!/bin/bash
 echo Virtual-1
 SH

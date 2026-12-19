@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import "NightlightModel.js" as NightlightModel
 import qs.Commons
@@ -14,12 +15,13 @@ Item {
   readonly property int nightTemperature: 4000
   readonly property int dayTemperature: 6500
 
+  readonly property string statePath: Quickshell.env("XDG_STATE_HOME")
+    ? Quickshell.env("XDG_STATE_HOME") + "/collie/nightlight-temperature"
+    : Quickshell.env("HOME") + "/.local/state/collie/nightlight-temperature"
+
   property bool stateLoaded: false
   property var temperature: null
   readonly property bool enabled: stateLoaded && NightlightModel.isNightlight(temperature)
-
-  property bool hasPendingTemperature: false
-  property int pendingTemperature: 0
 
   function refresh() {
     if (!statusProbe.running) statusProbe.running = true
@@ -36,38 +38,39 @@ Item {
   function applyTemperature(temp) {
     root.temperature = temp
     root.stateLoaded = true
-
     if (applyProcess.running) {
-      root.pendingTemperature = temp
-      root.hasPendingTemperature = true
+      pendingTemperature = temp
       return
     }
-
     runApply(temp)
   }
 
+  property int pendingTemperature: 0
+
   function runApply(temp) {
     applyProcess.command = ["bash", "-lc",
-      "pgrep -x hyprsunset >/dev/null || { setsid uwsm-app -- hyprsunset >/dev/null 2>&1 & sleep 1; }; " +
-      "hyprctl hyprsunset temperature " + Number(temp) +
-      // Even daylight tints the screen, so off also restores the identity matrix
-      (temp === dayTemperature ? " && hyprctl hyprsunset identity" : "")]
+      "mkdir -p \"$(dirname \"$0\")\" && printf '%s\\n' \"$1\" > \"$0\" && " +
+      "pkill -x wlsunset 2>/dev/null || true; " +
+      "if (( $1 < 6000 )); then setsid uwsm-app -- wlsunset -T \"$1\" -t \"$1\" >/dev/null 2>&1 & fi",
+      root.statePath, String(temp)]
     applyProcess.running = true
   }
 
   Process {
     id: statusProbe
-    command: ["hyprctl", "hyprsunset", "temperature"]
+    command: ["cat", root.statePath]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
-        root.temperature = NightlightModel.temperatureFromOutput(text)
+        var temp = NightlightModel.temperatureFromOutput(text)
+        if (temp === null) temp = root.dayTemperature
+        root.temperature = temp
         root.stateLoaded = true
       }
     }
     onExited: function(exitCode) {
       if (exitCode !== 0) {
-        root.temperature = null
+        root.temperature = root.dayTemperature
         root.stateLoaded = true
       }
     }
@@ -76,12 +79,12 @@ Item {
   Process {
     id: applyProcess
     onExited: function() {
-      if (root.hasPendingTemperature) {
-        root.hasPendingTemperature = false
-        root.runApply(root.pendingTemperature)
+      if (root.pendingTemperature !== 0) {
+        var next = root.pendingTemperature
+        root.pendingTemperature = 0
+        root.runApply(next)
         return
       }
-
       root.refresh()
     }
   }

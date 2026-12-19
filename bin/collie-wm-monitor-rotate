@@ -1,0 +1,69 @@
+#!/bin/bash
+
+# collie:summary=Show or set a monitor's rotation (the focused one by default)
+# collie:args=[--monitor NAME] [0|90|180|270]
+# collie:examples=collie wm monitor rotate | collie wm monitor rotate 90 | collie wm monitor rotate --monitor DP-2 270
+
+source "$(dirname "$0")/collie-wm-common"
+
+usage() {
+  echo "Usage: collie-wm-monitor-rotate [--monitor NAME] [0|90|180|270]"
+}
+
+monitor_name=""
+if [[ ${1:-} == "--monitor" ]]; then
+  if [[ -z ${2:-} ]]; then
+    usage >&2
+    exit 1
+  fi
+  monitor_name="$2"
+  shift 2
+fi
+
+if [[ -n $monitor_name ]]; then
+  active_monitor="$monitor_name"
+else
+  active_monitor=$(wm_focused_output_name)
+fi
+
+monitor_info=$(wm_output_json "$active_monitor")
+if [[ -z $monitor_info ]]; then
+  echo "No such monitor: ${monitor_name:-focused}" >&2
+  exit 1
+fi
+
+old_transform=$(wm_output_field "$monitor_info" transform)
+[[ -n $old_transform ]] || old_transform=normal
+
+if [[ -z ${1:-} ]]; then
+  wm_transform_degrees "$old_transform"
+  exit 0
+fi
+
+if [[ $1 == "-h" || $1 == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+case "$1" in
+0) transform=normal; numeric=0 ;;
+90) transform=90; numeric=1 ;;
+180) transform=180; numeric=2 ;;
+270) transform=270; numeric=3 ;;
+*)
+  usage >&2
+  exit 1
+  ;;
+esac
+
+scale=$(wm_output_field "$monitor_info" scale)
+[[ -n $scale ]] || scale=1
+mode=$(wm_output_field "$monitor_info" mode)
+position=$(wm_output_field "$monitor_info" position)
+
+collie-wm-monitor-persist "$active_monitor" "$scale" "" "" "$numeric"
+
+settings=(transform="$transform" scale="$scale")
+[[ -n $mode ]] && settings+=(mode="$mode")
+[[ -n $position ]] && settings+=(position="$position")
+wm_output_apply "$active_monitor" "${settings[@]}"

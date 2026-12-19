@@ -23,7 +23,7 @@ cat >"$mock_bin/noop" <<'SH'
 exit 0
 SH
 chmod +x "$mock_bin/mise" "$mock_bin/noop"
-for command in gum hyprctl collie-webapp-remove-all collie-tui-remove-all collie-pkg-drop; do
+for command in gum niri collie-webapp-remove-all collie-tui-remove-all collie-pkg-drop; do
   ln -s noop "$mock_bin/$command"
 done
 

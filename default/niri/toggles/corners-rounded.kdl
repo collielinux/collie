@@ -1,0 +1,5 @@
+// Collie's soft rounded window corners (also the default).
+window-rule {
+    match app-id=".*"
+    geometry-corner-radius 10
+}

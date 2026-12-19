@@ -184,9 +184,9 @@ tests; follow [`agents/skills/visual-verification.md`](agents/skills/visual-veri
 To copy a default config to user config with automatic backup:
 
 ```bash
-collie-refresh-config hypr/hyprland.lua
+collie-refresh-config niri/input.kdl
 ```
 
-This copies `$COLLIE_PATH/config/hypr/hyprland.lua` to `~/.config/hypr/hyprland.lua`. The argument
+This copies `$COLLIE_PATH/config/niri/input.kdl` to `~/.config/niri/input.kdl`. The argument
 is interpolated into both paths and only checked with `[[ -e ]]`, so pass a plain relative path: a
 name containing `..` resolves and copies, landing outside `~/.config` rather than being rejected.

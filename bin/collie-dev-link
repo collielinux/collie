@@ -28,7 +28,7 @@ if (( $# < 1 || $# > 2 )) || [[ $1 == "-h" || $1 == "--help" ]]; then
 Usage: collie dev link <path-to-checkout> [--no-reboot]
 
 Writes /etc/collie.conf so COLLIE_PATH resolves to <path-to-checkout>
-after reboot. This intentionally does not rewrite the running Hyprland,
+after reboot. This intentionally does not rewrite the running Niri,
 systemd, shell, or app-launcher environment; reboot to make every layer agree.
 
 Affects only \$COLLIE_PATH-resolved trees: bin/, default/, shell/,

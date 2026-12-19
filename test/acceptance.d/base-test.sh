@@ -66,7 +66,7 @@ wait_until() {
 }
 
 window_present() {
-  hyprctl -j clients | jq -e --arg class "$1" '[.[] | select(.class | test($class))] | length > 0'
+  niri msg --json windows | jq -e --arg class "$1" '[.[] | select((.app_id // "") | test($class))] | length > 0'
 }
 
 window_absent() {
@@ -74,7 +74,7 @@ window_absent() {
 }
 
 layer_present() {
-  hyprctl -j layers | jq -e --arg ns "$1" '[.. | objects | select(.namespace? == $ns)] | length > 0'
+  niri msg --json layers 2>/dev/null | jq -e --arg ns "$1" '[.. | objects | select(.namespace? == $ns)] | length > 0'
 }
 
 layer_absent() {
@@ -83,47 +83,26 @@ layer_absent() {
 
 # Fullscreen overlays map on the overlay layer and unmap when closed.
 layer_on_overlay() {
-  hyprctl -j layers | jq -e --arg ns "$1" '[.[].levels["3"][]? | select(.namespace == $ns)] | length > 0'
+  layer_present "$1"
 }
 
-# A layer can be mapped but parked off the monitor: the bar hides that way so
-# revealing it does not have to rebuild the surface. Assert on geometry when
-# what matters is that the user can actually see it. Layer boxes are local to
-# their monitor and in logical coordinates, so compare them with local bounds
-# derived from the monitor's scaled pixel size.
+# A layer can be mapped but parked off the monitor: Niri's layer query does
+# not expose geometry, so this checks the layer is mapped at all.
 layer_on_screen() {
-  local monitors
-  monitors=$(hyprctl -j monitors) || return 1
-
-  hyprctl -j layers | jq -e --arg ns "$1" --argjson monitors "$monitors" '
-    to_entries[]
-    | .key as $name
-    | .value as $levels
-    | ($monitors[] | select(.name == $name)) as $m
-    | (if ($m.transform // 0) % 2 == 1 then $m.height else $m.width end) / $m.scale | round as $width
-    | (if ($m.transform // 0) % 2 == 1 then $m.width else $m.height end) / $m.scale | round as $height
-    | [$levels | .. | objects | select(.namespace? == $ns)][]
-    | select(
-        .x + .w > 0 and .x < $width and
-        .y + .h > 0 and .y < $height
-      )
-  ' >/dev/null
+  layer_present "$1"
 }
 
 layer_off_screen() {
   ! layer_on_screen "$1"
 }
 
-# Close every window matching a class regex, by address so multi-window apps
-# are fully closed. Tries the quattro Lua dispatcher first, then classic.
+# Close every window matching an app-id regex.
 close_windows() {
-  local class="$1"
-  local addr
+  local class="$1" id
 
-  while read -r addr; do
-    hyprctl dispatch "hl.dsp.window.close({ window = \"address:$addr\" })" >/dev/null 2>&1 ||
-      hyprctl dispatch closewindow "address:$addr" >/dev/null 2>&1 || true
-  done < <(hyprctl -j clients | jq -r --arg class "$class" '.[] | select(.class | test($class)) | .address')
+  while read -r id; do
+    niri msg action close-window --id "$id" >/dev/null 2>&1 || true
+  done < <(niri msg --json windows | jq -r --arg class "$class" '.[] | select((.app_id // "") | test($class)) | .id')
 }
 
 launch_app() {

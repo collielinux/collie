@@ -220,7 +220,7 @@ rendezvous_script=$(menu_js '
     b: { id: "b", when: `(${meet("b", "a")})` },
     dns: { id: "dns", checked: "[[ \"$(collie-dns)\" == \"Cloudflare\" ]]" },
     google: { id: "google", checked: "[[ \"$(collie-dns)\" == \"Google\" ]]" },
-    corners: { id: "corners", checked: "[[ \"$(collie-hyprland-corners)\" == \"round\" ]]" }
+    corners: { id: "corners", checked: "[[ \"$(collie-wm-corners)\" == \"round\" ]]" }
   })
 ')
 
@@ -229,8 +229,8 @@ rendezvous_script=$(menu_js '
 mkdir -p "$test_tmp/meet"
 rendezvous_result=$(MEET="$test_tmp/meet" bash -e -c '
 collie-dns() { touch "$MEET/dns"; for _ in {1..40}; do [[ -e $MEET/corners ]] && break; sleep 0.05; done; [[ -e $MEET/corners ]] && printf "Cloudflare\n\n"; }
-collie-hyprland-corners() { touch "$MEET/corners"; for _ in {1..40}; do [[ -e $MEET/dns ]] && break; sleep 0.05; done; [[ -e $MEET/dns ]] && printf "round\n"; }
-export -f collie-dns collie-hyprland-corners
+collie-wm-corners() { touch "$MEET/corners"; for _ in {1..40}; do [[ -e $MEET/dns ]] && break; sleep 0.05; done; [[ -e $MEET/dns ]] && printf "round\n"; }
+export -f collie-dns collie-wm-corners
 '"$rendezvous_script" | sort | tr '\n' ' ')
 [[ $rendezvous_result == "a:w:1 b:w:1 corners:c:1 dns:c:1 google:c:0 " ]] ||
   fail "guard batch runs guards and readers side by side and reports every row once" "got: $rendezvous_result"
@@ -242,13 +242,13 @@ pass "guard batch runs guards and readers side by side and reports every row onc
 shape_script=$(menu_js '
   return menu.guardScript({
     shape: { id: "shape", checked: "[[ \"$(collie-dns)\" == \"  two  words\"$'"'"'\\n'"'"'\"line\" ]]" },
-    blank: { id: "blank", checked: "[[ -z \"$(collie-hyprland-corners)\" ]]" }
+    blank: { id: "blank", checked: "[[ -z \"$(collie-wm-corners)\" ]]" }
   })
 ')
 shape_result=$(bash -c '
 collie-dns() { printf "  two  words\nline\n\n\n"; }
-collie-hyprland-corners() { printf "\n\n"; }
-export -f collie-dns collie-hyprland-corners
+collie-wm-corners() { printf "\n\n"; }
+export -f collie-dns collie-wm-corners
 '"$shape_script" | sort | tr '\n' ' ')
 [[ $shape_result == "blank:c:1 shape:c:1 " ]] ||
   fail "a captured reader keeps exactly what \$(...) keeps" "got: $shape_result"

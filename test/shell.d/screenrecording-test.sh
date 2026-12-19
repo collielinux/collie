@@ -255,37 +255,41 @@ if ! cmp -s "$COLLIE_TEST_RECORDER_ARGS" "$expected_recorder_args"; then
 fi
 pass "screenrecording webcam picker starts recording with selected device"
 
-cat >"$stub_bin/hyprctl" <<'SH'
+cat >"$stub_bin/niri" <<'SH'
 #!/bin/bash
 
-case $1 in
-clients)
-  printf '[{"address":"0xabc","title":"%s","size":[%s,%s],"monitor":2}]\n' \
+case "$1 $2 $3" in
+"msg --json windows")
+  printf '[{"id":"0xabc","title":"%s","layout":{"window_size":[%s,%s]},"workspace_id":1}]\n' \
     "${COLLIE_TEST_CLIENT_TITLE:-WebcamOverlay}" \
     "${COLLIE_TEST_CLIENT_WIDTH:-178}" \
     "${COLLIE_TEST_CLIENT_HEIGHT:-200}"
   ;;
-monitors)
-  printf '[{"id":2,"x":1280,"y":-100,"width":%s,"height":%s,"scale":%s}]\n' \
-    "${COLLIE_TEST_MONITOR_WIDTH:-2560}" \
-    "${COLLIE_TEST_MONITOR_HEIGHT:-1600}" \
+"msg --json workspaces")
+  printf '[{"id":1,"output":"DP-1"}]\n'
+  ;;
+"msg --json outputs")
+  printf '{"DP-1":{"logical":{"x":1280,"y":-100,"width":%s,"height":%s,"scale":%s}}}\n' \
+    "$(( ${COLLIE_TEST_MONITOR_WIDTH:-2560} / ${COLLIE_TEST_MONITOR_SCALE:-2} ))" \
+    "$(( ${COLLIE_TEST_MONITOR_HEIGHT:-1600} / ${COLLIE_TEST_MONITOR_SCALE:-2} ))" \
     "${COLLIE_TEST_MONITOR_SCALE:-2}"
   ;;
-dispatch)
+"msg action "*)
   printf '%s\n' "$*" >>"$COLLIE_TEST_HYPRCTL_ARGS"
   ;;
 esac
 SH
-chmod +x "$stub_bin/hyprctl"
+chmod +x "$stub_bin/niri"
 
-export COLLIE_TEST_HYPRCTL_ARGS="$tmp_dir/hyprctl-args"
+export COLLIE_TEST_HYPRCTL_ARGS="$tmp_dir/niri-args"
 
 "$ROOT/bin/collie-capture-webcam-resize" smaller
 
 expected_hyprctl_args="$tmp_dir/expected-hyprctl-args"
 printf '%s\n' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 128, y = 144 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 2392, y = 516 })' >"$expected_hyprctl_args"
+  'msg action set-window-width --id 0xabc 128' \
+  'msg action set-window-height --id 0xabc 144' \
+  'msg action move-floating-window --id 0xabc --x 2392 --y 516' >"$expected_hyprctl_args"
 
 if ! cmp -s "$COLLIE_TEST_HYPRCTL_ARGS" "$expected_hyprctl_args"; then
   fail "webcam resize preserves its aspect ratio and corner anchor" "$(diff -u "$expected_hyprctl_args" "$COLLIE_TEST_HYPRCTL_ARGS")"
@@ -301,8 +305,9 @@ COLLIE_TEST_MONITOR_WIDTH=1920 \
   "$ROOT/bin/collie-capture-webcam-resize" reset
 
 printf '%s\n' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 240, y = 270 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 2920, y = 670 })' >"$expected_hyprctl_args"
+  'msg action set-window-width --id 0xabc 240' \
+  'msg action set-window-height --id 0xabc 270' \
+  'msg action move-floating-window --id 0xabc --x 2920 --y 670' >"$expected_hyprctl_args"
 
 if ! cmp -s "$COLLIE_TEST_HYPRCTL_ARGS" "$expected_hyprctl_args"; then
   fail "webcam default size adapts to monitor resolution" "$(diff -u "$expected_hyprctl_args" "$COLLIE_TEST_HYPRCTL_ARGS")"
@@ -324,8 +329,9 @@ echo "800x600+100+100" >"$region_file"
 "$ROOT/bin/collie-capture-webcam-resize" reset
 
 printf '%s\n' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 133, y = 150 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 727, y = 510 })' >"$expected_hyprctl_args"
+  'msg action set-window-width --id 0xabc 133' \
+  'msg action set-window-height --id 0xabc 150' \
+  'msg action move-floating-window --id 0xabc --x 727 --y 510' >"$expected_hyprctl_args"
 
 if ! cmp -s "$COLLIE_TEST_HYPRCTL_ARGS" "$expected_hyprctl_args"; then
   fail "webcam anchors to the recorded region" "$(diff -u "$expected_hyprctl_args" "$COLLIE_TEST_HYPRCTL_ARGS")"
@@ -333,8 +339,9 @@ fi
 pass "webcam anchors to the recorded region"
 
 printf '%s\n' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 178, y = 200 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 2342, y = 460 })' >"$expected_hyprctl_args"
+  'msg action set-window-width --id 0xabc 178' \
+  'msg action set-window-height --id 0xabc 200' \
+  'msg action move-floating-window --id 0xabc --x 2342 --y 460' >"$expected_hyprctl_args"
 
 for region in "not-a-region" ""; do
   : >"$COLLIE_TEST_HYPRCTL_ARGS"
@@ -356,12 +363,15 @@ for size in small medium large; do
 done
 
 printf '%s\n' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 64, y = 72 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 96, y = 1088 })' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 89, y = 100 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 71, y = 1060 })' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 120, y = 135 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 40, y = 1025 })' >"$expected_hyprctl_args"
+  'msg action set-window-width --id 0xabc 64' \
+  'msg action set-window-height --id 0xabc 72' \
+  'msg action move-floating-window --id 0xabc --x 96 --y 1088' \
+  'msg action set-window-width --id 0xabc 89' \
+  'msg action set-window-height --id 0xabc 100' \
+  'msg action move-floating-window --id 0xabc --x 71 --y 1060' \
+  'msg action set-window-width --id 0xabc 120' \
+  'msg action set-window-height --id 0xabc 135' \
+  'msg action move-floating-window --id 0xabc --x 40 --y 1025' >"$expected_hyprctl_args"
 
 if ! cmp -s "$COLLIE_TEST_HYPRCTL_ARGS" "$expected_hyprctl_args"; then
   fail "webcam sizes stay distinct and inside a narrow region" "$(diff -u "$expected_hyprctl_args" "$COLLIE_TEST_HYPRCTL_ARGS")"
@@ -383,7 +393,7 @@ cat >"$stub_bin/collie-capture-screenrecording-process" <<'SH'
 exit 1
 SH
 
-cat >"$stub_bin/collie-hyprland-monitor-focused" <<'SH'
+cat >"$stub_bin/collie-wm-monitor-focused" <<'SH'
 #!/bin/bash
 printf 'DP-1\n'
 SH
@@ -402,7 +412,7 @@ cat >"$stub_bin/collie-shell" <<'SH'
 exit 0
 SH
 
-chmod +x "$stub_bin"/collie-capture-screenrecording-process "$stub_bin"/collie-hyprland-monitor-focused \
+chmod +x "$stub_bin"/collie-capture-screenrecording-process "$stub_bin"/collie-wm-monitor-focused \
   "$stub_bin"/gpu-screen-recorder "$stub_bin"/collie-shell
 
 # Compare that name across the run rather than demanding it be absent: the
@@ -470,8 +480,9 @@ env -u XDG_RUNTIME_DIR \
   "$ROOT/bin/collie-capture-webcam-resize" reset
 
 printf '%s\n' \
-  'dispatch hl.dsp.window.resize({ window = "address:0xabc", x = 133, y = 150 })' \
-  'dispatch hl.dsp.window.move({ window = "address:0xabc", x = 727, y = 510 })' >"$expected_hyprctl_args"
+  'msg action set-window-width --id 0xabc 133' \
+  'msg action set-window-height --id 0xabc 150' \
+  'msg action move-floating-window --id 0xabc --x 727 --y 510' >"$expected_hyprctl_args"
 
 if ! cmp -s "$COLLIE_TEST_HYPRCTL_ARGS" "$expected_hyprctl_args"; then
   fail "without a runtime dir the webcam anchors to the recorded region" "$(diff -u "$expected_hyprctl_args" "$COLLIE_TEST_HYPRCTL_ARGS")"

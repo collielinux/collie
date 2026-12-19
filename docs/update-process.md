@@ -106,7 +106,7 @@ sudo env COLLIE_ALLOW_DIRECT_PACMAN=1 pacman -Syu
 The guard does not start `collie update` itself because pacman is already in a
 transaction setup path; it only aborts with instructions.
 
-The `omarchy` package also installs ALPM hooks for `omarchy-settings` / `omarchy-settings-dev` installs and upgrades. The pre-transaction hook runs `collie-hyprland-reload-guard pause` to disable live Hyprland config reloads while `/usr/share/collie/default/hypr/**` is replaced. The post-transaction hook runs `collie-hyprland-reload-guard resume`, forces one `hyprctl reload`, and restores the session's previous `misc.disable_autoreload` and `debug.suppress_errors` values. A session whose Hyprland binary the same transaction replaced is left paused with errors hidden instead: it predates the new config, and both settings go away when it restarts on the new binary.
+Niri keeps its last valid config when a reload fails, so Collie no longer ships ALPM reload-guard hooks. `collie-wm-reload-guard pause|resume|paused` remains as a manual switch for transactions that want to hold off reloads; resuming validates and reloads the config.
 
 ## Path 1: `collie update`
 
@@ -306,7 +306,7 @@ scripts.
 | `collie-update-orphan-pkgs` | Lists orphans and prompts before removal unless passed `-y`, as the update pipeline does; standalone noninteractive mode only reports. | **Keep for now.** Automates cleanup during updates and supports standalone review. |
 | `collie-update-analyze-logs` | Scans `/tmp/collie-update.log` for known failure patterns, currently initramfs generation. | **Keep/expand.** Useful safety net; should grow only for high-signal checks. |
 | `collie-update-boot` | Hidden helper that runs the platform's `update-verify` lifecycle operation through `collie-lifecycle-dispatch`, with `sudo` only when the platform implements it. | **Keep internal/hidden.** Keeps platform boot checks out of the pipeline and stubbable in tests. |
-| `collie-update-restart` | Restarts components selected by `restart-*-required` markers, always restarts the shell, and prompts for reboot after kernel/Hyprland updates. Internal phase flags let the update finish sudo-capable restarts before user hooks and defer only the unprivileged reboot prompt. | **Keep.** Important final step; may eventually include service-restart checks. |
+| `collie-update-restart` | Restarts components selected by `restart-*-required` markers, always restarts the shell, and prompts for reboot after kernel/Niri updates. Internal phase flags let the update finish sudo-capable restarts before user hooks and defer only the unprivileged reboot prompt. | **Keep.** Important final step; may eventually include service-restart checks. |
 | `collie-update-firmware` | Manual firmware update command using fwupd. Not part of the normal update pipeline. | **Keep separate.** Firmware is not a routine system update step. |
 | `collie-update-time` | Restarts `systemd-timesyncd`. | **Question.** Not really an update command. Consider renaming/moving under system/time maintenance. |
 

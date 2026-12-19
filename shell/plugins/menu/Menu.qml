@@ -1501,14 +1501,15 @@ Item {
               color: row.hasCursor ? root.selectedBackground : "transparent"
               borderSpec: row.hasCursor ? root.selectedBorderSpec : Border.none()
 
+              // Collie marks the active row with a small accent bar.
               Rectangle {
-                visible: false
-                width: Style.space(4)
-                height: parent.height - Style.space(18)
-                radius: Math.min(root.cornerRadius, Style.space(4))
-                color: root.selectedBackground
+                visible: row.hasCursor
+                width: Style.space(3)
+                height: Math.max(Style.space(8), parent.height - Style.space(16))
+                radius: width / 2
+                color: Commons.Color.accent
                 anchors.left: parent.left
-                anchors.leftMargin: root.rowReservedBorderLeft + Style.space(8)
+                anchors.leftMargin: root.rowReservedBorderLeft + Style.space(3)
                 anchors.verticalCenter: parent.verticalCenter
               }
 

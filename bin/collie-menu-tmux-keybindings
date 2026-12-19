@@ -127,7 +127,7 @@ fi
 
 records=$(output_keybindings)
 
-monitor_height=$(hyprctl monitors -j 2>/dev/null | jq -r '.[] | select(.focused == true) | .height' 2>/dev/null)
+monitor_height=$(niri msg --json workspaces 2>/dev/null | jq -r --slurpfile o <(niri msg --json outputs 2>/dev/null) '.[] | select(.is_focused) | .output // empty' | head -n1 | xargs -r -I{} jq -r --arg o '{}' '.[$o].logical.height // empty' <<<"$(niri msg --json outputs 2>/dev/null)" 2>/dev/null)
 
 if [[ ! $monitor_height =~ ^[0-9]+$ ]] || ((monitor_height <= 0)); then
   monitor_height=900

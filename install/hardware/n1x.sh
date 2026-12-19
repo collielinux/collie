@@ -101,8 +101,8 @@ printf '%s\n' \
 #
 # Dell's pre-release firmware (0.x, e.g. 0.60.1) leaves the GPU's secure boot
 # unanswered: the open driver binds 10de:2e06 but cannot boot the GSP (FWSEC
-# chain-of-trust timeout), and its dead render node aborts Hyprland. Keep the
-# whole stack unloaded there so Hyprland renders in software on the firmware
+# chain-of-trust timeout), and its dead render node aborts the compositor. Keep the
+# whole stack unloaded there so the compositor renders in software on the firmware
 # framebuffer. install lines also stop explicit modprobe calls (nvidia-smi,
 # session start) that a blacklist alone allows.
 #
@@ -110,7 +110,7 @@ printf '%s\n' \
 # GSP. There the GPU drives the panel:
 # early KMS so the console and LUKS prompt land on nvidia-drm's fbdev, and
 # the firmware framebuffer driver is blacklisted (as NVIDIA ships on the
-# Spark) so Hyprland sees exactly one DRM device. Verified 2026-09-11:
+# Spark) so the compositor sees exactly one DRM device. Verified 2026-09-11:
 # eDP-1 at 1920x1200@120 with nothing else configured.
 bios_version=$(cat /sys/class/dmi/id/bios_version 2>/dev/null || true)
 rm -f /etc/modprobe.d/nvidia.conf /etc/mkinitcpio.conf.d/nvidia.conf /etc/modprobe.d/collie-n1x-nvidia-disable.conf
@@ -125,7 +125,7 @@ MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 CONF
   printf '%s\n' \
     '# N1x on firmware >= 1.0: the GPU owns the panel; drop the firmware' \
-    '# framebuffer so Hyprland sees one DRM device.' \
+    '# framebuffer so the compositor sees one DRM device.' \
     'KERNEL_CMDLINE[default]+=" initcall_blacklist=simpledrm_platform_driver_init"' \
     > /etc/limine-entry-tool.d/00-collie-n1x-gpu.conf
 

@@ -62,7 +62,7 @@ o.bind("G", "listed ipc", { ipc = "media.next" })
 o.bind("H", "unlisted ipc", { ipc = "media.sourceNext" })
 
 for _, file in ipairs({ "utilities", "clipboard", "media" }) do
-  dofile(os.getenv("COLLIE_PATH") .. "/default/hypr/bindings/" .. file .. ".lua")
+  dofile(os.getenv("COLLIE_PATH") .. "/default/niri/bindings/" .. file .. ".lua")
 end
 LUA
 }

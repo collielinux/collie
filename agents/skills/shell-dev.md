@@ -3,7 +3,7 @@
 Read this before editing the Quickshell desktop under `shell/`.
 
 The Quickshell desktop runs as a single long-running process out of
-`shell/`. Hyprland autostart launches `bin/collie-launch-shell`, which runs
+`shell/`. Niri autostart launches `bin/collie-launch-shell`, which runs
 `quickshell -n -p` under `systemd-cat` (journal logging), a respawn loop, and
 reload-suppressing env vars; do not start additional standalone Quickshell
 instances for individual components.
@@ -44,8 +44,8 @@ Run `collie-restart-shell` after making changes to QML files.
 
 The shell runs all day on battery, and a widget is built once per monitor, so a `Timer` that starts a `Process` costs that process times the number of monitors, every tick, forever. Don't poll for state that only changes through known events. Pick the first of these that fits:
 
-- A native Quickshell service that signals on change: `UPower` and `PowerProfiles` (`Quickshell.Services.UPower`), `Hyprland` and each workspace's `lastIpcObject`, `Pipewire`, `Mpris`, `SystemTray`, `Notifications`.
-- An event stream the shell already runs, such as the Hyprland IPC events or the long-running `pactl subscribe` in `Commons/UntypedInput.qml`. Extend it rather than starting a second one.
+- A native Quickshell service that signals on change: `UPower` and `PowerProfiles` (`Quickshell.Services.UPower`), `Niri` (Collie's own singleton over Niri IPC), `Pipewire`, `Mpris`, `SystemTray`, `Notifications`.
+- An event stream the shell already runs, such as `Niri`'s `niri msg --json event-stream` or the long-running `pactl subscribe` in `Commons/UntypedInput.qml`. Extend it rather than starting a second one.
 - A file watch: `FileView` with `watchChanges`, or the directory watch in `plugins/bar/Bar.qml`, when the state lives in a file the user can read.
 - A push from the command that changes the state. If only Collie commands change it, have them call `collie-shell -q <target> refresh` after the change, the way `collie-reminder` and `collie-sudo-passwordless` do. When the change happens later, without a command running (an expiry, say), schedule the refresh with a transient `systemd-run --user --on-active=…` timer. A root-owned timer cannot reach the user's shell.
 

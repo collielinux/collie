@@ -27,7 +27,7 @@ SH
 #!/bin/bash
 exit $docked
 SH
-  for command in collie-system-lock collie-hyprland-monitor-clamshell; do
+  for command in collie-system-lock collie-wm-monitor-clamshell; do
     cat >"$mock_bin/$command" <<SH
 #!/bin/bash
 echo $command >>"\$CALL_LOG"
@@ -51,7 +51,7 @@ run_lid_close
   fail "undocked lid close locks before anything else" "calls: ${calls[*]}"
 pass "undocked lid close locks before anything else"
 
-[[ ${calls[1]} == "collie-hyprland-monitor-clamshell" ]] ||
+[[ ${calls[1]} == "collie-wm-monitor-clamshell" ]] ||
   fail "undocked lid close still reconciles displays" "calls: ${calls[*]}"
 pass "undocked lid close still reconciles displays"
 
@@ -64,7 +64,7 @@ run_lid_close
   fail "docked lid close does not lock the session" "calls: ${calls[*]}"
 pass "docked lid close does not lock the session"
 
-[[ ${calls[0]} == "collie-hyprland-monitor-clamshell" ]] ||
+[[ ${calls[0]} == "collie-wm-monitor-clamshell" ]] ||
   fail "docked lid close reconciles displays" "calls: ${calls[*]}"
 pass "docked lid close reconciles displays"
 
@@ -88,6 +88,6 @@ SH
 chmod +x "$mock_bin/collie-system-lock"
 run_lid_close
 
-[[ ${calls[1]} == "collie-hyprland-monitor-clamshell" ]] ||
+[[ ${calls[1]} == "collie-wm-monitor-clamshell" ]] ||
   fail "a failing lock still reconciles displays" "calls: ${calls[*]}"
 pass "a failing lock still reconciles displays"

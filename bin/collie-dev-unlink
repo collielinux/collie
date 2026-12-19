@@ -31,7 +31,7 @@ case "${1:-}" in
 Usage: collie dev unlink [--no-reboot]
 
 Writes /etc/collie.conf so COLLIE_PATH resolves to /usr/share/collie
-after reboot. This intentionally does not rewrite the running Hyprland,
+after reboot. This intentionally does not rewrite the running Niri,
 systemd, shell, or app-launcher environment; reboot to make every layer agree.
 
 Removes $sudoers_file, the drop-in that pointed sudo

@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# collie:summary=Returns true when there is an active external monitor
+# collie:hidden=true
+
+source "$(dirname "$0")/collie-wm-common"
+
+wm_outputs_json | jq -e 'to_entries[] | select(.key | test("^(eDP|LVDS|DSI)-") | not) | select(.value.logical != null)' >/dev/null 2>&1

@@ -1,0 +1,19 @@
+// Processes Niri starts with the session.
+
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "--all"
+spawn-at-startup "collie-launch-shell"
+spawn-at-startup "collie-provision-first-run"
+spawn-at-startup "collie-powerprofiles-init"
+spawn-at-startup "collie-wm-software-rendering"
+spawn-sh-at-startup "uwsm-app -- udiskie --automount --no-notify --no-tray"
+spawn-sh-at-startup "sleep 2 && collie-hook post-boot"
+
+// Laptop lid. The commands are the same ones the Hyprland bindings ran.
+switch-events {
+    lid-close {
+        spawn "collie-system-lid-close"
+    }
+    lid-open {
+        spawn "collie-wm-monitor-clamshell"
+    }
+}

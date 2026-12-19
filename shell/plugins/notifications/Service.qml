@@ -8,7 +8,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Quickshell.Hyprland
 import Quickshell.Services.Notifications
 import qs.Commons
 import qs.Commons as Commons
@@ -32,7 +31,7 @@ Item {
   property string deckDisplayName: ""
   readonly property var displayNames: Quickshell.screens.map(function(screen) { return screen.name })
   readonly property string focusedDisplayName: {
-    var name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""
+    var name = Niri.focusedMonitor ? Niri.focusedMonitor.name : ""
     return displayNames.indexOf(name) >= 0 ? name : (displayNames[0] || "")
   }
   readonly property string targetDisplayName: displayNames.indexOf(deckDisplayName) >= 0 ? deckDisplayName : focusedDisplayName
@@ -78,11 +77,11 @@ Item {
 
   // ---------------------------------------------------- fullscreen windows
   //
-  // Hyprland refuses direct scanout while any overlay-layer surface exists on
-  // a monitor, so an idle canvas makes fullscreen games composite each frame.
-  // It steps aside under a fullscreen window until a card arrives.
-  // Bumped after Hyprland's window snapshot refreshes, so fullscreenOn() re-evaluates.
-  property int hyprRevision: 0
+  // A compositor can refuse direct scanout while any overlay-layer surface
+  // exists on a monitor, so an idle canvas makes fullscreen games composite
+  // each frame. It steps aside under a fullscreen window until a card arrives.
+  // Bumped after Niri's window snapshot refreshes, so fullscreenOn() re-evaluates.
+  property int fullscreenRevision: 0
 
   // Per output, for `probe`: is the canvas mapped, stepping aside, showing cards?
   function surfaceStates() {
@@ -97,44 +96,39 @@ Item {
   }
 
   function fullscreenOn(name) {
-    var revision = hyprRevision
+    var revision = fullscreenRevision
     if (!name) return false
     var screen = null
     for (var s = 0; s < Quickshell.screens.length; s++)
       if (String(Quickshell.screens[s].name) === name) screen = Quickshell.screens[s]
-    var monitor = screen ? Hyprland.monitorFor(screen) : null
+    var monitor = screen ? Niri.monitorFor(screen) : null
     var workspace = monitor ? monitor.activeWorkspace : null
-    if (!workspace || !workspace.hasFullscreen) return false
-    var windows = workspace.toplevels ? workspace.toplevels.values : []
+    if (!workspace) return false
+    var windows = Niri.toplevels ? Niri.toplevels.values : []
     for (var i = 0; i < windows.length; i++) {
+      if (!windows[i].workspace || windows[i].workspace.id !== workspace.id) continue
       var ipc = windows[i].lastIpcObject || {}
-      // A workspace also reports maximized windows as fullscreen. Only a real
-      // fullscreen (mode bit 2) can be scanned out.
       if ((Number(ipc.fullscreen) & 2) !== 0) return true
     }
     return false
   }
 
   Connections {
-    target: Hyprland
-    function onRawEvent(event) {
-      switch (event.name) {
-      case "fullscreen": case "openwindow": case "closewindow": case "movewindowv2":
-      case "activewindowv2": case "workspacev2": case "focusedmonv2": case "changefloatingmode":
-        hyprRefresh.restart()
-      }
-    }
+    target: Niri
+    function onWindowsChanged() { fullscreenRefresh.restart() }
+    function onWorkspacesChanged() { fullscreenRefresh.restart() }
+    function onFocusChanged() { fullscreenRefresh.restart() }
   }
   // Debounce a fullscreen burst, then let the IPC answer land before re-reading.
   Timer {
-    id: hyprRefresh
+    id: fullscreenRefresh
     interval: 100
-    onTriggered: { Hyprland.refreshToplevels(); hyprSettle.restart() }
+    onTriggered: { Niri.refreshToplevels(); fullscreenSettle.restart() }
   }
   Timer {
-    id: hyprSettle
+    id: fullscreenSettle
     interval: 250
-    onTriggered: service.hyprRevision++
+    onTriggered: service.fullscreenRevision++
   }
 
   // ------------------------------------------------------------- lifetime
@@ -949,7 +943,7 @@ Item {
   }
 
   function openWindows() {
-    var list = Hyprland.toplevels ? Hyprland.toplevels.values : []
+    var list = Niri.toplevels ? Niri.toplevels.values : []
     var out = []
     for (var i = 0; i < list.length; i++) {
       var ipc = list[i].lastIpcObject
@@ -1062,8 +1056,8 @@ Item {
   // By address, because a class is not an identity.
   function focusWindow(win) {
     if (!win) return
-    if (!/^0x[0-9a-f]+$/i.test(String(win.address || ""))) return
-    Hyprland.dispatch('hl.dsp.focus({window = hl.get_window("address:' + win.address + '")})')
+    if (!/^[0-9a-fx]+$/i.test(String(win.address || ""))) return
+    Niri.focusWindowAddress(win.address)
   }
 
   // A click: Collie's own --exec command first, then the sender's default
@@ -1089,7 +1083,7 @@ Item {
       else if (Markup.hostname(row.source))
         Security.openExternalUrl("https://" + Markup.hostname(row.source) + "/")
       else if (String(row.link || "")) Security.openExternalUrl(String(row.link))
-      else if (String(row.app || "")) Util.execArgv(["collie-hyprland-focus-app", String(row.app)])
+      else if (String(row.app || "")) Util.execArgv(["collie-wm-focus-app", String(row.app)])
     }
     closeToast(key, "activated", instant)
   }
@@ -1317,11 +1311,11 @@ Item {
     command: ["bash", "-c",
       "umask 077\n" +
       "dir=$1\n" +
-      "mkdir -p -- \"$dir\" && chmod 700 -- \"$dir\" || exit 1\n" +
+      "mkdir -p -- \"$dir\" && chmod 700 \"$dir\" || exit 1\n" +
       "for name in live.json history.json quiet.json; do\n" +
       "  file=$dir/$name\n" +
       "  if [[ -L $file ]]; then rm -f -- \"$file\"; fi\n" +
-      "  if [[ -f $file ]]; then chmod 600 -- \"$file\"; elif [[ ! -e $file ]]; then : >\"$file\"; fi\n" +
+      "  if [[ -f $file ]]; then chmod 600 \"$file\"; elif [[ ! -e $file ]]; then : >\"$file\"; fi\n" +
       "done\n",
       "collie-notifications-state", service.stateDir]
     onExited: function(code) { service.storeReady = code === 0 }
@@ -1385,14 +1379,6 @@ Item {
   }
 
   // ------------------------------------------------------------- IPC
-  //
-  // Keybindings run these handlers directly as global shortcuts, with no client to spawn.
-  function runShortcut(method) {
-    if (typeof ipcHandler[method] !== "function") return false
-    ipcHandler[method]()
-    return true
-  }
-
   ShellIpc {
     id: ipcHandler
     target: "notifications"

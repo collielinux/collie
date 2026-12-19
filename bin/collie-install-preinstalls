@@ -33,5 +33,5 @@ if gum confirm --affirmative "$(collie-i18n common.yes)" --negative "$(collie-i1
   # Last, so a failure above leaves the opt-out intact rather than restoring
   # keybindings for apps that never came back
   rm -f ~/.local/state/collie/preinstalls-removed
-  collie-restart-hyprctl
+  collie-restart-niri
 fi

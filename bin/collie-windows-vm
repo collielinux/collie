@@ -1456,8 +1456,8 @@ To stop: collie-windows-vm stop"
   fi
   export KRB5_CONFIG="$KRB5_CONF"
 
-  # Detect display scale from Hyprland
-  HYPR_SCALE=$(hyprctl monitors -j | jq -r '.[] | select (.focused == true) | .scale')
+  # Detect display scale from the focused Niri output
+  HYPR_SCALE=$(niri msg --json outputs 2>/dev/null | jq -r --arg o "$(niri msg --json workspaces 2>/dev/null | jq -r '.[] | select(.is_focused) | .output // empty' | head -n1)" '.[$o].logical.scale // 1')
   SCALE_PERCENT=$(echo "$HYPR_SCALE" | awk '{print int($1 * 100)}')
 
   RDP_SCALE=""

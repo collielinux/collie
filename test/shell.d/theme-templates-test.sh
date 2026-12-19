@@ -30,6 +30,8 @@ untouched={{ mix nope accent 30% }} {{ mix background accent }} {{ unknown_key }
 hypr={{ hypr_gradient hyprland_active_border accent }} {{ hypr_gradient missing_border rgba(00000000) }} {{ hypr_gradient missing_border }}
 start={{ gradient_start hyprland_active_border accent }} {{ gradient_start missing_border 0xff112233 }}
 shell={{ shell_gradient hyprland_active_border accent }}
+end={{ gradient_end hyprland_active_border accent }} {{ gradient_end missing_border 0xff112233 }}
+angle={{ gradient_angle hyprland_active_border accent }} {{ gradient_angle missing_border 0xff112233 }}
 EOF
 
 # A user template shadows the built-in of the same name, a file the theme ships
@@ -54,6 +56,8 @@ untouched={{ mix nope accent 30% }} {{ mix background accent }} {{ unknown_key }
 hypr={ colors = { "0xffa8b0c0", "rgb(10,20,300,0.5)", "#ff0000" }, angle = -12.5 } "rgba(00000000)" "missing_border"
 start=#a8b0c0 #112233
 shell=0xffa8b0c0 rgb(10,20,300,0.5) #ff0000 -12.5deg
+end=#ff0000 #112233
+angle= angle=-12.5
 EOF
 )
 

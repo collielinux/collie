@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# collie:summary=Returns true when there is an enabled monitor with no mode
+# collie:hidden=true
+
+source "$(dirname "$0")/collie-wm-common"
+
+outputs=$(wm_outputs_json) || exit 2
+
+state=$(jq 'if any(to_entries[]; .value.logical != null and (.value.current_mode == null or .value.logical.width == 0 or .value.logical.height == 0)) then 0 else 1 end' <<<"$outputs" 2>/dev/null)
+
+case $state in
+  0 | 1) exit "$state" ;;
+  *) exit 2 ;;
+esac

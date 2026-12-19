@@ -69,7 +69,7 @@ elif [[ $* == "dictation stop --print" ]]; then
   echo hello
 fi
 SH
-for command in collie-pkg-add collie-clipboard-paste-text collie-notification-send hyprctl collie-restart-hyprctl collie-restart-shell; do
+for command in collie-pkg-add collie-clipboard-paste-text collie-notification-send hyprctl collie-restart-niri collie-restart-shell; do
   cat > "$test_tmp/bin/$command" <<'SH'
 #!/bin/bash
 printf '%s %s\n' "${0##*/}" "$*" >> "$DICTATION_LOG"
@@ -247,10 +247,10 @@ o = {
     table.insert(bindings, { keys, false, release })
   end,
 }
-dofile(root .. "/default/hypr/bindings/dictation.lua")
+dofile(root .. "/default/niri/bindings/dictation.lua")
 assert(#bindings == 0, "unconfigured dictation leaves application keys available")
 selected = "some-backend"
-dofile(root .. "/default/hypr/bindings/dictation.lua")
+dofile(root .. "/default/niri/bindings/dictation.lua")
 local function binds(keys, command)
   for _, binding in ipairs(bindings) do
     if binding[1] == keys and binding[3] == command then return true end
@@ -262,7 +262,7 @@ assert(binds("ALT + Alt_R", "collie-dictation start") and binds("ALT + Alt_R", "
   "Right Alt starts dictation on press and stops it on release")
 assert(o.dictation_installed(), "personal dictation keys see the installed backend")
 bindings, installed = {}, false
-dofile(root .. "/default/hypr/bindings/dictation.lua")
+dofile(root .. "/default/niri/bindings/dictation.lua")
 assert(#bindings == 0, "a selected backend that is not installed leaves application keys available")
 assert(not o.dictation_installed(), "personal dictation keys release their keys once the backend is gone")
 LUA

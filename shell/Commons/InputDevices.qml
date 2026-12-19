@@ -1,14 +1,15 @@
 pragma Singleton
 import QtQuick
+import qs.Commons
 import Quickshell
 import Quickshell.Io
 
-// Input devices arriving and leaving, which Hyprland raises no event for. Every
+// Input devices arriving and leaving, which Niri raises no event for. Every
 // device the kernel sees, from a USB keyboard to a Bluetooth one pairing, adds
 // and removes its nodes under /dev/input, and udev records it under
 // /run/udev/data once it has finished with it, which is when libinput hands it
-// to Hyprland. One watch on both serves the whole shell instead of each bar
-// asking Hyprland on a timer.
+// to Niri. One watch on both serves the whole shell instead of each bar
+// asking Niri on a timer.
 Singleton {
   id: root
 
@@ -44,7 +45,7 @@ Singleton {
     // Whatever arrived or left while no watch was set up went unseen, so read
     // the seat again once a watch is: at start, after a watch that had been
     // up, and once a failing one has stayed up a second. A watch failing at
-    // once announces nothing, or each retry would ask Hyprland from every bar.
+    // once announces nothing, or each retry would ask Niri from every bar.
     onRunningChanged: {
       if (!running) return
       root.startedAt = Date.now()

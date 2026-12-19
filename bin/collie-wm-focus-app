@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# collie:summary=Focus a window by application identity
+# collie:args=<app-name>
+# collie:examples=collie wm focus app Slack
+
+usage() {
+  echo "Usage: collie-wm-focus-app <app-name>" >&2
+  exit 1
+}
+
+app=${1:-}
+[[ -n $app ]] || usage
+
+id=$(
+  niri msg --json windows 2>/dev/null |
+    jq -r --arg pattern "$app" '
+      def matches($value): ($value // "") | test($pattern; "i");
+      (map(select(matches(.app_id))) + map(select(matches(.title)))) as $m
+      | (($m | map(select(.is_focused)) | .[0]) // $m[0] // {}).id // empty'
+)
+
+[[ -n $id ]] || exit 1
+
+niri msg action focus-window --id "$id" >/dev/null

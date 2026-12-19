@@ -13,8 +13,8 @@ SUNSHINE_ADMIN_APP="Sunshine Admin"
 SUNSHINE_ADMIN_URL="https://localhost:47990"
 SUNSHINE_ADMIN_EXEC="collie-launch-webapp $SUNSHINE_ADMIN_URL --ignore-certificate-errors"
 SUNSHINE_ICON_SOURCE="/usr/share/sunshine/web/images/logo-sunshine-45.png"
-HYPR_AUTOSTART_FILE="$HOME/.config/hypr/autostart.lua"
-HYPR_AUTOSTART_ENTRY='o.launch_on_start("sunshine")'
+HYPR_AUTOSTART_FILE="$HOME/.config/niri/autostart.kdl"
+HYPR_AUTOSTART_ENTRY='spawn-sh-at-startup "uwsm-app -- sunshine"'
 
 open_ufw_port_for_private_lans() {
   local proto="$1"

@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# collie:summary=Hold off Niri config reloads around package transactions.
+# collie:hidden=true
+
+set -euo pipefail
+
+command="${1:-}"
+case "$command" in
+  pause | resume | paused) ;;
+  *)
+    echo "Usage: collie-wm-reload-guard pause|resume|paused" >&2
+    exit 1
+    ;;
+esac
+
+state_file="${XDG_STATE_HOME:-$HOME/.local/state}/collie/wm-reload-paused"
+
+case "$command" in
+  paused) [[ -f $state_file ]] ;;
+  pause)
+    mkdir -p "${state_file%/*}"
+    touch "$state_file"
+    ;;
+  resume)
+    rm -f "$state_file"
+    collie-restart-niri >/dev/null 2>&1 || true
+    ;;
+esac

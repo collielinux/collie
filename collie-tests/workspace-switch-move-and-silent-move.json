@@ -12,7 +12,7 @@
     "Press Super+Shift+Alt+4. The view stays on workspace 3, MOVER leaves, and workspace 4 turns occupied in the bar.",
     "Press Super+0. Workspace 10 is empty.",
     "Press Super+4. Workspace 4 is showing with MOVER.",
-    "Type `echo \"RESULT ws=$(hyprctl activeworkspace -j | jq .id) windows=$(hyprctl clients -j | jq -c '[.[].workspace.id]')\"` and press Return. The line `RESULT ws=4 windows=[4]` appears."
+    "Type `echo \"RESULT ws=$(niri msg --json workspaces | jq -r '.[] | select(.is_focused) | .id') windows=$(niri msg --json windows | jq -c '[.[].workspace_id]')\"` and press Return. The line `RESULT ws=4 windows=[4]` appears."
   ],
   "proof": "* On success\n** The final screen shows MOVER on workspace 4 printing `RESULT ws=4 windows=[4]`\n** Supporting: MOVER follows moves to workspaces 2, 10, 1 and 3, the view stays on workspace 3 while MOVER moves silently to workspace 4, and workspace 10 is empty on Super+0\n* If unsuccessful\n** The final screen shows another workspace, more than one window, or MOVER elsewhere; or an earlier screen shows the view following the silent move, the wrong workspace focused, or MOVER in the wrong place after a chord"
 }

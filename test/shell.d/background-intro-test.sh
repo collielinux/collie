@@ -178,7 +178,7 @@ pass "login intros settle the session once, wait briefly for OWE, and start on t
 : >"$command_log"
 for session in first-login first-login second-login; do
   PATH="$command_bin:$PATH" HOME="$intro_home" XDG_RUNTIME_DIR="$intro_runtime" COMMAND_LOG="$command_log" \
-    COLLIE_SESSION_ID="" HYPRLAND_INSTANCE_SIGNATURE="$session" "$ROOT/bin/collie-theme-bg-boot-intro"
+    COLLIE_SESSION_ID="" NIRI_SOCKET="$session" "$ROOT/bin/collie-theme-bg-boot-intro"
 done
 intro_count=$(grep -c '^owe: intro ' "$command_log")
 (( intro_count == 2 )) || fail "a new login replays the intro while a shell restart in the same session does not" "$intro_count"

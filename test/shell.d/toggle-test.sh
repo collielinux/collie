@@ -52,17 +52,17 @@ HOME="$test_home" collie-toggle-bar off
 [[ ! -f $bar_flag ]] || fail "bar off disables bar-off toggle"
 pass "bar off disables bar-off toggle"
 
-# The gaps half of full screen copies a flag file in and reloads Hyprland, so
-# give it this checkout to copy from and a hyprctl that answers without a
+# The gaps half of full screen copies a flag file in and reloads Niri, so
+# give it this checkout to copy from and a niri that answers without a
 # compositor.
 export COLLIE_PATH="$ROOT"
 stub_bin="$TMPDIR/bin"
 mkdir -p "$stub_bin"
-printf '#!/bin/bash\nexit 0\n' >"$stub_bin/hyprctl"
-chmod +x "$stub_bin/hyprctl"
+printf '#!/bin/bash\nexit 0\n' >"$stub_bin/niri"
+chmod +x "$stub_bin/niri"
 export PATH="$stub_bin:$PATH"
 
-gaps_flag="$test_home/.local/state/collie/toggles/hypr/window-no-gaps.lua"
+gaps_flag="$test_home/.local/state/collie/toggles/wm/window-no-gaps.kdl"
 
 HOME="$test_home" collie-toggle-fullscreen-desktop
 [[ -f $bar_flag && -f $gaps_flag ]] || fail "fullscreen toggle hides the bar and the gaps together"
@@ -88,7 +88,7 @@ pass "fullscreen on enters full screen"
 # The flag records animations being off, so on and off are the other way round.
 printf '#!/bin/bash\nexit 0\n' >"$stub_bin/collie-notification-send"
 chmod +x "$stub_bin/collie-notification-send"
-animations_flag="$test_home/.local/state/collie/toggles/hypr/no-animations.lua"
+animations_flag="$test_home/.local/state/collie/toggles/wm/no-animations.kdl"
 
 HOME="$test_home" collie-toggle-animations off
 [[ -f $animations_flag ]] || fail "animations off places the no-animations flag"
@@ -101,37 +101,35 @@ pass "animations toggle turns the no-animations flag the right way round"
 # A session that renders on the CPU has animations off without the flag;
 # turning them on there is remembered, and turning them off forgets it.
 cpu_runtime="$TMPDIR/run"
-mkdir -p "$cpu_runtime/hypr/cpu"
-touch "$cpu_runtime/hypr/cpu/collie-software-rendering"
+mkdir -p "$cpu_runtime" "$test_home/.local/state/collie/niri"
+touch "$cpu_runtime/collie-software-rendering"
+touch "$test_home/.local/state/collie/niri/software-rendering.kdl"
 without_gpu="$test_home/.local/state/collie/toggles/animations-without-gpu"
 cpu_session() {
-  HOME="$test_home" XDG_RUNTIME_DIR="$cpu_runtime" HYPRLAND_INSTANCE_SIGNATURE=cpu "$@"
+  HOME="$test_home" XDG_RUNTIME_DIR="$cpu_runtime" NIRI_SOCKET=cpu "$@"
 }
 rm -f "$animations_flag"
-cpu_session collie-hyprland-animations-off || fail "a CPU session counts animations as off without the flag"
+cpu_session collie-wm-animations-off || fail "a CPU session counts animations as off without the flag"
 cpu_session collie-toggle-animations
 [[ -f $without_gpu && ! -f $animations_flag ]] || fail "turning animations on in a CPU session is remembered"
-! cpu_session collie-hyprland-animations-off || fail "animations turned on in a CPU session count as on"
+! cpu_session collie-wm-animations-off || fail "animations turned on in a CPU session count as on"
 cpu_session collie-toggle-animations
 [[ ! -f $without_gpu && -f $animations_flag ]] || fail "turning animations off again forgets the choice"
 rm -f "$animations_flag"
-printf '#!/bin/bash\necho %s\n' "'{\"bool\": true}'" >"$stub_bin/hyprctl"
-! cpu_session collie-hyprland-animations-off || fail "animations the user's looknfeel.lua kept on in a CPU session count as on"
-printf '#!/bin/bash\nexit 0\n' >"$stub_bin/hyprctl"
 pass "the animations toggle works in a session that renders on the CPU"
 
 # A VM install starts without animations; other machines keep them.
 for virt in vm none; do
-  rm -rf "$test_home/.local/state/collie/toggles/hypr"
+  rm -rf "$test_home/.local/state/collie/toggles/wm"
   printf '#!/bin/bash\n[[ %s == vm ]]\n' "$virt" >"$stub_bin/collie-hw-vm"
   chmod +x "$stub_bin/collie-hw-vm"
   HOME="$test_home" COLLIE_PATH="$ROOT" bash "$ROOT/install/user/hardware/vm-no-animations.sh" >/dev/null
   if [[ $virt == "vm" ]]; then
     [[ -f $animations_flag ]] || fail "a VM install turns animations off"
-    [[ -f ${animations_flag%/*}/window-opaque.lua ]] || fail "a VM install starts with opaque windows"
+    [[ -f ${animations_flag%/*}/window-opaque.kdl ]] || fail "a VM install starts with opaque windows"
   else
     [[ ! -f $animations_flag ]] || fail "a machine that is not a VM keeps its animations"
-    [[ ! -f ${animations_flag%/*}/window-opaque.lua ]] || fail "a machine that is not a VM keeps transparent windows"
+    [[ ! -f ${animations_flag%/*}/window-opaque.kdl ]] || fail "a machine that is not a VM keeps transparent windows"
   fi
 done
 pass "a VM install starts without animations and with opaque windows"

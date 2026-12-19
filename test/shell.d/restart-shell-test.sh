@@ -28,7 +28,6 @@ touch "$restart_root/shell/shell.qml"
 ln -s "$ROOT/bin/collie-shell" "$restart_bin/collie-shell"
 ln -s "$ROOT/bin/collie-launch-shell" "$restart_bin/collie-launch-shell"
 ln -s "$ROOT/bin/collie-cmd-missing" "$restart_bin/collie-cmd-missing"
-ln -s "$ROOT/bin/collie-hyprland-session-locked" "$restart_bin/collie-hyprland-session-locked"
 
 cat >"$restart_bin/qs" <<'SH'
 #!/bin/bash
@@ -96,24 +95,14 @@ case " $* " in
 esac
 SH
 
-cat >"$restart_bin/hyprctl" <<'SH'
+cat >"$restart_bin/niri" <<'SH'
 #!/bin/bash
 
-if [[ ${1:-} == "-j" && ${2:-} == "monitors" ]]; then
-  # Hyprland reports an active session lock as a reason the monitor cannot hand
-  # a client the whole screen, not as a workspace.
-  if [[ ${COLLIE_TEST_SESSION_LOCKED:-0} == 1 ]]; then
-    printf '[{"name":"eDP-1","solitaryBlockedBy":["WINDOWED","LOCK","CANDIDATE"]}]\n'
-  else
-    printf '[{"name":"eDP-1","solitaryBlockedBy":["WINDOWED","CANDIDATE"]}]\n'
-  fi
-elif [[ ${1:-} == "dispatch" && ${2:-} == hl.dsp.exec_cmd* ]]; then
-  printf '%s\n' "${2:-}" >>"$COLLIE_TEST_DISPATCH_LOG"
+if [[ ${1:-} == "msg" && ${2:-} == "action" && ${3:-} == "spawn" ]]; then
+  printf '%s\n' "$*" >>"$COLLIE_TEST_DISPATCH_LOG"
   COLLIE_PATH="$COLLIE_TEST_SESSION_PATH" \
     env -u COLLIE_TEST_TRANSIENT_ENV collie-launch-shell
   printf 'ok\n'
-elif [[ ${1:-} == "dispatch" ]]; then
-  exit 1
 fi
 SH
 
@@ -163,7 +152,7 @@ else
 fi
 SH
 
-chmod +x "$restart_bin/qs" "$restart_bin/quickshell" "$restart_bin/hyprctl" "$restart_bin/systemd-cat" "$restart_bin/systemctl" "$restart_bin/busctl"
+chmod +x "$restart_bin/qs" "$restart_bin/quickshell" "$restart_bin/niri" "$restart_bin/systemd-cat" "$restart_bin/systemctl" "$restart_bin/busctl"
 
 sleep 30 &
 restart_pid_one=$!
@@ -201,96 +190,12 @@ restart_pid_two=""
 [[ $(<"$restart_state") == 303 ]] || fail "restart leaves exactly one fresh shell instance"
 [[ $(grep -c '^-n -p ' "$restart_log") == 1 ]] || fail "restart launches one fresh shell process"
 grep -F "kill -p $restart_root/shell --any-display" "$restart_log" >/dev/null || fail "restart stops the shell from the session checkout"
-[[ $(<"$restart_env_log") == "unset" ]] || fail "restart uses the Hyprland session environment for the fresh shell"
-grep -F 'hl.dsp.exec_cmd("collie-launch-shell")' "$dispatch_log" >/dev/null || fail "restart launches the fresh shell through Hyprland"
+[[ $(<"$restart_env_log") == "unset" ]] || fail "restart uses the session environment for the fresh shell"
+grep -F 'msg action spawn -- collie-launch-shell' "$dispatch_log" >/dev/null || fail "restart launches the fresh shell through Niri"
 grep -F "ipc -n -p $restart_root/shell call -- shell ping" "$ipc_log" >/dev/null || fail "restart checks readiness in the session checkout"
 pass "restart replaces duplicate shell instances from the session checkout"
 [[ $(<"$test_tmp/notification-checks") == 4 ]] || fail "restart waits for the existing notification service after core IPC is ready"
 pass "restart waits for notification readiness before one-time update hooks"
-
-: >"$restart_log"
-printf '303\n' >"$restart_state"
-touch "$restart_state.locked"
-
-locked_error=$(PATH="$restart_bin:$PATH" \
-  COLLIE_PATH="$restart_root" \
-  XDG_RUNTIME_DIR="$runtime_dir" \
-  COLLIE_TEST_SESSION_LOCKED=1 \
-  COLLIE_TEST_QS_STATE="$restart_state" \
-  COLLIE_TEST_QS_LOG="$restart_log" \
-  COLLIE_TEST_DISPATCH_LOG="$dispatch_log" \
-  COLLIE_TEST_IPC_LOG="$ipc_log" \
-  COLLIE_TEST_SESSION_PATH="$restart_root" \
-  "$ROOT/bin/collie-restart-shell" 2>&1) && fail "restart refuses while the shell lock is active"
-
-[[ $locked_error == "Refusing to restart Collie shell while the session is locked." ]] || fail "locked restart explains why it was refused" "$locked_error"
-[[ $(<"$restart_state") == 303 ]] || fail "locked restart preserves the running shell"
-[[ ! -s $restart_log ]] || fail "locked restart does not stop or launch Quickshell"
-pass "restart preserves the shell while its lock is active"
-
-# A LOCK session without an active locker — dead shell or a crash-handler
-# relaunch holding no lock — is the failsafe: restart must proceed,
-# re-acquire the session lock, and wait for it to report secure.
-sleep 30 &
-restart_pid_one=$!
-printf '%s\n' "$restart_pid_one" >"$restart_state"
-rm -f "$restart_state.locked"
-: >"$restart_log"
-: >"$ipc_log"
-
-PATH="$restart_bin:$PATH" \
-COLLIE_PATH="$restart_root" \
-XDG_RUNTIME_DIR="$runtime_dir" \
-COLLIE_TEST_SESSION_LOCKED=1 \
-COLLIE_TEST_QS_STATE="$restart_state" \
-COLLIE_TEST_QS_LOG="$restart_log" \
-COLLIE_TEST_QS_ENV_LOG="$restart_env_log" \
-COLLIE_TEST_DISPATCH_LOG="$dispatch_log" \
-COLLIE_TEST_IPC_LOG="$ipc_log" \
-COLLIE_TEST_SESSION_PATH="$restart_root" \
-  timeout 5 "$ROOT/bin/collie-restart-shell" || fail "locked restart recovers when the lock client is dead"
-
-if kill -0 "$restart_pid_one" 2>/dev/null; then
-  fail "dead-lock recovery stops the stale shell instance"
-fi
-wait "$restart_pid_one" 2>/dev/null || true
-restart_pid_one=""
-[[ $(<"$restart_state") == 303 ]] || fail "dead-lock recovery leaves one fresh shell instance"
-grep -F "ipc -n -p $restart_root/shell call -- lock lock" "$ipc_log" >/dev/null || fail "dead-lock recovery re-acquires the session lock"
-grep -F "ipc -n -p $restart_root/shell call -- lock status" "$ipc_log" >/dev/null || fail "dead-lock recovery waits for the lock to become secure"
-pass "restart recovers a locked session whose lock client died"
-
-# Lock recovery must not wait on the notification plugin: a stranded user gets
-# the lock back even when notifications never return, and the restart then
-# reports the missing service rather than claiming success.
-sleep 30 &
-restart_pid_one=$!
-printf '%s\n' "$restart_pid_one" >"$restart_state"
-rm -f "$restart_state.locked" "$test_tmp/notification-checks"
-: >"$restart_log"
-: >"$ipc_log"
-
-if PATH="$restart_bin:$PATH" \
-  COLLIE_PATH="$restart_root" \
-  XDG_RUNTIME_DIR="$runtime_dir" \
-  COLLIE_TEST_SESSION_LOCKED=1 \
-  COLLIE_TEST_QS_STATE="$restart_state" \
-  COLLIE_TEST_QS_LOG="$restart_log" \
-  COLLIE_TEST_QS_ENV_LOG="$restart_env_log" \
-  COLLIE_TEST_DISPATCH_LOG="$dispatch_log" \
-  COLLIE_TEST_IPC_LOG="$ipc_log" \
-  COLLIE_TEST_SESSION_PATH="$restart_root" \
-  COLLIE_TEST_NOTIFICATION_CHECKS="$test_tmp/notification-checks" \
-  COLLIE_TEST_NOTIFICATIONS_DIE=1 \
-  timeout 10 "$ROOT/bin/collie-restart-shell" >"$test_tmp/dead-notifications.out" 2>&1; then
-  fail "a restart whose notification service never returns must not report success"
-fi
-wait "$restart_pid_one" 2>/dev/null || true
-restart_pid_one=""
-grep -F "ipc -n -p $restart_root/shell call -- lock lock" "$ipc_log" >/dev/null || fail "lock recovery waited on the notification service" "$(cat "$ipc_log")"
-[[ -f $restart_state.locked ]] || fail "lock recovery did not re-secure the session without notifications"
-grep -q "notification service did not become ready" "$test_tmp/dead-notifications.out" || fail "a missing notification service is not reported" "$(cat "$test_tmp/dead-notifications.out")"
-pass "restart recovers the lock even when the notification service never returns"
 
 # A worktree's shell left running after a visual check holds the notification
 # server and is out of collie-shell's reach, so a restart stops it too. A

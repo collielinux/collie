@@ -5,7 +5,7 @@
 # On hybrid laptops the display is usually wired to the integrated GPU while
 # the NVIDIA card only handles offloaded rendering. Forcing NVIDIA's VA-API and
 # GLX drivers globally then breaks Chromium-based browsers (black video with
-# audio still playing), so the Hyprland NVIDIA env only applies when NVIDIA is
+# audio still playing), so the Niri NVIDIA env only applies when NVIDIA is
 # the display GPU.
 #
 # sysfs exposes which VGA device drives the display via boot_vga. When no

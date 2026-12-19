@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# collie:summary=Pick a color from the screen and copy it
+# collie:group=capture
+
+set -euo pipefail
+
+region=$(slurp 2>/dev/null) || exit 1
+x=${region%%,*}
+rest=${region#*,}
+y=${rest%% *}
+
+hex=$(grim -g "1x1+${x}+${y}" -t png - 2>/dev/null | magick png:- -format '%[hex:p{0,0}]' info: 2>/dev/null)
+[[ -n $hex ]] || exit 1
+color="#${hex:0:6}"
+printf '%s\n' "$color" | wl-copy
+collie-notification-send -g 󰃉 "$color"

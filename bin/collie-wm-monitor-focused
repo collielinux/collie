@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# collie:summary=Print the name of the currently focused monitor.
+
+source "$(dirname "$0")/collie-wm-common"
+
+wm_focused_output_name

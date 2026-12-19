@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
+import qs.Commons
 import qs.Commons as Commons
 
 // Map a fresh fullscreen surface on each open. Keep its first frames
@@ -17,7 +17,7 @@ PanelWindow {
 
   property var targetScreen: null
   readonly property var targetMonitor: {
-    var monitors = Hyprland.monitors.values
+    var monitors = Niri.monitors.values
     for (var i = 0; i < monitors.length; i++) {
       if (targetScreen && monitors[i].name === targetScreen.name) return monitors[i]
     }
@@ -42,7 +42,7 @@ PanelWindow {
   }
 
   function focusedScreen() {
-    var monitor = Hyprland.focusedMonitor
+    var monitor = Niri.focusedMonitor
     var name = monitor ? String(monitor.name || "") : ""
     for (var i = 0; i < Quickshell.screens.length; i++) {
       if (Quickshell.screens[i].name === name) return Quickshell.screens[i]
@@ -50,13 +50,13 @@ PanelWindow {
     return Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
   }
 
-  // Live monitor scaling does not emit a Hyprland monitor event, so its cached
+  // Live monitor scaling does not emit a Niri output event, so its cached
   // scale can lag behind Qt. Refresh on opening and on scale changes while open.
   onShownChanged: {
     targetScreen = shown ? focusedScreen() : null
-    if (shown) Hyprland.refreshMonitors()
+    if (shown) Niri.refreshMonitors()
   }
-  onDevicePixelRatioChanged: if (shown) Hyprland.refreshMonitors()
+  onDevicePixelRatioChanged: if (shown) Niri.refreshMonitors()
 
   Connections {
     target: Quickshell

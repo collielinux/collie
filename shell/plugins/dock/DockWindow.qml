@@ -1,15 +1,14 @@
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "DockModel.js" as DockModel
 
-// One screen's dock. It stays mapped and only hides its contents, so switching
-// to a floating workspace does not wait on a fresh layer surface. While hidden the
-// mask is empty and clicks fall through to the windows below.
+// One screen's dock. It stays mapped and only hides its contents, so returning
+// from a fullscreen window does not wait on a fresh layer surface. While hidden
+// the mask is empty and clicks fall through to the windows below.
 PanelWindow {
   id: window
   // Right-to-left languages read this window mirrored.
@@ -21,14 +20,13 @@ PanelWindow {
 
   readonly property string position: dock ? dock.position : "bottom"
   readonly property bool vertical: dock ? dock.vertical : false
-  readonly property var monitor: Hyprland.monitorFor(screen)
+  readonly property var monitor: Niri.monitorFor(screen)
   readonly property var workspace: monitor ? monitor.activeWorkspace : null
   readonly property int workspaceId: workspace ? workspace.id : -1
-  // The most fullscreen window on the workspace, as Hyprland counts it: 1 is
-  // maximized, and 2 or 3 fullscreen.
+  // The most fullscreen window on the workspace: 2 or 3 is fullscreen.
   readonly property int fullscreenMode: {
     var mode = 0
-    var toplevels = Hyprland.toplevels.values
+    var toplevels = Niri.toplevels.values
     for (var i = 0; i < toplevels.length; i++) {
       var toplevel = toplevels[i]
       if (!toplevel.workspace || toplevel.workspace.id !== workspaceId) continue
@@ -37,11 +35,11 @@ PanelWindow {
     }
     return mode
   }
-  readonly property bool shown: !!dock && dock.isFloating(workspaceId) && fullscreenMode < 2
+  readonly property bool shown: !!dock && fullscreenMode < 2
   // With auto-hide on, the dock waits off screen until the pointer reaches its
   // edge, and stays while the pointer, a menu, or a drag still needs it. A
   // maximized window hides the dock the same way, so it can still be called up.
-  readonly property bool autohide: !!dock && (dock.autohide || fullscreenMode === 1)
+  readonly property bool autohide: !!dock && dock.autohide
   property bool revealed: false
   readonly property bool menuOpen: menuItem !== null || settingsMenu
   readonly property bool tucked: autohide && !(revealed || menuOpen || dragging || insertIndex >= 0)
@@ -83,10 +81,21 @@ PanelWindow {
 
   // Where this window sits on its screen, which a point from the app grid's
   // fullscreen surface is given in: against its edge, clear of the space
-  // other surfaces such as the bar reserve. Hyprland lists that space as
-  // left, top, right, bottom.
+  // other surfaces such as the bar reserve, as left, top, right, bottom.
+  // Niri does not report reserved edges in its output state, so read the
+  // bar's own position and thickness when the compositor gives none.
   function origin() {
     var reserved = monitor && monitor.lastIpcObject && monitor.lastIpcObject.reserved ? monitor.lastIpcObject.reserved : [0, 0, 0, 0]
+    if (!(reserved[0] || reserved[1] || reserved[2] || reserved[3])) {
+      var bar = dock && dock.shell ? dock.shell.bar : null
+      var thickness = bar && bar.barSizeFor && screen ? bar.barSizeFor(String(screen.name)) : 0
+      if (bar && thickness > 0) {
+        if (bar.position === "top") reserved = [0, thickness, 0, 0]
+        else if (bar.position === "bottom") reserved = [0, 0, 0, thickness]
+        else if (bar.position === "left") reserved = [thickness, 0, 0, 0]
+        else if (bar.position === "right") reserved = [0, 0, thickness, 0]
+      }
+    }
     var left = reserved[0] || 0, top = reserved[1] || 0, right = reserved[2] || 0, bottom = reserved[3] || 0
     var x = window.position === "right" ? screen.width - right - window.width : left
     var y = window.position === "bottom" ? screen.height - bottom - window.height : top
@@ -132,13 +141,11 @@ PanelWindow {
   // The apps button's menu: where the dock sits and whether it hides.
   property bool settingsMenu: false
 
-  onWorkspaceIdChanged: if (dock) dock.readMode(workspaceId)
   onShownChanged: {
     if (shown) return
     closeMenu()
     window.revealed = false
   }
-  Component.onCompleted: if (dock) dock.readMode(workspaceId)
 
   function openMenu(item, slot) {
     window.settingsMenu = false
@@ -246,12 +253,6 @@ PanelWindow {
     }
   }
 
-  HyprlandFocusGrab {
-    active: window.menuOpen
-    windows: [window]
-    onCleared: window.closeMenu()
-  }
-
   Item {
     id: body
 
@@ -263,8 +264,8 @@ PanelWindow {
     width: slots.implicitWidth
     height: slots.implicitHeight
     // How far the dock is tucked past its edge. Auto-hide slides it, but only
-    // while the dock is on screen: arriving on a floating workspace shows it
-    // where it belongs at once.
+    // while the dock is on screen: returning from fullscreen shows it where it
+    // belongs at once.
     property real tuck: window.tucked ? window.slotSize + window.gap : 0
 
     // Tucking away is quicker than coming back. A gentler curve than
@@ -284,10 +285,10 @@ PanelWindow {
     y: window.position === "top" ? window.gap - tuck
       : window.position === "bottom" ? window.height - height - window.gap + tuck
       : Math.round((window.height - height) / 2)
-    // Switching between tiled and floating workspaces shows and hides the dock
-    // at once, with nothing to watch in between. Hidden by opacity rather than
-    // visibility, so the icons keep their textures and are drawn on the first
-    // frame back instead of being uploaded again.
+    // Entering and leaving fullscreen shows and hides the dock at once, with
+    // nothing to watch in between. Hidden by opacity rather than visibility,
+    // so the icons keep their textures and are drawn on the first frame back
+    // instead of being uploaded again.
     opacity: window.shown ? 1 : 0
 
     HoverHandler {
@@ -299,6 +300,14 @@ PanelWindow {
         var at = point.position
         if (Math.hypot(at.x - window.dropPoint.x, at.y - window.dropPoint.y) > Style.space(4)) window.hoverStale = false
       }
+    }
+
+    // Collie's dock sits on a rounded plate rather than floating bare icons.
+    BorderSurface {
+      anchors.fill: parent
+      radius: Style.cornerRadius
+      color: Commons.Color.popups.background
+      borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Style.normalBorderWidth)
     }
 
     Grid {
@@ -328,6 +337,17 @@ PanelWindow {
 
     width: window.slotSize
     height: window.slotSize
+
+    // A soft rounded highlight under the pointer or while pressed.
+    Rectangle {
+      anchors.fill: parent
+      anchors.margins: Style.space(3)
+      radius: Math.min(Style.cornerRadius, height / 2)
+      color: slot.mouse.pressed
+        ? Style.pressedFillFor(Commons.Color.popups.text, Commons.Color.accent)
+        : slot.hovered ? Style.hoverFillFor(Commons.Color.popups.text, Commons.Color.accent) : "transparent"
+      Behavior on color { ColorAnimation { duration: Style.duration(120); easing.type: Easing.InOutQuad } }
+    }
 
     MouseArea {
       id: mouse
@@ -509,6 +529,19 @@ PanelWindow {
       transformOrigin: window.popOrigin
 
       Behavior on scale { NumberAnimation { duration: Style.duration(120); easing.type: Easing.OutCubic } }
+    }
+
+    // A small accent dot marks an app with a window open.
+    Rectangle {
+      visible: appSlot.windowCount > 0 || appSlot.launching
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.bottom: parent.bottom
+      anchors.bottomMargin: Style.space(1)
+      width: Style.space(4)
+      height: width
+      radius: width / 2
+      color: Commons.Color.accent
+      opacity: appSlot.launching ? appSlot.pulse : 1
     }
 
     // With animations off it holds still rather than spinning through

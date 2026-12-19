@@ -2,9 +2,9 @@
 name: collie
 description: >
   REQUIRED for end-user customization of Linux desktop, window manager, or system config.
-  Use when editing ANY file in ~/.config/, ~/.config/hypr/, ~/.config/collie/,
+  Use when editing ANY file in ~/.config/, ~/.config/niri/, ~/.config/collie/,
   ~/.config/alacritty/, ~/.config/foot/, ~/.config/kitty/, or ~/.config/ghostty/.
-  Triggers: Hyprland, window rules, window behavior, animations, keybindings, monitors, gaps, borders,
+  Triggers: Niri, window rules, window behavior, animations, keybindings, monitors, gaps, borders,
   blur, opacity, collie-shell, bar, widgets, terminal config, themes, fonts, background,
   night light, idle, lock screen, screenshots, screen recording, reminders, layer rules, workspace
   settings, display config, appearance changes, and user-facing collie commands. Excludes Collie
@@ -13,7 +13,7 @@ description: >
 
 # Collie Skill
 
-Manage [Collie](https://github.com/collielinux/collie) Linux systems - a beautiful, fun, agentic Arch Linux distribution with Hyprland.
+Manage [Collie](https://github.com/collielinux/collie) Linux systems - a beautiful, fun, agentic Arch Linux distribution with Niri.
 
 This skill is for end-user customization on installed systems.
 It is not for contributing to Collie source code.
@@ -23,7 +23,7 @@ It is not for contributing to Collie source code.
 Deeper instructions for common areas live next to this file. Read the
 matching guide before starting:
 
-- [`hyprland.md`](hyprland.md) - keybindings, monitors, window rules, and other Hyprland config
+- [`niri.md`](niri.md) - keybindings, monitors, window rules, and other Niri config
 - [`plugins.md`](plugins.md) - the Collie shell: bar layout, widgets, plugins, idle behavior
 - [`theming.md`](theming.md) - themes, backgrounds, and fonts
 - [`hooks.md`](hooks.md) - automation hooks that run on system events
@@ -54,7 +54,7 @@ overwritten on the next `collie update`.
 - Understand how collie commands work: `collie theme set --help` or `cat $(which collie-theme-set)`
 - See default configs before customizing: `cat "$COLLIE_PATH/config/collie/shell.json"`
 - Check stock theme files to copy for customization
-- Reference default hyprland settings: `cat /usr/share/collie/default/hypr/*`
+- Reference default Niri settings: `cat /usr/share/collie/default/niri/*`
 
 **Always use these safe locations instead:**
 - `~/.config/` - User configuration (safe to edit)
@@ -82,7 +82,7 @@ Collie is built on:
 | Component | Purpose | Config Location |
 |-----------|---------|-----------------|
 | **Arch Linux** | Base OS | `/etc/`, `~/.config/` |
-| **Hyprland** | Wayland compositor/WM | `~/.config/hypr/` |
+| **Niri** | Wayland compositor/WM | `~/.config/niri/` |
 | **Collie shell** | Status bar + notifications (Quickshell) | `~/.config/collie/shell.json` |
 | **Launcher/menus** | Quickshell menu | `~/.config/collie/extensions/collie-menu.jsonc` |
 | **Alacritty/Foot/Kitty/Ghostty** | Terminals | `~/.config/<terminal>/` |
@@ -134,7 +134,7 @@ Run `collie --help` for the full list. The most common groups:
 
 ## Configuration Locations
 
-Hyprland config lives in `~/.config/hypr/` — see [`hyprland.md`](hyprland.md).
+Niri config lives in `~/.config/niri/` — see [`niri.md`](niri.md).
 The Collie shell (bar, notifications, plugins, idle) is configured in
 `~/.config/collie/shell.json` — see [`plugins.md`](plugins.md).
 
@@ -167,15 +167,15 @@ For simple changes, edit files in `~/.config/`:
 
 ```bash
 # 1. Read current config
-cat ~/.config/hypr/bindings.lua
+cat ~/.config/niri/bindings.kdl
 
 # 2. Backup before changes
-cp ~/.config/hypr/bindings.lua ~/.config/hypr/bindings.lua.bak.$(date +%s)
+cp ~/.config/niri/bindings.kdl ~/.config/niri/bindings.kdl.bak.$(date +%s)
 
 # 3. Make changes with Edit tool
 
 # 4. Apply changes
-# - Hyprland: auto-reloads on save, but MUST validate with `hyprctl reload` and `hyprctl configerrors`
+# - Niri: auto-reloads on save, but MUST validate with `niri validate`
 # - Collie shell: shell.json and user plugin code under ~/.config/collie/plugins/ hot-reload on save
 # - Menus/launcher: ~/.config/collie/extensions/collie-menu.jsonc hot-reloads on save
 # - Terminals: apply with `collie restart terminal` (reloads running terminals; foot picks changes up in new windows)
@@ -188,7 +188,7 @@ When customizations go wrong:
 ```bash
 # Reset specific config (creates backup automatically)
 collie refresh shell
-collie refresh hyprland
+collie refresh niri
 
 # The refresh command:
 # 1. Backs up current config with timestamp
@@ -220,7 +220,7 @@ collie refresh <app>
 
 # Refresh specific config file
 # config-file path is relative to ~/.config/
-# eg. `collie refresh config hypr/hyprland.lua` will refresh ~/.config/hypr/hyprland.lua
+# eg. `collie refresh config niri/input.kdl` will refresh ~/.config/niri/input.kdl
 collie refresh config <config-file>
 
 # Full reinstall of configs (nuclear option)
@@ -260,10 +260,10 @@ This skill intentionally does not cover Collie source development. Do not use th
 ## Example Requests
 
 - "Change my theme to catppuccin" -> `collie theme set catppuccin`
-- "Add a keybinding for Super+E to open file manager" -> Check existing bindings first, then use `o.rebind` to replace one or `o.bind` to add one in `~/.config/hypr/bindings.lua`
-- "Configure my external monitor" -> `collie hyprland monitor scaling|resolution --monitor <name> ...` for scale and resolution; edit `~/.config/hypr/monitors.lua` only for rotation and the other extras in hyprland.md
-- "Make the window gaps smaller" -> Edit `~/.config/hypr/looknfeel.lua`
-- "Turn on night light" -> `collie toggle nightlight` (for time-based schedules, edit `~/.config/hypr/hyprsunset.conf` profiles, then `collie restart hyprsunset`)
+- "Add a keybinding for Super+E to open file manager" -> Check existing bindings first, then add a `binds { Super+E hotkey-overlay-title="File manager" { spawn-sh "collie-launch-nautilus"; } }` entry in `~/.config/niri/bindings.kdl`
+- "Configure my external monitor" -> `collie wm monitor scaling|resolution --monitor <name> ...` for scale and resolution; edit `~/.config/niri/monitors.kdl` only for the extras in niri.md
+- "Make the window gaps smaller" -> Edit `~/.config/niri/looknfeel.kdl`
+- "Turn on night light" -> `collie toggle nightlight` (it drives `wlsunset`; `collie restart nightlight` restarts it)
 - "Set a reminder to pickup jack in 15 minutes" -> `collie reminder 15 "Pickup Jack"`
 - "Show my reminders" -> `collie reminder show`
 - "Clear all reminders" -> `collie reminder clear`

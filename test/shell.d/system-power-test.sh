@@ -9,7 +9,7 @@ mock_bin="$test_tmp/bin"
 call_log="$test_tmp/calls.log"
 mkdir -p "$mock_bin"
 export PATH="$mock_bin:$PATH" CALL_LOG="$call_log" COLLIE_PATH="$ROOT"
-export HYPRLAND_INSTANCE_SIGNATURE="test-session"
+export NIRI_SOCKET="test-session"
 export EXPECTED_PATH="$PATH" EXPECTED_COLLIE_PATH="$COLLIE_PATH"
 
 cat >"$mock_bin/systemd-run" <<'SH'
@@ -40,7 +40,7 @@ trap 'rm -f "$CALL_LOG.inhibited"' EXIT
 "$@"
 SH
 
-for command in uwsm collie-state collie-hyprland-window-close-all collie-osd collie-notification-send sleep timeout systemctl; do
+for command in uwsm collie-state collie-wm-window-close-all collie-osd collie-notification-send sleep timeout systemctl; do
   cat >"$mock_bin/$command" <<'SH'
 #!/bin/bash
 
@@ -48,10 +48,10 @@ command=${0##*/}
 printf '%s %s\n' "$command" "$*" >>"$CALL_LOG"
 case $command in
   collie-osd)
-    [[ $PATH == "$EXPECTED_PATH" && $COLLIE_PATH == "$EXPECTED_COLLIE_PATH" && $HYPRLAND_INSTANCE_SIGNATURE == "test-session" ]] || exit 38
+    [[ $PATH == "$EXPECTED_PATH" && $COLLIE_PATH == "$EXPECTED_COLLIE_PATH" && $NIRI_SOCKET == "test-session" ]] || exit 38
     touch "$CALL_LOG.environment"
     ;;
-  collie-hyprland-window-close-all)
+  collie-wm-window-close-all)
     if [[ ${BLOCK_WINDOW_CLOSE:-false} == "true" ]]; then
       /usr/bin/sleep 10
     fi
@@ -93,9 +93,9 @@ for action in reboot logout; do
   (( $(wc -l <"$call_log") == 1 )) || fail "$action preparation runs outside the launching terminal"
   [[ -s $CALL_LOG.worker ]] || fail "$action schedules its worker"
   grep -q -- '--property=RuntimeMaxSec=30s' "$CALL_LOG" || fail "$action bounds the worker lifetime"
-  PATH=/stale/bin COLLIE_PATH=/stale/checkout HYPRLAND_INSTANCE_SIGNATURE=stale /bin/bash "$CALL_LOG.worker" || fail "$action worker succeeds"
+  PATH=/stale/bin COLLIE_PATH=/stale/checkout NIRI_SOCKET=stale /bin/bash "$CALL_LOG.worker" || fail "$action worker succeeds"
   [[ -f $CALL_LOG.environment ]] || fail "$action forwards the caller environment over stale manager values"
-  grep -q '^timeout 2s collie-hyprland-window-close-all --wait$' "$CALL_LOG" || fail "$action waits for application exit with a deadline"
+  grep -q '^timeout 2s collie-wm-window-close-all --wait$' "$CALL_LOG" || fail "$action waits for application exit with a deadline"
   ! grep -q '^sleep ' "$CALL_LOG" || fail "$action has no fixed sleep"
   rm -f "$CALL_LOG.grace"
   BLOCK_WINDOW_CLOSE=true bash "$CALL_LOG.worker" || fail "$action proceeds after the close deadline"
@@ -110,14 +110,14 @@ done
 
 run_power_command shutdown || fail "shutdown service is scheduled"
 grep -q '^systemd-run --user --collect --quiet --property=Type=exec --property=RuntimeMaxSec=30s .* shutdown --execute$' "$CALL_LOG" || fail "shutdown uses a bounded service outside the launching terminal"
-PATH=/stale/bin COLLIE_PATH=/stale/checkout HYPRLAND_INSTANCE_SIGNATURE=stale /bin/bash "$CALL_LOG.worker" || fail "protected shutdown succeeds"
+PATH=/stale/bin COLLIE_PATH=/stale/checkout NIRI_SOCKET=stale /bin/bash "$CALL_LOG.worker" || fail "protected shutdown succeeds"
 [[ -f $CALL_LOG.environment ]] || fail "shutdown forwards the caller environment over stale manager values"
 grep -q '^systemd-inhibit --what=sleep:idle:handle-lid-switch .* --mode=block .* --inhibited$' "$CALL_LOG" || fail "shutdown blocks sleep and lid handling"
 inhibit_line=$(grep -n '^systemd-inhibit ' "$CALL_LOG" | cut -d: -f1)
 osd_line=$(grep -n '^collie-osd ' "$CALL_LOG" | cut -d: -f1)
 (( inhibit_line < osd_line )) || fail "inhibition precedes preparation"
 grep -q '^collie-state clear re\*-required$' "$CALL_LOG" || fail "shutdown clears restart state"
-grep -q '^timeout 2s collie-hyprland-window-close-all --wait$' "$CALL_LOG" || fail "shutdown waits for applications with a deadline"
+grep -q '^timeout 2s collie-wm-window-close-all --wait$' "$CALL_LOG" || fail "shutdown waits for applications with a deadline"
 ! grep -q '^sleep ' "$CALL_LOG" || fail "shutdown has no fixed sleep"
 grep -q '^systemctl poweroff --no-wall$' "$CALL_LOG" || fail "poweroff runs after the grace period while inhibited"
 [[ ! -f $CALL_LOG.inhibited ]] || fail "accepted poweroff releases inhibition"

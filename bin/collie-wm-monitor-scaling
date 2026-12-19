@@ -1,0 +1,111 @@
+#!/bin/bash
+
+# collie:summary=Show, set, or adjust a monitor's scaling (the focused one by default)
+# collie:args=[--monitor NAME] [up|down|SCALE]
+# collie:examples=collie wm monitor scaling | collie wm monitor scaling 1.6 | collie wm monitor scaling up | collie wm monitor scaling --monitor DP-2 2
+
+source "$(dirname "$0")/collie-wm-common"
+
+SCALES=(1 1.25 1.6 2 3 4)
+SCALE_LOG="$WM_MONITOR_STATE_DIR/scaling"
+
+usage() {
+  echo "Usage: collie-wm-monitor-scaling [--monitor NAME] [up|down|SCALE]"
+}
+
+audit_scale_change() {
+  local requested="$1" active_monitor="$2" current_scale="$3" new_scale="$4"
+
+  mkdir -p "${SCALE_LOG%/*}" || return 0
+  printf 'at=%s\trequested=%s\tcurrent=%s\tnew=%s\tmonitor=%s\n' \
+    "$(date --iso-8601=seconds)" "$requested" "$current_scale" "$new_scale" "$active_monitor" >>"$SCALE_LOG"
+}
+
+MONITOR_NAME=""
+if [[ ${1:-} == "--monitor" ]]; then
+  if [[ -z ${2:-} ]]; then
+    usage >&2
+    exit 1
+  fi
+  MONITOR_NAME="$2"
+  shift 2
+fi
+
+if [[ -n $MONITOR_NAME ]]; then
+  active_monitor="$MONITOR_NAME"
+else
+  active_monitor=$(wm_focused_output_name)
+fi
+
+if [[ ${1:-} != "-h" && ${1:-} != "--help" ]]; then
+  monitor_info=$(wm_output_json "$active_monitor")
+  if [[ -z $monitor_info ]]; then
+    echo "No such monitor: ${MONITOR_NAME:-focused}" >&2
+    exit 1
+  fi
+fi
+
+current_scale=$(wm_output_field "${monitor_info:-}" scale)
+current_scale=${current_scale:-1}
+
+scale_from_current() {
+  local direction="$1" scale="$2" i
+  local -a ordered=("${SCALES[@]}")
+  local index=-1 best=0 best_diff=1e9 diff
+
+  for i in "${!ordered[@]}"; do
+    diff=$(awk -v a="$scale" -v b="${ordered[$i]}" 'BEGIN { d = a - b; print (d < 0 ? -d : d) }')
+    if awk -v d="$diff" -v b="$best_diff" 'BEGIN { exit !(d < b) }'; then
+      best_diff=$diff
+      best=$i
+    fi
+  done
+
+  if [[ $direction == "next" ]]; then
+    (( best + 1 < ${#ordered[@]} )) && best=$((best + 1))
+  else
+    (( best > 0 )) && best=$((best - 1))
+  fi
+  printf '%s\n' "${ordered[$best]}"
+}
+
+set_scale() {
+  local requested_scale="$1" requested="${2:-$requested_scale}" new_scale
+  new_scale=$(awk -v s="$requested_scale" 'BEGIN { printf "%g\n", s }')
+
+  collie-wm-monitor-persist "$active_monitor" "$new_scale"
+
+  local mode transform position
+  mode=$(wm_output_field "$monitor_info" mode)
+  transform=$(wm_output_field "$monitor_info" transform)
+  position=$(wm_output_field "$monitor_info" position)
+  local settings=(scale="$new_scale")
+  [[ -n $mode ]] && settings+=(mode="$mode")
+  [[ -n $transform ]] && settings+=(transform="$transform")
+  [[ -n $position ]] && settings+=(position="$position")
+  wm_output_apply "$active_monitor" "${settings[@]}"
+  audit_scale_change "$requested" "$active_monitor" "$current_scale" "$new_scale"
+}
+
+case "${1:-}" in
+"")
+  awk -v s="$current_scale" 'BEGIN { printf "%g\n", s }'
+  ;;
+-h | --help)
+  usage
+  ;;
+up)
+  set_scale "$(scale_from_current next "$current_scale")" "up"
+  ;;
+down)
+  set_scale "$(scale_from_current previous "$current_scale")" "down"
+  ;;
+*)
+  if [[ $1 =~ ^[0-9]+([.][0-9]+)?$ ]] && awk -v scale="$1" 'BEGIN { exit !(scale >= 1 && scale <= 4) }'; then
+    set_scale "$1" "$1"
+  else
+    usage >&2
+    exit 1
+  fi
+  ;;
+esac

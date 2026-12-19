@@ -24,7 +24,7 @@ import qs.Commons as Commons
 // cursor too.
 //
 // `rounded` auto-detects from Style.cornerRadius so the switch follows the
-// theme: pill shape when Hyprland corners are rounded, square on sharp.
+// theme: pill shape when corners are rounded, square on sharp.
 Item {
   id: root
 

@@ -103,12 +103,12 @@ cat >"$fake_bin/collie-hw-laptop" <<'SH'
 [[ $COLLIE_TEST_LAPTOP == 1 ]]
 SH
 
-cat >"$fake_bin/hyprctl" <<'SH'
+cat >"$fake_bin/niri" <<'SH'
 #!/bin/bash
 
-[[ $* == "monitors all -j" ]] || exit 0
+[[ $* == "msg --json outputs" ]] || exit 0
 [[ -f $COLLIE_TEST_HYPRCTL_FAIL ]] && exit 1
-cat "$COLLIE_TEST_MONITORS"
+jq 'map({key: .name, value: {logical: (if .disabled == true then null else {x: 0, y: 0, width: .width, height: .height, scale: 1, transform: "Normal"} end)}}) | from_entries' "$COLLIE_TEST_MONITORS"
 SH
 
 chmod +x "$fake_bin"/*
@@ -217,7 +217,7 @@ rm -f "$hyprctl_fail"
 write_monitors ''
 sync_inhibit || fail "an empty compositor answer is not an error"
 held || fail "an empty compositor answer keeps the inhibitor"
-write_monitors 'HYPRLAND_INSTANCE_SIGNATURE not set!'
+write_monitors 'NIRI_SOCKET not set!'
 sync_inhibit || fail "a compositor answer that is not JSON is not an error"
 held || fail "a compositor answer that is not JSON keeps the inhibitor"
 write_monitors "$clamshell"
@@ -325,7 +325,7 @@ cat >"$fake_bin/socat" <<'SH'
 exec cat "$COLLIE_TEST_EVENTS"
 SH
 
-for command in collie-hyprland-monitor-clamshell collie-hyprland-monitor-external-active; do
+for command in collie-wm-monitor-clamshell collie-wm-monitor-external-active; do
   cat >"$fake_bin/$command" <<'SH'
 #!/bin/bash
 
@@ -333,7 +333,7 @@ exit 0
 SH
 done
 
-cat >"$fake_bin/collie-hyprland-monitor-modeless" <<'SH'
+cat >"$fake_bin/collie-wm-monitor-modeless" <<'SH'
 #!/bin/bash
 
 exit 1
@@ -358,11 +358,11 @@ start_watcher() {
 
   PATH="$fake_bin:$PATH" \
   XDG_RUNTIME_DIR="$test_tmp" \
-  HYPRLAND_INSTANCE_SIGNATURE=test \
+  NIRI_SOCKET=test \
   COLLIE_TEST_EVENTS="$events" \
   COLLIE_TEST_SYNC_LOG="$sync_log" \
   COLLIE_TEST_LID_INHIBIT="$lid_inhibit" \
-    "$ROOT/bin/collie-hyprland-monitor-watch" &
+    "$ROOT/bin/collie-wm-monitor-watch" &
   watch_pid=$!
 
   exec {events_fd}>"$events"

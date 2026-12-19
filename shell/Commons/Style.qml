@@ -1,8 +1,8 @@
 pragma Singleton
 import QtQuick
+import qs.Commons
 import qs.Commons as Commons
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 
 // Shared structural style tokens for the shell. Color is the palette
@@ -10,13 +10,11 @@ import Quickshell.Io
 // rounding, gap to screen edges, state affordances, spacing, typography
 // scale, and bar dimensions.
 //
-// `cornerRadius` mirrors Hyprland's `decoration:rounding`. `gapsOut` is
-// half of Hyprland's `general:gaps_out` — Hyprland's value works well as
-// a window-to-window gap but feels too cavernous when used as the
-// distance from a panel/notification to the screen edge, so the shell
-// halves it. Themes and user Hyprland config own those values; the
-// shell picks them up by re-running `hyprctl getoption` on startup and
-// after theme IPC applies a theme.
+// Collie's default shape language is soft: `cornerRadius` is 10 and the
+// 5px gap sets the shell's edge spacing. `gapsOut` and the corner radius
+// follow Collie's Niri toggle files: the sharp-corner and no-gap toggles
+// drop them to 0. The shell watches those files, so a toggle applies live
+// without a restart.
 //
 // Typography, spacing, and bar size come from theme/shell.toml.
 // `[font] base-size` is the rem root; every `Style.font.<token>` derives
@@ -30,7 +28,7 @@ import Quickshell.Io
 QtObject {
   id: root
 
-  property int cornerRadius: 0
+  property int cornerRadius: 10
   property int gapsOut: 5
 
   // ---------------------------------------------------------- state tokens
@@ -341,8 +339,8 @@ QtObject {
   }
 
   readonly property QtObject bar: QtObject {
-    readonly property int sizeHorizontal: root.barToken("size-horizontal", 26)
-    readonly property int sizeVertical:   root.barToken("size-vertical",   28)
+    readonly property int sizeHorizontal: root.barToken("size-horizontal", 30)
+    readonly property int sizeVertical:   root.barToken("size-vertical",   30)
     // Calibrated notch cutout height in logical px, for panels whose real
     // cutout differs from the derived default (see BarModel.notchHeight).
     // 0 means derive it. Physical alignment, so it never scales with font.
@@ -357,9 +355,9 @@ QtObject {
     readonly property int statusSlot:     root.barToken("status-slot",     21)
   }
 
-  // Off with Hyprland's own animations, as `collie toggle animations` turns
-  // them off for machines that render on the CPU. Every shell animation runs
-  // for Style.duration(ms), which is then 0, so nothing is drawn in between.
+  // Off with Niri's own animations, as `collie toggle animations` turns them
+  // off for machines that render on the CPU. Every shell animation runs for
+  // Style.duration(ms), which is then 0, so nothing is drawn in between.
   property bool reduceMotion: false
 
   function duration(ms) {
@@ -371,35 +369,10 @@ QtObject {
   readonly property var easeOut: [0.23, 1.0, 0.32, 1.0, 1.0, 1.0]
 
   function refresh() {
-    hyprctlProc.running = true
-    gapsOutProc.running = true
-    animationsProc.running = true
   }
 
   function scheduleRefresh() {
     refreshTimer.restart()
-  }
-
-  function applyRoundingJson(raw) {
-    try {
-      var json = JSON.parse(raw || "{}")
-      var n = Number(json.int)
-      if (isFinite(n) && n >= 0) cornerRadius = n
-    } catch (e) {
-      // hyprctl missing / Hyprland not running — leave the previous value.
-    }
-  }
-
-  function applyGapsOutJson(raw) {
-    try {
-      var json = JSON.parse(raw || "{}")
-      var css = String(json.css || "")
-      var parts = css.match(/-?\d+(?:\.\d+)?/g) || []
-      var n = parts.length > 0 ? Number(parts[0]) : Number(json.int)
-      if (isFinite(n) && n >= 0) gapsOut = Math.max(0, Math.round(n / 2))
-    } catch (e) {
-      // hyprctl missing / Hyprland not running — leave the previous value.
-    }
   }
 
   // Pull typography, bar dimensions, state tokens, and spacing out of the
@@ -465,46 +438,31 @@ QtObject {
     styleOverrides = styleOut
   }
 
-  property Process hyprctlProc: Process {
-    id: hyprctlProc
-    command: ["hyprctl", "-j", "getoption", "decoration:rounding"]
-    stdout: StdioCollector {
-      waitForEnd: true
-      onStreamFinished: root.applyRoundingJson(text)
-    }
+  property FileView animationsToggle: FileView {
+    path: Quickshell.env("HOME") + "/.local/state/collie/toggles/wm/no-animations.kdl"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: root.reduceMotion = true
+    onLoadFailed: root.reduceMotion = false
   }
 
-  property Process animationsProc: Process {
-    id: animationsProc
-    command: ["hyprctl", "-j", "getoption", "animations:enabled"]
-    stdout: StdioCollector {
-      waitForEnd: true
-      onStreamFinished: {
-        try {
-          root.reduceMotion = JSON.parse(text || "{}").bool === false
-        } catch (e) {
-          // hyprctl missing / Hyprland not running — leave the previous value.
-        }
-      }
-    }
+  property FileView cornersToggle: FileView {
+    path: Quickshell.env("HOME") + "/.local/state/collie/toggles/wm/corners-sharp.kdl"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: root.cornerRadius = 0
+    onLoadFailed: root.cornerRadius = 10
   }
 
-  // A reload is when the animations toggle, a theme or the user's own config
-  // lands, and Hyprland only announces it once the new values are in effect.
-  property Connections hyprlandEvents: Connections {
-    target: Hyprland
-    function onRawEvent(event) {
-      if (event && String(event.name) === "configreloaded") root.refresh()
-    }
-  }
-
-  property Process gapsOutProc: Process {
-    id: gapsOutProc
-    command: ["hyprctl", "-j", "getoption", "general:gaps_out"]
-    stdout: StdioCollector {
-      waitForEnd: true
-      onStreamFinished: root.applyGapsOutJson(text)
-    }
+  property FileView gapsToggle: FileView {
+    path: Quickshell.env("HOME") + "/.local/state/collie/toggles/wm/window-no-gaps.kdl"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: root.gapsOut = 0
+    onLoadFailed: root.gapsOut = 5
   }
 
   // Resolve the fontconfig alias to a concrete family name. `collie font
@@ -533,29 +491,6 @@ QtObject {
     onFileChanged: root.resolveFontFamily()
     onLoaded: root.resolveFontFamily()
     onLoadFailed: root.resolveFontFamily()
-  }
-
-  // Re-poll Hyprland a beat after either input file changes. Hyprland's
-  // auto-reload runs asynchronously when its sourced .lua files change,
-  // so racing it with an immediate hyprctl gives the old value. 200ms is
-  // generous enough for Hyprland to settle without being user-visible.
-  property Timer refreshTimer: Timer {
-    id: refreshTimer
-    interval: 200
-    repeat: false
-    onTriggered: root.refresh()
-  }
-
-  // `collie toggle window-gaps` creates/removes this flag file. Hyprland
-  // reloads its config when sourced files change, then hyprctl reflects
-  // the new effective value.
-  property FileView windowNoGapsToggle: FileView {
-    path: Quickshell.env("HOME") + "/.local/state/collie/toggles/hypr/window-no-gaps.lua"
-    watchChanges: true
-    printErrors: false
-    onFileChanged: refreshTimer.restart()
-    onLoaded: refreshTimer.restart()
-    onLoadFailed: refreshTimer.restart()
   }
 
   Component.onCompleted: {

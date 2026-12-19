@@ -1,0 +1,20 @@
+// Scale, resolution and arrangement are set from the monitor panel in the top
+// bar, as are refresh rate and rotation, and saved for each monitor in
+// ~/.local/state/collie/monitors/settings. Collie writes the panel's choices
+// into this file as Niri output blocks.
+//
+// This file is for what the panel doesn't cover, and it loads after Collie's
+// defaults. List current monitors and supported modes with:
+//   niri msg --json outputs
+//
+// Example:
+//   output "DP-1" {
+//       mode "2560x1440@144.000"
+//       position x=0 y=0
+//       scale 1.5
+//       transform "normal"
+//   }
+//
+// Ignore the monitor panel's saved choices, so this file alone sets every
+// monitor, such as to keep the same setup in your dotfiles across machines:
+//   collie_monitor_panel_settings=false

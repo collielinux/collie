@@ -1,0 +1,15 @@
+// Draw nothing just for show, for machines that render on the CPU, like a VM:
+// no animations, blur or shadows.
+animations {
+    off
+}
+
+blur {
+    off
+}
+
+layout {
+    shadow {
+        off
+    }
+}

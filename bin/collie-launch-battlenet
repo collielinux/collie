@@ -37,7 +37,7 @@ if [[ ! -f $LAUNCHER ]]; then
   exit 1
 fi
 
-# Hyprland leaves XWayland apps unscaled (xwayland:force_zero_scaling), and Wine
+# Niri leaves XWayland apps unscaled (xwayland-satellite), and Wine
 # reads its DPI from the prefix registry once at startup, so match it to the
 # focused monitor's scale on every launch. Skipped while the prefix is running:
 # the running launcher ignores it, and wineserver rewrites user.reg on exit.
@@ -52,7 +52,7 @@ prefix_running() {
 
 match_dpi_to_monitor_scale() {
   local scale dpi
-  scale=$(hyprctl monitors -j 2>/dev/null | jq -r '.[] | select(.focused == true).scale')
+  scale=$(niri msg --json outputs 2>/dev/null | jq -r --arg o "$(niri msg --json workspaces 2>/dev/null | jq -r '.[] | select(.is_focused) | .output // empty' | head -n1)" '.[$o].logical.scale // empty')
   [[ $scale =~ ^[0-9]+(\.[0-9]+)?$ ]] || return 0
   dpi=$(awk -v scale="$scale" 'BEGIN { printf "%d", scale * 96 + 0.5 }')
   sed -i "s/^\"LogPixels\"=dword:[0-9a-f]\{8\}$/\"LogPixels\"=dword:$(printf '%08x' "$dpi")/" "$PREFIX/user.reg"

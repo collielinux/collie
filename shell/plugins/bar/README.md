@@ -57,7 +57,7 @@ Example `shell.json` (bar subtree only shown):
 | Name | What it does | Interactions |
 |---|---|---|
 | `collie.menu` | Collie menu launcher | left = menu · right = terminal |
-| `collie.workspaces` | Hyprland workspace switcher; the focused workspace shows its layout | left = focus workspace, or cycle the focused one's layout |
+| `collie.workspaces` | Niri workspace switcher; occupied workspaces stay visible and the active one is highlighted | left = focus workspace · scroll = workspace up/down |
 | `collie.clock` | Date/time label + popup with a month grid, ISO week numbers, and month stepping | left = popup · right = cycle label format · middle = timezone selector |
 | `collie.media` | MPRIS now-playing — scrolling track + artist, cover-art popup | left = play/pause · middle = next · scroll = prev/next · right = popup |
 | `collie.indicators` | Manual state indicators | left = indicator action |

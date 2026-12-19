@@ -1,0 +1,17 @@
+// Change the default Collie look and feel.
+//
+// Niri window rules, layout tweaks and layer rules belong here; this file is
+// included after Collie's defaults.
+//
+//   window-rule {
+//       match app-id="^my-app$"
+//       open-floating true
+//       opacity 0.9
+//   }
+//
+//   layout {
+//       gaps 0
+//   }
+//
+// See https://github.com/YaLTeR/niri/wiki/Configuration:-Layout and
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Window-Rules.

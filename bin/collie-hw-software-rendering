@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# collie:summary=Detect whether Hyprland renders on the CPU (llvmpipe or softpipe) instead of a GPU
+# collie:summary=Detect whether Niri renders on the CPU (llvmpipe or softpipe) instead of a GPU
 # collie:args=[--print]
 """Exit 0 when the session's GL renderer is a software rasterizer, 1 when it
 is a GPU, and 2 when the renderer can't be read. --print also writes the GL
@@ -7,10 +7,9 @@ renderer's name.
 
 Mesa falls back to llvmpipe when it has no driver for the GPU behind the
 display: Macs whose GPU Asahi doesn't drive, most VMs, or a GPU driver that
-failed to load. Hyprland classifies its own renderer the same way (the names
-below are the ones it matches since hyprwm/Hyprland#16343) but exposes that to
-neither config nor hyprctl, so ask Mesa directly, on the DRM device the running
-compositor holds open, which makes Mesa pick the same driver Hyprland got.
+failed to load. Niri exposes its renderer to neither config nor IPC, so ask
+Mesa directly, on the DRM device the running compositor holds open, which makes
+Mesa pick the same driver Niri got.
 """
 
 import ctypes
@@ -92,7 +91,7 @@ def render_node_of(card, sysfs):
 
 
 def pick_node(nodes, sysfs="/sys/class/drm", environ=os.environ):
-    # Hyprland renders on its primary GPU's render node when it has one, and on
+    # Niri renders on its primary GPU's render node when it has one, and on
     # the display node when it doesn't (a display-only KMS driver). A
     # display-only primary, as on Apple Silicon, renders on the one render
     # node there is.
@@ -111,19 +110,28 @@ def pick_node(nodes, sysfs="/sys/class/drm", environ=os.environ):
 
 
 def compositor_nodes():
-    """The DRM nodes the running Hyprland holds open, or None outside a
-    Hyprland session. Inside one, an empty list means Hyprland hasn't written
-    its lock or opened its device yet: too early to tell, not a reason to
-    guess another device."""
-    runtime = os.environ.get("XDG_RUNTIME_DIR")
-    signature = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
-    if not runtime or not signature:
+    """The DRM nodes the running Niri holds open, or None outside a Niri
+    session. Inside one, an empty list means Niri hasn't opened its device
+    yet: too early to tell, not a reason to guess another device."""
+    if not os.environ.get("NIRI_SOCKET"):
         return None
 
+    pid = None
     try:
-        with open(f"{runtime}/hypr/{signature}/hyprland.lock") as lock:
-            pid = int(lock.readline())
-    except (OSError, ValueError):
+        for entry in os.listdir("/proc"):
+            if not entry.isdigit():
+                continue
+            try:
+                with open(f"/proc/{entry}/comm") as comm:
+                    if comm.read().strip() != "niri":
+                        continue
+                pid = int(entry)
+                break
+            except OSError:
+                continue
+    except OSError:
+        return []
+    if pid is None:
         return []
 
     nodes = set()
@@ -179,7 +187,7 @@ def gl_renderer(node):
             return None
         if not egl.eglBindAPI(EGL_OPENGL_ES_API):
             return None
-        # Surfaceless and configless, as Hyprland's own context is.
+        # Surfaceless and configless, as the compositor's own context is.
         attributes = (ctypes.c_int * 3)(EGL_CONTEXT_MAJOR_VERSION, 2, EGL_NONE)
         context = egl.eglCreateContext(display, None, None, attributes)
         if not context or not egl.eglMakeCurrent(display, None, None, context):

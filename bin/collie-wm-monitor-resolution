@@ -1,0 +1,82 @@
+#!/bin/bash
+
+# collie:summary=Show or set a monitor's resolution (the focused one by default)
+# collie:args=[--monitor NAME] [WIDTHxHEIGHT[@RATE]]
+# collie:examples=collie wm monitor resolution | collie wm monitor resolution 3840x2160 | collie wm monitor resolution --monitor DP-2 2560x1440@144
+
+source "$(dirname "$0")/collie-wm-common"
+
+usage() {
+  echo "Usage: collie-wm-monitor-resolution [--monitor NAME] [WIDTHxHEIGHT[@RATE]]"
+}
+
+monitor_name=""
+if [[ ${1:-} == "--monitor" ]]; then
+  if [[ -z ${2:-} ]]; then
+    usage >&2
+    exit 1
+  fi
+  monitor_name="$2"
+  shift 2
+fi
+
+if [[ -n $monitor_name ]]; then
+  active_monitor="$monitor_name"
+else
+  active_monitor=$(wm_focused_output_name)
+fi
+
+if [[ -z $active_monitor ]]; then
+  echo "No such monitor: ${monitor_name:-focused}" >&2
+  exit 1
+fi
+
+monitor_info=$(wm_output_json "$active_monitor")
+if [[ -z $monitor_info ]]; then
+  echo "No such monitor: $active_monitor" >&2
+  exit 1
+fi
+
+if [[ -z ${1:-} ]]; then
+  jq -r 'if .current_mode == null then empty else .modes[.current_mode] | "\(.width)x\(.height)" end' <<<"$monitor_info"
+  exit 0
+fi
+
+if [[ $1 == "-h" || $1 == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+if [[ ! $1 =~ ^([0-9]+x[0-9]+)(@([0-9]+([.][0-9]+)?))?$ ]]; then
+  usage >&2
+  exit 1
+fi
+size="${BASH_REMATCH[1]}"
+rate="${BASH_REMATCH[3]}"
+width="${size%x*}"
+height="${size#*x}"
+
+mode_mhz=$(jq -r --argjson width "$width" --argjson height "$height" --arg rate "$rate" '
+  [.modes[]
+    | select(.width == $width and .height == $height)
+    | select($rate == "" or ((.refresh_rate / 1000) - ($rate | tonumber) | fabs) < 0.01)]
+  | max_by(.refresh_rate) // empty
+  | .refresh_rate' <<<"$monitor_info")
+
+if [[ -z $mode_mhz ]]; then
+  echo "$active_monitor does not support $1" >&2
+  exit 1
+fi
+
+mode=$(wm_mode_string "$width" "$height" "$mode_mhz")
+scale=$(wm_output_field "$monitor_info" scale)
+[[ -n $scale ]] || scale=1
+transform=$(wm_output_field "$monitor_info" transform)
+[[ -n $transform ]] || transform=normal
+position=$(wm_output_field "$monitor_info" position)
+
+collie-wm-monitor-persist "$active_monitor" "$scale" "$mode"
+
+settings=(mode="$mode" scale="$scale" transform="$transform")
+[[ -n $position ]] && settings+=(position="$position")
+wm_output_apply "$active_monitor" "${settings[@]}"

@@ -27,11 +27,11 @@ stub collie-notification-send 'printf "notify %s\n" "$*" >> "$TEST_LOG"'
 stub sleep ':'
 # Lists the portal window from the TEST_WINDOW_AFTER-th look (the first by
 # default), as a window that maps late would, until a close is dispatched.
-stub hyprctl 'if [[ $1 == "clients" ]]; then
+stub niri 'if [[ $1 == "msg" && $2 == "--json" && $3 == "windows" ]]; then
   looks=$(( $(cat "$TEST_LOOKS" 2>/dev/null || echo 0) + 1 )); echo "$looks" > "$TEST_LOOKS"
-  if [[ -e $TEST_CLOSED ]] || (( looks < ${TEST_WINDOW_AFTER:-1} )); then echo "[]"; else echo "[{\"class\":\"chrome-ping.omacom.io__nm-check.txt-Default\"}]"; fi
+  if [[ -e $TEST_CLOSED ]] || (( looks < ${TEST_WINDOW_AFTER:-1} )); then echo "[]"; else echo "[{\"id\":7,\"app_id\":\"chrome-ping.omacom.io__nm-check.txt-Default\"}]"; fi
 else
-  printf "hyprctl %s\n" "$*" >> "$TEST_LOG"
+  printf "niri %s\n" "$*" >> "$TEST_LOG"
   touch "$TEST_CLOSED"
 fi'
 # Reports a portal for the first TEST_NMCLI_PORTAL_CHECKS checks (two by
@@ -60,7 +60,7 @@ portal_opened() {
   done
   [[ $(cat "$stage/webapp" 2>/dev/null) == "$webapp" ]]
 }
-close='hyprctl dispatch hl.dsp.window.close({ window = "class:^chrome-ping[.]omacom[.]io__.*$" })'
+close='niri msg action close-window --id 7'
 
 run_portal '{"ExitNodeStatus":{"ID":"node","Online":true}}'
 expected="curl $toggle?enabled=false

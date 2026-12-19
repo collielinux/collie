@@ -87,10 +87,10 @@ Session-lock surface using Quickshell's native `WlSessionLock` and two
 separate PAM services: `collie-lock-password` for password auth and,
 only when fingerprints are enrolled, `collie-lock-fingerprint` for
 fingerprint auth. It mirrors the previous lock screen field dimensions,
-colors, blurred wallpaper, placeholder, and Hyprland-driven corners.
-The plugin sets `keepLoaded: true` so a plugin hot-reload (for example
-an installed bar widget changing on disk) does not destroy the lock
-client while Hyprland still holds the session lock.
+colors, blurred wallpaper, placeholder, and corners that follow the
+rounding toggle. The plugin sets `keepLoaded: true` so a plugin hot-reload
+(for example an installed bar widget changing on disk) does not destroy
+the lock client and unlock the session.
 
 ## Polkit agent
 
@@ -101,7 +101,7 @@ runs inside the long-lived `collie-shell` process, replacing the old
 
 ## Dock
 
-App dock shown on floating workspaces, and hidden on tiled ones and behind a fullscreen window. Floating is not a Hyprland layout, so the dock reads each workspace's mode through `collie-hyprland-workspace-layout-current`, caches it, and is told to read again over `collie-shell collie.dock refresh` by the layout commands. `collie-shell collie.dock apps` toggles its grid of every app.
+App dock shown on every workspace and hidden behind a fullscreen window. `collie-shell collie.dock apps` toggles its grid of every app.
 
 Its settings live in the `dock:` subtree of `shell.json`: `position` (`top`, `bottom`, `left` or `right`) and `pinned` (desktop ids). A `shell.json` without pins uses the defaults. `collie dock` sets both.
 

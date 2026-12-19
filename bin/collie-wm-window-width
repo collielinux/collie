@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# collie:summary=Cycle the focused window's preset width
+# collie:args=<save|restore>
+# collie:examples=collie wm window width save | collie-wm-window-width restore
+
+set -euo pipefail
+
+case "${1:-}" in
+  save)
+    niri msg action switch-preset-column-width-back >/dev/null
+    ;;
+  restore)
+    niri msg action switch-preset-column-width >/dev/null
+    ;;
+  *)
+    echo "Usage: collie-wm-window-width save|restore" >&2
+    exit 1
+    ;;
+esac

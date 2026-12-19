@@ -16,11 +16,12 @@ QtObject {
   readonly property string stateHome: home + "/.local/state"
   readonly property string currentThemePath: stateHome + "/collie/current/theme"
 
-  property color foreground: "#cacccc"
-  property color background: "#101315"
-  property color accent: "#cacccc"
-  property color urgent: "#a55555"
-  property color muted: "#707880"
+  // Collie's own Puppy palette, used until a theme loads.
+  property color foreground: "#e6d9db"
+  property color background: "#2c2525"
+  property color accent: "#f38d70"
+  property color urgent: "#fd6883"
+  property color muted: "#72696a"
 
   // Flat dictionary of "section.key" -> raw string from shell.toml.
   // Reassigning this whole property is what makes surface bindings below
@@ -202,13 +203,35 @@ QtObject {
     return parsed
   }
 
+  // Older generated themes and hand-written overrides name the shared border
+  // tokens under [hyprland]; newer ones use [niri]. Keep both spellings
+  // resolving in every layer so a theme switch or a user override never loses
+  // the active-border token.
+  function aliasShell(values) {
+    var out = {}
+    for (var k in values) out[k] = values[k]
+    for (var hk in values) {
+      if (hk.indexOf("hyprland.") !== 0) continue
+      var nk = "niri." + hk.slice(9)
+      if (out[nk] === undefined) out[nk] = values[hk]
+    }
+    for (var nk2 in values) {
+      if (nk2.indexOf("niri.") !== 0) continue
+      var hk2 = "hyprland." + nk2.slice(5)
+      if (out[hk2] === undefined) out[hk2] = values[nk2]
+    }
+    return out
+  }
+
   // Re-derive `shellValues` from theme base + user override and push it to
   // Style. User keys win, so a machine-level `~/.config/collie/shell.toml`
   // survives theme switches (which replace only themeShellValues).
   function mergeShell() {
     var merged = {}
-    for (var tk in themeShellValues) merged[tk] = themeShellValues[tk]
-    for (var uk in userShellValues) merged[uk] = userShellValues[uk]
+    var theme = aliasShell(themeShellValues)
+    var user = aliasShell(userShellValues)
+    for (var tk in theme) merged[tk] = theme[tk]
+    for (var uk in user) merged[uk] = user[uk]
     shellValues = merged
     Style.applyShellValues(merged)
   }

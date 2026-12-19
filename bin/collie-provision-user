@@ -124,6 +124,10 @@ done
 
 source "$COLLIE_INSTALL/user/all.sh"
 
+# Write the Niri entry point and generated fragments now that the theme and
+# toggle state exist.
+collie-wm-config >/dev/null 2>&1 || true
+
 collie-refresh-applications
 env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser chromium.desktop
 

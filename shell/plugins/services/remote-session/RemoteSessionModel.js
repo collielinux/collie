@@ -1,12 +1,3 @@
-// Hyprland emits this whenever a screencopy session starts or stops, which
-// covers gliff-server (ext-image-copy-capture) as well as screen recorders
-// and browser screen shares, so the event is only a cue to re-probe. The
-// matching screencastv2 event always accompanies it and is left alone so one
-// transition costs one probe.
-function isCaptureEvent(name) {
-  return String(name || "") === "screencast"
-}
-
 // Parses the probe output: one "<pid> [peer]" line per running gliff-server,
 // where peer is the ssh client address when the server was spawned over ssh.
 function stateFromOutput(text) {
@@ -25,7 +16,6 @@ function stateFromOutput(text) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    isCaptureEvent: isCaptureEvent,
     stateFromOutput: stateFromOutput
   }
 }

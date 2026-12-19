@@ -1,0 +1,48 @@
+#!/bin/bash
+
+# collie:summary=Turn off animations, blur and shadows for a session that renders on the CPU
+# collie:hidden=true
+
+state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
+niri_state="$state_home/collie/niri"
+marker="${XDG_RUNTIME_DIR:-/tmp}/collie-software-rendering"
+
+if [[ -z ${XDG_RUNTIME_DIR:-} ]]; then
+  exit 0
+fi
+
+if [[ -e $marker ]]; then
+  exit 0
+fi
+
+for (( attempt = 1; attempt <= 20; attempt++ )); do
+  renderer=$(collie-hw-software-rendering --print 2>/dev/null)
+  status=$?
+  if (( status != 2 )); then
+    break
+  fi
+  sleep 0.5
+done
+
+if (( status == 0 )); then
+  printf '%s\n' "$renderer" >"$marker"
+  mkdir -p "$niri_state"
+
+  if collie-toggle-enabled animations-without-gpu || collie-wm-toggle-enabled no-animations; then
+    rm -f "$niri_state/software-rendering.kdl"
+    logger -t collie "Niri renders on the CPU ($renderer); animations stay on, as Appearance turned them back on."
+  else
+    cp "$COLLIE_PATH/default/niri/toggles/no-animations.kdl" "$niri_state/software-rendering.kdl"
+    collie-restart-niri >/dev/null 2>&1 || true
+    logger -t collie "Niri renders on the CPU ($renderer), so animations, blur and shadows are off for this session."
+
+    noticed="$state_home/collie/software-rendering-noticed"
+    if [[ ! -e $noticed ]] && collie-notification-wait 15; then
+      collie-notification-send --app-name "Software Rendering" -g 󰘚 -u normal -t 30000 "$(collie-i18n animations.softwareRendering)" "$(collie-i18n animations.softwareRenderingBody)"
+      mkdir -p "${noticed%/*}"
+      touch "$noticed"
+    fi
+  fi
+elif (( status == 2 )); then
+  logger -t collie -p user.debug "Couldn't read the GL renderer after $(( attempt - 1 )) tries, so animations stay as configured."
+fi

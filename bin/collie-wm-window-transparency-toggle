@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# collie:summary=Toggles transparency for the currently focused window.
+
+niri msg action toggle-window-rule-opacity >/dev/null

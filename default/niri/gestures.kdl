@@ -1,0 +1,7 @@
+// Niri's built-in touchpad gestures already swipe through workspaces and open
+// the overview. Collie only turns off the corner hot-corners it does not use.
+gestures {
+    hot-corners {
+        off
+    }
+}

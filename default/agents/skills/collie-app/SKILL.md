@@ -43,7 +43,7 @@ bin/test                builds and runs the Qt Test binary offscreen
 bin/install             makepkg -fsi, so the app lands in the launcher
 src/main.cpp            app setup; hands C++ objects to QML
 src/backend.{h,cpp}     the app's state and work, as a QObject
-src/theme.{h,cpp}       follows the Collie accent and Hyprland's rounding
+src/theme.{h,cpp}       follows the Collie accent and corner rounding
 src/Main.qml            the window: layout, keys, nothing else
 src/resources.qrc       compiles the QML into the binary
 tests/<name>_tests.{pro,cpp}
@@ -99,10 +99,11 @@ files committed.
   `translator.language` so it re-renders on a switch. Translate the
   `.desktop` file's `Name` and `Comment` too (`Name[da]=…`). Keep brand
   names, units, and keyboard keys as they are.
-- **Corners match the windows.** Hyprland's `decoration:rounding` is 0 on
-  Collie's default, so corners are sharp unless the theme or the user rounds
-  windows. The template `Theme` asks `hyprctl` for the effective value and
-  exposes it as `theme.radius`; use it for every panel, dialog, and button,
+- **Corners match the windows.** Collie's windows are softly rounded (radius
+  10) unless the user switches to sharp corners, which writes
+  `~/.local/state/collie/toggles/wm/corners-sharp.kdl` (radius 0). The
+  template `Theme` watches that toggle and exposes it as `theme.radius`; use
+  it for every panel, dialog, and button,
   set `Material.roundedScale: theme.radius` on the window and on Material
   controls in other files, and cap small elements with
   `Math.min(4, theme.radius)`. Only true circles keep a fixed radius.

@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# collie:summary=Close all open windows
+# collie:args=[--wait]
+
+source "$(dirname "$0")/collie-wm-common"
+
+windows=$(wm_windows_json) || exit 1
+
+# Capture the owning processes before their windows disappear. Window closure
+# alone does not mean an application has finished writing its shutdown state.
+if [[ ${1:-} == "--wait" ]]; then
+  pids=$(jq -r '[.[].pid | select(. > 0)] | unique | join(",")' <<<"$windows")
+  if [[ -n $pids ]]; then
+    if command -v pidwait >/dev/null 2>&1; then
+      pidwait --euid "$UID" --pid "$pids" &
+    else
+      (
+        for pid in ${pids//,/ }; do
+          while kill -0 "$pid" 2>/dev/null; do sleep 0.05; done
+        done
+      ) &
+    fi
+    waiter=$!
+  fi
+fi
+
+jq -r '.[].id' <<<"$windows" | while read -r id; do
+  niri msg action close-window --id "$id" >/dev/null 2>&1 || true
+done
+
+# Move to the focused monitor's first workspace
+niri msg action focus-workspace 1 >/dev/null 2>&1 || true
+
+if [[ -n ${waiter:-} ]]; then
+  # No matching process means the applications have already exited.
+  wait "$waiter" || (( $? == 1 ))
+fi

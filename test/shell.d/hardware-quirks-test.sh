@@ -138,8 +138,8 @@ chmod +x "$stub_bin"/*
 machine() {
   local name=${1%+unreadable}
   rm -rf "$hw" "$root"
-  mkdir -p "$hw/dmi" "$root/etc" "$root/home/.config/hypr"
-  printf '%s\n' '-- User look and feel' >"$root/home/.config/hypr/looknfeel.lua"
+  mkdir -p "$hw/dmi" "$root/etc" "$root/home/.config/niri"
+  printf '%s\n' '-- User look and feel' >"$root/home/.config/niri/looknfeel.lua"
   : >"$hw/input-devices"
   FAKE_PLATFORM=x86 FAKE_LSMOD="" FAKE_LSPCI="00:02.0 VGA compatible controller: Intel Corporation Alder Lake\n\tKernel driver in use: i915"
   FAKE_MODPROBE_RESOLVES=0 FAKE_MODPROBE_STATUS=0 FAKE_PKG_ADD_STATUS=0 FAKE_APPLY_STATUS=0
@@ -305,7 +305,7 @@ hardware/dell-xps13-sidecar-amps.sh|xps13-pkg-add-fails|1|pkg-add dell-xps13-sid
 # Wildcat Lake's GPU is named only "[Intel Graphics]".
 hardware/intel/video-acceleration.sh|xps13-wcl|0|pkg-add intel-media-driver libvpl vpl-gpu-rt
 hardware/intel/video-acceleration.sh|nouveau|0
-user/hardware/fix-nouveau-cursor.sh|nouveau|0|wrote home/.config/hypr/looknfeel.lua
+user/hardware/fix-nouveau-cursor.sh|nouveau|0|wrote home/.config/niri/looknfeel.lua
 # Supported GPUs still use nouveau during installation before switching drivers on reboot.
 user/hardware/fix-nouveau-cursor.sh|nouveau-proprietary|0
 ROWS
@@ -334,6 +334,6 @@ pass "T14s camera setup installs a scoped active-seat ACL and can be rerun"
 machine nouveau
 run_leaf user/hardware/fix-nouveau-cursor.sh >/dev/null
 run_leaf user/hardware/fix-nouveau-cursor.sh >/dev/null
-(( $(grep -c 'no_hardware_cursors = true' "$root/home/.config/hypr/looknfeel.lua") == 1 )) ||
+(( $(grep -c 'no_hardware_cursors = true' "$root/home/.config/niri/looknfeel.lua") == 1 )) ||
   fail "nouveau cursor setup enables software cursors once however often it runs"
 pass "nouveau cursor setup is idempotent"

@@ -103,7 +103,7 @@ wait_until "keyboard-navigated panel closes" 15 layer_absent "collie-keyboard-pa
 # OnDemand behavior, which would leave Escape in the previously focused app.
 collie-shell shell summon collie.bluetooth >/dev/null
 wait_until "focus-prime panel opens" 15 layer_present "collie-keyboard-panel"
-if (( $(hyprctl -j monitors | jq length) == 1 )); then
+if (( $(niri msg --json outputs | jq length) == 1 )); then
   layer_absent "collie-keyboard-panel-dismiss" || fail "single-monitor panel has no dismissal twin"
   pass "single-monitor panel has no dismissal twin"
 fi

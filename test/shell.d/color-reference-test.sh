@@ -11,7 +11,7 @@ const geometry = fs.readFileSync(path.join(root, 'shell/Commons/BorderGeometry.j
 const palette = { foreground: '#eeeeee', background: '#111111', accent: '#abcdef', urgent: '#ff0000', muted: '#777777' }
 const context = vm.createContext({ root: { ...palette, shellValues: {} }, Geometry: {} })
 vm.runInNewContext(geometry, context.Geometry)
-for (const name of ['firstColorToken', 'flatColor', 'parseShell']) {
+for (const name of ['firstColorToken', 'flatColor', 'parseShell', 'aliasShell']) {
   const fn = source.match(new RegExp(`  function ${name}\\([^]*?\\n  }`))
   if (!fn) fail(`Color.qml provides ${name}`)
   vm.runInContext(fn[0], context)
@@ -49,4 +49,8 @@ for (let i = 0; i < 10000; i++) chain[`chain.c${i}`] = `chain.c${i + 1}`
 chain['chain.c10000'] = '#abcdef'
 check(chain, 'chain.c0', '#abcdef', 'long acyclic chains do not exhaust the call stack')
 check({ 'a.color': '#abcdef' }, 'a.color', '#abcdef', 'visited references do not leak between resolutions')
+
+assertEqual(context.aliasShell({ 'hyprland.active-border': '#123456' })['niri.active-border'], '#123456', 'legacy [hyprland] border tokens resolve under [niri]')
+assertEqual(context.aliasShell({ 'niri.active-border': '#123456' })['hyprland.active-border'], '#123456', 'new [niri] border tokens stay readable under [hyprland]')
+assertEqual(context.aliasShell({ 'hyprland.active-border': '#111111', 'niri.active-border': '#222222' })['niri.active-border'], '#222222', 'an explicit [niri] value wins over its legacy alias')
 JS

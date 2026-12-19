@@ -1,0 +1,36 @@
+// Minimal Niri config for the SDDM Wayland greeter.
+// SDDM starts the greeter itself after the compositor is ready.
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+cursor {
+    hide-when-typing
+}
+
+layout {
+    gaps 0
+    struts {
+        left 0
+        right 0
+        top 0
+        bottom 0
+    }
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    default-column-width {
+        proportion 1.0
+    }
+    background-color "#000000"
+}
+
+animations {
+    off
+}

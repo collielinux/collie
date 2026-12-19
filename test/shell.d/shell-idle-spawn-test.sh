@@ -244,39 +244,16 @@ allow() {
   ALLOW_REASONS+=("$3")
 }
 
-# Whether the keyboard layout widget keeps asking: while the seat has more
-# than one keyboard someone can type on, or none of those reports a keymap.
-# Which ones count is the widget's own call, so ask its model.
-keyboard_widget_polls() {
-  hyprctl -j devices 2>/dev/null | ROOT="$ROOT" node -e '
-    const model = require(require("path").join(process.env.ROOT, "shell/plugins/bar/widgets/KeyboardLayoutModel.js"))
-    let devices = {}
-    try { devices = JSON.parse(require("fs").readFileSync(0, "utf8")) } catch (e) {}
-    const typed = (devices.keyboards || []).filter(keyboard => model.isTypedKeyboard(keyboard.name))
-    process.exit(typed.length > 1 || !typed.some(keyboard => keyboard.active_keymap) ? 0 : 1)
-  '
-}
-
 add_allowances() {
   # Per-screen widgets are counted afresh each time, since a monitor can be
   # plugged in while the test watches.
   local screens
-  screens=$(hyprctl -j monitors 2>/dev/null | jq 'length' 2>/dev/null || true)
+  screens=$(niri msg --json outputs 2>/dev/null | jq 'length' 2>/dev/null || true)
   [[ $screens =~ ^[0-9]+$ ]] && (( screens > 0 )) || screens=1
 
   # wl-paste runs the capture script for each clipboard change, which another
   # program on the desktop can make at any moment.
   allow '/shell/plugins/clipboard/capture\.sh ' "" "runs on each clipboard change"
-
-  # The keyboard layout widget, one per screen, asks every 10s while the seat
-  # has more than one keyboard: Hyprland raises no event when a keyboard
-  # arrives or leaves, so which one the label describes can only be learned by
-  # asking. It also keeps asking while no keyboard reports a keymap, until a
-  # reading it can use lands.
-  if keyboard_widget_polls; then
-    allow '(^|/)hyprctl -j devices$' $(( screens * (IDLE_WINDOW / 10 + 1) )) \
-      "the keyboard widget's 10s check of a seat with several keyboards, or none it can read"
-  fi
 
   # While a remote session is active its end has to be polled for, every 2s:
   # Hyprland reports the screencast stopped whenever frames pause, and nothing
@@ -301,14 +278,14 @@ add_allowances() {
 # around the test, which the test cannot hold still. Record them while
 # watching, so a spawn that lines up with one can be told from a poll.
 start_event_monitors() {
-  local events="$1" socket="${XDG_RUNTIME_DIR:-/run/user/$UID}/hypr/${HYPRLAND_INSTANCE_SIGNATURE:-}/.socket2.sock"
+  local events="$1" socket="${NIRI_SOCKET:-}"
 
   MONITOR_PIDS=()
   : >"$events"
   # Each monitor runs in a subshell of its own, so stopping its descendants
   # stops the whole pipeline.
-  if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} && -S $socket ]]; then
-    ( socat -u "UNIX-CONNECT:$socket" - 2>/dev/null | sed -u 's/^/hyprland /' >>"$events" ) &
+  if [[ -n ${NIRI_SOCKET:-} && -S $socket ]]; then
+    ( socat -u "UNIX-CONNECT:$socket" - 2>/dev/null | sed -u 's/^/niri /' >>"$events" ) &
     MONITOR_PIDS+=("$!")
   fi
   if command -v upower >/dev/null; then

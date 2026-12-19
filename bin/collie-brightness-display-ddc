@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# collie:summary=Show or adjust DDC/CI display brightness for a Hyprland monitor.
+# collie:summary=Show or adjust DDC/CI display brightness for a Niri monitor.
 # collie:args=<monitor> [+N%|N%-|N%]
 # collie:examples=collie-brightness-display-ddc DP-1 | collie-brightness-display-ddc DP-1 50%
 

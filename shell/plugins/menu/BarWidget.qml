@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -14,6 +15,7 @@ BarWidget {
     bar: root.bar
     text: "\ue900"
     fontFamily: "collie"
+    foreground: Commons.Color.accent
     onPressed: function(button) {
       if (!root.bar) return
       if (button === Qt.RightButton) root.bar.run("xdg-terminal-exec")

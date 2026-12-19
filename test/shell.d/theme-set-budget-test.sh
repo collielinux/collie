@@ -68,7 +68,7 @@ for tool in awk base64 basename cat chmod cksum cmp cp cut date dirname env find
   ln -s "$path" "$tools_bin/$tool"
 done
 
-for name in hyprctl collie-shell pkill killall collie-theme-set-browser-policy \
+for name in niri collie-shell pkill killall collie-theme-set-browser-policy \
   collie-theme-bg-cache collie-hook; do
   stub "$name"
 done
@@ -120,7 +120,7 @@ run_theme_set() {
     USER="${USER:-collie}" \
     LANG=C.UTF-8 \
     COLLIE_PATH="$ROOT" \
-    HYPRLAND_INSTANCE_SIGNATURE=test_1_1 \
+    NIRI_SOCKET=test_1_1 \
     PATH="$stub_bin:$ROOT/bin:$tools_bin" \
     XDG_RUNTIME_DIR="$sandbox/run" \
     TMUX_TMPDIR="$sandbox/tmux" \
@@ -158,7 +158,7 @@ done
 
 # The stubs only prove anything if the switches reached them.
 cat "$sandbox"/calls-*.log >"$sandbox/calls-all.log"
-for reached in "pgrep -x hunk" "qmk_hid via" "tmux list-sessions" "hyprctl reload" "collie-theme-set-browser-policy"; do
+for reached in "pgrep -x hunk" "qmk_hid via" "tmux list-sessions" "niri msg action load-config-file" "collie-theme-set-browser-policy"; do
   grep -qF -- "$reached" "$sandbox/calls-all.log" ||
     fail "theme set reaches the stubbed apps ($reached)" "$(cut -c1-160 "$sandbox/calls-all.log" | sort -u)"
 done

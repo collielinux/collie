@@ -28,7 +28,7 @@ cleanup() {
   if [[ -n $virtual_monitor ]]; then
     hyprctl output remove "$virtual_monitor" >/dev/null 2>&1 || true
   fi
-  collie-hyprland-monitor-rotate --monitor "$primary" "$primary_degrees" >/dev/null 2>&1 || true
+  collie-wm-monitor-rotate --monitor "$primary" "$primary_degrees" >/dev/null 2>&1 || true
   hyprctl eval "hl.monitor({ output = \"$primary\", position = \"$primary_position\" })" >/dev/null 2>&1 || true
   # Last, since the rotate above saves settings of its own.
   if [[ -n $settings_backup ]]; then

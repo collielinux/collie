@@ -1,0 +1,83 @@
+#!/bin/bash
+
+# collie:summary=Enable, disable, toggle, or recover the internal laptop display
+# collie:args=<on|off|toggle|recover>
+
+source "$(dirname "$0")/collie-wm-common"
+
+TOGGLE_FLAG="$WM_TOGGLES_DIR/internal-monitor-disable"
+
+INTERNAL=$(collie-wm-monitor-laptop)
+
+wake() {
+  niri msg action power-on-monitors >/dev/null 2>&1 || true
+}
+
+enable_output() {
+  [[ -n $INTERNAL ]] || return 0
+  wm_output_state_set "$INTERNAL" off false
+  wm_render_monitors
+}
+
+on() {
+  if [[ -f $TOGGLE_FLAG ]]; then
+    rm -f "$TOGGLE_FLAG"
+    collie-notification-send -g 󰍹 "$(collie-i18n monitor.laptopEnabled)"
+  fi
+
+  enable_output
+  wake
+}
+
+off() {
+  if [[ -z $INTERNAL ]]; then
+    collie-notification-send -g 󰍹 "$(collie-i18n monitor.noLaptopDisplay)"
+    exit 1
+  fi
+
+  if [[ ! $INTERNAL =~ ^[A-Za-z0-9._-]+$ ]]; then
+    collie-notification-send -g 󰍹 "$(collie-i18n monitor.unsafeName)"
+    exit 1
+  fi
+
+  if ! collie-wm-monitor-external-active; then
+    collie-notification-send -g 󰍹 "$(collie-i18n monitor.onlyDisplay)"
+    exit 1
+  fi
+
+  if [[ ! -f $TOGGLE_FLAG ]]; then
+    mkdir -p "$WM_TOGGLES_DIR"
+    touch "$TOGGLE_FLAG"
+    wm_output_state_set "$INTERNAL" off true
+    wm_render_monitors
+    collie-notification-send -g 󰍹 "$(collie-i18n monitor.laptopDisabled)"
+  fi
+}
+
+recover() {
+  collie-wm-monitor-external-active && return 0
+  [[ -f $TOGGLE_FLAG ]] || return 0
+
+  rm -f "$TOGGLE_FLAG"
+  enable_output
+  wake
+}
+
+toggle() {
+  if [[ -f $TOGGLE_FLAG ]]; then
+    on
+  else
+    off
+  fi
+}
+
+case "$1" in
+  on) on ;;
+  off) off ;;
+  toggle) toggle ;;
+  recover) recover ;;
+  *)
+    echo "Usage: $(basename "$0") {on|off|toggle|recover}" >&2
+    exit 1
+    ;;
+esac

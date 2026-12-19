@@ -272,22 +272,22 @@ cmd_transparent() {
   fi
 }
 
-# Hyprland blurs behind the bar only while the bar-glassy toggle is on, so it
-# follows the bar background, reloading Hyprland only when it changes. The
-# toggle sits where Hyprland reads it, under XDG_STATE_HOME.
+# Niri blurs behind the bar only while the bar-glassy toggle is on, so it
+# follows the bar background, reloading Niri only when it changes. The toggle
+# sits where collie-wm-config reads it, under XDG_STATE_HOME.
 sync_glass() {
-  local dir="${XDG_STATE_HOME:-$HOME/.local/state}/collie/toggles/hypr"
-  local flag="$dir/bar-glassy.lua"
+  local dir="${XDG_STATE_HOME:-$HOME/.local/state}/collie/toggles/wm"
+  local flag="$dir/bar-glassy.kdl"
 
   if [[ $(current_background) == "glassy" ]]; then
     [[ ! -f $flag ]] || return 0
-    mkdir -p "$dir" && cp "$COLLIE_PATH/default/hypr/toggles/bar-glassy.lua" "$flag" || return 1
+    mkdir -p "$dir" && cp "$COLLIE_PATH/default/niri/toggles/bar-glassy.kdl" "$flag" || return 1
   else
     [[ -f $flag ]] || return 0
     rm -f "$flag" || return 1
   fi
 
-  collie-restart-hyprctl
+  collie-restart-niri
 }
 
 bar_widget_default_section() {

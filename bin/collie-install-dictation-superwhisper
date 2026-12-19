@@ -33,7 +33,7 @@ fi
 superwhisper shortcuts set toggle "Ctrl+Alt+Space" >/dev/null
 superwhisper shortcuts set hold none >/dev/null
 collie-dictation-use superwhisper
-collie-restart-hyprctl
+collie-restart-niri
 if [[ $background == "false" ]]; then
   collie-notification-send -g  "$(collie-i18n dictation.superwhisperReady)" "$(collie-i18n dictation.hint)" -t 10000
   superwhisper settings

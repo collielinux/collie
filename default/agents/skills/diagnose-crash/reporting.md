@@ -12,7 +12,7 @@ Collie's sphere of control is roughly:
 
 - the `collie-*` commands
 - the Quickshell shell and its plugins
-- the Hyprland and terminal configuration it ships
+- the Niri and terminal configuration it ships
 - its themes
 - its install and migration scripts
 - how it packages and configures what it installs

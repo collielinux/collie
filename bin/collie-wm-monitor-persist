@@ -1,0 +1,44 @@
+#!/bin/bash
+
+# collie:summary=Save a monitor's scale, and optionally its mode, position and rotation, for that monitor
+# collie:args=OUTPUT SCALE [MODE] [POSITION] [TRANSFORM]
+# collie:hidden=true
+
+source "$(dirname "$0")/collie-wm-common"
+
+output="${1:-}"
+scale="${2:-}"
+mode="${3:-}"
+position="${4:-}"
+transform="${5:-}"
+
+if [[ -z $output || -z $scale ]]; then
+  echo "Usage: collie-wm-monitor-persist OUTPUT SCALE [MODE] [POSITION] [TRANSFORM]" >&2
+  exit 1
+fi
+
+if [[ ! $output =~ ^[A-Za-z0-9._-]+$ || ! $scale =~ ^[0-9]+([.][0-9]+)?$ ]] ||
+  [[ -n $mode && ! $mode =~ ^[0-9]+x[0-9]+(@[0-9.]+)?$ ]] ||
+  [[ -n $position && ! $position =~ ^-?[0-9]+x-?[0-9]+$ ]] ||
+  [[ -n $transform && ! $transform =~ ^[0-7]$ ]]; then
+  echo "Refusing to save an unsafe monitor setting: $*" >&2
+  exit 1
+fi
+
+settings="$WM_MONITOR_SETTINGS"
+identity=$(collie-wm-monitor-identity "$output")
+
+mkdir -p "${settings%/*}"
+touch "$settings"
+tmp=$(mktemp "$settings.XXXXXX")
+awk -F'\t' -v OFS='\t' -v identity="$identity" -v mode="$mode" -v position="$position" -v scale="$scale" -v transform="$transform" '
+  $NF == identity {
+    if (mode == "") mode = $1
+    if (position == "") position = $2
+    if (transform == "" && NF > 4) transform = $4
+    next
+  }
+  { print }
+  END { print mode, position, scale, transform, identity }
+' "$settings" >"$tmp"
+mv "$tmp" "$settings"

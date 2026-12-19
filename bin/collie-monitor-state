@@ -3,13 +3,45 @@
 # collie:summary=Print monitor panel state for the shell
 # collie:group=monitor
 
-# Hyprland reports `mirrorOf` as the mirrored monitor's id, so name it here
-# for everything below and for the panel.
-monitors_json=$(hyprctl monitors all -j | jq '
-  (map({key: (.id | tostring), value: .name}) | from_entries) as $names
-  | map(.mirrorOf = (if (.mirrorOf // "none") == "none" then "none" else ($names[.mirrorOf | tostring] // .mirrorOf) end))
-')
-focused_monitor=$(printf '%s\n' "$monitors_json" | jq -r '[.[] | select(.focused == true)][0].name // ""')
+outputs=$(niri msg --json outputs 2>/dev/null) || outputs='{}'
+workspaces=$(niri msg --json workspaces 2>/dev/null) || workspaces='[]'
+
+focused_monitor=$(jq -r '.[] | select(.is_focused) | .output // empty' <<<"$workspaces" 2>/dev/null | head -n 1)
+[[ -n $focused_monitor ]] || focused_monitor=$(jq -r 'to_entries[] | select(.value.logical != null) | .key' <<<"$outputs" 2>/dev/null | head -n 1)
+
+monitors_json=$(jq -c --arg focused "$focused_monitor" '
+  [to_entries[]
+   | .key as $name
+   | .value as $o
+   | ($o.current_mode as $cm
+      | if $cm == null then null else $o.modes[$cm] end) as $mode
+   | {
+       name: $name,
+       make: ($o.make // ""),
+       model: ($o.model // ""),
+       enabled: ($o.logical != null),
+       focused: ($name == $focused),
+       width: (if $mode == null then 0 else $mode.width end),
+       height: (if $mode == null then 0 else $mode.height end),
+       refreshRate: (if $mode == null then 0 else ($mode.refresh_rate / 1000) end),
+       scale: ($o.logical.scale // 1),
+       x: ($o.logical.x // 0),
+       y: ($o.logical.y // 0),
+       transform: (($o.logical.transform // "normal") | ascii_downcase
+         | if . == "normal" or . == "0" then 0
+           elif . == "90" or . == "1" then 1
+           elif . == "180" or . == "2" then 2
+           elif . == "270" or . == "3" then 3
+           elif . == "flipped" or . == "4" then 4
+           elif . == "flipped90" or . == "flipped-90" or . == "5" then 5
+           elif . == "flipped180" or . == "flipped-180" or . == "6" then 6
+           elif . == "flipped270" or . == "flipped-270" or . == "7" then 7
+           else 0 end),
+       mirrorOf: "none",
+       availableModes: [$o.modes[] | "\(.width)x\(.height)@\(.refresh_rate / 1000 | . * 100 | round / 100)Hz"],
+       brightness: null
+     }]
+' <<<"$outputs" 2>/dev/null)
 
 # Read every enabled display's brightness at once: a DDC read takes a moment
 # per monitor, so one after another they'd add up.
@@ -18,7 +50,7 @@ trap 'rm -rf "$brightness_dir"' EXIT
 while read -r name; do
   [[ $name =~ ^[A-Za-z0-9._-]+$ ]] || continue
   { collie-brightness-display --monitor "$name" 2>/dev/null; echo; } | head -n 1 >"$brightness_dir/$name" &
-done < <(printf '%s\n' "$monitors_json" | jq -r '.[] | select(.disabled != true) | .name')
+done < <(jq -r '.[] | select(.enabled) | .name' <<<"$monitors_json")
 wait
 
 if [[ -n $focused_monitor && -f $brightness_dir/$focused_monitor ]]; then
@@ -27,27 +59,20 @@ else
   echo
 fi
 
-printf '%s\n' "$monitors_json" | jq -r '
+jq -r '
   def internal: test("^(eDP|LVDS|DSI)-");
   ([.[] | select(.name | internal)][0].name // ""),
   ([.[] | select((.name | internal) | not)][0].name // ""),
-  ([.[] | select((.name | internal) and .disabled != true)][0].name // ""),
-  ([.[] | select(.mirrorOf != "none") | if (.name | internal) then .mirrorOf else .name end][0] // "")
-'
+  ([.[] | select((.name | internal) and .enabled)][0].name // "")
+' <<<"$monitors_json"
 
 printf '%s\n' "$focused_monitor"
-collie-hyprland-monitor-scaling 2>/dev/null || echo
+collie-wm-monitor-scaling 2>/dev/null || echo
 
 brightness_json=$(for file in "$brightness_dir"/*; do
   [[ -f $file ]] && printf '%s\t%s\n' "${file##*/}" "$(<"$file")"
 done | jq -R -n '[inputs | split("\t") | select(.[1] | test("^[0-9]+$")) | {(.[0]): (.[1] | tonumber)}] | add // {}')
 
-printf '%s\n' "$monitors_json" | jq -c --argjson brightness "$brightness_json" \
-  '[.[] | {name, make, model, enabled:(.disabled != true), focused:(.focused == true), width, height, refreshRate, scale, x, y, transform, mirrorOf, availableModes:(.availableModes // []), brightness:($brightness[.name] // null)}]'
+jq -c --argjson brightness "$brightness_json" '[.[] | .brightness = ($brightness[.name] // null)]' <<<"$monitors_json"
 
-# Whether the mirror is Collie's own, which the panel can turn back off.
-if collie-hyprland-toggle-enabled internal-monitor-mirror; then
-  echo on
-else
-  echo
-fi
+echo

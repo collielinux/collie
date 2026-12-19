@@ -45,14 +45,14 @@ SH
 }
 
 mock_clamshell() {
-  cat >"$mock_bin/collie-hyprland-monitor-clamshell" <<SH
+  cat >"$mock_bin/collie-wm-monitor-clamshell" <<SH
 #!/bin/bash
 
 echo clamshell >>"\$CALL_LOG"
 sleep ${1:-0}
 touch "\$CALL_LOG.clamshell-done"
 SH
-  chmod +x "$mock_bin/collie-hyprland-monitor-clamshell"
+  chmod +x "$mock_bin/collie-wm-monitor-clamshell"
 }
 
 # Called with no budget to exercise the value derived from logind's window.

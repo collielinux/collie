@@ -3,7 +3,7 @@
 # The cpuidle governor trusts the table and parks idle cores there constantly,
 # so every cross-core wakeup pays it: a pipe round trip between two idle cores
 # measured 250-670 us instead of 8-20 us, and with dozens of hops per frame
-# between Chromium's processes, Hyprland and the input stack the desktop crawls
+# between Chromium's processes, Niri and the input stack the desktop crawls
 # (Speedometer 3.1 scored 10). Keep the cores in the shallow WFI state
 # (state0) until NVIDIA fixes the table. This is a desktop on mains power;
 # idle draw goes up by an amount not yet measured.

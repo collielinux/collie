@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# collie:summary=Restart the nightlight service (used for blue light filtering/night light).
+
+state_file="${XDG_STATE_HOME:-$HOME/.local/state}/collie/nightlight-temperature"
+temp=$(<"$state_file" 2>/dev/null || echo 6500)
+[[ $temp =~ ^[0-9]+$ ]] || temp=6500
+
+pkill -x wlsunset 2>/dev/null || true
+if (( temp < 6000 )); then
+  setsid uwsm-app -- wlsunset -T "$temp" -t "$temp" >/dev/null 2>&1 &
+fi
+collie-shell -q nightlight refresh

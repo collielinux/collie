@@ -92,10 +92,11 @@ cat >"$THEME_DIR/vscode.json" <<'EOF'
 }
 EOF
 
-cat >"$THEME_DIR/hyprland.lua" <<'EOF'
--- Hyprland settings applied on top of the palette for this theme.
--- Example: return { decoration = { shadow = { enabled = false } } }
-return {}
+cat >"$THEME_DIR/niri.kdl" <<'EOF'
+// Niri settings applied on top of the palette for this theme.
+// Example: layout {
+//     gaps 0
+// }
 EOF
 
 cat >"$THEME_DIR/btop.theme" <<'EOF'

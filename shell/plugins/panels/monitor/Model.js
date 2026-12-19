@@ -158,7 +158,7 @@ function refreshOptions(availableModes, width, height) {
 }
 
 // ---- Layout ----
-// Rects are { name, x, y, w, h } in Hyprland's layout space: logical pixels,
+// Rects are { name, x, y, w, h } in Niri's layout space: logical pixels,
 // after each display's scale.
 
 // A display's footprint in the layout: its mode divided by its scale, turned on
@@ -201,7 +201,7 @@ function layoutBounds(rects) {
   return bounds
 }
 
-// Shift the layout so it starts at 0x0, as Hyprland's own does.
+// Shift the layout so it starts at 0x0.
 function normalizeLayout(rects) {
   var bounds = layoutBounds(rects)
   return rects.map(function(rect) {

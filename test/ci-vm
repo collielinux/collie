@@ -93,7 +93,7 @@ echo "test/ci-vm: SSH after $(seconds) s"
 
 # The tests keep the environment they start with, so wait for the session to
 # publish its compositor.
-until ssh_vm 'systemctl --user show-environment | grep -q ^HYPRLAND_INSTANCE_SIGNATURE='; do
+until ssh_vm 'systemctl --user show-environment | grep -q ^NIRI_SOCKET='; do
   if (( $(seconds) >= 300 )); then
     echo "test/ci-vm: no desktop session after 300 s" >&2
     exit 1

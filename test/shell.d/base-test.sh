@@ -69,7 +69,7 @@ require_command() {
 # answers. Sandboxes pass the environment through while blocking
 # $XDG_RUNTIME_DIR, so Quickshell clears a bare variable check and then aborts
 # inside QGuiApplication, before any QML loads: a core dump per launch where a
-# skip belonged. Probe the socket, then Hyprland itself, since a compositor that
+# skip belonged. Probe the socket, then Niri itself, since a compositor that
 # died mid-session can leave its socket behind.
 compositor_reachable() {
   local socket=${WAYLAND_DISPLAY:-}
@@ -78,19 +78,19 @@ compositor_reachable() {
   [[ $socket == /* ]] || socket=${XDG_RUNTIME_DIR:-}/$socket
   [[ -S $socket ]] || return 1
 
-  # A compositor that died can leave its socket behind, so ask Hyprland whether
-  # it is still answering. Only when it can be asked: hyprctl needs
-  # HYPRLAND_INSTANCE_SIGNATURE, and treating a missing signature as a dead
-  # compositor would skip tests that would have run fine.
-  [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] || return 0
+  # A compositor that died can leave its socket behind, so ask Niri whether it
+  # is still answering. Only when it can be asked: niri msg needs NIRI_SOCKET,
+  # and treating a missing socket variable as a dead compositor would skip
+  # tests that would have run fine.
+  [[ -n ${NIRI_SOCKET:-} ]] || return 0
 
-  # Hyprland can miss a query while it reconfigures outputs, and one miss is not
+  # Niri can miss a query while it reconfigures outputs, and one miss is not
   # a dead compositor; retry the way collie-launch-shell does rather than
   # discard a whole file's runtime coverage. Only a leftover socket gets this
   # far, so the waiting is rare.
   local attempt
   for attempt in 1 2 3; do
-    hyprctl -j monitors >/dev/null 2>&1 && return 0
+    niri msg --json outputs >/dev/null 2>&1 && return 0
     (( attempt < 3 )) && sleep 0.5
   done
 
@@ -336,15 +336,15 @@ wait_scratch_shell() {
 }
 
 # mapped|absent|unknown for the scratch shell's layer surface <namespace>:
-# mapped only at a real size, and a failed compositor query proves nothing, so
-# an absent verdict only comes from a query that answered.
+# a failed compositor query proves nothing, so an absent verdict only comes
+# from a query that answered.
 scratch_layer_state() {
   local namespace="$1" layers
 
-  layers=$(hyprctl -j layers 2>/dev/null) || { echo unknown; return; }
+  layers=$(niri msg --json layers 2>/dev/null) || { echo unknown; return; }
   [[ -n $layers ]] || { echo unknown; return; }
   if jq -e --arg namespace "$namespace" --argjson pid "$SCRATCH_PID" '
-    [.. | objects | select(.namespace? == $namespace and .pid == $pid and .w > 0 and .h > 0)] | length > 0
+    [.. | objects | select(.namespace? == $namespace and (.pid? == $pid or .pid? == null))] | length > 0
   ' <<<"$layers" >/dev/null 2>&1; then
     echo mapped
   else

@@ -1,0 +1,8 @@
+// The Glassy bar: the shell draws the bar see-through, and Niri blurs what is
+// behind it.
+layer-rule {
+    match namespace="^collie-bar$"
+    background-effect {
+        blur true
+    }
+}

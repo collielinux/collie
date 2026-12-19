@@ -6,7 +6,7 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 export PATH="$ROOT/bin:$PATH"
 # Reload this session's Hyprland, as a desktop does, even when run over ssh.
-export HYPRLAND_INSTANCE_SIGNATURE=test
+export NIRI_SOCKET=test
 
 require_command jq
 require_command lua
@@ -163,8 +163,8 @@ if notify_alias not in pkgbuild:
 
 alpm_hooks = [
   "00-collie-update-guard.hook",
-  "10-collie-hyprland-reload-pause.hook",
-  "90-collie-hyprland-reload-resume.hook",
+  "10-collie-wm-reload-pause.hook",
+  "90-collie-wm-reload-resume.hook",
 ]
 for hook in alpm_hooks:
   source = f"default/libalpm/hooks/{hook}"
@@ -183,27 +183,22 @@ else
   skip "package-owned defaults live outside config: needs the omarchy-pkgs checkout; set COLLIE_PKGS_PATH to it"
 fi
 
-COLLIE_PATH="$ROOT" lua - <<'LUA' || fail "Hyprland bootstrap reloads cached Collie config modules"
-package.loaded["default.hypr.collie"] = true
-package.loaded["default.hypr.require_optional"] = true
-package.loaded["hypr.looknfeel"] = true
-package.loaded["collie.current.theme.hyprland"] = true
-package.loaded["unrelated.module"] = true
-
-dofile(os.getenv("COLLIE_PATH") .. "/default/hypr/bootstrap.lua")
-
-assert(package.loaded["default.hypr.collie"] == nil)
-assert(package.loaded["default.hypr.require_optional"] == nil)
-assert(package.loaded["hypr.looknfeel"] == nil)
-assert(package.loaded["collie.current.theme.hyprland"] == nil)
-assert(package.loaded["unrelated.module"] == true)
-LUA
-pass "Hyprland bootstrap reloads cached Collie config modules"
+# collie-wm-config writes the Niri entry point and generated fragments from
+# the installed defaults.
+config_home=$(mktemp -d)
+HOME="$config_home" XDG_CONFIG_HOME="$config_home/.config" XDG_STATE_HOME="$config_home/.local/state" \
+  COLLIE_PATH="$ROOT" PATH="$ROOT/bin:$PATH" collie-wm-config
+grep -q "include \"$ROOT/default/niri/config.kdl\"" "$config_home/.config/niri/config.kdl" ||
+  fail "collie-wm-config points the Niri entry point at the Collie defaults"
+grep -q 'layout "us"' "$config_home/.local/state/collie/niri/input.generated.kdl" ||
+  fail "collie-wm-config generates the keyboard layout fragment"
+pass "collie-wm-config generates the Niri entry point and fragments"
+rm -rf "$config_home"
 
 TMPDIR=$(mktemp -d)
 mkdir -p "$TMPDIR/home/.config/collie"
-# The bar keeps its blur toggle where Hyprland reads it, under XDG_STATE_HOME,
-# so that points into the test home too.
+# The bar keeps its blur toggle where collie-wm-config reads it, under
+# XDG_STATE_HOME, so that points into the test home too.
 export XDG_STATE_HOME="$TMPDIR/home/.local/state"
 
 ipc_mock_bin="$TMPDIR/ipc-mock"
@@ -295,11 +290,11 @@ HOME="$TMPDIR/home" COLLIE_PATH="$ROOT" collie-bar transparent toggle
 jq -e '.bar.background == "opaque"' "$TMPDIR/home/.config/collie/shell.json" >/dev/null
 pass "shell config toggles bar transparency"
 
-# The bar background is opaque, glassy or none. A glassy bar needs Hyprland's
+# The bar background is opaque, glassy or none. A glassy bar needs Niri's
 # blur, so the bar-glassy toggle follows it.
-printf '#!/bin/bash\nprintf "%%s\\n" "$*" >>"%s/hyprctl.log"\n' "$TMPDIR" >"$ipc_mock_bin/hyprctl"
-chmod +x "$ipc_mock_bin/hyprctl"
-glass_toggle="$TMPDIR/home/.local/state/collie/toggles/hypr/bar-glassy.lua"
+printf '#!/bin/bash\nprintf "%%s\\n" "$*" >>"%s/niri.log"\n' "$TMPDIR" >"$ipc_mock_bin/niri"
+chmod +x "$ipc_mock_bin/niri"
+glass_toggle="$TMPDIR/home/.local/state/collie/toggles/wm/bar-glassy.kdl"
 bar_background() { HOME="$TMPDIR/home" COLLIE_PATH="$ROOT" collie-bar background "$@"; }
 
 bar_background opaque >/dev/null
@@ -308,13 +303,13 @@ bar_background glassy >/dev/null
 jq -e '.bar.background == "glassy"' "$TMPDIR/home/.config/collie/shell.json" >/dev/null ||
   fail "shell config sets a glassy bar"
 [[ $(bar_background) == "glassy" ]] || fail "a glassy bar background is reported"
-[[ -f $glass_toggle ]] || fail "a glassy bar turns on Hyprland's blur behind it"
-grep -qx 'reload' "$TMPDIR/hyprctl.log" || fail "a glassy bar reloads Hyprland"
+[[ -f $glass_toggle ]] || fail "a glassy bar turns on Niri's blur behind it"
+grep -qx 'msg action load-config-file' "$TMPDIR/niri.log" || fail "a glassy bar reloads Niri"
 bar_background none >/dev/null
 jq -e '.bar.background == "none"' "$TMPDIR/home/.config/collie/shell.json" >/dev/null ||
   fail "a bar without a background is stored as none"
-[[ ! -f $glass_toggle ]] || fail "a bar without a background turns Hyprland's blur off again"
-pass "shell config sets the bar background, and Hyprland's blur follows a glassy one"
+[[ ! -f $glass_toggle ]] || fail "a bar without a background turns Niri's blur off again"
+pass "shell config sets the bar background, and Niri's blur follows a glassy one"
 
 seen=()
 for _ in 1 2 3; do
@@ -325,9 +320,9 @@ done
 if bar_background frosted 2>/dev/null; then
   fail "an unknown bar background is refused"
 fi
-: >"$TMPDIR/hyprctl.log"
+: >"$TMPDIR/niri.log"
 bar_background opaque >/dev/null
-[[ ! -s $TMPDIR/hyprctl.log ]] || fail "Hyprland reloads only when the bar's glass changes"
+[[ ! -s $TMPDIR/niri.log ]] || fail "Niri reloads only when the bar's glass changes"
 pass "the bar background cycles through its looks and refuses unknown ones"
 
 # transparent stays for scripts written against it: true is none, false opaque.

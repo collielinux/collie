@@ -165,7 +165,7 @@ pass "terminals retint during an intro and the other apps follow without holding
 
 rm -f "$test_tmp/release"
 COLLIE_THEME_SKIP_BACKGROUND=1 set_theme beta
-grep -qx 'collie-restart-hyprctl' "$log" || fail "a switch without an intro reloads Hyprland before returning"
+grep -qx 'collie-restart-niri' "$log" || fail "a switch without an intro reloads Hyprland before returning"
 ! grep -qx 'collie-theme-set-browser' "$log" || fail "the browser retint does not hold up the switch"
 touch "$test_tmp/release"
 wait_for_detached_work

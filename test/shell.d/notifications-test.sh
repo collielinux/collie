@@ -74,7 +74,7 @@ declared=$(sed -n '/target: "notifications"/,/^  }/p' "$service" | grep -oE '^  
 used=$(
   {
     sed -nE 's/^ipc notifications\.([A-Za-z]+)$/\1/p' "$ROOT/default/collie/shortcuts"
-    grep -rhoE 'ipc = "notifications\.[A-Za-z]+"' "$ROOT/default/hypr" | sed -E 's/.*notifications\.([A-Za-z]+)"/\1/'
+    grep -rhoE 'ipc = "notifications\.[A-Za-z]+"' "$ROOT/default/niri" | sed -E 's/.*notifications\.([A-Za-z]+)"/\1/'
     grep -rhoE 'collie-shell( -q)? notifications [A-Za-z]+' "$ROOT/bin" "$ROOT/install" "$ROOT/migrations" | awk '{print $NF}'
   } | sort -u
 )

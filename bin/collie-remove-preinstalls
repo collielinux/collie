@@ -10,7 +10,7 @@ if gum confirm --affirmative "$(collie-i18n common.yes)" --negative "$(collie-i1
 
   mkdir -p ~/.local/state/collie
   touch ~/.local/state/collie/preinstalls-removed
-  collie-restart-hyprctl
+  collie-restart-niri
 
   # Disable Collie's default mise tools for this user and retire their shims.
   collie-mise-default-tools disable || exit 1

@@ -65,7 +65,7 @@ done
 exec "$@"
 SH
 
-cat >"$fake_bin/hyprctl" <<'SH'
+cat >"$fake_bin/niri" <<'SH'
 #!/bin/bash
 
 [[ ${COLLIE_TEST_COMPOSITOR_GONE:-0} == 1 ]] && exit 4
@@ -79,7 +79,7 @@ if (( ${COLLIE_TEST_HYPRCTL_MISSES:-0} > 0 )); then
   fi
 fi
 
-printf '[]\n'
+printf '{}\n'
 SH
 
 cat >"$fake_bin/logger" <<'SH'
@@ -89,7 +89,7 @@ shift 2
 printf '%s\n' "$*" >>"$COLLIE_TEST_LOGGER_LOG"
 SH
 
-chmod +x "$fake_bin/quickshell" "$fake_bin/systemd-cat" "$fake_bin/hyprctl" "$fake_bin/logger"
+chmod +x "$fake_bin/quickshell" "$fake_bin/systemd-cat" "$fake_bin/niri" "$fake_bin/logger"
 
 qs_log="$test_tmp/quickshell.log"
 qs_env_log="$test_tmp/quickshell-env.log"

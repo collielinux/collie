@@ -171,12 +171,14 @@ Item {
           width: root.barWidth
           height: Math.max(Style.space(6), Style.spacing.sm)
           anchors.verticalCenter: parent.verticalCenter
+          radius: height / 2
           color: Util.alpha(Commons.Color.popups.text, 0.45)
           Rectangle {
             // Anchored so a right-to-left layout fills from the right.
             anchors.left: parent.left
             height: parent.height
             width: parent.width * (root.hasProgress ? root.value / root.maxValue : 0)
+            radius: height / 2
             color: Commons.Color.accent
 
             Behavior on width {

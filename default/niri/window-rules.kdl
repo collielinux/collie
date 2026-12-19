@@ -1,0 +1,191 @@
+// Collie's default window rules. Rules are evaluated top to bottom, so later
+// rules override earlier ones. Personal rules belong in ~/.config/niri/
+// looknfeel.kdl, included after this file.
+
+// Collie's soft shape language: windows have rounded corners by default.
+// The sharp-corners toggle and personal rules load later and override this.
+window-rule {
+    match app-id=".*"
+    geometry-corner-radius 10
+}
+
+// ---------------------------------------------------------------- terminals
+
+// Terminals and desktop apps that opt in to Collie's standard transparency.
+window-rule {
+    match app-id="(Alacritty|kitty|com.mitchellh.ghostty|foot|org\\.codeberg\\.dnkl\\.foot|wezterm|org\\.collie\\..*|TUI\\..*)"
+    opacity 0.96
+}
+window-rule {
+    match app-id="(1[pP]assword|com\\.onepassword\\.OnePassword|org\\.gnome\\.Nautilus)"
+    opacity 0.96
+}
+
+// ------------------------------------------------------- floating windows
+
+// Apps that float and centre with Collie's standard float size.
+window-rule {
+    match app-id="(org.collie.btop|org.collie.terminal|org.collie.bash|org.gnome.NautilusPreviewer|org.gnome.Evince|Collie|About|TUI.float|imv|mpv|1Password|com.onepassword.OnePassword|1password|Bitwarden|bitwarden)"
+    open-floating true
+    default-column-width { fixed 875; }
+    default-window-height { fixed 600; }
+}
+window-rule {
+    match app-id="^xdg-desktop-portal-gtk$"
+    open-floating true
+    default-column-width { fixed 875; }
+    default-window-height { fixed 600; }
+}
+window-rule {
+    match app-id="^(sublime_text|DesktopEditors|org.gnome.Nautilus)$"
+    match title="^(Open.*Files?|Open [F|f]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to [open|save].*|[C|c]hoose.*)"
+    open-floating true
+    default-column-width { fixed 875; }
+    default-window-height { fixed 600; }
+}
+window-rule {
+    match app-id="^org\\.inkscape\\.Inkscape$"
+    match title="^Select file to (import|open|save to|save a copy to)$"
+    open-floating true
+    default-column-width { fixed 875; }
+    default-window-height { fixed 600; }
+}
+window-rule {
+    match app-id=".*nngceckbapebfimnlniiiahkandclblb.*"
+    open-floating true
+}
+window-rule {
+    match app-id="^tally$"
+    open-floating true
+}
+
+// The About fastfetch layout needs more columns than the standard float.
+window-rule {
+    match app-id="^org.collie.about$"
+    open-floating true
+    default-column-width { fixed 920; }
+    default-window-height { fixed 480; }
+}
+
+// Steam
+window-rule {
+    match app-id="^steam$"
+    open-floating true
+}
+window-rule {
+    match app-id="^steam$"
+    match title="^Steam$"
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 700; }
+}
+window-rule {
+    match app-id="^steam$"
+    match title="^Friends List$"
+    default-column-width { fixed 460; }
+    default-window-height { fixed 800; }
+}
+
+// Battle.net under Proton
+window-rule {
+    match app-id="^steam_app_battlenet$"
+    match title="^Battle\\.net$"
+    open-floating true
+    default-column-width { fixed 1280; }
+    default-window-height { fixed 800; }
+}
+window-rule {
+    match app-id="^steam_app_battlenet$"
+    match title="^Battle\\.net Setup$"
+    border {
+        off
+    }
+}
+
+// Captive portal sign-in
+window-rule {
+    match app-id="^chrome-ping\\.omacom\\.io__.*$"
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 760; }
+}
+
+// Hermes Desktop's frameless HUD manages its own geometry.
+window-rule {
+    match app-id="^Hermes$"
+    match title="^Hermes HUD$"
+    open-floating true
+    border {
+        off
+    }
+}
+
+// DaVinci Resolve
+window-rule {
+    match app-id=".*[Rr]esolve.*"
+    open-floating true
+}
+window-rule {
+    match app-id=".*[Rr]esolve.*"
+    match title="^DaVinci Resolve( Studio)? - .+$"
+    open-fullscreen true
+}
+
+// Fullscreen games
+window-rule {
+    match app-id="com.moonlight_stream.Moonlight"
+    open-fullscreen true
+}
+window-rule {
+    match app-id="com.libretro.RetroArch"
+    open-fullscreen true
+}
+window-rule {
+    match app-id="GeForceNOW"
+    open-fullscreen true
+}
+
+// Picture-in-picture overlays: bottom-right, 40px in from the edges.
+window-rule {
+    match title="(Picture.?in.?[Pp]icture)"
+    open-floating true
+    default-column-width { fixed 600; }
+    default-window-height { fixed 338; }
+    default-floating-position x=40 y=40 relative-to="bottom-right"
+    border {
+        off
+    }
+}
+window-rule {
+    match app-id="((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)"
+    match title="^Meet - .+"
+    open-floating true
+    default-column-width { fixed 600; }
+    default-window-height { fixed 338; }
+    default-floating-position x=40 y=40 relative-to="bottom-right"
+    border {
+        off
+    }
+}
+
+// Webcam overlay: floats; collie-capture-webcam-resize sets its size and
+// corner position through Niri's IPC.
+window-rule {
+    match app-id="^WebcamOverlay-(small|medium|large)$"
+    open-floating true
+    border {
+        off
+    }
+}
+
+// Telegram should not steal focus on new messages.
+window-rule {
+    match app-id="org.telegram.desktop"
+    on-xdg-activate "ignore"
+}
+
+// Dev gallery opens maximized, like SUPER+ALT+F.
+window-rule {
+    match app-id="^org.quickshell$"
+    match title="^Collie shell – dev gallery$"
+    open-maximized true
+}

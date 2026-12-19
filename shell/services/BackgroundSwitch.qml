@@ -35,7 +35,7 @@ Item {
   // A selection made while an earlier change is still covered or revealing
   // waits for it, since its outgoing frame would miss that change's cover.
   property string queuedPath: ""
-  // A theme switch reloads Hyprland once no intro plays: a reload pauses
+  // A theme switch reloads Niri once no intro plays: a reload pauses
   // video presentation.
   property bool reloadPending: false
   // The link's next target while an earlier ln still runs, so the link always
@@ -117,7 +117,7 @@ Item {
   }
 
   // A theme switch has put up its cover and repointed the link itself; the
-  // rest is the same as a background change, plus Hyprland's reload.
+  // rest is the same as a background change, plus Niri's reload.
   function play(tok, stillPath, clipPath, preparedFlag) {
     reloadPending = true
     if (!intro || tok !== intro.themeToken) return "superseded"
@@ -200,7 +200,7 @@ Item {
   // taken and runs before it is released, so no new intro can start between.
   Process {
     id: reloadLock
-    command: ["flock", root.themeSetLock, "bash", "-c", 'echo locked; read -r go; [[ $go != reload ]] || exec collie-restart-hyprctl']
+    command: ["flock", root.themeSetLock, "bash", "-c", 'echo locked; read -r go; [[ $go != reload ]] || exec collie-restart-niri']
     stdinEnabled: true
     stdout: SplitParser {
       onRead: {

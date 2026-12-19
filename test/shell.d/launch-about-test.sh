@@ -195,8 +195,18 @@ fastfetch() {
     *) return 1 ;;
   esac
 }
-hyprctl() {
-  [[ $1 == "clients" ]] && printf '[{"class":"org.collie.about","address":"0x1","size":[800,600]}]\n'
+printf '800 600\n' >"$tmp_dir/about-size"
+niri() {
+  if [[ $1 == "msg" && $2 == "--json" && $3 == "windows" ]]; then
+    read -r about_w about_h <"$tmp_dir/about-size"
+    printf '[{"id":1,"app_id":"org.collie.about","layout":{"window_size":[%s,%s]}}]\n' "$about_w" "$about_h"
+  elif [[ $1 == "msg" && $2 == "action" && $3 == "set-window-width" ]]; then
+    read -r about_w about_h <"$tmp_dir/about-size"
+    printf '%s %s\n' "$6" "$about_h" >"$tmp_dir/about-size"
+  elif [[ $1 == "msg" && $2 == "action" && $3 == "set-window-height" ]]; then
+    read -r about_w about_h <"$tmp_dir/about-size"
+    printf '%s %s\n' "$about_w" "$6" >"$tmp_dir/about-size"
+  fi
   return 0
 }
 

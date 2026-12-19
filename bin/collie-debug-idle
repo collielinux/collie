@@ -38,18 +38,12 @@ ps -eo pid=,args= \
 section "Sleep lock service"
 systemctl --user status collie-sleep-lock.service --no-pager 2>/dev/null || true
 
-section "Hyprland screensaver layers"
-hyprctl layers -j 2>/dev/null \
-  | jq -r '.. | objects | select(.namespace? == "org.collie.screensaver") | [.pid,.namespace,.x,.y,.w,.h] | @tsv' || true
-
-section "Idle inhibitors"
-hyprctl clients -j 2>/dev/null \
-  | jq -r '.[] | select(.inhibitingIdle == true or ((.tags // []) | index("noidle"))) | [.pid,.class,.title,((.tags // []) | join(",")),.inhibitingIdle] | @tsv' || true
+section "Open windows"
+niri msg --json windows 2>/dev/null \
+  | jq -r '.[] | [.pid,.app_id,.title,.workspace_id] | @tsv' || true
 
 section "Screensaver detector"
-if hyprctl layers -j 2>/dev/null | jq -e '[.. | objects | select(.namespace? == "org.collie.screensaver")] | length > 0' >/dev/null; then
-  echo "running-layer"
-elif pgrep -f '[/]usr/lib/collie-screensaver/collie-screensaver' >/dev/null; then
+if pgrep -f '[/]usr/lib/collie-screensaver/collie-screensaver' >/dev/null; then
   echo "running-process"
 elif collie-toggle-enabled screensaver-off; then
   echo "disabled"

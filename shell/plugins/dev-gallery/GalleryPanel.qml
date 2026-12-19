@@ -1667,7 +1667,7 @@ Item {
                     { value: "bluetooth", label: "Bluetooth", description: "Paired and nearby devices" },
                     { value: "monitor", label: "Monitor", description: "Brightness + scale" },
                     { value: "Media", label: "Media", description: "Now-playing + transport" },
-                    { value: "Workspaces", label: "Workspaces", description: "Hyprland workspace pills" },
+                    { value: "Workspaces", label: "Workspaces", description: "Workspace pills" },
                     { value: "system-tray", label: "System tray", description: "StatusNotifierItem icons" },
                     { value: "collie-menu", label: "Collie menu", description: "Launcher / system menu" },
                     { value: "power-profiles", label: "Power profiles", description: "Performance / balanced / saver" },

@@ -2,7 +2,6 @@
 import QtQuick
 import QtQml.Models
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 
 import qs.Commons
@@ -1058,8 +1057,8 @@ ShellRoot {
   }
 
   // keepLoaded services (lock, idle, polkit) must survive plugin hot-reload.
-  // Destroying collie.lock drops the ext-session-lock client while Hyprland
-  // still holds the lock, which surfaces the crashed-lockscreen fallback.
+  // Destroying collie.lock drops the ext-session-lock client, which unlocks
+  // the session underneath.
   function unloadPluginServices() {
     var next = ({})
     for (var existingId in _services) {
@@ -1590,70 +1589,6 @@ ShellRoot {
     }
   }
 
-  // ------------------------------------------------------ global shortcuts
-  //
-  // Bindings that open a menu route or panel, or step the volume, dispatch
-  // these through Hyprland, so a keypress reaches the shell without spawning
-  // an IPC client or script. The list is shared with default/hypr/helpers.lua, which binds a
-  // route or panel missing from it through the command instead.
-
-  function parseShortcuts(raw) {
-    var entries = []
-    var lines = String(raw || "").split("\n")
-    for (var i = 0; i < lines.length; i++) {
-      var match = /^([A-Za-z]+)\s+(\S+)\s*$/.exec(lines[i])
-      if (match && ["menu", "panel", "audio", "brightness", "ipc"].indexOf(match[1]) !== -1)
-        entries.push({ kind: match[1], target: match[2], name: match[1] + "." + match[2] })
-    }
-    return entries
-  }
-
-  // The IPC targets an ipc shortcut may name, and the service that owns each.
-  readonly property var ipcShortcutServices: ({ media: "collie.media", notifications: "collie.notifications" })
-
-  function runShortcut(entry) {
-    if (entry.kind === "menu") {
-      shell.toggle("collie.menu", JSON.stringify({ menu: entry.target }))
-    } else if (entry.kind === "ipc") {
-      // "media.next" runs the media service's own IPC handler for next.
-      var dot = entry.target.indexOf(".")
-      var target = entry.target.slice(0, dot)
-      var method = entry.target.slice(dot + 1)
-      var service = shell.serviceFor(shell.ipcShortcutServices[target] || "")
-      if (!service || !service.runShortcut(method))
-        Util.execArgv(["collie-shell", target, method])
-    } else if (entry.kind === "brightness") {
-      if (!shell.brightnessKeys.handle(entry.target))
-        Util.execArgv(["collie-brightness-display", entry.target === "raise" ? "+5%" : "5%-"])
-    } else if (entry.kind === "audio") {
-      var media = shell.serviceFor("collie.media")
-      if (!media || !media.handleVolumeKey(entry.target))
-        Util.execArgv(["collie-audio-output-volume", entry.target])
-    } else {
-      shell.toggle(entry.target, "{}")
-    }
-  }
-
-  FileView {
-    id: shortcutsFile
-    path: shell.colliePath + "/default/collie/shortcuts"
-    watchChanges: true
-    onFileChanged: reload()
-  }
-
-  Variants {
-    model: shell.parseShortcuts(shortcutsFile.text())
-
-    GlobalShortcut {
-      required property var modelData
-
-      appid: "collie"
-      name: modelData.name
-      description: modelData.kind === "audio" || modelData.kind === "brightness" ? (modelData.kind === "audio" ? "Volume " : "Brightness ") + modelData.target : (modelData.kind === "ipc" ? "Run " + modelData.target : "Toggle the " + modelData.target + " " + modelData.kind)
-      onPressed: shell.runShortcut(modelData)
-    }
-  }
-
   // ------------------------------------------------------------ IPC socket
   //
   // collie-shell reaches the shell here first: a qs ipc client costs ~45ms
@@ -1755,7 +1690,7 @@ ShellRoot {
     }
 
     // A theme switch whose cover is up hands the rest over: the still, the
-    // intro if there is one, the reveal and Hyprland's reload.
+    // intro if there is one, the reveal and Niri's reload.
     function playThemeIntro(token: string, stillPath: string, introPath: string, prepared: string): string {
       return shell.backgroundSwitch.play(token, stillPath, introPath, prepared)
     }

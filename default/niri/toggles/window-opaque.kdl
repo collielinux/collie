@@ -1,0 +1,5 @@
+// Opaque windows, even those Collie makes transparent by default.
+window-rule {
+    match app-id=".*"
+    opacity 1.0
+}
