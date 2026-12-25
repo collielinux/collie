@@ -140,7 +140,7 @@ Item {
     WallClock {
       id: lockClock
       readonly property var locale: Qt.locale(Commons.I18n.formatLocale)
-      readonly property string dateText: date.toLocaleDateString(locale, "dddd, d MMMM yyyy")
+      readonly property string dateText: date.toLocaleDateString(locale, "dddd, d MMMM yyyy") // i18n: ignore
       step: 1000
     }
 
