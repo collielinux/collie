@@ -40,9 +40,9 @@ pass "refresh keeps existing config file modes"
 printf 'cn\n' > "$TARGET_ROOT/etc/collie/region"
 for channel in stable rc edge; do
   case "$channel" in
-    stable) host=stable-mirror.collie ;;
-    rc) host=rc-mirror.collie ;;
-    edge) host=mirror.collie ;;
+    stable) host=stable-mirror.omarchy ;;
+    rc) host=rc-mirror.omarchy ;;
+    edge) host=mirror.omarchy ;;
   esac
   apply "$channel"
   expected=$(printf 'Server = https://%s.cn/$repo/os/$arch\nServer = https://%s.org/$repo/os/$arch' "$host" "$host")
