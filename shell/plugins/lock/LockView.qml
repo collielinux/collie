@@ -4,6 +4,7 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "../panels/clock"
+import "../panels/elsewhen"
 
 Item {
   id: root
@@ -19,14 +20,20 @@ Item {
   property bool inputEnabled: true
   property bool loadBackground: true
   property string passwordText: ""
+  // Who is unlocking: the name under the picture, and the picture's path. With
+  // no picture the disc shows the name's first letter.
+  property string displayName: ""
+  property string avatarPath: ""
+  property int avatarVersion: 0
   property bool syncingPasswordText: false
 
   readonly property string placeholderText: Commons.I18n.t("lock.enterPassword")
-  readonly property int fieldWidth: 381
-  readonly property int fieldHeight: 67
-  readonly property int outlineThickness: 3
-  readonly property int fieldFontSize: Math.round(Style.font.heading * 1.125)
-  readonly property int passwordDotFontSize: Math.round(Style.font.heading * 1.33)
+  readonly property int avatarSize: 88
+  readonly property int fieldWidth: 300
+  readonly property int fieldHeight: 46
+  readonly property int outlineThickness: 2
+  readonly property int fieldFontSize: Style.font.subtitle
+  readonly property int passwordDotFontSize: Style.font.heading
   readonly property int passwordDotLetterSpacing: Math.round(Style.font.heading * 0.19)
   // Space to keep clear on each side of the field for the fingerprint icon
   // (icon width plus a gap) so the centered dots never run under it.
@@ -133,14 +140,21 @@ Item {
       contrast: -0.08
     }
 
-    // Collie's pixel mark, then the day and date above a large mono clock,
-    // top center. The clock shows the locale's own time format, seconds
-    // included, so the ticker runs every second rather than assuming minute
-    // granularity.
+    // Keeps the text readable over any wallpaper. Dark text on a dark picture
+    // needs far more of it than light text on a bright one.
+    Rectangle {
+      anchors.fill: parent
+      color: Util.alpha(Commons.Color.background, Commons.Color.background.hslLightness > 0.5 ? 0.75 : 0.35)
+    }
+
+    // The time shows no seconds, but the clock still ticks every second: timers
+    // stand still during suspend, and one waiting for the next minute would
+    // show the time the machine went to sleep for up to a minute after it woke.
     WallClock {
       id: lockClock
       readonly property var locale: Qt.locale(Commons.I18n.formatLocale)
-      readonly property string dateText: date.toLocaleDateString(locale, "dddd, d MMMM yyyy") // i18n: ignore
+      readonly property string dateText: date.toLocaleDateString(locale, "dddd, d MMMM") // i18n: ignore
+      readonly property string timeText: date.toLocaleTimeString(locale, Locale.ShortFormat)
       step: 1000
     }
 
@@ -149,35 +163,26 @@ Item {
       anchors.topMargin: parent.height * 0.1
       anchors.left: parent.left
       anchors.right: parent.right
-      spacing: Style.space(12)
-
-      Text {
-        textFormat: Text.PlainText
-        width: parent.width
-        text: "\ue900"
-        color: Commons.Color.accent
-        font.family: "collie"
-        font.pixelSize: Math.round(Style.font.displayLarge * 1.25)
-        horizontalAlignment: Text.AlignHCenter
-      }
 
       Text {
         textFormat: Text.PlainText
         width: parent.width
         text: lockClock.dateText
-        color: Commons.Color.lock.placeholder
+        color: Commons.Color.lock.text
         font.family: Style.font.family
-        font.pixelSize: Style.font.heading
+        font.pixelSize: Math.round(Style.font.heading * 1.25)
+        font.weight: Font.DemiBold
         horizontalAlignment: Text.AlignHCenter
       }
 
       Text {
         textFormat: Text.PlainText
         width: parent.width
-        text: lockClock.date.toLocaleTimeString(lockClock.locale)
+        text: lockClock.timeText
         color: Commons.Color.lock.text
         font.family: Style.font.family
-        font.pixelSize: Style.font.displayLarge * 2
+        font.pixelSize: Math.round(Style.font.displayLarge * 3.5)
+        font.weight: Font.Bold
         horizontalAlignment: Text.AlignHCenter
       }
     }
@@ -189,16 +194,47 @@ Item {
       onPositionChanged: root.wakeRequested()
     }
 
+    Column {
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.bottom: inputField.top
+      anchors.bottomMargin: Style.space(16)
+      spacing: Style.space(10)
+
+      Avatar {
+        anchors.horizontalCenter: parent.horizontalCenter
+        size: root.avatarSize
+        edge: 0
+        name: root.displayName
+        source: root.avatarPath
+        stamp: root.avatarVersion
+        foreground: Commons.Color.lock.text
+        ground: Commons.Color.background
+      }
+
+      Text {
+        textFormat: Text.PlainText
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: root.fieldWidth
+        text: root.displayName
+        color: Commons.Color.lock.text
+        font.family: Style.font.family
+        font.pixelSize: Style.font.heading
+        font.weight: Font.DemiBold
+        horizontalAlignment: Text.AlignHCenter
+        elide: Text.ElideRight
+      }
+    }
+
     BorderSurface {
       id: inputField
       width: root.fieldWidth
       height: root.fieldHeight
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
-      anchors.bottomMargin: parent.height * 0.09
+      anchors.bottomMargin: parent.height * 0.12
       color: Commons.Color.lock.background
       borderSpec: root.inputBorderSpec
-      radius: Style.cornerRadius
+      radius: Style.cornerRadius > 0 ? height / 2 : 0
       clip: true
 
       TextInput {
@@ -301,14 +337,14 @@ Item {
     Text {
       objectName: "fingerprintUnavailableNotice"
       textFormat: Text.PlainText
-      anchors.bottom: inputField.top
-      anchors.bottomMargin: 18
+      anchors.top: inputField.bottom
+      anchors.topMargin: 14
       anchors.horizontalCenter: inputField.horizontalCenter
       visible: root.fingerprintConfigured && root.fingerprintUnavailable
       text: Commons.I18n.t("lock.fingerprintUnavailable")
       color: Commons.Color.lock.textError
       font.family: Style.font.family
-      font.pixelSize: Style.font.heading
+      font.pixelSize: Style.font.subtitle
       font.italic: true
       horizontalAlignment: Text.AlignHCenter
     }

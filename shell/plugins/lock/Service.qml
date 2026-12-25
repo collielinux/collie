@@ -5,6 +5,7 @@ import Quickshell.Services.Pam
 import Quickshell.Wayland
 import qs.Commons
 import qs.Commons as Commons
+import "AccountModel.js" as AccountModel
 import "FingerprintModel.js" as FingerprintModel
 
 Item {
@@ -17,6 +18,15 @@ Item {
   readonly property string stateHome: home + "/.local/state"
   readonly property string userName: Quickshell.env("USER") || Quickshell.env("LOGNAME")
   readonly property string currentBackgroundLink: stateHome + "/collie/current/background"
+
+  property string displayName: userName
+  // ~/.face is the picture most desktops share; AccountsService keeps the one
+  // GNOME and KDE settings write.
+  property bool hasFaceFile: false
+  property bool hasAccountIcon: false
+  property int avatarVersion: 0
+  readonly property string accountIconPath: "/var/lib/AccountsService/icons/" + userName
+  readonly property string avatarPath: hasFaceFile ? home + "/.face" : (hasAccountIcon ? accountIconPath : "")
 
   property bool lockRequested: false
   property bool pendingSessionLock: false
@@ -483,6 +493,9 @@ Item {
         backgroundPath: root.backgroundPath
         videoPosterPath: root.videoPosterPath
         backgroundVersion: root.backgroundVersion
+        displayName: root.displayName
+        avatarPath: root.avatarPath
+        avatarVersion: root.avatarVersion
         fingerprintConfigured: root.fingerprintConfigured || root.fingerprintUnavailable
         fingerprintUnavailable: root.fingerprintUnavailable
         authenticatingPassword: root.authenticatingPassword
@@ -519,6 +532,9 @@ Item {
       backgroundPath: root.backgroundPath
       videoPosterPath: root.videoPosterPath
       backgroundVersion: root.backgroundVersion
+      displayName: root.displayName
+      avatarPath: root.avatarPath
+      avatarVersion: root.avatarVersion
       fingerprintConfigured: root.fingerprintConfigured || root.fingerprintUnavailable
       fingerprintUnavailable: root.fingerprintUnavailable
       authenticatingPassword: false
@@ -776,6 +792,32 @@ Item {
     if (!lockRequested) return
     if (authenticatingPassword) idleBlankTimer.stop()
     else armBlankTimer()
+  }
+
+  FileView {
+    path: "/etc/passwd"
+    watchChanges: true
+    printErrors: false
+    onLoaded: root.displayName = AccountModel.displayName(text(), root.userName)
+    onFileChanged: reload()
+  }
+
+  FileView {
+    path: root.home + "/.face"
+    watchChanges: true
+    printErrors: false
+    onLoaded: { root.hasFaceFile = true; root.avatarVersion++ }
+    onLoadFailed: root.hasFaceFile = false
+    onFileChanged: reload()
+  }
+
+  FileView {
+    path: root.accountIconPath
+    watchChanges: true
+    printErrors: false
+    onLoaded: { root.hasAccountIcon = true; root.avatarVersion++ }
+    onLoadFailed: root.hasAccountIcon = false
+    onFileChanged: reload()
   }
 
   FileView {
