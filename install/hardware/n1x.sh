@@ -113,14 +113,14 @@ printf '%s\n' \
 # Spark) so the compositor sees exactly one DRM device. Verified 2026-09-11:
 # eDP-1 at 1920x1200@120 with nothing else configured.
 bios_version=$(cat /sys/class/dmi/id/bios_version 2>/dev/null || true)
-rm -f /etc/modprobe.d/nvidia.conf /etc/mkinitcpio.conf.d/nvidia.conf /etc/modprobe.d/collie-n1x-nvidia-disable.conf
+rm -f /etc/modprobe.d/nvidia.conf /etc/mkinitcpio.conf.d/50-nvidia.conf /etc/modprobe.d/collie-n1x-nvidia-disable.conf
 if [[ ! $bios_version =~ ^0\. ]]; then
   echo "N1x firmware $bios_version: GPU drives the panel"
   collie-pkg-add linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver
   cat > /etc/modprobe.d/nvidia.conf <<'CONF'
 options nvidia_drm modeset=1 fbdev=1
 CONF
-  cat > /etc/mkinitcpio.conf.d/nvidia.conf <<'CONF'
+  cat > /etc/mkinitcpio.conf.d/50-nvidia.conf <<'CONF'
 MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 CONF
   printf '%s\n' \
