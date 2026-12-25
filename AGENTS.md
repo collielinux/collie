@@ -132,7 +132,7 @@ Exceptions are allowed for migration and package-helper scripts where the helper
 
 # Keybindings
 
-- Default hotkeys follow the planes described in the Collie manual's hotkey chapter (`https://omarchy.org/manual/`). Pick the plane from what the binding does, never move an existing binding to make room for a new one, and use `Alt` only for a variant of the same binding without it. Hold new and changed bindings in review to the same rules.
+- Default hotkeys follow the planes of the Omarchy manual's hotkey chapter (`https://omarchy.org/manual/`), which Collie inherited. Pick the plane from what the binding does, never move an existing binding to make room for a new one, and use `Alt` only for a variant of the same binding without it. Hold new and changed bindings in review to the same rules.
 
 # Config Structure
 

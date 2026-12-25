@@ -2,7 +2,7 @@
 
 # collie:summary=Set up the OpenSSH server, open the firewall, and authorize an SSH key
 # collie:args=[--key=<public-key>] [--gh-keys <github-username>]
-# collie:examples=collie-setup-security-sshd | collie-setup-security-sshd --gh-keys dhh | collie-setup-security-sshd --key="ssh-ed25519 AAAA... user@host"
+# collie:examples=collie-setup-security-sshd | collie-setup-security-sshd --gh-keys octocat | collie-setup-security-sshd --key="ssh-ed25519 AAAA... user@host"
 # collie:requires-sudo=true
 
 set -e
@@ -133,7 +133,7 @@ authorize_keys_from_github() {
 prompt_for_github_user() {
   local username
 
-  username=$(gum input --prompt "$(collie-i18n sshd.githubUserPrompt)" --placeholder "dhh") || exit 1
+  username=$(gum input --prompt "$(collie-i18n sshd.githubUserPrompt)" --placeholder "octocat") || exit 1
   if [[ -z $username ]]; then
     echo -e "\e[31mNo GitHub username given.\e[0m" >&2
     exit 1

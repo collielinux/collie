@@ -43,13 +43,13 @@
 
   // Learn
   "learn.keybindings": {"icon":"","label":"Keybindings","action":"collie-menu-keybindings"},
-  "learn.collie": {"icon":"","label":"Collie","action":"collie-launch-webapp 'https://omarchy.org/manual/'"},
+  "learn.collie": {"icon":"","label":"Collie","action":"collie-launch-webapp 'https://github.com/collielinux/collie#readme'"},
   "learn.niri": {"icon":"","label":"Niri","action":"collie-launch-webapp 'https://github.com/YaLTeR/niri/wiki'"},
   "learn.arch": {"icon":"󰣇","label":"Arch","action":"collie-launch-webapp 'https://wiki.archlinux.org/title/Main_page'"},
   "learn.neovim": {"icon":"","label":"Neovim","action":"collie-launch-webapp 'https://www.lazyvim.org/keymaps'"},
   "learn.bash": {"icon":"󱆃","label":"Bash","action":"collie-launch-webapp 'https://devhints.io/bash'"},
   "learn.tmux-keybindings": {"icon":"","label":"Tmux","action":"collie-menu-tmux-keybindings"},
-  "learn.community": {"icon":"󰙯","label":"Community","action":"collie-launch-discord-community"},
+  "learn.community": {"icon":"󰙯","label":"Community","action":"collie-launch-webapp 'https://github.com/collielinux/collie/issues'"},
 
   // Appearance
   "appearance.theme": {"icon":"󰸌","label":"Theme","aliases":["theme","themes"],"action":"collie-shell shell summon collie.image-picker '{\"source\":\"themes\"}'"},

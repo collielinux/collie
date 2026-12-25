@@ -3,7 +3,7 @@
 # collie:summary=Apply Collie hardware-specific packages and system configuration
 # collie:group=apply
 # collie:requires-sudo=true
-# collie:examples=collie apply hardware --install-user dhh
+# collie:examples=collie apply hardware --install-user rex
 # collie:hidden=true
 
 set -euo pipefail

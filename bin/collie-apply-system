@@ -3,7 +3,7 @@
 # collie:summary=Apply Collie system setup in the installed target
 # collie:group=apply
 # collie:requires-sudo=true
-# collie:examples=collie apply system --install-user dhh --first-install
+# collie:examples=collie apply system --install-user rex --first-install
 # collie:hidden=true
 
 set -euo pipefail

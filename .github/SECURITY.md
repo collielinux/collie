@@ -2,19 +2,17 @@
 
 ## Report a vulnerability
 
-If you believe you’ve found a security vulnerability in Collie, please tell the [Collie Security Team](https://omarchy.org/teams/#security) privately so we have an opportunity to investigate and fix it before it is made public.
+If you believe you’ve found a security vulnerability in Collie, please tell us privately so we have an opportunity to investigate and fix it before it is made public.
 
-[security@omarchy.org](mailto:security@omarchy.org?subject=Security%20report)
+[Report a vulnerability on GitHub](https://github.com/collielinux/collie/security/advisories/new)
 
-Please don’t report potential vulnerabilities publicly in GitHub Issues, Discord, or social media before they’ve been resolved.
+Please don’t report potential vulnerabilities publicly in GitHub Issues or social media before they’ve been resolved.
 
 ## What is a vulnerability?
 
 We consider a bug a security vulnerability when it can be exploited to cross a meaningful security boundary: an untrusted or lower-privileged party gains access, permissions, or control they didn’t already have.
 
 Code that could be more robust but does not cross a security boundary is an improvement rather than a security vulnerability. We may still merge a proposed fix and credit the reporter in our release notes.
-
-Eligibility for our [security credits](https://omarchy.org/security/credits/) page depends on whether a report identifies a confirmed security vulnerability, not on its severity.
 
 ## What to include
 
@@ -38,10 +36,10 @@ We’ll review your report and keep you informed as we’re able while we work t
 
 ## Credits
 
-Researchers who privately report a confirmed security vulnerability and give us the chance to ship a fix are thanked on the [security credits](https://omarchy.org/security/credits/) page. Accepted improvements that don’t cross a security boundary may still be credited in our release notes.
+Researchers who privately report a confirmed security vulnerability and give us the chance to ship a fix are credited in its security advisory, if they want to be. Accepted improvements that don’t cross a security boundary may still be credited in our release notes.
 
-Credits link to each reporter’s X profile and show their avatar. For duplicate reports, only the first reporter is eligible for credit.
+For duplicate reports, only the first reporter is eligible for credit.
 
 ## Regular bugs and support
 
-For anything that isn’t a security vulnerability, please use the [Collie issue tracker](https://github.com/omacom/omarchy/issues).
+For anything that isn’t a security vulnerability, please use the [Collie issue tracker](https://github.com/collielinux/collie/issues).

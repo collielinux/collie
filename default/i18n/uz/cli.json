@@ -274,7 +274,7 @@
   "setupForm.passwordPrompt": "Parol> ",
   "setupForm.timezoneHeader": "Vaqt mintaqasi",
   "setupForm.usernameInvalid": "Foydalanuvchi nomi faqat harf va raqamlardan iborat bo‘lishi, bo‘shliqsiz",
-  "setupForm.usernamePlaceholder": "Bo‘shliqsiz harf va raqamlar (masalan, dhh)",
+  "setupForm.usernamePlaceholder": "Bo‘shliqsiz harf va raqamlar (masalan, rex)",
   "setupForm.usernamePrompt": "Foydalanuvchi nomi> ",
   "setupForm.usernameReserved": "Bu foydalanuvchi nomi tizim uchun band",
   "setupForm.usernameTaken": "Bu foydalanuvchi nomi kompyuterda allaqachon bor",
