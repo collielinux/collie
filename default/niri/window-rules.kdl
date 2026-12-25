@@ -176,3 +176,34 @@ window-rule {
     match app-id="^org.quickshell$" title="^Collie shell – dev gallery$"
     open-maximized true
 }
+
+// -------------------------------------------------------------------- snip
+// The annotation editor and its Save As dialog.
+window-rule {
+    match app-id="^snip$" title="^snip( .+)?$"
+    match app-id="^snip$" title="^Save screenshot as$"
+    open-floating true
+    opacity 1.0
+}
+
+// Screenshot previews stack up in the corner and draw their own frame. Snip
+// measures the work area from this position, so keep it in step with
+// kCornerMargin there.
+window-rule {
+    match app-id="^snip$" title="^snip-pin [0-9]+$"
+    open-floating true
+    open-focused false
+    default-floating-position x=14 y=14 relative-to="bottom-right"
+    geometry-corner-radius 0
+    clip-to-geometry false
+    opacity 1.0
+    border {
+        off
+    }
+    focus-ring {
+        off
+    }
+    shadow {
+        off
+    }
+}
