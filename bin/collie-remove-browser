@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Remove a supported browser and clean up Collie browser defaults
-# collie:args=<chrome|brave|brave-origin|edge|firefox|zen>
+# collie:args=<chrome|brave|brave-origin|edge|helium|firefox|zen>
 # collie:examples=collie remove browser firefox | collie remove browser brave
 # collie:requires-sudo=true
 
@@ -53,6 +53,12 @@ brave-origin)
     sudo rm -rf /etc/brave
   fi
   ;;
+helium)
+  echo "Removing Helium..."
+  set_fallback_default_browser helium.desktop
+  collie-pkg-drop helium-browser-bin
+  rm -f ~/.config/helium-browser-flags.conf
+  ;;
 firefox)
   echo "Removing Firefox..."
   set_fallback_default_browser firefox.desktop
@@ -64,7 +70,7 @@ zen)
   collie-pkg-drop zen-browser-bin
   ;;
 *)
-  echo "Usage: collie-remove-browser <chrome|brave|brave-origin|edge|firefox|zen>"
+  echo "Usage: collie-remove-browser <chrome|brave|brave-origin|edge|helium|firefox|zen>"
   exit 1
   ;;
 esac

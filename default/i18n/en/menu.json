@@ -541,6 +541,9 @@
   "setup.default.browser.zen": {
     "label": "Zen"
   },
+  "setup.default.browser.helium": {
+    "label": "Helium"
+  },
   "setup.default.dictation": {
     "label": "Dictation",
     "title": "Default Dictation"
@@ -736,6 +739,9 @@
   "install.browser.zen": {
     "label": "Zen"
   },
+  "install.browser.helium": {
+    "label": "Helium"
+  },
   "install.service.spotify": {
     "label": "Spotify"
   },
@@ -918,6 +924,9 @@
   },
   "remove.browser.zen": {
     "label": "Zen"
+  },
+  "remove.browser.helium": {
+    "label": "Helium"
   },
   "remove.service.tailscale": {
     "label": "Tailscale"
