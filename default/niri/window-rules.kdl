@@ -28,7 +28,7 @@ window-rule {
 
 // Apps that float and centre with Collie's standard float size.
 window-rule {
-    match app-id="(org.collie.btop|org.collie.terminal|org.collie.bash|org.gnome.NautilusPreviewer|org.gnome.Evince|Collie|About|TUI.float|imv|mpv|1Password|com.onepassword.OnePassword|1password|Bitwarden|bitwarden)"
+    match app-id="(org.collie.btop|org.collie.terminal|org.collie.bash|org.gnome.NautilusPreviewer|org.gnome.Papers|Collie|About|TUI.float|imv|mpv|1Password|com.onepassword.OnePassword|1password|Bitwarden|bitwarden)"
     open-floating true
     default-column-width { fixed 875; }
     default-window-height { fixed 600; }

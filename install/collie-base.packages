@@ -26,7 +26,6 @@ docker
 docker-buildx
 docker-compose
 dosfstools
-evince
 exfatprogs
 expac
 eza
@@ -98,6 +97,7 @@ collie-screensaver
 owe
 pacman-contrib
 pamixer
+papers
 pinta
 plocate
 plymouth
