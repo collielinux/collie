@@ -6,7 +6,7 @@ system.
 ## Mental model
 
 Two Arch packages are built from this one repo (PKGBUILDs live in the
-separate `omarchy-pkgs` repository, under `pkgbuilds/`):
+separate `collie-pkgs` repository, under `pkgbuilds/`):
 
 - **`collie-desktop`** — runtime binaries (`bin/`, including `bin/collie-dev-*`),
   install/finalize scripts (`install/`), migrations, themes, and the
@@ -22,7 +22,7 @@ separate `omarchy-pkgs` repository, under `pkgbuilds/`):
   (`collie-debug`, `collie-debug-idle`, `collie-upload-log`) needed by
   the live ISO env.
 
-Two other packages live in `omarchy-pkgs` but stand alone:
+Two other packages live in `collie-pkgs` but stand alone:
 `omarchy-keyring` (GPG keys for pacman) and `collie-nvim` (the Neovim
 setup; independently seeds `/etc/skel`).
 
@@ -303,7 +303,7 @@ machine-wide repairs should no-op when another user already applied them.
 
 Each graphical user has `collie-migrate-notify.service`, started once per login
 through `WantedBy=graphical-session.target` and ordered after that target so
-notification actions can safely launch through UWSM. The `omarchy-pkgs`
+notification actions can safely launch through UWSM. The `collie-pkgs`
 PKGBUILD has shipped `collie-update-user-notify.service` as a symlink onto
 it, so users enabled under the old unit name keep working before they reach
 migration `1785095882`.

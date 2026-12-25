@@ -75,7 +75,7 @@ if missing or bad:
 PY
 pass "default bar widget ids resolve to manifests and entry points"
 
-# The PKGBUILDs live in the omarchy-pkgs checkout, wherever this machine keeps it.
+# The PKGBUILDs live in the collie-pkgs checkout, wherever this machine keeps it.
 if find_collie_pkgs; then
   ROOT="$ROOT" COLLIE_PKGS_ROOT="$COLLIE_PKGS_ROOT" python3 <<'PY'
 import os
@@ -180,7 +180,7 @@ if errors:
 PY
   pass "package-owned defaults live outside config"
 else
-  skip "package-owned defaults live outside config: needs the omarchy-pkgs checkout; set COLLIE_PKGS_PATH to it"
+  skip "package-owned defaults live outside config: needs the collie-pkgs checkout; set COLLIE_PKGS_PATH to it"
 fi
 
 # collie-wm-config writes the Niri entry point and generated fragments from

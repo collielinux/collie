@@ -426,7 +426,7 @@ scratch_shell_cleanup() {
   return 0
 }
 
-# Finds the pkgbuilds/ directory of the omarchy-pkgs checkout, which some tests
+# Finds the pkgbuilds/ directory of the collie-pkgs checkout, which some tests
 # hold Collie's scripts against, and sets COLLIE_PKGS_ROOT to it. The checkout
 # lives in its own repository, wherever this machine keeps it.
 #
@@ -443,12 +443,12 @@ find_collie_pkgs() {
     candidates=("$COLLIE_PKGS_PATH/pkgbuilds" "$COLLIE_PKGS_PATH")
   else
     candidates=(
-      "$ROOT/../omarchy-pkgs/pkgbuilds"
-      "$ROOT/../collie/omarchy-pkgs/pkgbuilds"
-      "$ROOT/../../omarchy-pkgs/pkgbuilds"
-      "$ROOT/../omacom/omarchy-pkgs/pkgbuilds"
-      "$ROOT/../../omacom/omarchy-pkgs/pkgbuilds"
-      "$HOME/Work/omacom/omarchy-pkgs/pkgbuilds"
+      "$ROOT/../collie-pkgs/pkgbuilds"
+      "$ROOT/../collie/collie-pkgs/pkgbuilds"
+      "$ROOT/../../collie-pkgs/pkgbuilds"
+      "$ROOT/../collielinux/collie-pkgs/pkgbuilds"
+      "$ROOT/../../collielinux/collie-pkgs/pkgbuilds"
+      "$HOME/Work/collielinux/collie-pkgs/pkgbuilds"
     )
   fi
 
@@ -462,7 +462,7 @@ find_collie_pkgs() {
   done
 
   [[ -z ${COLLIE_PKGS_PATH:-} ]] ||
-    fail "COLLIE_PKGS_PATH names an omarchy-pkgs checkout" "no */PKGBUILD under $COLLIE_PKGS_PATH or its pkgbuilds/"
+    fail "COLLIE_PKGS_PATH names an collie-pkgs checkout" "no */PKGBUILD under $COLLIE_PKGS_PATH or its pkgbuilds/"
   return 1
 }
 

@@ -28,7 +28,7 @@ Examples:
 The pkgver of the built package is tagged 'dev.<short-sha>[.dirty]' so
 'pacman -Q' makes it obvious where the installed version came from.
 
-PKGBUILDs are read from \${COLLIE_PKGBUILDS_DIR:-~/Work/collie/omarchy-pkgs/pkgbuilds}/<package-name>/.
+PKGBUILDs are read from \${COLLIE_PKGBUILDS_DIR:-~/Work/collie/collie-pkgs/pkgbuilds}/<package-name>/.
 USAGE
   exit 0
 fi
@@ -80,7 +80,7 @@ else
   CHECKOUT="${2:-$HOME/Work/collie/collie}"
   MAKEPKG_ARGS=("${@:3}")
 fi
-PKGBUILDS_ROOT="${COLLIE_PKGBUILDS_DIR:-$HOME/Work/collie/omarchy-pkgs/pkgbuilds}"
+PKGBUILDS_ROOT="${COLLIE_PKGBUILDS_DIR:-$HOME/Work/collie/collie-pkgs/pkgbuilds}"
 
 if [[ ! -d "$CHECKOUT" ]]; then
   echo "Error: checkout not found at $CHECKOUT" >&2

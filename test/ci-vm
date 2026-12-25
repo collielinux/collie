@@ -7,8 +7,8 @@
 #   test/ci-vm <image_dir> <sources_dir> <out_dir>
 #
 #   image_dir    base.qcow2 with vmlinuz, initrd and cmdline beside it: a VM
-#                image omarchy-iso publishes, and its unpacked/ files
-#   sources_dir  holds collie/ (what is tested) and omarchy-pkgs/
+#                image collie-iso publishes, and its unpacked/ files
+#   sources_dir  holds collie/ (what is tested) and collie-pkgs/
 #   out_dir      gets run.log (every test file's output, whole) and the boot analysis
 #
 # Env: SMP (default 4), MEM (default 8G), VM_STATE_DIR (where the run's disk
@@ -88,7 +88,7 @@ until CONNECT_TIMEOUT=1 ssh_vm true 2>/dev/null; do
 done
 echo "test/ci-vm: SSH after $(seconds) s"
 
-(cd "$sources" && tar cf - --exclude=.git/objects/pack/tmp_* collie omarchy-pkgs) |
+(cd "$sources" && tar cf - --exclude=.git/objects/pack/tmp_* collie collie-pkgs) |
   ssh_vm 'mkdir -p ~/src && tar xf - -C ~/src'
 
 # The tests keep the environment they start with, so wait for the session to
@@ -119,7 +119,7 @@ fi
 # tests print lines like "rc=0" themselves, so the log cannot carry it.
 command='export COLLIE_PATH=~/src/collie PATH=~/src/collie/bin:$PATH; cd ~/src/collie && date +%s.%N >~/started && ./test/all >~/run.log 2>&1; echo "$?" >~/rc.next && mv ~/rc.next ~/rc'
 ssh_vm "systemd-run --user --quiet --collect --same-dir \
-  -E COLLIE_PKGS_PATH=\$HOME/src/omarchy-pkgs bash -c $(printf %q "$command")"
+  -E COLLIE_PKGS_PATH=\$HOME/src/collie-pkgs bash -c $(printf %q "$command")"
 last_report="" next_report=0
 until ssh_vm '[[ -s ~/rc ]]' 2>/dev/null; do
   if (( $(seconds) >= ${CI_VM_TIMEOUT:-1500} )); then

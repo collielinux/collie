@@ -72,7 +72,7 @@ pass "native boot cleanup removes grants while routine tmpfiles preserves them"
 # Keep real package scripts in the contract: source and packaging share the
 # same lock and blocker, including the legacy scriptlet fallback.
 if ! find_collie_pkgs; then
-  skip "package scriptlets need the omarchy-pkgs checkout; set COLLIE_PKGS_PATH to it"
+  skip "package scriptlets need the collie-pkgs checkout; set COLLIE_PKGS_PATH to it"
   exit 0
 fi
 pkgs_path=$COLLIE_PKGS_ROOT
@@ -85,18 +85,18 @@ pkgs_path=$COLLIE_PKGS_ROOT
 pre_944=true
 for name in collie-settings collie-settings-dev; do
   script="$pkgs_path/$name/$name.install"
-  [[ -f $script && -r $script ]] || fail "the omarchy-pkgs checkout at $pkgs_path ships a readable $name.install"
+  [[ -f $script && -r $script ]] || fail "the collie-pkgs checkout at $pkgs_path ships a readable $name.install"
   if grep -Eq '^[[:space:]]*(function[[:space:]]+pre_remove\b|pre_remove[[:space:]]*\(\))|collie-sudo-passwordless' "$script"; then
     pre_944=false
   fi
 done
 if [[ $pre_944 == "true" ]]; then
-  skip "package scriptlets: the omarchy-pkgs checkout predates the settings packages' sudo cleanup (omacom/omarchy-pkgs#944)"
+  skip "package scriptlets: the collie-pkgs checkout predates the settings packages' sudo cleanup (omacom/omarchy-pkgs#944)"
   exit 0
 fi
 for name in collie-settings collie-settings-dev; do
   script="$pkgs_path/$name/$name.install"
-  [[ -f $script ]] || fail "the omarchy-pkgs checkout at $pkgs_path ships $name.install"
+  [[ -f $script ]] || fail "the collie-pkgs checkout at $pkgs_path ships $name.install"
   sed -e "s|/etc/|$test_tmp/etc/|g" -e "s|/run|$test_tmp/run|g" \
     -e "s|/usr/bin/stat|$test_tmp/bin/stat|g" -e "s|/usr/bin/rm|$test_tmp/bin/rm|g" \
     "$script" >"$test_tmp/$name.install"

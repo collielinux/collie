@@ -16,7 +16,7 @@ set -euo pipefail
 
 source "$(dirname "$0")/base-test.sh"
 
-# The PKGBUILDs live in the omarchy-pkgs checkout, wherever this machine keeps it.
+# The PKGBUILDs live in the collie-pkgs checkout, wherever this machine keeps it.
 if find_collie_pkgs; then
   python3 - "$ROOT" "$COLLIE_PKGS_ROOT" <<'PYTHON'
 import os, re, sys
@@ -135,7 +135,7 @@ if problems:
 PYTHON
   pass "no Collie script writes a path under /usr that no package owns"
 else
-  skip "no Collie script writes a path under /usr that no package owns: needs the omarchy-pkgs checkout; set COLLIE_PKGS_PATH to it"
+  skip "no Collie script writes a path under /usr that no package owns: needs the collie-pkgs checkout; set COLLIE_PKGS_PATH to it"
 fi
 
 for script in bin/collie-hibernation-setup bin/collie-toggle-hybrid-gpu; do

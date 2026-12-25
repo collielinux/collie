@@ -27,7 +27,7 @@ A profile adds mirrors of repositories every install already uses, never a repos
 
 ## ISO installer contract
 
-There is one ISO for every region. The companion `omarchy-iso` repository reads the profiles from the runtime it bundles, so a region and its repository defaults can never disagree.
+There is one ISO for every region. The companion `collie-iso` repository reads the profiles from the runtime it bundles, so a region and its repository defaults can never disagree.
 
 - **Build:** the builder bundles the profiles with the runtime; it adds no repository, key or package for them.
 - **Install:** the installer maps the timezone the user picked to a region through the `timezones` files; a timezone no profile lists means `global`. It shows the result on the summary screen. Unattended installs can set the region explicitly instead. For a regional install it writes `/etc/collie/region`; the runtime finalizer then applies the fragments.

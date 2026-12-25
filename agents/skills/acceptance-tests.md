@@ -9,15 +9,15 @@ including session health, shell surfaces, panels, keyboard navigation,
 representative applications, and system setup. Source
 `test/acceptance.d/base-test.sh` for the shared helpers.
 
-Run acceptance tests in a disposable VM through the sibling `omarchy-iso`
+Run acceptance tests in a disposable VM through the sibling `collie-iso`
 repository, not in the active development session. The suite opens and closes
 applications and temporarily changes desktop configuration.
 
 For acceptance-test-only changes, reuse an installed base and sync the suite:
 
 ```bash
-cd ../omarchy-iso
-./bin/omarchy-iso-test release/<iso>.iso --reuse-base --sync-collie ../collie --no-preview
+cd ../collie-iso
+./bin/collie-iso-test release/<iso>.iso --reuse-base --sync-collie ../collie --no-preview
 ```
 
 Use `--sync-all ../collie` instead of `--sync-collie ../collie` when the
@@ -27,9 +27,9 @@ require a fresh ISO built from the local checkouts and a run without
 `--reuse-base`:
 
 ```bash
-cd ../omarchy-iso
-./bin/omarchy-iso-make --no-boot-offer --local-source ../collie ../omarchy-pkgs
-./bin/omarchy-iso-test release/<generated-iso>.iso --no-preview
+cd ../collie-iso
+./bin/collie-iso-make --no-boot-offer --local-source ../collie ../collie-pkgs
+./bin/collie-iso-test release/<generated-iso>.iso --no-preview
 ```
 
 Keep unrelated acceptance workflows in separate test files. The runner records
