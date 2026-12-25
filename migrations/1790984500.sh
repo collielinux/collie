@@ -1,6 +1,6 @@
 echo "Give the N1x swap on zram, the memory tuning and realtime audio scheduling"
 
-# omarchy-settings now ships the x86_64 memory stack on N1x too (see
+# collie-settings now ships the x86_64 memory stack on N1x too (see
 # default/settings-runtime-profile): zram, zswap off, the reclaim sysctls and
 # systemd-oomd's slice policy. Installs from the earlier N1x images ran with no
 # swap at all, and without rtkit, which nothing pulls in on aarch64, so

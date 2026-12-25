@@ -12,7 +12,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 for platform in aarch64-apple aarch64-qualcomm aarch64 x86; do
   fake_platform "$test_tmp/platforms/$platform" "$platform"
 done
-# omarchy-settings without the runtime package: no detector on PATH.
+# collie-settings without the runtime package: no detector on PATH.
 mkdir -p "$test_tmp/platforms/no-detector/bin"
 # A device tree naming both Apple and Qualcomm, which the detector refuses.
 fake_platform "$test_tmp/platforms/contradiction" aarch64-apple

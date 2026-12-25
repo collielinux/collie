@@ -102,19 +102,19 @@ leaving_dev=0
 case "$channel" in
   stable)
     pacman_channel=stable
-    packages=(omarchy omarchy-settings)
+    packages=(collie-desktop collie-settings)
     ;;
   rc)
     pacman_channel=rc
-    packages=(omarchy omarchy-settings)
+    packages=(collie-desktop collie-settings)
     ;;
   edge)
     pacman_channel=edge
-    packages=(omarchy-dev omarchy-settings-dev)
+    packages=(collie-desktop-dev collie-settings-dev)
     ;;
   dev)
     pacman_channel=edge
-    packages=(omarchy-dev omarchy-settings-dev)
+    packages=(collie-desktop-dev collie-settings-dev)
     ;;
   *)
     echo "Unknown channel: $channel" >&2
@@ -154,7 +154,7 @@ fi
 
 collie-refresh-pacman "$pacman_channel"
 # The refresh can have installed an older release without this tree's helpers,
-# so the swap calls pacman itself. --ask 4 accepts omarchy <-> omarchy-dev
+# so the swap calls pacman itself. --ask 4 accepts collie-desktop <-> collie-desktop-dev
 # replacement prompts without file overwrites.
 sudo env COLLIE_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 "${packages[@]}"
 

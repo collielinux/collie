@@ -191,7 +191,7 @@ upgrade = 'step:pacman -Syyuu --noconfirm'
 if channel in ('stable', 'rc'):
   # The -dev pair is edge's: an old build of it in a stable or rc repository is
   # left to the channel switch's swap.
-  upgrade += ' --ignore omarchy-dev,omarchy-settings-dev'
+  upgrade += ' --ignore collie-desktop-dev,collie-settings-dev'
 transaction = events.index(upgrade)
 assert events.index(expected[-1]) < hook < transaction, events
 PY

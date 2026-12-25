@@ -1,6 +1,6 @@
 echo "Load Collie's shell setup on Apple Silicon"
 
-# omarchy-settings skipped every etc-override on Apple Silicon, including the
+# collie-settings skipped every etc-override on Apple Silicon, including the
 # /etc/skel/.bashrc that sources default/bash/rc, so Mac accounts were created
 # with Arch's stock ~/.bashrc and none of Collie's aliases, functions or env.
 if ! collie-hw-aarch64-apple; then

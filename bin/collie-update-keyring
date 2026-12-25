@@ -45,14 +45,14 @@ if collie-hw-aarch64 && ! alarm_key_trusted; then
   fi
 fi
 
-# Ensure we have the latest archlinux-keyring and omarchy-keyring, maintainer
-# keys might have changed.
+# Ensure we have the latest archlinux-keyring, and the keyrings of the
+# [omarchy] and [collie] repositories: maintainer keys might have changed.
 # --needed installs only a newer keyring: new or revoked keys reach the repos
 # as a new package version, and an installed version was populated when it
 # went in, so reinstalling the same one only repeats that populate.
 # An aarch64 machine's Arch Linux ARM repositories are signed with keys of
 # their own, so its keyring is kept current the same way.
-keyrings=(archlinux-keyring omarchy-keyring)
+keyrings=(archlinux-keyring omarchy-keyring collie-keyring)
 if collie-hw-aarch64 && { collie-pkg-present archlinuxarm-keyring || (( alarm_keyring_missing )); }; then
   keyrings+=(archlinuxarm-keyring)
 fi

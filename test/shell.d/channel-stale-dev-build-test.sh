@@ -10,8 +10,8 @@ copy_boundary_file bin/collie-apply-pacman
 copy_boundary_file bin/collie-update
 export COLLIE_UPDATE_LOGGED=1
 
-# Leaving edge for stable or rc swaps omarchy-dev and omarchy-settings-dev for
-# collie and omarchy-settings. Stable's repository listed an omarchy-dev from
+# Leaving edge for stable or rc swaps collie-desktop-dev and collie-settings-dev for
+# collie and collie-settings. Stable's repository listed an collie-desktop-dev from
 # August (4.0.0.r1832) until October 2026, and the refresh before the swap is
 # a downgrade-capable upgrade. Every privileged step is a stand-in; pacman is a
 # model of that repository.
@@ -45,16 +45,16 @@ installed=$SUDO_TEST_INSTALLED_FILE
 case "$1" in
   -Q) cat "$installed" ;;
   -Syyuu)
-    # -uu takes the repository's older omarchy-dev unless the upgrade ignores it.
-    if grep -q '^omarchy-dev 4.0.0.r7052' "$installed" && [[ " $* " != *" --ignore omarchy-dev,omarchy-settings-dev "* ]]; then
-      printf 'omarchy-dev 4.0.0.r1832.g23dab9e-1\nomarchy-settings-dev 4.0.0.r1832.g23dab9e-1\n' >"$installed"
-      printf 'model:downgraded omarchy-dev to 4.0.0.r1832\n' >>"$SUDO_TEST_LOG"
+    # -uu takes the repository's older collie-desktop-dev unless the upgrade ignores it.
+    if grep -q '^collie-desktop-dev 4.0.0.r7052' "$installed" && [[ " $* " != *" --ignore collie-desktop-dev,collie-settings-dev "* ]]; then
+      printf 'collie-desktop-dev 4.0.0.r1832.g23dab9e-1\ncollie-settings-dev 4.0.0.r1832.g23dab9e-1\n' >"$installed"
+      printf 'model:downgraded collie-desktop-dev to 4.0.0.r1832\n' >>"$SUDO_TEST_LOG"
     fi
     ;;
   -S)
     # The swap: the release replaces the -dev pair.
-    if [[ ${*: -2} == "collie omarchy-settings" ]]; then
-      printf 'collie 4.0.5-1\nomarchy-settings 4.0.5-1\n' >"$installed"
+    if [[ ${*: -2} == "collie collie-settings" ]]; then
+      printf 'collie 4.0.5-1\ncollie-settings 4.0.5-1\n' >"$installed"
     fi
     ;;
 esac
@@ -68,7 +68,7 @@ mkdir -p "$checkout/.git" "$checkout/shell"
 for source in edge dev; do
   for channel in stable rc; do
     reset_boundary
-    printf 'omarchy-dev 4.0.0.r7052.ga6dcc31-1\nomarchy-settings-dev 4.0.0.r7052.ga6dcc31-1\n' >"$SUDO_TEST_INSTALLED_FILE"
+    printf 'collie-desktop-dev 4.0.0.r7052.ga6dcc31-1\ncollie-settings-dev 4.0.0.r7052.ga6dcc31-1\n' >"$SUDO_TEST_INSTALLED_FILE"
     root=$SUDO_TEST_ROOT
     [[ $source != "dev" ]] || root=$checkout
 
@@ -76,18 +76,18 @@ for source in edge dev; do
     COLLIE_PATH="$root" "$root/bin/collie-channel-set" "$channel" >"$boundary_tmp/output" 2>&1 || status=$?
 
     if grep -q '^model:downgraded' "$SUDO_TEST_LOG"; then
-      fail "$source to $channel: the refresh moved omarchy-dev onto the repository's older build" "$(<"$SUDO_TEST_LOG")"
+      fail "$source to $channel: the refresh moved collie-desktop-dev onto the repository's older build" "$(<"$SUDO_TEST_LOG")"
     fi
-    grep -Fxq 'step:pacman -S --needed --noconfirm --ask 4 omarchy omarchy-settings' "$SUDO_TEST_LOG" ||
-      fail "$source to $channel: the switch installs collie and omarchy-settings" "$(<"$SUDO_TEST_LOG")$(<"$boundary_tmp/output")"
+    grep -Fxq 'step:pacman -S --needed --noconfirm --ask 4 collie-desktop collie-settings' "$SUDO_TEST_LOG" ||
+      fail "$source to $channel: the switch installs collie and collie-settings" "$(<"$SUDO_TEST_LOG")$(<"$boundary_tmp/output")"
     # The swap calls pacman itself, so a release without this tree's helpers can't strand it.
-    grep -Fxq 'sudo env COLLIE_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 omarchy omarchy-settings' "$SUDO_TEST_LOG" ||
+    grep -Fxq 'sudo env COLLIE_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 collie-desktop collie-settings' "$SUDO_TEST_LOG" ||
       fail "$source to $channel: the swap runs pacman as root directly" "$(<"$SUDO_TEST_LOG")"
-    [[ $(<"$SUDO_TEST_INSTALLED_FILE") == $'collie 4.0.5-1\nomarchy-settings 4.0.5-1' ]] ||
+    [[ $(<"$SUDO_TEST_INSTALLED_FILE") == $'collie 4.0.5-1\ncollie-settings 4.0.5-1' ]] ||
       fail "$source to $channel: the machine ends on the release" "$(<"$SUDO_TEST_INSTALLED_FILE")"
     (( status == 0 )) || fail "$source to $channel: the switch completes (exit $status)" "$(<"$boundary_tmp/output")"
     grep -q '^step:collie-hook post-update$' "$SUDO_TEST_LOG" ||
       fail "$source to $channel: the switch finishes with the release's update" "$(<"$SUDO_TEST_LOG")"
-    pass "$source to $channel leaves omarchy-dev to the swap when the repository lists an older build, and ends on the release"
+    pass "$source to $channel leaves collie-desktop-dev to the swap when the repository lists an older build, and ends on the release"
   done
 done

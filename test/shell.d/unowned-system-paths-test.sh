@@ -34,13 +34,13 @@ allowed = {
   "/usr/lib/systemd/system-sleep",
   # Written through a variable, so the scan below cannot see them at the point
   # they are written. These drop configuration into another project's tree
-  # rather than Collie's and are not candidates for omarchy-settings.
+  # rather than Collie's and are not candidates for collie-settings.
   "/usr/share/chromium/extensions",
   "/usr/lib/firefox/distribution",
   # Claude's extension is registered only when the user selects Claude.
   "/usr/share/google-chrome/extensions",
   "/usr/share/microsoft-edge/extensions",
-  # Static content that belongs in omarchy-settings. It cannot move there in the
+  # Static content that belongs in collie-settings. It cannot move there in the
   # same release that first ships collie-update-system-pkgs-when-conflicted: the
   # upgrade carrying the handler is the one that would hit the conflict, and the
   # handler only helps once it is on disk. Package it the release after.

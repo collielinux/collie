@@ -8,11 +8,11 @@ system.
 Two Arch packages are built from this one repo (PKGBUILDs live in the
 separate `omarchy-pkgs` repository, under `pkgbuilds/`):
 
-- **`collie`** — runtime binaries (`bin/`, including `bin/collie-dev-*`),
+- **`collie-desktop`** — runtime binaries (`bin/`, including `bin/collie-dev-*`),
   install/finalize scripts (`install/`), migrations, themes, and the
-  Quickshell desktop (`shell/`). Depends on `omarchy-settings`.
-- **`omarchy-settings`** — everything that has to be on the target *before*
-  the omarchy package installs (specifically before `useradd -m` and the
+  Quickshell desktop (`shell/`). Depends on `collie-settings`.
+- **`collie-settings`** — everything that has to be on the target *before*
+  the collie-desktop package installs (specifically before `useradd -m` and the
   limine bootloader install): all `/etc/skel/**`, `/etc/` drop-ins,
   package-owned system files under `/usr/share` and `/usr/lib`, fonts,
   plymouth theme, sddm theme, branding, plus the limine/snapper configs
@@ -31,7 +31,7 @@ Some trees ship in neither package and exist only in the repo: `agents/skills/` 
 
 Three layers populate `$HOME`:
 
-1. **Seed** — `omarchy-settings` ships static defaults to `/etc/skel/`.
+1. **Seed** — `collie-settings` ships static defaults to `/etc/skel/`.
    Arch's `useradd -m` copies that tree into a new user's `$HOME` at user
    creation. This is the only mechanism that touches a brand-new user's home
    for these files.
@@ -74,7 +74,7 @@ bin/collie-*                  ──►  collie             /usr/bin/collie-*
                                                         (and symlinks in /usr/share/collie/bin/)
 bin/collie-debug,
 bin/collie-debug-idle,
-bin/collie-upload-log         ──►  omarchy-settings    /usr/bin/  (needed before collie is installed)
+bin/collie-upload-log         ──►  collie-settings    /usr/bin/  (needed before collie is installed)
 
 default/libalpm/hooks/*.hook
                                 ──►  collie             /usr/share/libalpm/hooks/*.hook
@@ -86,22 +86,22 @@ shell/**                       ──►  collie             /usr/share/collie/s
 version                        ──►  collie             /usr/share/collie/version
                                                         + /etc/skel/.local/state/collie/migrations/*
 
-config/**                      ──►  omarchy-settings    /etc/skel/.config/**         (seeds new users)
+config/**                      ──►  collie-settings    /etc/skel/.config/**         (seeds new users)
                                                         /usr/share/collie/config/** (resync source)
-etc/fastfetch/config.jsonc     ──►  omarchy-settings    /etc/fastfetch/config.jsonc
-etc/xdg/kitty/kitty.conf       ──►  omarchy-settings    /etc/xdg/kitty/kitty.conf
-etc/mpv/mpv.conf               ──►  omarchy-settings    /etc/mpv/mpv.conf            (hardware decoding; ~/.config/mpv wins)
+etc/fastfetch/config.jsonc     ──►  collie-settings    /etc/fastfetch/config.jsonc
+etc/xdg/kitty/kitty.conf       ──►  collie-settings    /etc/xdg/kitty/kitty.conf
+etc/mpv/mpv.conf               ──►  collie-settings    /etc/mpv/mpv.conf            (hardware decoding; ~/.config/mpv wins)
 etc/xkb/{rules/evdev,symbols/collie}
-                               ──►  omarchy-settings    /etc/xkb/                    (Shift + Caps Lock compose option)
+                               ──►  collie-settings    /etc/xkb/                    (Shift + Caps Lock compose option)
 
-applications/*.desktop         ──►  omarchy-settings    /etc/skel/.local/share/applications/
+applications/*.desktop         ──►  collie-settings    /etc/skel/.local/share/applications/
                                                         /usr/share/collie/applications/
 default/applications/*.desktop
-                                ──►  omarchy-settings    /usr/share/collie/default/applications/
+                                ──►  collie-settings    /usr/share/collie/default/applications/
                                                         (optional and legacy launcher templates)
-applications/icons/*           ──►  omarchy-settings    /usr/share/icons/hicolor/{48,256,scalable}/apps/
+applications/icons/*           ──►  collie-settings    /usr/share/icons/hicolor/{48,256,scalable}/apps/
 
-etc/**                         ──►  omarchy-settings    /etc/**           (drop-ins we own outright)
+etc/**                         ──►  collie-settings    /etc/**           (drop-ins we own outright)
   ├─ mkinitcpio.conf.d/{00-collie-hooks,collie_hooks,thunderbolt_module}.conf
   ├─ limine-entry-tool.d/{collie-defaults,collie-uki}.conf
   ├─ mise/conf.d/{collie,collie-tools,collie-agent-accounts}.toml
@@ -111,13 +111,13 @@ etc/**                         ──►  omarchy-settings    /etc/**           
      cups/cups-browsed.conf, plymouth/plymouthd.conf    /usr/share/collie/etc-overrides/
                                                           → /etc/* (post_install cp -f, see below)
 
-default/limine/limine.conf     ──►  omarchy-settings    /usr/share/collie/default/limine/limine.conf
-default/limine/default.conf    ──►  omarchy-settings    /usr/share/collie/default/limine/default.conf
+default/limine/limine.conf     ──►  collie-settings    /usr/share/collie/default/limine/limine.conf
+default/limine/default.conf    ──►  collie-settings    /usr/share/collie/default/limine/default.conf
                                                         (template; ISO substitutes @@CMDLINE@@ → /etc/default/limine)
-default/snapper/root           ──►  omarchy-settings    /etc/snapper/config-templates/collie
+default/snapper/root           ──►  collie-settings    /etc/snapper/config-templates/collie
                                                         (+ /usr/share/collie/default/snapper/root)
 
-default/**                     ──►  omarchy-settings    /usr/share/collie/default/
+default/**                     ──►  collie-settings    /usr/share/collie/default/
   ├─ bash/env-bootstrap                                 /usr/share/collie/default/bash/env-bootstrap
   │                                                       (sourced by every shell/session entry point; see "Env bootstrap")
   ├─ bashrc                                             /usr/share/collie/etc-overrides/dot.bashrc
@@ -143,13 +143,13 @@ default/**                     ──►  omarchy-settings    /usr/share/collie/
   ├─ wayland-sessions/collie.desktop                   /usr/local/share/wayland-sessions/
   └─ plymouth/                                          /usr/share/plymouth/themes/collie/
 
-logo.{txt,svg}, icon.{txt,png}  ──► omarchy-settings    /usr/share/collie/  (resync source)
+logo.{txt,svg}, icon.{txt,png}  ──► collie-settings    /usr/share/collie/  (resync source)
                                                         /usr/share/pixmaps/collie.png
                                                         /usr/share/icons/hicolor/256x256/apps/collie.png
                                                         /etc/skel/.config/collie/branding/{about,screensaver}.txt
 ```
 
-The hardware-conditional `force-igpu` and `keyboard-backlight` sources also live under `default/systemd/system-sleep/`, but their setup commands publish root-owned copies only on machines that need them; they are not installed by `omarchy-settings`.
+The hardware-conditional `force-igpu` and `keyboard-backlight` sources also live under `default/systemd/system-sleep/`, but their setup commands publish root-owned copies only on machines that need them; they are not installed by `collie-settings`.
 
 ### Platform root
 
@@ -207,15 +207,15 @@ Some files under `/etc/` (`.bashrc` in `/etc/skel`, `nsswitch.conf`,
 are owned by upstream Arch packages, so we can't install over them via pacman
 without a file conflict. Instead their sources (under `etc/` in the repo;
 `.bashrc` from `default/bashrc`) ship at
-`/usr/share/collie/etc-overrides/` and the `omarchy-settings` `post_install`
+`/usr/share/collie/etc-overrides/` and the `collie-settings` `post_install`
 / `post_upgrade` scriptlet `cp -f`'s them into place.
 
-Tradeoff: user edits to those files get clobbered on every `omarchy-settings`
+Tradeoff: user edits to those files get clobbered on every `collie-settings`
 upgrade. This is documented in the PKGBUILD.
 
 ## Locate indexing
 
-`default/systemd/system/plocate-updatedb.service.d/10-collie.conf` ships through `omarchy-settings` to `/usr/lib/systemd/system/plocate-updatedb.service.d/10-collie.conf`. It replaces the existing service's `ExecStart` with `updatedb --prune-bind-mounts=no --add-prunepaths=/.snapshots`, keeping Btrfs subvolume mounts searchable and excluding Snapper snapshots. The upstream service retains its timer, resource limits, and sandbox; Collie's existing AC-power condition still applies.
+`default/systemd/system/plocate-updatedb.service.d/10-collie.conf` ships through `collie-settings` to `/usr/lib/systemd/system/plocate-updatedb.service.d/10-collie.conf`. It replaces the existing service's `ExecStart` with `updatedb --prune-bind-mounts=no --add-prunepaths=/.snapshots`, keeping Btrfs subvolume mounts searchable and excluding Snapper snapshots. The upstream service retains its timer, resource limits, and sandbox; Collie's existing AC-power condition still applies.
 
 `/etc/updatedb.conf` remains owned by plocate and is never rewritten by Collie. The command-line options override bind-mount pruning and add to the administrator's existing path exclusions. Installer and AUR package refreshes pass the same options directly because installation may run without systemd and an explicitly requested refresh should work on battery.
 
@@ -231,7 +231,7 @@ Single source of truth for `COLLIE_PATH` and dev-link-aware `PATH`. It:
   an `collie-dev-unlink`.
 - Prepends `$COLLIE_PATH/bin` to `PATH` **only when** `COLLIE_PATH` is
   not `/usr/share/collie`. On a production install the binaries are
-  already on `PATH` as `/usr/bin/collie-*` via the `collie` package.
+  already on `PATH` as `/usr/bin/collie-*` via the `collie-desktop` package.
 - Prepends mise's `command-wrappers/bin` so subscription account dispatch runs before inherited tool binaries, then appends `~/.local/share/mise/shims` and `~/.local/bin` so login shells and the uwsm session find mise-managed tools. The existing mise tool shims also dispatch these wrappers for SSH commands that run no shell setup; the PAM path needs no additional entry. `etc/mise/conf.d/collie-agent-accounts.toml` declares the Claude, Codex, and Grok wrappers; `mise reshim` builds them during user setup and migration. Each invocation resolves the selected account through `collie-agent-account-exec`, while an explicit provider home takes precedence. Credentials and running sessions remain in their original account homes.
 
 Sourced by every entry point that needs the env set:
@@ -425,9 +425,9 @@ return to the packaged default.
 | --- | --- |
 | Default file at `~/.config/foo/` | `config/foo/` |
 | `/etc/` drop-in we own outright | `etc/` |
-| `/etc/` file owned by an upstream package | `etc/` (see `etc/security/faillock.conf`), then add to `etc-overrides` in `omarchy-settings` PKGBUILD + scriptlet |
-| Package-owned system file (e.g. systemd user service in `/usr/lib`) | `default/`, then add the `install -Dm644` line in `omarchy-settings` PKGBUILD |
-| Per-user file that's static but lives outside `~/.config` | `default/`, then add `install -Dm644 ... $pkgdir/etc/skel/...` in `omarchy-settings` PKGBUILD |
+| `/etc/` file owned by an upstream package | `etc/` (see `etc/security/faillock.conf`), then add to `etc-overrides` in `collie-settings` PKGBUILD + scriptlet |
+| Package-owned system file (e.g. systemd user service in `/usr/lib`) | `default/`, then add the `install -Dm644` line in `collie-settings` PKGBUILD |
+| Per-user file that's static but lives outside `~/.config` | `default/`, then add `install -Dm644 ... $pkgdir/etc/skel/...` in `collie-settings` PKGBUILD |
 | Runtime tweak that needs `$HOME` or live system state | extend `collie-provision-user`, or add a per-user leaf under `install/user/` and wire into `install/user/all.sh` |
 | One-time root-side setup step | `install/config/*.sh` or `install/hardware/*.sh`, wire into `install/config/all.sh` or `install/hardware/all.sh` |
 | One-time fix for existing installs | `migrations/<unix-timestamp>.sh` |
@@ -439,6 +439,6 @@ return to the packaged default.
 
 ## Kitty defaults and user overrides
 
-Kitty loads `/etc/xdg/kitty/kitty.conf` before `~/.config/kitty/kitty.conf`. The `omarchy-settings` package owns the system file; the user template contains only the active theme include and commented examples for personal overrides. Keeping the theme include in the user file lets users remove it without changing the packaged defaults. Individual inherited keybindings can be unmapped with an empty `map <shortcut>` directive, or all inherited bindings can be cleared with `clear_all_shortcuts yes`.
+Kitty loads `/etc/xdg/kitty/kitty.conf` before `~/.config/kitty/kitty.conf`. The `collie-settings` package owns the system file; the user template contains only the active theme include and commented examples for personal overrides. Keeping the theme include in the user file lets users remove it without changing the packaged defaults. Individual inherited keybindings can be unmapped with an empty `map <shortcut>` directive, or all inherited bindings can be cleared with `clear_all_shortcuts yes`.
 
 The system default uses `allow_remote_control socket-only` so Collie can query the active terminal directory over its Unix socket while Kitty rejects remote-control requests arriving through terminal output. Changing this setting requires restarting Kitty. The migration refreshes the exact previous stock config with a backup; customized configs retain their settings and ordering, with only explicit unrestricted `yes`, `y`, or `true` remote-control settings commented out.

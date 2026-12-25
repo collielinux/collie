@@ -1,7 +1,7 @@
 echo "Rebuild the boot image when it predates the Limine kernel command line"
 
 # 1784917531 gated its rebuild on initramfs_async=0 being present in the Limine
-# config, but omarchy-settings ships collie-defaults.conf with that parameter
+# config, but collie-settings ships collie-defaults.conf with that parameter
 # already in it. On a machine that installed the package and ran the migration
 # in the same update, the guard matched the config the package had just
 # written, skipped the rebuild, and left a boot image baked before the config

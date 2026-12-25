@@ -109,7 +109,7 @@ fresh_work() {
 fresh_work
 stray="$work/collie-fcitx5.service"
 echo "stray content" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "an unowned file conflict is not resolved"
 [[ ! -e $stray ]] ||
@@ -128,7 +128,7 @@ pass "the replaced file is quarantined outside the directory it came from"
 # "(owned by ...)" here.
 fresh_work
 echo "theirs" >"$stray"
-write_report omarchy-settings-dev "$stray" someone-else
+write_report collie-settings-dev "$stray" someone-else
 if run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a file owned by another package is silently taken"
 fi
@@ -140,7 +140,7 @@ pass "a conflict owned by another package stops the upgrade instead of being tak
 # between a retry and another package's file.
 fresh_work
 echo "theirs" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 if OWNED_PATHS="$stray" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "pacman -Qo is not consulted before moving a file"
 fi
@@ -170,7 +170,7 @@ pass "a conflict from a non-Collie package is left for a human"
 fresh_work
 globby="$work/collie-[1].conf"
 echo "globby" >"$globby"
-write_report omarchy-settings-dev "$globby"
+write_report collie-settings-dev "$globby"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a path whose name contains glob characters is not resolved"
 [[ -f "$replaced$globby" && ! -e "$globby" ]] ||
@@ -181,7 +181,7 @@ pass "a path whose name would act as a glob is moved literally"
 fresh_work
 conflict_dir="$work/collie-dir"
 mkdir -p "$conflict_dir"
-write_report omarchy-settings-dev "$conflict_dir"
+write_report collie-settings-dev "$conflict_dir"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflicting directory is not cleared out of pacman's way"
 [[ -d "$replaced$conflict_dir" && ! -e $conflict_dir ]] ||
@@ -192,7 +192,7 @@ pass "a conflicting directory is moved away"
 fresh_work
 spaced="$work/collie theme.conf"
 echo "spaced" >"$spaced"
-write_report omarchy-settings-dev "$spaced"
+write_report collie-settings-dev "$spaced"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflicting path containing a space is not resolved"
 [[ -f "$replaced$spaced" && ! -e "$spaced" ]] ||
@@ -204,7 +204,7 @@ fresh_work
 echo "current" >"$stray"
 mkdir -p "$replaced$work"
 echo "from an earlier run" >"$replaced$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflict with an existing quarantined copy is not resolved"
 grep -qrx "from an earlier run" "$replaced" ||
@@ -215,7 +215,7 @@ pass "an existing quarantined copy survives a later run needing the same name"
 fresh_work
 echo "ours" >"$stray"
 mkdir -p "$replaced$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflict whose destination is a directory is not resolved"
 [[ -f "$replaced$stray" ]] ||
@@ -227,7 +227,7 @@ pass "an existing destination directory is replaced, not moved into"
 fresh_work
 echo "ours" >"$stray"
 write_raw_report \
-  "omarchy-settings-dev: $stray exists in filesystem" \
+  "collie-settings-dev: $stray exists in filesystem" \
   "some-package: $work/theirs exists in filesystem (owned by other-package)"
 if run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "an upgrade with an unhealable conflict reports success"
@@ -239,7 +239,7 @@ pass "nothing moves unless every reported conflict is healable"
 # The retry can still fail for an unrelated reason. Leave nothing inactive.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 if RETRY_FAILS=1 run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a failed retry reports success"
 fi
@@ -255,7 +255,7 @@ pass "a failed retry puts the files back, without re-invoking the handler"
 # should not announce a restore it is not doing.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 if RETRY_FAILS=1 RETRY_INSTALLS="$stray" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a failed retry reports success"
 fi
@@ -269,7 +269,7 @@ pass "no restore is announced when there is nothing to put back"
 # resolves from inside the quarantine must still be recognised and put back.
 fresh_work
 ln -s ./neighbour "$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 if RETRY_FAILS=1 run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a failed retry reports success"
 fi
@@ -281,7 +281,7 @@ pass "a dangling symlink is restored rather than stranded in the quarantine"
 # live files aside for an upgrade that is not happening.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report collie-settings-dev "$stray"
 if PATH="$stub_bin:$ROOT/bin:$PATH" COLLIE_REPLACED_DIR="$replaced" \
   bash "$ROOT/bin/collie-update-system-pkgs-when-conflicted" "$test_tmp/report" \
   >"$test_tmp/out" 2>"$test_tmp/err"; then
@@ -317,7 +317,7 @@ chmod -R go-w "$boot_package"
 
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings "$stray"
+write_report collie-settings "$stray"
 echo 0 >"$test_tmp/takeover-status"
 rm -f "$test_tmp/vouched"
 PLATFORM=aarch64-apple LIFECYCLE_ROOT="$boot_package" run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
@@ -328,7 +328,7 @@ pass "apple: a takeover the boot package vouches for goes ahead"
 
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings "$stray"
+write_report collie-settings "$stray"
 echo 1 >"$test_tmp/takeover-status"
 if PLATFORM=aarch64-apple LIFECYCLE_ROOT="$boot_package" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a takeover the boot package refuses stops the upgrade"
@@ -344,7 +344,7 @@ mkdir -p "$older/usr/lib/omarchy/mac-boot" "$older/var/lib/pacman/local/omarchy-
 for root in "$test_tmp/no-boot-package" "$older"; do
   fresh_work
   echo "ours" >"$stray"
-  write_report omarchy-settings "$stray"
+  write_report collie-settings "$stray"
   if PLATFORM=aarch64-apple LIFECYCLE_ROOT="$root" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
     fail "a Mac whose boot package can't answer keeps the files" "$root"
   fi
@@ -356,7 +356,7 @@ pass "apple: a Mac whose boot package can't answer keeps the files"
 # x86 with Mac entrypoints on disk still takes over as before, asking no one.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings "$stray"
+write_report collie-settings "$stray"
 echo 1 >"$test_tmp/takeover-status"
 rm -f "$test_tmp/vouched"
 LIFECYCLE_ROOT="$boot_package" run_update >"$test_tmp/out" 2>"$test_tmp/err" ||

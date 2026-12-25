@@ -83,7 +83,7 @@ pkgs_path=$COLLIE_PKGS_ROOT
 # loses its pre_remove fails rather than skips.
 # Remove this gate once omacom/omarchy-pkgs#944 lands.
 pre_944=true
-for name in omarchy-settings omarchy-settings-dev; do
+for name in collie-settings collie-settings-dev; do
   script="$pkgs_path/$name/$name.install"
   [[ -f $script && -r $script ]] || fail "the omarchy-pkgs checkout at $pkgs_path ships a readable $name.install"
   if grep -Eq '^[[:space:]]*(function[[:space:]]+pre_remove\b|pre_remove[[:space:]]*\(\))|collie-sudo-passwordless' "$script"; then
@@ -94,7 +94,7 @@ if [[ $pre_944 == "true" ]]; then
   skip "package scriptlets: the omarchy-pkgs checkout predates the settings packages' sudo cleanup (omacom/omarchy-pkgs#944)"
   exit 0
 fi
-for name in omarchy-settings omarchy-settings-dev; do
+for name in collie-settings collie-settings-dev; do
   script="$pkgs_path/$name/$name.install"
   [[ -f $script ]] || fail "the omarchy-pkgs checkout at $pkgs_path ships $name.install"
   sed -e "s|/etc/|$test_tmp/etc/|g" -e "s|/run|$test_tmp/run|g" \
@@ -186,7 +186,7 @@ for (( attempt=0; attempt<200; attempt++ )); do
   sleep 0.01
 done
 [[ -f $test_tmp/entered ]] || fail "publisher failed to acquire the lock"
-/usr/bin/bash -euo pipefail -c 'source "$1"; pre_remove; post_remove' bash "$test_tmp/omarchy-settings.install" >"$test_tmp/removal.log" 2>&1 &
+/usr/bin/bash -euo pipefail -c 'source "$1"; pre_remove; post_remove' bash "$test_tmp/collie-settings.install" >"$test_tmp/removal.log" 2>&1 &
 removal=$!
 children+=("$removal")
 # The removal announces itself before waiting for the lock, so a publisher

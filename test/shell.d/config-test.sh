@@ -85,12 +85,12 @@ from pathlib import Path
 
 root = Path(os.environ["ROOT"])
 pkgs_root = Path(os.environ["COLLIE_PKGS_ROOT"])
-settings_pkgbuild_path = pkgs_root / "omarchy-settings/PKGBUILD"
+settings_pkgbuild_path = pkgs_root / "collie-settings/PKGBUILD"
 collie_pkgbuild_path = pkgs_root / "collie/PKGBUILD"
 if not settings_pkgbuild_path.exists():
-  settings_pkgbuild_path = pkgs_root / "omarchy-settings-dev/PKGBUILD"
+  settings_pkgbuild_path = pkgs_root / "collie-settings-dev/PKGBUILD"
 if not collie_pkgbuild_path.exists():
-  collie_pkgbuild_path = pkgs_root / "omarchy-dev/PKGBUILD"
+  collie_pkgbuild_path = pkgs_root / "collie-desktop-dev/PKGBUILD"
 pkgbuild = settings_pkgbuild_path.read_text()
 collie_pkgbuild = collie_pkgbuild_path.read_text()
 errors = []
@@ -172,7 +172,7 @@ for hook in alpm_hooks:
   if not (root / source).exists():
     errors.append(f"missing package default source: {source}")
   if source not in collie_pkgbuild or destination not in collie_pkgbuild:
-    errors.append(f"omarchy PKGBUILD does not install {source} -> {destination}")
+    errors.append(f"collie-desktop PKGBUILD does not install {source} -> {destination}")
 
 if errors:
   print("\n".join(errors), file=sys.stderr)

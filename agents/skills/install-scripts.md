@@ -7,7 +7,7 @@ commands and reusable setup leaves:
 
 - `bin/collie-apply-system` runs root-owned system setup during ISO finalization.
 - `bin/collie-apply-hardware` runs idempotent hardware-specific setup and is called by `collie-apply-system`.
-- `bin/collie-provision-user` runs the per-user runtime finalization (skill symlinks, xdg-user-dirs, mime defaults, `install/user/all.sh`). Shipped user defaults are seeded by `/etc/skel` from `omarchy-settings`, not by this command. `bin/collie-reinstall-configs` is the explicit destructive resync of those defaults into an existing user's `$HOME`.
+- `bin/collie-provision-user` runs the per-user runtime finalization (skill symlinks, xdg-user-dirs, mime defaults, `install/user/all.sh`). Shipped user defaults are seeded by `/etc/skel` from `collie-settings`, not by this command. `bin/collie-reinstall-configs` is the explicit destructive resync of those defaults into an existing user's `$HOME`.
 - leaf scripts under `install/` are sourced by `run_logged $COLLIE_INSTALL/path/to/script.sh` and intentionally do not have shebangs.
 - avoid `exit` in sourced setup scripts unless intentionally aborting setup.
 - use `$COLLIE_INSTALL` and `$COLLIE_PATH` instead of hard-coded Collie paths.

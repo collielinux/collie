@@ -1,4 +1,4 @@
-# Managed by Collie through the omarchy-settings package. Override individual tools in ~/.config/mise/config.toml.
+# Managed by Collie through the collie-settings package. Override individual tools in ~/.config/mise/config.toml.
 
 [settings]
 locked_scopes = ["project", "global"]

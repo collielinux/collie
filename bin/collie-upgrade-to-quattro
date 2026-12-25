@@ -18,7 +18,7 @@ in Collie 3.8.x or run directly with curl | bash on older systems.
 Options:
   -y, --yes                 Do not prompt before upgrading
   --reboot                  Reboot automatically after a successful upgrade
-  --dev                     Use dev packages [omarchy-dev / omarchy-settings-dev] (uses edge channel)
+  --dev                     Use dev packages [collie-desktop-dev / collie-settings-dev] (uses edge channel)
   --channel stable|rc|edge  Override the default stable Collie package channel
   --user USER               User account to refresh after package install
   -h, --help                Show this help
@@ -317,6 +317,8 @@ discover_hyprland_signature() {
 
 channel=$(normalize_channel "${channel_override:-stable}")
 
+collie_server='https://tsuchi.axolotl-alkaid.ts.net/collie/$arch'
+
 case "$channel" in
   stable)
     mirror_server='https://stable-mirror.omarchy.org/$repo/os/$arch'
@@ -406,14 +408,19 @@ configure_pacman_channel() {
   as_root cp -f /etc/pacman.conf "/etc/pacman.conf.collie-upgrade-to-quattro.$backup_suffix.bak"
 
   # Replace the normal Collie package repository. Dev package mode uses the
-  # edge channel and resolves omarchy-dev / omarchy-settings-dev from [omarchy].
+  # edge channel and resolves collie-desktop-dev / collie-settings-dev from [collie], which
+  # comes first so its packages win over any of the same name in [omarchy].
   local tmp
 
   tmp=$(mktemp)
-  awk -v server="$package_server" '
+  awk -v server="$package_server" -v collie_server="$collie_server" '
     BEGIN { in_collie = 0; wrote = 0 }
-    /^[[:space:]]*\[omarchy\][[:space:]]*$/ {
+    /^[[:space:]]*\[(collie|omarchy)\][[:space:]]*$/ {
       if (!wrote) {
+        print "[collie]"
+        print "SigLevel = Optional TrustAll"
+        print "Server = " collie_server
+        print ""
         print "[omarchy]"
         print "SigLevel = Optional TrustAll"
         print "Server = " server
@@ -426,6 +433,10 @@ configure_pacman_channel() {
     !in_collie { print }
     END {
       if (!wrote) {
+        print ""
+        print "[collie]"
+        print "SigLevel = Optional TrustAll"
+        print "Server = " collie_server
         print ""
         print "[omarchy]"
         print "SigLevel = Optional TrustAll"
@@ -767,15 +778,16 @@ migrate_lazydocker_package() {
 }
 
 install_collie_quattro_packages() {
-  local collie_package=omarchy
-  local settings_package=omarchy-settings
+  local collie_package=collie-desktop
+  local settings_package=collie-settings
   if (( use_dev_packages )); then
-    collie_package=omarchy-dev
-    settings_package=omarchy-settings-dev
+    collie_package=collie-desktop-dev
+    settings_package=collie-settings-dev
   fi
 
   local core_packages=(
     omarchy-keyring
+    collie-keyring
     "$settings_package"
     collie-nvim
     "$collie_package"
@@ -785,7 +797,7 @@ install_collie_quattro_packages() {
   local base_packages=()
 
   log "Upgrading system packages and installing Collie quattro packages"
-  (( use_dev_packages )) && log "Using dev packages [omarchy-dev / omarchy-settings-dev]"
+  (( use_dev_packages )) && log "Using dev packages [collie-desktop-dev / collie-settings-dev]"
   # --noconfirm answers "no" to conflict-removal prompts. --ask 4 preselects
   # removing the conflicting package, which is required for legacy packages like
   # ttf-jetbrains-mono-nerd -> ttf-jetbrains-mono-nerd-basic.
@@ -1625,7 +1637,7 @@ refresh	tmux/tmux.conf	bf881713284aa2cc6722a199e42d57c005ae5922ef4eb6305593ead09
 refresh	xournalpp/settings.xml	47eafeeb3c246af1a5fb2cd1d87a748ce127d13410c351194c5d89bbaefb623d
 refresh	xournalpp/settings.xml	1c1a9efbf1b6dc7813bf3440fd5bf8409fc283e8d0192ca297dc36a10e12c846
 # retire: nothing is actually copied. The new package owns the file at the
-# system path below (shipped by omarchy-settings), so once the user's
+# system path below (shipped by collie-settings), so once the user's
 # hash-matched copy in ~/.config is removed, the system path takes effect
 # via the usual XDG/fontconfig/systemd lookup order. User overrides
 # (hash mismatch) are kept active as backups.

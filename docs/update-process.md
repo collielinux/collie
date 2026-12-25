@@ -65,7 +65,7 @@ pending, it prints nothing and exits non-zero.
 
 ## Raw pacman guard
 
-The `omarchy` package installs an ALPM pre-transaction hook alongside its guard
+The `collie-desktop` package installs an ALPM pre-transaction hook alongside its guard
 binary:
 
 ```text
@@ -151,7 +151,7 @@ Important behavior:
 - Sudo behaves as it does everywhere else: one password is good for 10 minutes in the same terminal (`etc/sudoers.d/collie-sudo-timeout`), and no Collie command invalidates it. The update asks once right after confirmation (it runs inside `script`'s own pseudo-terminal, so a password typed in the calling terminal does not carry in), then a background keepalive refreshes the timestamp every minute so long downloads, migrations, hooks, AUR builds, and mise never outlast it. Every step shares that authorization, and the keepalive stops after the boot check. The authorization runs a command rather than `sudo -v`, so passwordless sudo still needs no prompt. Stay-awake reuses a cached authorization non-interactively when it has no terminal, rather than asking through polkit.
 - AUR packages build against the upgraded system, so they run after it, under the same authorization as everything else.
 - Sleep inhibition authenticates before detaching, drops the held command back to the caller, and closes both update lock descriptors before the persistent process starts. Cleanup accepts only caller-owned, mode-0600, single-link state and revalidates the recorded PID, process start time, owner, and random token immediately before every signal.
-- Channel switching swaps the `collie`/`omarchy-dev` pair with a direct `pacman -S`, since the refresh before it can already have installed an older release without this tree's helpers, then hands off to the destination's own `collie update`.
+- Channel switching swaps the `collie-desktop`/`collie-desktop-dev` pair with a direct `pacman -S`, since the refresh before it can already have installed an older release without this tree's helpers, then hands off to the destination's own `collie update`.
 - `-y` exports `COLLIE_UPDATE_UNATTENDED=1` and suppresses Collie confirmation prompts. Conflict handoff reports and skips instead of blocking. Orphan packages are automatically removed during every update. Privileged commands still require the one sudo authorization.
 - The free-space requirement uses a 10 GiB threshold and stops the update before
   confirmation when it is not met. If free space cannot be determined, the
@@ -242,8 +242,8 @@ collie-update-available
 `collie-update-available` checks the active Collie sources for updates:
 
 - new upstream commits for the active dev-linked checkout
-- `omarchy-dev`, when installed
-- otherwise `collie`, when installed
+- `collie-desktop-dev`, when installed
+- otherwise `collie-desktop`, when installed
 
 The dev check fetches the checkout's configured upstream before comparing it
 with `HEAD`. A failed fetch is quiet and falls back to the existing remote-
@@ -261,11 +261,11 @@ update icon launches `collie-update` in a floating terminal.
 
 Updates install whatever the active channel points at. `collie-channel-set
 <stable|rc|edge|dev>` switches channels: the three package channels select
-which pacman repo the mirrorlist points at (and swap between the `omarchy` and
-`omarchy-dev` packages through a guard-allowed pacman run), while `dev` links
+which pacman repo the mirrorlist points at (and swap between the `collie-desktop` and
+`collie-desktop-dev` packages through a guard-allowed pacman run), while `dev` links
 the runtime to a git checkout via the dev-link mechanism, after which
 `collie update` fast-forwards that checkout instead of upgrading a package.
-The refresh before that swap ignores `omarchy-dev` and `omarchy-settings-dev` on stable and rc, so an old build of them still listed in those repositories can't replace an edge machine's tree before the swap installs the release.
+The refresh before that swap ignores `collie-desktop-dev` and `collie-settings-dev` on stable and rc, so an old build of them still listed in those repositories can't replace an edge machine's tree before the swap installs the release.
 Channel switching runs the `pre-refresh-pacman` hook once, during its refresh
 step, after the package config is re-synced and before the refresh transaction. It does not run if the switch fails earlier.
 
