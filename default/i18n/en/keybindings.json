@@ -17,7 +17,7 @@
   "Calculator": "Calculator",
   "Calendar": "Calendar",
   "Capture menu": "Capture menu",
-  "ChatGPT": "ChatGPT",
+  "Claude": "Claude",
   "Clear reminders": "Clear reminders",
   "Clipboard manager": "Clipboard manager",
   "Close all windows": "Close all windows",
@@ -54,10 +54,6 @@
   "Former workspace": "Former workspace",
   "Full screen": "Full screen",
   "Full width": "Full width",
-  "Google Maps": "Google Maps",
-  "Google Messages": "Google Messages",
-  "Google Photos": "Google Photos",
-  "Grok": "Grok",
   "Hardware menu": "Hardware menu",
   "Keybindings": "Keybindings",
   "Keyboard backlight cycle": "Keyboard backlight cycle",
@@ -151,9 +147,5 @@
   "Volume down precise": "Volume down precise",
   "Volume up": "Volume up",
   "Volume up precise": "Volume up precise",
-  "WhatsApp": "WhatsApp",
-  "World clock": "World clock",
-  "X": "X",
-  "X Post": "X Post",
-  "YouTube": "YouTube"
+  "World clock": "World clock"
 }
