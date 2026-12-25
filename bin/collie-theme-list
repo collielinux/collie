@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # collie:summary=List available themes
-# collie:examples=collie theme list | collie theme set "Tokyo Night"
+# collie:examples=collie theme list | collie theme set "Catppuccin Latte"
 
 {
   find ~/.config/collie/themes/ -mindepth 1 -maxdepth 1 \( -type d -o -type l \) -printf '%f\n'

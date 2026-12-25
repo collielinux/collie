@@ -2397,7 +2397,7 @@ refresh_current_theme_after_upgrade() {
   ')
   theme_name=${theme_name//$'\r'/}
   theme_name=${theme_name//$'\n'/}
-  [[ -n $theme_name ]] || theme_name="Tokyo Night"
+  [[ -n $theme_name ]] || theme_name="Puppy"
 
   log "Refreshing current theme with Collie quattro templates ($theme_name)"
 
