@@ -177,12 +177,6 @@ window-rule {
     }
 }
 
-// Telegram should not steal focus on new messages.
-window-rule {
-    match app-id="org.telegram.desktop"
-    on-xdg-activate "ignore"
-}
-
 // Dev gallery opens maximized, like SUPER+ALT+F.
 window-rule {
     match app-id="^org.quickshell$"
