@@ -94,7 +94,7 @@ write_stub pacman '#!/bin/bash
 [[ $1 == "-Q" ]] || exit 1
 shift
 case "${COLLIE_TEST_PACKAGES:-}" in
-  stable) [[ $* == "collie collie-settings" ]] ;;
+  stable) [[ $* == "collie-desktop collie-settings" ]] ;;
   dev) [[ $* == "collie-desktop-dev collie-settings-dev" ]] ;;
   *) exit 1 ;;
 esac
@@ -120,7 +120,7 @@ assert_log_line() {
 
 run_channel stable
 assert_log_line $'refresh\tstable' "stable refreshes the stable pacman channel"
-assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie\tcollie-settings' "stable installs stable Collie packages"
+assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie-desktop\tcollie-settings' "stable installs stable Collie packages"
 assert_log_line $'unlink\t--no-reboot' "stable restores the package-backed Collie path without an early reboot prompt"
 assert_log_line $'update\t-y\tCOLLIE_PATH='"$package_root" "stable runs the normal update pipeline from the package-backed path"
 if grep -q $'^state\tset\treboot-required$' "$log_file"; then
@@ -130,7 +130,7 @@ pass "stable does not require reboot when already package-backed"
 
 run_channel rc
 assert_log_line $'refresh\trc' "rc refreshes the rc pacman channel"
-assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie\tcollie-settings' "rc installs rc Collie packages"
+assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie-desktop\tcollie-settings' "rc installs rc Collie packages"
 assert_log_line $'unlink\t--no-reboot' "rc restores the package-backed Collie path without an early reboot prompt"
 assert_log_line $'update\t-y\tCOLLIE_PATH='"$package_root" "rc runs the normal update pipeline from the package-backed path"
 

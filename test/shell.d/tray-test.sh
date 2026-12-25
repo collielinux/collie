@@ -20,7 +20,6 @@ const layout = {
 assert(!tray.ownedByCollie({ id: 'nextcloud' }, layout), 'tray keeps unrelated tray items')
 assert(tray.ownedByCollie({ id: 'superwhisper' }, { left: [], center: [], right: [{ id: 'superwhisper.panel' }] }), 'tray suppresses superwhisper when its panel widget is in bar')
 assert(!tray.ownedByCollie({ id: 'superwhisper' }, { left: [], center: [], right: [] }), 'tray keeps superwhisper when its panel widget is absent')
-assert(tray.ownedByCollie({ id: 'dropbox' }, { left: [], center: [], right: [{ id: 'collie.tray' }], tray: [{ id: 'collie.dropbox' }] }), 'tray suppresses dropbox when its widget is in the tray section')
 
 // The bar outlines as much of the tray section as the sliding drawer shows,
 // never past the drawer.

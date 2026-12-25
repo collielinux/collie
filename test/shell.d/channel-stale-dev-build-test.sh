@@ -11,7 +11,7 @@ copy_boundary_file bin/collie-update
 export COLLIE_UPDATE_LOGGED=1
 
 # Leaving edge for stable or rc swaps collie-desktop-dev and collie-settings-dev for
-# collie and collie-settings. Stable's repository listed an collie-desktop-dev from
+# collie-desktop and collie-settings. Stable's repository listed a collie-desktop-dev from
 # August (4.0.0.r1832) until October 2026, and the refresh before the swap is
 # a downgrade-capable upgrade. Every privileged step is a stand-in; pacman is a
 # model of that repository.
@@ -53,8 +53,8 @@ case "$1" in
     ;;
   -S)
     # The swap: the release replaces the -dev pair.
-    if [[ ${*: -2} == "collie collie-settings" ]]; then
-      printf 'collie 4.0.5-1\ncollie-settings 4.0.5-1\n' >"$installed"
+    if [[ ${*: -2} == "collie-desktop collie-settings" ]]; then
+      printf 'collie-desktop 4.0.5-1\ncollie-settings 4.0.5-1\n' >"$installed"
     fi
     ;;
 esac
@@ -83,7 +83,7 @@ for source in edge dev; do
     # The swap calls pacman itself, so a release without this tree's helpers can't strand it.
     grep -Fxq 'sudo env COLLIE_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 collie-desktop collie-settings' "$SUDO_TEST_LOG" ||
       fail "$source to $channel: the swap runs pacman as root directly" "$(<"$SUDO_TEST_LOG")"
-    [[ $(<"$SUDO_TEST_INSTALLED_FILE") == $'collie 4.0.5-1\ncollie-settings 4.0.5-1' ]] ||
+    [[ $(<"$SUDO_TEST_INSTALLED_FILE") == $'collie-desktop 4.0.5-1\ncollie-settings 4.0.5-1' ]] ||
       fail "$source to $channel: the machine ends on the release" "$(<"$SUDO_TEST_INSTALLED_FILE")"
     (( status == 0 )) || fail "$source to $channel: the switch completes (exit $status)" "$(<"$boundary_tmp/output")"
     grep -q '^step:collie-hook post-update$' "$SUDO_TEST_LOG" ||

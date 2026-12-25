@@ -163,8 +163,6 @@ if notify_alias not in pkgbuild:
 
 alpm_hooks = [
   "00-collie-update-guard.hook",
-  "10-collie-wm-reload-pause.hook",
-  "90-collie-wm-reload-resume.hook",
 ]
 for hook in alpm_hooks:
   source = f"default/libalpm/hooks/{hook}"

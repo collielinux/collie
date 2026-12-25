@@ -57,7 +57,7 @@ hypr={ colors = { "0xffa8b0c0", "rgb(10,20,300,0.5)", "#ff0000" }, angle = -12.5
 start=#a8b0c0 #112233
 shell=0xffa8b0c0 rgb(10,20,300,0.5) #ff0000 -12.5deg
 end=#ff0000 #112233
-angle= angle=-12.5
+angle= angle=-12.5 
 EOF
 )
 

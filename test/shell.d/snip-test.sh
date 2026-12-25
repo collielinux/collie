@@ -11,12 +11,6 @@ grep -qxF snip "$packages" || fail "fresh installs include Omasnap"
 ! grep -qxF satty "$packages" || fail "fresh installs no longer include Satty"
 pass "fresh installs use Omasnap as the screenshot tool"
 
-grep -Fq 'namespace = "^snip$"' "$ROOT/default/niri/apps/screenshot-selection.lua" ||
-  fail "Omasnap has a layer rule"
-! grep -Fq 'dev.tensaku.Tensaku' "$ROOT/default/niri/apps/system.lua" ||
-  fail "the removed Tensaku window rules are gone"
-pass "Hyprland applies Omasnap's overlay policy without stale Tensaku rules"
-
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 

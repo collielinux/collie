@@ -15,7 +15,7 @@ cat >"$stub_bin/checkupdates" <<'SH'
 #!/bin/bash
 case "${TEST_CHECKUPDATES:-updates}" in
   updates)
-    printf 'linux 6.1-1 -> 6.1-2\ncollie 4.0.0-1 -> 4.0.1-1\ncollie-settings 4.0.0-1 -> 4.0.1-1\ncollie-desktop-dev 4.1.0-1 -> 4.1.1-1\ncollie-settings-dev 4.1.0-1 -> 4.1.1-1\n'
+    printf 'linux 6.1-1 -> 6.1-2\ncollie-desktop 4.0.0-1 -> 4.0.1-1\ncollie-settings 4.0.0-1 -> 4.0.1-1\ncollie-desktop-dev 4.1.0-1 -> 4.1.1-1\ncollie-settings-dev 4.1.0-1 -> 4.1.1-1\n'
     exit 0
     ;;
   none)
@@ -33,15 +33,15 @@ cat >"$stub_bin/pacman" <<'SH'
 #!/bin/bash
 case "$1" in
   -Qq)
-    case "${TEST_INSTALLED_PACKAGE:-collie}" in
-      collie)
-        [[ $2 == "collie" ]]; exit $?
+    case "${TEST_INSTALLED_PACKAGE:-collie-desktop}" in
+      collie-desktop)
+        [[ $2 == "collie-desktop" ]]; exit $?
         ;;
       collie-desktop-dev)
         [[ $2 == "collie-desktop-dev" ]]; exit $?
         ;;
       both)
-        [[ $2 == "collie" || $2 == "collie-desktop-dev" ]]; exit $?
+        [[ $2 == "collie-desktop" || $2 == "collie-desktop-dev" ]]; exit $?
         ;;
       none)
         exit 1
@@ -121,7 +121,7 @@ else
   status=$?
 fi
 [[ $status -eq 0 ]] || fail "update checker exits successfully when collie update is available"
-grep -q '^collie ' "$stdout" || fail "update checker prints collie updates"
+grep -q '^collie-desktop ' "$stdout" || fail "update checker prints collie updates"
 ! grep -q '^collie-settings ' "$stdout" || fail "update checker ignores collie-settings updates"
 ! grep -q '^linux ' "$stdout" || fail "update checker ignores non-Collie package updates"
 ! grep -q '^collie-desktop-dev ' "$stdout" || fail "update checker ignores collie-desktop-dev when collie is installed"
@@ -135,7 +135,7 @@ fi
 [[ $status -eq 0 ]] || fail "update checker exits successfully when collie-desktop-dev update is available"
 grep -q '^collie-desktop-dev ' "$stdout" || fail "update checker prints collie-desktop-dev updates"
 ! grep -q '^collie-settings-dev ' "$stdout" || fail "update checker ignores collie-settings-dev updates"
-! grep -q '^collie ' "$stdout" || fail "update checker ignores collie when collie-desktop-dev is installed"
+! grep -q '^collie-desktop ' "$stdout" || fail "update checker ignores collie-desktop when collie-desktop-dev is installed"
 pass "update checker detects installed collie-desktop-dev package updates"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=both; then
@@ -145,7 +145,7 @@ else
 fi
 [[ $status -eq 0 ]] || fail "update checker prefers collie-desktop-dev when both packages are installed"
 grep -q '^collie-desktop-dev ' "$stdout" || fail "update checker prints collie-desktop-dev when both packages are installed"
-! grep -q '^collie ' "$stdout" || fail "update checker ignores collie when collie-desktop-dev is installed"
+! grep -q '^collie-desktop ' "$stdout" || fail "update checker ignores collie-desktop when collie-desktop-dev is installed"
 pass "update checker prefers collie-desktop-dev over collie"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=none; then

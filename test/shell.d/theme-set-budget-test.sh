@@ -134,9 +134,8 @@ run_theme_set() {
 # themes the way a user would.
 run_theme_set "Catppuccin" || fail "theme set runs in a scratch home" "$(cat "$sandbox/theme-set.log")"
 
-# Each theme is held to the budget on its own: the two take different paths
-# through the hooks (Puppy generates its VS Code theme, Catppuccin has an extension that
-# is not), and a fast one must not cover for a slow one.
+# Each theme is held to the budget on its own, so a fast one does not cover for a
+# slow one: Puppy generates its VS Code theme, Catppuccin names an extension.
 declare -A best=()
 slowest_theme=""
 for theme in "Puppy" "Catppuccin" "Puppy" "Catppuccin"; do
