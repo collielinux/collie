@@ -173,19 +173,19 @@ progress_icon_build() {
 }
 
 # Append one cell with independently colored upper/lower pixels. This also
-# handles a green tracing tip sharing a cell with the still-dark outline.
+# handles an orange tracing tip sharing a cell with the still-dark outline.
 progress_icon_cell() {
   local pixel="$1" drawn="$2" solid="$3" upper=0 lower=0 step
   if (( solid )); then
-    (( ICON_FILL[pixel] )) && upper=32
-    (( ${ICON_FILL[pixel + ICON_WIDTH]:-0} )) && lower=32
+    (( ICON_FILL[pixel] )) && upper=34
+    (( ${ICON_FILL[pixel + ICON_WIDTH]:-0} )) && lower=34
   else
     step=${ICON_TRACE[pixel]:-0}
     (( step > 0 )) && upper=90
-    (( step > 0 && step <= drawn )) && upper=32
+    (( step > 0 && step <= drawn )) && upper=34
     step=${ICON_TRACE[pixel + ICON_WIDTH]:-0}
     (( step > 0 )) && lower=90
-    (( step > 0 && step <= drawn )) && lower=32
+    (( step > 0 && step <= drawn )) && lower=34
   fi
   if (( upper == 0 && lower == 0 )); then
     ICON_FRAME+="${PROGRESS_ICON_RESET} "
@@ -199,8 +199,8 @@ progress_icon_cell() {
     ICON_FRAME+="${PROGRESS_ICON_CSI}${upper};$((lower + 10))m▀"
   else
     # The VT reads bright backgrounds (100-107) as normal ones (40-47), so the
-    # grey half under a green tip would vanish. The bright half is always the
-    # foreground: green over grey is grey ▄ on green.
+    # grey half under an orange tip would vanish. The bright half is always the
+    # foreground: orange over grey is grey ▄ on orange.
     ICON_FRAME+="${PROGRESS_ICON_CSI}${lower};$((upper + 10))m▄"
   fi
 }
@@ -312,7 +312,7 @@ progress_icon_frame() {
   progress_icon_render "$ICON_DISPLAY_PM"
 
   printf '%s%d;1H' "$PROGRESS_ICON_CSI" "$((ICON_TOP + ICON_HEIGHT + 1))"
-  progress_icon_line "${PROGRESS_ICON_CSI}32m$((ICON_DISPLAY_PM / 10))%"
+  progress_icon_line "${PROGRESS_ICON_CSI}34m$((ICON_DISPLAY_PM / 10))%"
   progress_icon_line ""
   if [[ -n $status ]]; then
     progress_icon_truncate shown_status "$status"
