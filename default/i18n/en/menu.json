@@ -742,8 +742,8 @@
   "install.service.tailscale": {
     "label": "Tailscale"
   },
-  "install.service.notion": {
-    "label": "Notion"
+  "install.service.obsidian": {
+    "label": "Obsidian"
   },
   "install.service.once": {
     "label": "ONCE"
@@ -787,9 +787,6 @@
   "install.terminal.kitty": {
     "label": "Kitty"
   },
-  "install.ai.amp": {
-    "label": "Amp Desktop"
-  },
   "install.ai.chatgpt": {
     "label": "ChatGPT Desktop"
   },
@@ -807,9 +804,6 @@
   },
   "install.ai.ollama": {
     "label": "Ollama"
-  },
-  "install.ai.perplexity": {
-    "label": "Perplexity"
   },
   "install.gaming.steam": {
     "label": "Steam"
@@ -840,9 +834,6 @@
   },
   "install.gaming.retro-launcher": {
     "label": "RetroArch Game Launcher"
-  },
-  "install.development.rails": {
-    "label": "Ruby on Rails"
   },
   "install.development.docker-dbs": {
     "label": "Docker DB"

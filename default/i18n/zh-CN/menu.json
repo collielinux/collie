@@ -716,9 +716,6 @@
   "install.ai.ollama": {
     "label": "Ollama"
   },
-  "install.ai.perplexity": {
-    "label": "Perplexity"
-  },
   "install.gaming.steam": {
     "label": "Steam"
   },
@@ -748,9 +745,6 @@
   },
   "install.gaming.retro-launcher": {
     "label": "RetroArch 游戏启动器"
-  },
-  "install.development.rails": {
-    "label": "Ruby on Rails"
   },
   "install.development.docker-dbs": {
     "label": "Docker DB"
@@ -1238,13 +1232,10 @@
   "setup.keyboard.input-methods": {
     "label": "输入法"
   },
-  "install.ai.amp": {
-    "label": "Amp Desktop"
-  },
   "remove.ai.amp": {
     "label": "Amp Desktop"
   },
-  "install.service.notion": {
-    "label": "Notion"
+  "install.service.obsidian": {
+    "label": "Obsidian"
   }
 }
