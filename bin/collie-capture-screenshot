@@ -6,12 +6,12 @@
 # collie:examples=collie screenshot | collie capture screenshot region
 # collie:aliases=collie screenshot
 
-if [[ -n ${COLLIE_SCREENSHOT_DIR:-} && -z ${OMASNAP_SCREENSHOT_DIR:-} ]]; then
-  export OMASNAP_SCREENSHOT_DIR="$COLLIE_SCREENSHOT_DIR"
+if [[ -n ${COLLIE_SCREENSHOT_DIR:-} && -z ${SNIP_SCREENSHOT_DIR:-} ]]; then
+  export SNIP_SCREENSHOT_DIR="$COLLIE_SCREENSHOT_DIR"
 fi
 
 # --notify announces saved shots with Open and Edit buttons instead of a
-# preview. Omasnap reads that toast's text from this catalog itself:
+# preview. Snip reads that toast's text from this catalog itself:
 #   collie-i18n capture.screenshotSaved, collie-i18n capture.screenshotSavedCopied,
 #   collie-i18n capture.screenshotOpen, collie-i18n capture.screenshotEdit
 snip_args=(--notify)

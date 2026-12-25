@@ -207,7 +207,7 @@ SH
 
 cat >"$TMPDIR/bin/snip" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >"$OMASNAP_OUT"
+printf '%s\n' "$*" >"$SNIP_OUT"
 SH
 
 chmod +x "$TMPDIR/bin/wl-copy" "$TMPDIR/bin/wl-paste" "$TMPDIR/bin/wtype" "$TMPDIR/bin/collie-launch-browser" "$TMPDIR/bin/collie-launch-editor" "$TMPDIR/bin/snip"
@@ -428,8 +428,8 @@ pass "clipboard open helper opens text entries in editor"
 [[ $(<"$TMPDIR/editor-path") == "$TMPDIR"/state/collie/clipboard-open/clipboard.*.txt ]] || fail "clipboard open helper writes text entries to a temporary file"
 pass "clipboard open helper writes text entries to a temporary file"
 
-OMASNAP_OUT="$TMPDIR/snip" HOME="$TMPDIR/home" PATH="$TMPDIR/bin:$PATH" \
+SNIP_OUT="$TMPDIR/snip" HOME="$TMPDIR/home" PATH="$TMPDIR/bin:$PATH" \
   "$ROOT/bin/collie-clipboard-open" --history-index 2
 
-[[ $(<"$TMPDIR/snip") == "--notify $TMPDIR/image.png" ]] || fail "clipboard open helper opens image entries in Omasnap"
-pass "clipboard open helper opens image entries in Omasnap"
+[[ $(<"$TMPDIR/snip") == "--notify $TMPDIR/image.png" ]] || fail "clipboard open helper opens image entries in Snip"
+pass "clipboard open helper opens image entries in Snip"
