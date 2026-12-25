@@ -9,17 +9,17 @@ nvidia_config="${COLLIE_NVIDIA_MODPROBE_CONFIG:-/etc/modprobe.d/nvidia.conf}"
 if [[ ! -f $nvidia_config ]] &&
   collie-cmd-present lspci &&
   LC_ALL=C lspci -k | grep -qi 'Kernel driver in use: nouveau'; then
-  environment="$HOME/.config/niri/environment.kdl"
+  looknfeel="$HOME/.config/niri/looknfeel.kdl"
 
-  if [[ -f $environment ]] && ! grep -q 'WLR_NO_HARDWARE_CURSORS' "$environment"; then
+  if [[ -f $looknfeel ]] && ! grep -q '^ *disable-cursor-plane' "$looknfeel"; then
     echo "Detected nouveau driver. Forcing software cursors so the mouse pointer stays visible."
 
-    cat >>"$environment" <<'EOF'
+    cat >>"$looknfeel" <<'EOF'
 
 // nouveau does not display the hardware cursor plane on many older NVIDIA GPUs,
 // leaving the pointer invisible on the physical display. Render it in software.
-environment {
-    WLR_NO_HARDWARE_CURSORS "1"
+debug {
+    disable-cursor-plane
 }
 EOF
   fi
