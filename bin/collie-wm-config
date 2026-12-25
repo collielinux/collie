@@ -203,8 +203,7 @@ HEADER
     if collie-cmd-present lazydocker; then
       printf '    Super+Shift+D hotkey-overlay-title="Docker" { spawn-sh "collie-launch-docker-tui"; }\n'
     fi
-    printf '    Super+Shift+A hotkey-overlay-title="ChatGPT" { spawn-sh "collie-launch-webapp \x27https://chatgpt.com\x27"; }\n'
-    printf '    Super+Shift+Alt+A hotkey-overlay-title="Grok" { spawn-sh "collie-launch-webapp \x27https://grok.com\x27"; }\n'
+    printf '    Super+Shift+A hotkey-overlay-title="Claude" { spawn-sh "collie-launch-webapp \x27https://claude.ai\x27"; }\n'
   fi
 
   dictation_backend=$(collie-default-dictation 2>/dev/null || true)
