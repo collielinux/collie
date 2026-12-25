@@ -7,17 +7,14 @@ import qs.Commons as Commons
 // Layer-shell popup attached to a bar widget icon, designed for
 // click-driven AND keyboard-driven panels (e.g. SUPER+CTRL+W summon).
 //
-// Built on PanelWindow with a brief WlrKeyboardFocus.Exclusive prime followed
-// by OnDemand rather than PopupWindow (xdg-popup). The prime acquires focus
-// both when the surface maps and when it reopens while still mapped for its
-// fade-out. xdg-popups don't get that — they only receive keys after a
-// click/hover routes focus through their parent surface — so keyboard-summoned
-// popups fell flat without it.
+// Built on PanelWindow with WlrKeyboardFocus.OnDemand rather than PopupWindow
+// (xdg-popup). Niri gives an on-demand surface the keyboard when it maps;
+// xdg-popups only receive keys after a click/hover routes focus through their
+// parent surface, so keyboard-summoned popups fell flat without it.
 //
-// Exclusive would also grant map-time focus, but it makes the compositor
-// route *every* pointer event to the exclusive surface no matter which
-// output the cursor is over, which leaves clicks on any other monitor unable
-// to reach the dismissal surfaces below.
+// Exclusive would also grant map-time focus, but the first exclusive surface
+// on a layer keeps the keyboard, so a menu or password prompt opened over the
+// panel could not be typed into.
 //
 // API is a subset of Common.PopupCard: anchorItem, owner, bar, open,
 // padding, margin, contentWidth/Height, centerOnBar, default contentItem.
@@ -72,11 +69,12 @@ PanelWindow {
   property int gap: Style.gapsOut  // distance between bar edge and panel
   property bool popoutSwitching: false
   property bool popoutSwitchClosing: false
-  property bool focusPrimed: false
+  // Closed but still mapped for the fade-out, until the window unmaps.
+  property bool lingering: false
 
   // Item that should take keyboard focus once the panel maps. Typically a
   // PanelKeyCatcher inside the panel content. Layer-shell grants focus to the
-  // surface during the Exclusive prime, but Qt still needs an active-focus
+  // surface as it maps, but Qt still needs an active-focus
   // target inside the surface for Keys.onPressed handlers to fire. Schedule
   // the focus through Qt.callLater so it runs after the surface is fully
   // mapped and child items have completed layout.
@@ -115,10 +113,6 @@ PanelWindow {
     else root.open = false
   }
 
-  function beginFocusPrime() {
-    if (open && backingWindowVisible) focusPrimeTimer.restart()
-  }
-
   // --- screen + lifetime ---------------------------------------------------
 
   screen: anchorWindow ? anchorWindow.screen : null
@@ -133,17 +127,14 @@ PanelWindow {
   // animate, but keyboard/click ownership must release the moment the
   // logical close fires — otherwise the user is locked out until it ends.
   //
-  // Prime with Exclusive on every open, then settle on OnDemand. The
-  // compositor focuses OnDemand when a surface first maps, but not when an already-mapped
-  // fade-out surface changes from None back to OnDemand. Exclusive also takes
-  // focus when the previously focused application has constrained the pointer.
-  // The brief prime covers both cases; OnDemand then releases compositor-wide
-  // pointer hit-testing so clicks can reach the dismissal windows below.
+  // Niri focuses an OnDemand surface only as it maps, and drops that focus once
+  // the surface stops being OnDemand. So a panel reopened during its fade-out
+  // asks for Exclusive, and one that maps fresh is OnDemand from the start.
   WlrLayershell.keyboardFocus: open
-    ? (focusPrimed ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive)
+    ? (lingering ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.OnDemand)
     : WlrKeyboardFocus.None
 
-  onBackingWindowVisibleChanged: beginFocusPrime()
+  onBackingWindowVisibleChanged: if (!backingWindowVisible) lingering = false
 
   // Full-screen layer-shell. The visible card is positioned inside via
   // `cardOrigin`. The `mask` below makes the bar area click-through (so
@@ -285,14 +276,11 @@ PanelWindow {
     if (open) {
       heightSettle.restart()
       if (content) contentRequested = true
-      focusPrimed = false
-      beginFocusPrime()
       if (focusTarget) Qt.callLater(function() {
         if (root.open && root.focusTarget) root.focusTarget.forceActiveFocus()
       })
     } else {
-      focusPrimeTimer.stop()
-      focusPrimed = false
+      lingering = backingWindowVisible
     }
     if (!bar) return
     if (open) {
@@ -308,16 +296,6 @@ PanelWindow {
       if (bar.activePopout === coordinatorKey) bar.releasePopout(coordinatorKey)
       if (popoutSwitchClosing) closeSwitchTimer.restart()
     }
-  }
-
-  Timer {
-    id: focusPrimeTimer
-    // Leave enough time for multiple Qt/Wayland commit cycles after the
-    // backing window becomes visible while keeping the compositor-wide
-    // Exclusive phase imperceptibly short. This interval is covered by the
-    // immediate hide/re-summon acceptance case.
-    interval: 75
-    onTriggered: if (root.open) root.focusPrimed = true
   }
 
   Timer {
@@ -441,7 +419,7 @@ PanelWindow {
     // Every button still down, so a second button pressed or let go mid-hold
     // leaves the first one's feedback alone.
     onPressed: function(mouse) {
-      hold(root.focusPrimed && inBarRegion(mouse.x, mouse.y) ? pressTargetAt(mouse.x, mouse.y) : null, mouse.buttons)
+      hold(inBarRegion(mouse.x, mouse.y) ? pressTargetAt(mouse.x, mouse.y) : null, mouse.buttons)
     }
     onReleased: function(mouse) { hold(mouse.buttons ? heldTarget : null, mouse.buttons) }
     onCanceled: hold(null)
@@ -450,10 +428,7 @@ PanelWindow {
     onPositionChanged: function(mouse) { hoveringBar = inBarRegion(mouse.x, mouse.y) }
     onExited: hoveringBar = false
     onClicked: function(mouse) {
-      // While Exclusive is priming, the compositor may route a click from
-      // another output here with translated coordinates. Never interpret that as a
-      // click on this output's bar.
-      if (root.focusPrimed && inBarRegion(mouse.x, mouse.y) && forwardBarClick(mouse.x, mouse.y, mouse.button)) return
+      if (inBarRegion(mouse.x, mouse.y) && forwardBarClick(mouse.x, mouse.y, mouse.button)) return
       root.close()
     }
   }
