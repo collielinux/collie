@@ -20,6 +20,7 @@ cups
 cups-filters
 cups-pk-helper
 ddcutil
+discord
 disktree-bin
 docker
 docker-buildx
@@ -73,7 +74,6 @@ man-db
 mariadb-libs
 mise-bin
 monologue
-moonlight-qt
 mpv
 mpv-mpris
 nautilus

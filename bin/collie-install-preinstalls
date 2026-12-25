@@ -15,12 +15,16 @@ if gum confirm --affirmative "$(collie-i18n common.yes)" --negative "$(collie-i1
     exit 1
   fi
 
+  # Discord has no aarch64 build.
+  x86_packages=()
+  collie-hw-x86 && x86_packages+=(discord)
+
   # Mirrors the list in collie-remove-preinstalls; both track collie-base.packages
   if ! collie-pkg-add \
+    "${x86_packages[@]}" \
     aether \
     cliamp \
     pinta \
-    moonlight-qt \
     shear \
     monologue \
     tally \
