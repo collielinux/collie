@@ -656,11 +656,11 @@
   "install.service.tailscale": {
     "label": "Tailscale"
   },
-  "install.service.once": {
-    "label": "ONCE"
-  },
   "install.service.bitwarden": {
     "label": "Bitwarden"
+  },
+  "install.service.proton-pass": {
+    "label": "Proton Pass"
   },
   "install.service.chromium-account": {
     "label": "Konto Chromium"
@@ -682,12 +682,6 @@
   },
   "install.editor.vim": {
     "label": "Vim"
-  },
-  "install.editor.emacs": {
-    "label": "Emacs"
-  },
-  "install.terminal.alacritty": {
-    "label": "Alacritty"
   },
   "install.terminal.foot": {
     "label": "Foot"
@@ -719,32 +713,11 @@
   "install.gaming.steam": {
     "label": "Steam"
   },
-  "install.gaming.retroarch": {
-    "label": "RetroArch"
-  },
-  "install.gaming.minecraft": {
-    "label": "Minecraft"
-  },
-  "install.gaming.geforce-now": {
-    "label": "NVIDIA GeForce NOW"
-  },
-  "install.gaming.xbox-cloud": {
-    "label": "Xbox Cloud Gaming"
-  },
   "install.gaming.xbox-controllers": {
     "label": "Kontrolery Xbox"
   },
-  "install.gaming.battlenet": {
-    "label": "Battle.net"
-  },
-  "install.gaming.lutris": {
-    "label": "Lutris"
-  },
   "install.gaming.heroic": {
     "label": "Heroic (Epic Games)"
-  },
-  "install.gaming.retro-launcher": {
-    "label": "Launcher RetroArch"
   },
   "install.development.docker-dbs": {
     "label": "Docker DB"
@@ -761,9 +734,6 @@
   "install.development.python": {
     "label": "Python"
   },
-  "install.development.elixir": {
-    "label": "Elixir"
-  },
   "install.development.zig": {
     "label": "Zig"
   },
@@ -776,12 +746,6 @@
   "install.development.dotnet": {
     "label": ".NET"
   },
-  "install.development.ocaml": {
-    "label": "OCaml"
-  },
-  "install.development.clojure": {
-    "label": "Clojure"
-  },
   "install.development.scala": {
     "label": "Scala"
   },
@@ -790,24 +754,6 @@
   },
   "install.development.javascript.bun": {
     "label": "Bun"
-  },
-  "install.development.javascript.deno": {
-    "label": "Deno"
-  },
-  "install.development.php.php": {
-    "label": "PHP"
-  },
-  "install.development.php.laravel": {
-    "label": "Laravel"
-  },
-  "install.development.php.symfony": {
-    "label": "Symfony"
-  },
-  "install.development.elixir.elixir": {
-    "label": "Elixir"
-  },
-  "install.development.elixir.phoenix": {
-    "label": "Phoenix"
   },
   "remove.package": {
     "label": "Pakiet"
