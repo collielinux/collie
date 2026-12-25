@@ -200,7 +200,7 @@ HEADER
     printf '    XF86Calculator hotkey-overlay-title="Calculator" { spawn-sh "tally"; }\n'
     printf '    Super+Shift+M hotkey-overlay-title="Music" { spawn-sh "collie-launch-spotify"; }\n'
     printf '    Super+Shift+Alt+M hotkey-overlay-title="Music TUI" { spawn-sh "collie-launch-or-focus-tui cliamp"; }\n'
-    if command -v lazydocker >/dev/null 2>&1; then
+    if collie-cmd-present lazydocker; then
       printf '    Super+Shift+D hotkey-overlay-title="Docker" { spawn-sh "collie-launch-docker-tui"; }\n'
     fi
     printf '    Super+Shift+A hotkey-overlay-title="ChatGPT" { spawn-sh "collie-launch-webapp \x27https://chatgpt.com\x27"; }\n'
@@ -215,7 +215,7 @@ HEADER
   fi
 
   dictation_backend=$(collie-default-dictation 2>/dev/null || true)
-  if [[ $dictation_backend =~ ^[A-Za-z0-9_-]+$ ]] && command -v "$dictation_backend" >/dev/null 2>&1; then
+  if [[ $dictation_backend =~ ^[A-Za-z0-9_-]+$ ]] && collie-cmd-present "$dictation_backend"; then
     printf '    Alt+Space hotkey-overlay-title="Toggle dictation" { spawn-sh "collie-dictation toggle"; }\n'
   fi
 
