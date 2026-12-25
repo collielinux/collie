@@ -728,9 +728,6 @@
   "install.development.go": {
     "label": "Go"
   },
-  "install.development.php": {
-    "label": "PHP"
-  },
   "install.development.python": {
     "label": "Python"
   },

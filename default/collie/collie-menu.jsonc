@@ -305,7 +305,6 @@
   "install.development.docker-dbs": {"icon":"","label":"Docker DB","action":"collie-launch-floating-terminal-with-presentation collie-install-docker-dbs"},
   "install.development.javascript": {"icon":"","label":"JavaScript"},
   "install.development.go": {"icon":"","label":"Go","disabled":"[[ -d $HOME/.local/share/mise/installs/go ]]","action":"collie-launch-floating-terminal-with-presentation 'collie-install-dev-env go'"},
-  "install.development.php": {"icon":"","label":"PHP","disabled":"[[ -d $HOME/.local/share/mise/installs/php ]]","action":"collie-launch-floating-terminal-with-presentation 'collie-install-dev-env php'"},
   "install.development.python": {"icon":"","label":"Python","disabled":"[[ -d $HOME/.local/share/mise/installs/python ]]","action":"collie-launch-floating-terminal-with-presentation 'collie-install-dev-env python'"},
   "install.development.zig": {"icon":"","label":"Zig","disabled":"[[ -d $HOME/.local/share/mise/installs/zig ]]","action":"collie-launch-floating-terminal-with-presentation 'collie-install-dev-env zig'"},
   "install.development.rust": {"icon":"","label":"Rust","disabled":"[[ -d $HOME/.rustup ]]","action":"collie-launch-floating-terminal-with-presentation 'collie-install-dev-env rust'"},
