@@ -125,6 +125,12 @@ install_theme "https://github.com/example/collie-tokyo_night.2-theme.git" ||
 grep -Fq "/themes/tokyo_night.2" "$git_calls" ||
   fail "collie-theme-install derives a name carrying an underscore and a dot" "$(cat "$git_calls")"
 
+# Themes made for Omarchy work here and keep its name in their repository's.
+install_theme "https://github.com/example/omarchy-osaka-theme.git" ||
+  fail "collie-theme-install accepts a theme made for Omarchy"
+grep -Fq "/themes/osaka" "$git_calls" ||
+  fail "collie-theme-install drops Omarchy's name from the theme's" "$(cat "$git_calls")"
+
 pass "a theme name may still hold an underscore, a dot, and a dash"
 
 # A plus is neither path-climb nor shell syntax, and a leading underscore is
