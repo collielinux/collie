@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "精簡選單"
   },
+  "appearance.icons": {
+    "label": "圖示樣式"
+  },
+  "appearance.icons.original": {
+    "label": "原始圖示"
+  },
+  "appearance.icons.default": {
+    "label": "預設圖示"
+  },
+  "appearance.icons.dark": {
+    "label": "深色圖示"
+  },
+  "appearance.icons.glass": {
+    "label": "玻璃圖示"
+  },
+  "appearance.icons.tinted": {
+    "label": "著色圖示"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

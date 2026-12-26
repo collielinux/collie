@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompaktní nabídka"
   },
+  "appearance.icons": {
+    "label": "Styl ikon"
+  },
+  "appearance.icons.original": {
+    "label": "Původní ikony"
+  },
+  "appearance.icons.default": {
+    "label": "Výchozí ikony"
+  },
+  "appearance.icons.dark": {
+    "label": "Tmavé ikony"
+  },
+  "appearance.icons.glass": {
+    "label": "Skleněné ikony"
+  },
+  "appearance.icons.tinted": {
+    "label": "Tónované ikony"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

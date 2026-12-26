@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Roghchlár dlúth"
   },
+  "appearance.icons": {
+    "label": "Stíl na ndeilbhíní"
+  },
+  "appearance.icons.original": {
+    "label": "Deilbhíní bunaidh"
+  },
+  "appearance.icons.default": {
+    "label": "Deilbhíní réamhshocraithe"
+  },
+  "appearance.icons.dark": {
+    "label": "Deilbhíní dorcha"
+  },
+  "appearance.icons.glass": {
+    "label": "Deilbhíní gloine"
+  },
+  "appearance.icons.tinted": {
+    "label": "Deilbhíní daite"
+  },
   "appearance.dock": {
     "label": "Duga"
   },

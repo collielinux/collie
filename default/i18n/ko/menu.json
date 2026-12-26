@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "간단한 메뉴"
   },
+  "appearance.icons": {
+    "label": "아이콘 스타일"
+  },
+  "appearance.icons.original": {
+    "label": "원본 아이콘"
+  },
+  "appearance.icons.default": {
+    "label": "기본 아이콘"
+  },
+  "appearance.icons.dark": {
+    "label": "어두운 아이콘"
+  },
+  "appearance.icons.glass": {
+    "label": "유리 아이콘"
+  },
+  "appearance.icons.tinted": {
+    "label": "색조 아이콘"
+  },
   "appearance.dock": {
     "label": "독"
   },

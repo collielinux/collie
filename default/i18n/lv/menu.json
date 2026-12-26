@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompakta izvēlne"
   },
+  "appearance.icons": {
+    "label": "Ikonu stils"
+  },
+  "appearance.icons.original": {
+    "label": "Sākotnējās ikonas"
+  },
+  "appearance.icons.default": {
+    "label": "Noklusējuma ikonas"
+  },
+  "appearance.icons.dark": {
+    "label": "Tumšas ikonas"
+  },
+  "appearance.icons.glass": {
+    "label": "Stikla ikonas"
+  },
+  "appearance.icons.tinted": {
+    "label": "Tonētas ikonas"
+  },
   "appearance.dock": {
     "label": "Doks"
   },

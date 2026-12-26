@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompakt meny"
   },
+  "appearance.icons": {
+    "label": "Ikonstil"
+  },
+  "appearance.icons.original": {
+    "label": "Originalikoner"
+  },
+  "appearance.icons.default": {
+    "label": "Standardikoner"
+  },
+  "appearance.icons.dark": {
+    "label": "Mörka ikoner"
+  },
+  "appearance.icons.glass": {
+    "label": "Glasikoner"
+  },
+  "appearance.icons.tinted": {
+    "label": "Tonade ikoner"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

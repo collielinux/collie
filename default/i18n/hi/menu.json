@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "संक्षिप्त मेनू"
   },
+  "appearance.icons": {
+    "label": "आइकन शैली"
+  },
+  "appearance.icons.original": {
+    "label": "मूल आइकन"
+  },
+  "appearance.icons.default": {
+    "label": "डिफ़ॉल्ट आइकन"
+  },
+  "appearance.icons.dark": {
+    "label": "गहरे आइकन"
+  },
+  "appearance.icons.glass": {
+    "label": "काँच के आइकन"
+  },
+  "appearance.icons.tinted": {
+    "label": "रंगे हुए आइकन"
+  },
   "appearance.dock": {
     "label": "डॉक"
   },

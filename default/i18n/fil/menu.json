@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Compact na Menu"
   },
+  "appearance.icons": {
+    "label": "Estilo ng icon"
+  },
+  "appearance.icons.original": {
+    "label": "Orihinal na mga icon"
+  },
+  "appearance.icons.default": {
+    "label": "Default na mga icon"
+  },
+  "appearance.icons.dark": {
+    "label": "Madilim na mga icon"
+  },
+  "appearance.icons.glass": {
+    "label": "Salaming mga icon"
+  },
+  "appearance.icons.tinted": {
+    "label": "May-tint na mga icon"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

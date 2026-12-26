@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Compact menu"
   },
+  "appearance.icons": {
+    "label": "Pictogramstijl"
+  },
+  "appearance.icons.original": {
+    "label": "Originele pictogrammen"
+  },
+  "appearance.icons.default": {
+    "label": "Standaardpictogrammen"
+  },
+  "appearance.icons.dark": {
+    "label": "Donkere pictogrammen"
+  },
+  "appearance.icons.glass": {
+    "label": "Glazen pictogrammen"
+  },
+  "appearance.icons.tinted": {
+    "label": "Getinte pictogrammen"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Menyu fupi"
   },
+  "appearance.icons": {
+    "label": "Mtindo wa Ikoni"
+  },
+  "appearance.icons.original": {
+    "label": "Ikoni Asili"
+  },
+  "appearance.icons.default": {
+    "label": "Ikoni Chaguo-msingi"
+  },
+  "appearance.icons.dark": {
+    "label": "Ikoni Nyeusi"
+  },
+  "appearance.icons.glass": {
+    "label": "Ikoni za Kioo"
+  },
+  "appearance.icons.tinted": {
+    "label": "Ikoni za Rangi"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

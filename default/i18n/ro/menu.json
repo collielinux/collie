@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Meniu compact"
   },
+  "appearance.icons": {
+    "label": "Stilul pictogramelor"
+  },
+  "appearance.icons.original": {
+    "label": "Pictograme originale"
+  },
+  "appearance.icons.default": {
+    "label": "Pictograme implicite"
+  },
+  "appearance.icons.dark": {
+    "label": "Pictograme întunecate"
+  },
+  "appearance.icons.glass": {
+    "label": "Pictograme din sticlă"
+  },
+  "appearance.icons.tinted": {
+    "label": "Pictograme nuanțate"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

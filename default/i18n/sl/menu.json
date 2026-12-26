@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Strnjeni meni"
   },
+  "appearance.icons": {
+    "label": "Slog ikon"
+  },
+  "appearance.icons.original": {
+    "label": "Izvirne ikone"
+  },
+  "appearance.icons.default": {
+    "label": "Privzete ikone"
+  },
+  "appearance.icons.dark": {
+    "label": "Temne ikone"
+  },
+  "appearance.icons.glass": {
+    "label": "Steklene ikone"
+  },
+  "appearance.icons.tinted": {
+    "label": "Obarvane ikone"
+  },
   "appearance.dock": {
     "label": "Dok"
   },

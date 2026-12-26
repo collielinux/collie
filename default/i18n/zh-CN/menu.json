@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "紧凑菜单"
   },
+  "appearance.icons": {
+    "label": "图标样式"
+  },
+  "appearance.icons.original": {
+    "label": "原始图标"
+  },
+  "appearance.icons.default": {
+    "label": "默认图标"
+  },
+  "appearance.icons.dark": {
+    "label": "深色图标"
+  },
+  "appearance.icons.glass": {
+    "label": "玻璃图标"
+  },
+  "appearance.icons.tinted": {
+    "label": "着色图标"
+  },
   "appearance.dock": {
     "label": "程序坞"
   },

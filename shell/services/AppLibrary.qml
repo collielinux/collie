@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import "AppSearch.js" as AppSearch
 
 // Shared desktop-application library: the sorted entry list with hidden-entry
@@ -22,6 +23,15 @@ Item {
   // whenever the app list changes, so newly installed apps get their icon live.
   property var iconIndex: ({})
   property var pendingIconIndex: ({})
+
+  // How app icons look: "original", or a style `collie-icons render` draws.
+  // styledIcons maps an icon's file to its drawing; an icon not in it shows as
+  // the app ships it.
+  property string iconStyle: "original"
+  property var styledIcons: ({})
+  property var pendingStyledIcons: ({})
+  property string styledKey: ""
+  onIconStyleChanged: iconStyleDebounce.restart()
 
   property int launchSerial: 0
   property int launchToplevelCount: 0
@@ -54,18 +64,48 @@ Item {
     return AppSearch.sortedEntries(values, query, function(entry) { return root.isHiddenEntry(entry) })
   }
 
+  // The file an icon is drawn from, or empty for one only Qt's lookup finds.
+  // The index is limited to app and device icons: an unconstrained themed
+  // lookup can resolve an app name such as "zoom" to an action icon instead.
+  function iconFile(icon) {
+    var value = String(icon || "")
+    if (value.charAt(0) === "/") return value
+    return root.iconIndex[value] || ""
+  }
+
   function iconSource(icon) {
     var value = String(icon || "")
-    if (value.length === 0) return Quickshell.iconPath("application-x-executable", true)
     if (value.indexOf("file://") === 0 || value.indexOf("image://") === 0) return value
-    if (value.charAt(0) === "/") return Util.fileUrl(value)
-    // Prefer the context-limited app/device index. An unconstrained themed
-    // lookup can resolve an app name such as "zoom" to an action icon instead.
-    var found = root.iconIndex[value]
-    if (found) return Util.fileUrl(found)
-    var themed = Quickshell.iconPath(value, true)
+    var file = root.iconFile(value)
+    if (file) return Util.fileUrl(root.styledIcons[file] || file)
+    var themed = value.length > 0 ? Quickshell.iconPath(value, true) : ""
     if (themed.length > 0) return themed
     return Quickshell.iconPath("application-x-executable", true)
+  }
+
+  // Draws the icons of every app in the current style. Drawings are kept on
+  // disk, so this only takes time after a style change or a new app.
+  function styleIcons() {
+    if (root.iconStyle === "original") {
+      root.styledKey = ""
+      root.styledIcons = ({})
+      return
+    }
+    var accent = "#" + String(Commons.Color.accent).slice(-6)
+    var files = {}
+    var values = DesktopEntries.applications.values || []
+    for (var i = 0; i < values.length; i++) {
+      var file = root.iconFile(values[i].icon)
+      if (file) files[file] = true
+    }
+    var command = [root.colliePath + "/bin/collie-icons", "render", root.iconStyle, accent].concat(Object.keys(files).sort())
+    var key = JSON.stringify(root.iconStyle === "tinted" ? command : command.filter(function(word) { return word !== accent }))
+    if (key === root.styledKey) return
+    // One at a time: the exit of the one running starts this again.
+    if (iconStyler.running) return
+    root.styledKey = key
+    iconStyler.command = command
+    iconStyler.running = true
   }
 
   // The shell may start before first-install packages have finished placing
@@ -137,8 +177,9 @@ Item {
   function iconIndexScanCommand() {
     // List app/device icons across the XDG icon dirs and /usr/share/pixmaps as
     // "<path>" lines. Some desktop entries, such as Print Settings, use device
-    // icons like "printer" instead of app icons. SVGs are emitted before PNGs
-    // so the parser, which keeps the first hit per name, prefers scalable icons.
+    // icons like "printer" instead of app icons. The parser keeps the first hit
+    // per name, so SVGs come before PNGs, and in each icon dir the largest PNGs
+    // (NxN in the path, @2x doubled) before the small ones.
     return [
       'dirs="$HOME/.icons $HOME/.local/share/icons";',
       'IFS=":"; for d in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do dirs="$dirs $d/icons"; done; unset IFS;',
@@ -147,7 +188,11 @@ Item {
       '    [[ -d $base ]] && find "$base" \\( -path "*/apps/*" -o -path "*/devices/*" \\) \\( -name "*.svg" -o -name "*.png" \\) 2>/dev/null;',
       '  done;',
       '  find /usr/share/pixmaps -maxdepth 1 \\( -name "*.svg" -o -name "*.png" \\) 2>/dev/null;',
-      '} | awk \'/\\.svg$/ { print; next } { png[++n] = $0 } END { for (i = 1; i <= n; i++) print png[i] }\''
+      '} | awk \'/\\.svg$/ { print 0, 0, $0; next }',
+      '  { base = $0; if (!sub(/\\/\\.?icons\\/.*/, "", base)) base = "";',
+      '    if (!(base in rank)) rank[base] = ++ranks;',
+      '    size = match($0, /\\/[0-9]+x[0-9]+/) ? substr($0, RSTART + 1) + 0 : 0; if (/@2x\\//) size *= 2;',
+      '    print rank[base], size, $0 }\' | sort -s -k1,1n -k2,2nr | cut -d " " -f 3-'
     ].join(' ')
   }
 
@@ -221,7 +266,44 @@ Item {
     onStarted: root.pendingIconIndex = ({})
     // Swapping the property re-evaluates every iconSource() binding, so
     // newly found icons appear without rebuilding the list.
-    onExited: root.iconIndex = root.pendingIconIndex
+    onExited: {
+      root.iconIndex = root.pendingIconIndex
+      root.styleIcons()
+    }
+  }
+
+  Process {
+    id: iconStyler
+    stdout: SplitParser {
+      onRead: function(line) {
+        var parts = String(line).split("\t")
+        if (parts.length !== 2) return
+        root.pendingStyledIcons[parts[0]] = parts[1]
+        if (!styledIconsBatch.running) styledIconsBatch.start()
+      }
+    }
+    onExited: root.styleIcons()
+  }
+
+  // Shows the icons as they are drawn, a batch at a time. Started by each line
+  // rather than the exit, which can come before the last lines.
+  Timer {
+    id: styledIconsBatch
+    interval: 200
+    onTriggered: root.styledIcons = Object.assign({}, root.styledIcons, root.pendingStyledIcons)
+  }
+
+  // Theme switches change the accent, which only the tinted style follows.
+  Timer {
+    id: iconStyleDebounce
+    interval: 200
+    onTriggered: root.styleIcons()
+  }
+
+  Connections {
+    target: Commons.Color
+    enabled: root.iconStyle === "tinted"
+    function onAccentChanged() { iconStyleDebounce.restart() }
   }
 
   // Coalesces bursts of app-list changes (a package install touches many

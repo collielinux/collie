@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Glaustas meniu"
   },
+  "appearance.icons": {
+    "label": "Piktogramų stilius"
+  },
+  "appearance.icons.original": {
+    "label": "Originalios piktogramos"
+  },
+  "appearance.icons.default": {
+    "label": "Numatytosios piktogramos"
+  },
+  "appearance.icons.dark": {
+    "label": "Tamsios piktogramos"
+  },
+  "appearance.icons.glass": {
+    "label": "Stiklinės piktogramos"
+  },
+  "appearance.icons.tinted": {
+    "label": "Tonuotos piktogramos"
+  },
   "appearance.dock": {
     "label": "Dokas"
   },

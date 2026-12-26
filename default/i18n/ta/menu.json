@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "சுருக்க மெனு"
   },
+  "appearance.icons": {
+    "label": "ஐகான் பாணி"
+  },
+  "appearance.icons.original": {
+    "label": "அசல் ஐகான்கள்"
+  },
+  "appearance.icons.default": {
+    "label": "இயல்புநிலை ஐகான்கள்"
+  },
+  "appearance.icons.dark": {
+    "label": "இருண்ட ஐகான்கள்"
+  },
+  "appearance.icons.glass": {
+    "label": "கண்ணாடி ஐகான்கள்"
+  },
+  "appearance.icons.tinted": {
+    "label": "சாயமிட்ட ஐகான்கள்"
+  },
   "appearance.dock": {
     "label": "டாக்"
   },

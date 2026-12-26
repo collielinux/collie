@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Menu Padat"
   },
+  "appearance.icons": {
+    "label": "Gaya Ikon"
+  },
+  "appearance.icons.original": {
+    "label": "Ikon Asal"
+  },
+  "appearance.icons.default": {
+    "label": "Ikon Lalai"
+  },
+  "appearance.icons.dark": {
+    "label": "Ikon Gelap"
+  },
+  "appearance.icons.glass": {
+    "label": "Ikon Kaca"
+  },
+  "appearance.icons.tinted": {
+    "label": "Ikon Berwarna"
+  },
   "appearance.dock": {
     "label": "Dok"
   },

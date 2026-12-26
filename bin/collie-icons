@@ -1,0 +1,194 @@
+#!/bin/bash
+
+# collie:summary=Choose how app icons look in the dock, app grid and menu
+# collie:args=style [original|default|dark|glass|tinted]
+# collie:examples=collie icons style | collie icons style tinted
+
+set -euo pipefail
+
+usage() {
+  cat <<USAGE
+Usage: collie icons style [original|default|dark|glass|tinted]
+
+  original   Every app's icon as the app ships it
+  default    One shape for every icon
+  dark       The same on dark tiles
+  glass      White on see-through tiles
+  tinted     In the theme's accent color
+
+Prints the current style when given none.
+USAGE
+}
+
+# ------------------------------------------------------------------- rendering
+#
+# The shell runs `collie-icons render <style> <accent> <icon file>...` for the
+# icons it is about to show. It prints "<icon file><TAB><styled file>" for each,
+# the ones drawn before first. An icon that cannot be drawn prints nothing, and
+# the shell shows it as it is.
+
+# Part of the cache's path: raise it when a change here should redraw everything.
+RENDER_VERSION=1
+TILE=232
+CANVAS=256
+
+# A superellipse, the corner shape macOS uses, as polygon points around a center.
+squircle() {
+  awk -v size="$1" 'BEGIN {
+    for (i = 0; i < 360; i += 2) {
+      t = i * 3.14159265 / 180; c = cos(t); s = sin(t); r = size / 2
+      x = r + (c < 0 ? -1 : 1) * r * (c * c) ^ 0.2; y = r + (s < 0 ? -1 : 1) * r * (s * s) ^ 0.2
+      printf "%.2f,%.2f ", x, y
+    }
+  }'
+}
+
+# The tile's shape, the light along its edge and its shadow, drawn once.
+render_parts() {
+  local big=$((TILE * 4))
+  magick -size ${big}x$big xc:black -fill white -draw "polygon $(squircle $big)" -resize ${TILE}x$TILE "$parts/mask.png"
+  magick "$parts/mask.png" \( +clone -bordercolor black -border 2 -resize ${TILE}x$TILE! \) -compose minus_src -composite \
+    \( -size ${TILE}x$TILE gradient:gray62-gray16 \) -compose multiply -composite "$parts/edge.png"
+  magick -size ${CANVAS}x$CANVAS xc:black "$parts/mask.png" -gravity center -geometry +0+4 -compose over -composite \
+    -blur 0x4 -evaluate multiply 0.32 "$parts/shadow.png"
+}
+
+# Collie's drawing of an app that has none in this style, or the app's own.
+artwork() {
+  local name=${1##*/} own
+  name=${name%.*}
+  for own in "$COLLIE_PATH/default/app-icons/$name".{svg,png}; do
+    if [[ -f $own ]]; then
+      echo "$own"
+      return
+    fi
+  done
+  echo "$1"
+}
+
+render_icon() {
+  local style=$1 accent=$2 source=$3 out=$4 art box width height x y fill edge light=1
+  # Not local: the trap runs after this returns.
+  work=$(mktemp -d "$parts/work.XXXXXX")
+  trap 'rm -rf "$work"' EXIT
+  art=$(artwork "$source")
+
+  if [[ $art == *.svg ]]; then
+    rsvg-convert --width 512 --height 512 --keep-aspect-ratio "$art" -o "$work/raw.png"
+  else
+    magick "$art[0]" -resize 512x512 "PNG32:$work/raw.png"
+  fi
+
+  # An icon that already is a tile fills nearly all of the square around it. Its
+  # margin is cut off and it takes the common shape; anything else, a round logo
+  # or a loose drawing, goes on a tile of its own.
+  # The border is for a full square, which has no edge to find otherwise.
+  read -r box fill < <(magick "$work/raw.png" -alpha extract -threshold 88% -bordercolor black -border 1 -format '%@ %[fx:mean*w*h]\n' info:)
+  IFS='x+' read -r width height x y <<<"$box"
+  if (( width >= 300 && width * 100 >= height * 95 && height * 100 >= width * 95 && ${fill%.*} * 100 >= width * height * 91 )); then
+    magick "$work/raw.png" -crop "$((width - 6))x$((height - 6))+$((x + 2))+$((y + 2))" +repage -resize ${TILE}x$TILE! "$work/art.png"
+    edge=$(magick "$work/art.png" -crop 100x8+$(((TILE - 100) / 2))+4 +repage -scale 1x1! -alpha off -format '%[hex:p{0,0}]' info:)
+    magick "$work/art.png" -background "#${edge:0:6}" -flatten -alpha off "$work/base.png"
+    light=$(magick "xc:#${edge:0:6}" -format '%[fx:lightness>0.6]' info:)
+  else
+    # A white logo needs a dark tile to be seen.
+    light=$(magick "$work/raw.png" -scale 1x1! -alpha off -format '%[fx:lightness<0.86]' info:)
+    local gradient='gradient:#ffffff-#e8ecf2'
+    (( light )) || gradient='gradient:#4a4f5b-#23262d'
+    magick -size ${TILE}x$TILE "$gradient" \
+      \( "$work/raw.png" -trim +repage -resize $((TILE * 68 / 100))x$((TILE * 68 / 100)) \) -gravity center -composite -alpha off "$work/base.png"
+  fi
+
+  # Everything but the default style works from how far each point stands out
+  # from the tile, so a light tile counts from white down.
+  local invert=()
+  (( light )) && invert=(-negate)
+  case $style in
+    default) cp "$work/base.png" "$work/face.png" ;;
+    dark)
+      # Colors stay; what is gray, white or black turns around on a light tile.
+      if (( light )); then
+        magick "$work/base.png" -grayscale average -negate -evaluate multiply 0.88 -evaluate add 10% "PNG24:$work/gray.png"
+      else
+        magick "$work/base.png" -grayscale average -evaluate multiply 0.92 "PNG24:$work/gray.png"
+      fi
+      magick "$work/base.png" -colorspace HSB -channel G -separate +channel -evaluate multiply 2.6 "$work/color.png"
+      magick "$work/gray.png" \( "$work/base.png" -evaluate multiply 0.94 \) "$work/color.png" -composite "$work/face.png"
+      ;;
+    tinted)
+      magick "$work/base.png" -grayscale rec601luma "${invert[@]}" -auto-level -evaluate pow 0.85 -set colorspace sRGB -type TrueColor \
+        +level-colors "$(magick xc:'#141214' -fill "$accent" -colorize 14 -format '#%[hex:p{0,0}]' info:),$(magick "xc:$accent" -fill white -colorize 8 -format '#%[hex:p{0,0}]' info:)" "$work/face.png"
+      ;;
+    glass)
+      magick "$work/base.png" -grayscale rec601luma "${invert[@]}" -auto-level -evaluate pow 1.2 -evaluate multiply 0.78 -evaluate add 18% \
+        "$parts/mask.png" -compose multiply -composite "$work/alpha.png"
+      ;;
+  esac
+
+  if [[ $style == "glass" ]]; then
+    magick "$work/alpha.png" "$parts/edge.png" -compose plus -composite "$work/alpha.png"
+    magick -size ${TILE}x$TILE xc:white "$work/alpha.png" -alpha off -compose copy_opacity -composite \
+      -compose over -background none -gravity center -extent ${CANVAS}x$CANVAS "PNG32:$work/out.png"
+  else
+    magick "$work/face.png" \( -size ${TILE}x$TILE xc:white "$parts/edge.png" -alpha off -compose copy_opacity -composite \) -compose over -composite \
+      "$parts/mask.png" -alpha off -compose copy_opacity -composite -compose over -background none -gravity center -extent ${CANVAS}x$CANVAS "$work/tile.png"
+    magick \( -size ${CANVAS}x$CANVAS xc:black "$parts/shadow.png" -alpha off -compose copy_opacity -composite \) "$work/tile.png" \
+      -compose over -composite "PNG32:$work/out.png"
+  fi
+  mv "$work/out.png" "$out"
+  printf '%s\t%s\n' "$source" "$out"
+}
+
+render() {
+  local style=$1 accent=$2 cache art source out missing=()
+  shift 2
+  [[ $style =~ ^(default|dark|glass|tinted)$ ]] || { echo "collie-icons: unknown style $style" >&2; exit 2; }
+  [[ $accent =~ ^#[0-9a-fA-F]{6}$ ]] || { echo "collie-icons: accent must be #rrggbb" >&2; exit 2; }
+
+  cache="${XDG_CACHE_HOME:-$HOME/.cache}/collie/icons-$RENDER_VERSION"
+  parts="$cache/parts"
+  [[ $style == "tinted" ]] && cache+="/tinted-${accent#\#}" || cache+="/$style"
+  mkdir -p "$parts" "$cache"
+
+  for source in "$@"; do
+    [[ -f $source ]] || continue
+    art=$(artwork "$source")
+    # The time in the name redraws an icon its app has updated.
+    out="$cache/$(stat -Lc %Y "$art")${art//\//_}.png"
+    if [[ -f $out ]]; then
+      printf '%s\t%s\n' "$source" "$out"
+    else
+      missing+=("$source" "$out")
+    fi
+  done
+  (( ${#missing[@]} > 0 )) || return 0
+
+  [[ -f $parts/shadow.png ]] || render_parts
+  export parts TILE CANVAS MAGICK_THREAD_LIMIT=1
+  # Below everything else: this draws every icon at once after a style change.
+  printf '%s\0' "${missing[@]}" |
+    nice -n 10 xargs -0 -n 2 -P "$(nproc)" "$0" render-one "$style" "$accent" 2>/dev/null || true
+}
+
+case ${1:-} in
+  style)
+    source collie-shell-config
+    if (( $# < 2 )); then
+      jq -r '.icons.style // "default"' "$(source_file)"
+    else
+      (( $# == 2 )) && [[ $2 =~ ^(original|default|dark|glass|tinted)$ ]] || fail "style must be original, default, dark, glass or tinted"
+      commit "$NORMALIZE | .icons.style = \$style" --arg style "$2"
+      echo "Icon style set to $2"
+    fi
+    ;;
+  render)
+    (( $# >= 3 )) || { usage >&2; exit 2; }
+    render "${@:2}"
+    ;;
+  render-one) render_icon "${@:2}" ;;
+  -h | --help | help) usage ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

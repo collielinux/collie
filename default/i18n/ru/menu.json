@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Компактное меню"
   },
+  "appearance.icons": {
+    "label": "Стиль значков"
+  },
+  "appearance.icons.original": {
+    "label": "Исходные значки"
+  },
+  "appearance.icons.default": {
+    "label": "Стандартные значки"
+  },
+  "appearance.icons.dark": {
+    "label": "Тёмные значки"
+  },
+  "appearance.icons.glass": {
+    "label": "Стеклянные значки"
+  },
+  "appearance.icons.tinted": {
+    "label": "Тонированные значки"
+  },
   "appearance.dock": {
     "label": "Док"
   },

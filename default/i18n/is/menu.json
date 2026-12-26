@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Þétt valmynd"
   },
+  "appearance.icons": {
+    "label": "Táknstíll"
+  },
+  "appearance.icons.original": {
+    "label": "Upprunaleg tákn"
+  },
+  "appearance.icons.default": {
+    "label": "Sjálfgefin tákn"
+  },
+  "appearance.icons.dark": {
+    "label": "Dökk tákn"
+  },
+  "appearance.icons.glass": {
+    "label": "Glertákn"
+  },
+  "appearance.icons.tinted": {
+    "label": "Lituð tákn"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

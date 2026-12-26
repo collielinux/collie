@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "مختصر مینو"
   },
+  "appearance.icons": {
+    "label": "آئیکن کا انداز"
+  },
+  "appearance.icons.original": {
+    "label": "اصل آئیکنز"
+  },
+  "appearance.icons.default": {
+    "label": "ڈیفالٹ آئیکنز"
+  },
+  "appearance.icons.dark": {
+    "label": "گہرے آئیکنز"
+  },
+  "appearance.icons.glass": {
+    "label": "شیشے کے آئیکنز"
+  },
+  "appearance.icons.tinted": {
+    "label": "رنگین آئیکنز"
+  },
   "appearance.dock": {
     "label": "ڈاک"
   },

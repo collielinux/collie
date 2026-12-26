@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompakt Menü"
   },
+  "appearance.icons": {
+    "label": "Simge Stili"
+  },
+  "appearance.icons.original": {
+    "label": "Özgün Simgeler"
+  },
+  "appearance.icons.default": {
+    "label": "Varsayılan Simgeler"
+  },
+  "appearance.icons.dark": {
+    "label": "Koyu Simgeler"
+  },
+  "appearance.icons.glass": {
+    "label": "Cam Simgeler"
+  },
+  "appearance.icons.tinted": {
+    "label": "Renklendirilmiş Simgeler"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

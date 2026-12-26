@@ -451,3 +451,9 @@ Widgets in the tray section grow from the edge the tray keeps its pinned icons a
 Put content that grows, such as a drawer or a peek, on the side away from that edge so whatever is already showing keeps its place under the pointer.
 
 A widget keeps running when it moves to another section, whether dragged or moved by a config write: each bar surface keeps one instance per layout entry and hands it to the section that shows it. A drag moves the very instance dragged; a config written elsewhere says nothing of which of two identical entries moved, so those two may trade instances. Its `fixedEdge` and `settings` change in place, so bind to them rather than reading them once. A widget is built again only when it is added to the layout, when its component changes (its plugin is reloaded or swapped), when the bar turns between horizontal and vertical, and, for a custom module, when its entry changes.
+
+## App icons
+
+`collie icons style` (Appearance › Icon Style) stores `icons.style` in `shell.json`: `original`, `default`, `dark`, `glass` or `tinted`. `shell/services/AppLibrary.qml` hands the icon file of every app to `collie-icons render`, which draws each on a tile of one shape and keeps the result in `~/.cache/collie/icons-<version>/`; `AppLibrary.iconSource()` then returns the drawing, so the dock, the app grid and the menu all show it. It runs when the style, the set of apps or, for `tinted`, the accent changes, and an icon that cannot be drawn shows as the app ships it.
+
+`default/app-icons/` holds artwork that replaces an app's own before it is drawn, named after the icon name in the app's desktop entry. Its `README.md` says where each file comes from and under which license; add a line there with a new one.

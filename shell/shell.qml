@@ -20,7 +20,9 @@ ShellRoot {
   // own empty copies.
   property PluginRegistry pluginRegistry: PluginRegistry { }
   property BarWidgetRegistry barWidgetRegistry: BarWidgetRegistry { }
-  property AppLibrary appLibrary: AppLibrary { }
+  property AppLibrary appLibrary: AppLibrary {
+    iconStyle: shell.shellConfig && Util.isPlainObject(shell.shellConfig.icons) && shell.shellConfig.icons.style || "default"
+  }
   property BrightnessKeys brightnessKeys: BrightnessKeys { host: shell }
   property WindowFit windowFit: WindowFit { }
   property BackgroundIntro bootIntro: BackgroundIntro { host: shell }

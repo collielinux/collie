@@ -509,6 +509,7 @@ PanelWindow {
       height: window.iconSize
       sourceSize: Qt.size(window.iconSize * 2, window.iconSize * 2)
       source: window.dock && appSlot.modelData ? window.dock.iconFor(appSlot.modelData) : ""
+      retainWhileLoading: true
       fillMode: Image.PreserveAspectFit
       asynchronous: true
       smooth: true

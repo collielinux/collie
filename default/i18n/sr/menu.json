@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Компактан мени"
   },
+  "appearance.icons": {
+    "label": "Стил икона"
+  },
+  "appearance.icons.original": {
+    "label": "Изворне иконе"
+  },
+  "appearance.icons.default": {
+    "label": "Подразумеване иконе"
+  },
+  "appearance.icons.dark": {
+    "label": "Тамне иконе"
+  },
+  "appearance.icons.glass": {
+    "label": "Стаклене иконе"
+  },
+  "appearance.icons.tinted": {
+    "label": "Тониране иконе"
+  },
   "appearance.dock": {
     "label": "Док"
   },

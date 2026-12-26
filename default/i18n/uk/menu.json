@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Компактне меню"
   },
+  "appearance.icons": {
+    "label": "Стиль піктограм"
+  },
+  "appearance.icons.original": {
+    "label": "Початкові піктограми"
+  },
+  "appearance.icons.default": {
+    "label": "Стандартні піктограми"
+  },
+  "appearance.icons.dark": {
+    "label": "Темні піктограми"
+  },
+  "appearance.icons.glass": {
+    "label": "Скляні піктограми"
+  },
+  "appearance.icons.tinted": {
+    "label": "Тоновані піктограми"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

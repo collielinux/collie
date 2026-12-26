@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Menu thu gọn"
   },
+  "appearance.icons": {
+    "label": "Kiểu biểu tượng"
+  },
+  "appearance.icons.original": {
+    "label": "Biểu tượng gốc"
+  },
+  "appearance.icons.default": {
+    "label": "Biểu tượng mặc định"
+  },
+  "appearance.icons.dark": {
+    "label": "Biểu tượng tối"
+  },
+  "appearance.icons.glass": {
+    "label": "Biểu tượng kính"
+  },
+  "appearance.icons.tinted": {
+    "label": "Biểu tượng phủ màu"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

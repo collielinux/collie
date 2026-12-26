@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "قائمة مدمجة"
   },
+  "appearance.icons": {
+    "label": "نمط الأيقونات"
+  },
+  "appearance.icons.original": {
+    "label": "الأيقونات الأصلية"
+  },
+  "appearance.icons.default": {
+    "label": "الأيقونات الافتراضية"
+  },
+  "appearance.icons.dark": {
+    "label": "أيقونات داكنة"
+  },
+  "appearance.icons.glass": {
+    "label": "أيقونات زجاجية"
+  },
+  "appearance.icons.tinted": {
+    "label": "أيقونات ملوّنة"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

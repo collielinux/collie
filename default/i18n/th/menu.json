@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "เมนูกะทัดรัด"
   },
+  "appearance.icons": {
+    "label": "รูปแบบไอคอน"
+  },
+  "appearance.icons.original": {
+    "label": "ไอคอนดั้งเดิม"
+  },
+  "appearance.icons.default": {
+    "label": "ไอคอนเริ่มต้น"
+  },
+  "appearance.icons.dark": {
+    "label": "ไอคอนสีเข้ม"
+  },
+  "appearance.icons.glass": {
+    "label": "ไอคอนกระจก"
+  },
+  "appearance.icons.tinted": {
+    "label": "ไอคอนย้อมสี"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

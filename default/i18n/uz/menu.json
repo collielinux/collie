@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Ixcham menyu"
   },
+  "appearance.icons": {
+    "label": "Belgi uslubi"
+  },
+  "appearance.icons.original": {
+    "label": "Asl belgilar"
+  },
+  "appearance.icons.default": {
+    "label": "Standart belgilar"
+  },
+  "appearance.icons.dark": {
+    "label": "Toʻq belgilar"
+  },
+  "appearance.icons.glass": {
+    "label": "Shisha belgilar"
+  },
+  "appearance.icons.tinted": {
+    "label": "Boʻyalgan belgilar"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "සංක්ෂිප්ත මෙනුව"
   },
+  "appearance.icons": {
+    "label": "අයිකන විලාසය"
+  },
+  "appearance.icons.original": {
+    "label": "මුල් අයිකන"
+  },
+  "appearance.icons.default": {
+    "label": "පෙරනිමි අයිකන"
+  },
+  "appearance.icons.dark": {
+    "label": "අඳුරු අයිකන"
+  },
+  "appearance.icons.glass": {
+    "label": "වීදුරු අයිකන"
+  },
+  "appearance.icons.tinted": {
+    "label": "වර්ණ ගැන්වූ අයිකන"
+  },
   "appearance.dock": {
     "label": "ඩොක්"
   },

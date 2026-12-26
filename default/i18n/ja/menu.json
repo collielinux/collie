@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "コンパクトメニュー"
   },
+  "appearance.icons": {
+    "label": "アイコンのスタイル"
+  },
+  "appearance.icons.original": {
+    "label": "元のアイコン"
+  },
+  "appearance.icons.default": {
+    "label": "デフォルトのアイコン"
+  },
+  "appearance.icons.dark": {
+    "label": "ダークアイコン"
+  },
+  "appearance.icons.glass": {
+    "label": "ガラスのアイコン"
+  },
+  "appearance.icons.tinted": {
+    "label": "色合い付きアイコン"
+  },
   "appearance.dock": {
     "label": "ドック"
   },

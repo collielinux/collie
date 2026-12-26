@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompaktni izbornik"
   },
+  "appearance.icons": {
+    "label": "Stil ikona"
+  },
+  "appearance.icons.original": {
+    "label": "Izvorne ikone"
+  },
+  "appearance.icons.default": {
+    "label": "Zadane ikone"
+  },
+  "appearance.icons.dark": {
+    "label": "Tamne ikone"
+  },
+  "appearance.icons.glass": {
+    "label": "Staklene ikone"
+  },
+  "appearance.icons.tinted": {
+    "label": "Tonirane ikone"
+  },
   "appearance.dock": {
     "label": "Dok"
   },

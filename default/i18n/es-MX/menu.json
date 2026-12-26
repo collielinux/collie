@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Menú compacto"
   },
+  "appearance.icons": {
+    "label": "Estilo de íconos"
+  },
+  "appearance.icons.original": {
+    "label": "Íconos originales"
+  },
+  "appearance.icons.default": {
+    "label": "Íconos predeterminados"
+  },
+  "appearance.icons.dark": {
+    "label": "Íconos oscuros"
+  },
+  "appearance.icons.glass": {
+    "label": "Íconos de cristal"
+  },
+  "appearance.icons.tinted": {
+    "label": "Íconos teñidos"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

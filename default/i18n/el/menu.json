@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Συμπαγές μενού"
   },
+  "appearance.icons": {
+    "label": "Στιλ εικονιδίων"
+  },
+  "appearance.icons.original": {
+    "label": "Αρχικά εικονίδια"
+  },
+  "appearance.icons.default": {
+    "label": "Προεπιλεγμένα εικονίδια"
+  },
+  "appearance.icons.dark": {
+    "label": "Σκούρα εικονίδια"
+  },
+  "appearance.icons.glass": {
+    "label": "Γυάλινα εικονίδια"
+  },
+  "appearance.icons.tinted": {
+    "label": "Χρωματισμένα εικονίδια"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

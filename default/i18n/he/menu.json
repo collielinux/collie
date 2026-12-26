@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "תפריט קומפקטי"
   },
+  "appearance.icons": {
+    "label": "סגנון סמלים"
+  },
+  "appearance.icons.original": {
+    "label": "סמלים מקוריים"
+  },
+  "appearance.icons.default": {
+    "label": "סמלי ברירת מחדל"
+  },
+  "appearance.icons.dark": {
+    "label": "סמלים כהים"
+  },
+  "appearance.icons.glass": {
+    "label": "סמלי זכוכית"
+  },
+  "appearance.icons.tinted": {
+    "label": "סמלים בגוון"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

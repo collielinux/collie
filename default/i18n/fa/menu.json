@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "منوی فشرده"
   },
+  "appearance.icons": {
+    "label": "سبک نمادها"
+  },
+  "appearance.icons.original": {
+    "label": "نمادهای اصلی"
+  },
+  "appearance.icons.default": {
+    "label": "نمادهای پیش‌فرض"
+  },
+  "appearance.icons.dark": {
+    "label": "نمادهای تیره"
+  },
+  "appearance.icons.glass": {
+    "label": "نمادهای شیشه‌ای"
+  },
+  "appearance.icons.tinted": {
+    "label": "نمادهای رنگی"
+  },
   "appearance.dock": {
     "label": "داک"
   },

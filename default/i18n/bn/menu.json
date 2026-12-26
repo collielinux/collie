@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "সংক্ষিপ্ত মেনু"
   },
+  "appearance.icons": {
+    "label": "আইকনের ধরন"
+  },
+  "appearance.icons.original": {
+    "label": "মূল আইকন"
+  },
+  "appearance.icons.default": {
+    "label": "ডিফল্ট আইকন"
+  },
+  "appearance.icons.dark": {
+    "label": "গাঢ় আইকন"
+  },
+  "appearance.icons.glass": {
+    "label": "কাচের আইকন"
+  },
+  "appearance.icons.tinted": {
+    "label": "রঙিন আভার আইকন"
+  },
   "appearance.dock": {
     "label": "ডক"
   },

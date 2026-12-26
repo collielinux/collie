@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Tiivis valikko"
   },
+  "appearance.icons": {
+    "label": "Kuvaketyyli"
+  },
+  "appearance.icons.original": {
+    "label": "Alkuperäiset kuvakkeet"
+  },
+  "appearance.icons.default": {
+    "label": "Oletuskuvakkeet"
+  },
+  "appearance.icons.dark": {
+    "label": "Tummat kuvakkeet"
+  },
+  "appearance.icons.glass": {
+    "label": "Lasikuvakkeet"
+  },
+  "appearance.icons.tinted": {
+    "label": "Sävytetyt kuvakkeet"
+  },
   "appearance.dock": {
     "label": "Telakka"
   },

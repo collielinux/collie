@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompaktne menüü"
   },
+  "appearance.icons": {
+    "label": "Ikoonide stiil"
+  },
+  "appearance.icons.original": {
+    "label": "Algsed ikoonid"
+  },
+  "appearance.icons.default": {
+    "label": "Vaikeikoonid"
+  },
+  "appearance.icons.dark": {
+    "label": "Tumedad ikoonid"
+  },
+  "appearance.icons.glass": {
+    "label": "Klaasikoonid"
+  },
+  "appearance.icons.tinted": {
+    "label": "Toonitud ikoonid"
+  },
   "appearance.dock": {
     "label": "Dokk"
   },

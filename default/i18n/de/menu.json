@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompaktes Menü"
   },
+  "appearance.icons": {
+    "label": "Symbolstil"
+  },
+  "appearance.icons.original": {
+    "label": "Originalsymbole"
+  },
+  "appearance.icons.default": {
+    "label": "Standardsymbole"
+  },
+  "appearance.icons.dark": {
+    "label": "Dunkle Symbole"
+  },
+  "appearance.icons.glass": {
+    "label": "Glassymbole"
+  },
+  "appearance.icons.tinted": {
+    "label": "Getönte Symbole"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

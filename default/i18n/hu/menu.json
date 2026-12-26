@@ -245,6 +245,24 @@
   "appearance.menu.compact": {
     "label": "Kompakt menü"
   },
+  "appearance.icons": {
+    "label": "Ikonstílus"
+  },
+  "appearance.icons.original": {
+    "label": "Eredeti ikonok"
+  },
+  "appearance.icons.default": {
+    "label": "Alapértelmezett ikonok"
+  },
+  "appearance.icons.dark": {
+    "label": "Sötét ikonok"
+  },
+  "appearance.icons.glass": {
+    "label": "Üvegikonok"
+  },
+  "appearance.icons.tinted": {
+    "label": "Színezett ikonok"
+  },
   "appearance.dock": {
     "label": "Dokk"
   },
