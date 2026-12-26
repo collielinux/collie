@@ -167,7 +167,7 @@ A platform's runtime package (collie-mac on Apple Silicon, say) adds its desktop
 
 See [lifecycle-dispatch.md](lifecycle-dispatch.md#platform-files).
 
-`collie-update-keyring` refreshes each installed package `keyrings` names (`#` comments and blank lines skipped, and a line that isn't a `*-keyring` package name skipped with a warning) along with Arch's, before the system upgrade, installing any newer version the repository has, so a key rotation in the platform's own repository never fails that upgrade's signature checks. On Apple Silicon, collie-mac names `asahi-alarm-keyring` there.
+`collie-update-keyring` refreshes each installed package `keyrings` names (`#` comments and blank lines skipped, and a line that isn't a `*-keyring` package name skipped with a warning) along with Arch's, before the system upgrade, installing any newer version the repository has, so a key rotation in the platform's own repository never fails that upgrade's signature checks. No platform names one today: Apple Silicon's default packages all come from Collie, Omarchy and Arch Linux ARM.
 
 #### Display hints (`displays.conf`)
 
