@@ -233,10 +233,7 @@ Item {
     property string target: ""
     onExited: {
       if (root.pendingLink) root.startLink()
-      else {
-        if (root.token && target === root.still) root.linked = true
-        Util.execArgv(["collie-theme-set-login"])
-      }
+      else if (root.token && target === root.still) root.linked = true
       root.advance()
     }
   }

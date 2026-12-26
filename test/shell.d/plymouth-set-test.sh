@@ -22,7 +22,7 @@ plymouth_theme_assets=(
 )
 plymouth_default_assets=("${plymouth_theme_assets[@]}" logos/collie.png)
 sddm_theme_assets=(Main.qml logo.png)
-sddm_default_assets=("${sddm_theme_assets[@]}" background.jpg metadata.desktop theme.conf)
+sddm_default_assets=("${sddm_theme_assets[@]}" metadata.desktop theme.conf)
 
 # Keep the refresh allowlist synchronized with every packaged Plymouth asset.
 # An added default file must make this test fail until its publication contract

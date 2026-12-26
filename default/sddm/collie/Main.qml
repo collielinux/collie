@@ -1,12 +1,11 @@
 import QtQuick
-import QtQuick.Effects
 import SddmComponents 2.0
 
-// The login screen, laid out like the lock screen in shell/plugins/lock: blurred
-// wallpaper, date and clock at the top, picture, name and password below. The
-// greeter runs as its own user and cannot read anyone's home, so it shows the
-// blurred copy collie-theme-set-login leaves for it, over a packaged picture for
-// someone who has none yet.
+// The login screen, laid out like the lock screen in shell/plugins/lock: the
+// theme's background, date and clock on the left, password below. It adds the
+// name of who is logging in, and has no weather: nobody's location is known yet.
+// The greeter runs as its own user and cannot read anyone's home, so the colors
+// come from the copy collie-theme-set-login leaves for it.
 Rectangle {
   id: root
   width: 640
@@ -21,7 +20,6 @@ Rectangle {
 
   property string currentUser: userModel.lastUser
   property string displayName: currentUser
-  property string pictureUrl: ""
   property bool loginFailed: false
   property date now: new Date()
   property int sessionIndex: {
@@ -33,22 +31,19 @@ Rectangle {
     return sessionModel.lastIndex
   }
 
-  // SDDM's user model offers name, real name, home and icon, in that order.
+  // SDDM's user model offers name, real name and more, in that order.
   function loadUser() {
     for (var i = 0; i < userModel.rowCount(); i++) {
       var index = userModel.index(i, 0)
       if (userModel.data(index, Qt.UserRole + 1) !== currentUser) continue
 
       displayName = userModel.data(index, Qt.UserRole + 2) || currentUser
-      // Someone without a picture gets SDDM's anonymous one; their initial says more.
-      var icon = (userModel.data(index, Qt.UserRole + 4) || "").toString()
-      if (!/\/faces\/\.face\.icon$/.test(icon)) pictureUrl = icon
       return
     }
   }
 
-  // The theme colors collie-theme-set-login left beside the wallpaper. Another
-  // user's file, so only plain hex colors are taken from it.
+  // The theme colors collie-theme-set-login left. Another user's file, so only
+  // plain hex colors are taken from it.
   function loadLook() {
     if (!currentUser) return
     var request = new XMLHttpRequest()
@@ -88,55 +83,21 @@ Rectangle {
     onTriggered: root.now = new Date()
   }
 
-  Image {
-    anchors.fill: parent
-    source: "background.jpg"
-    fillMode: Image.PreserveAspectCrop
-    smooth: true
-  }
-
-  Image {
-    anchors.fill: parent
-    source: root.currentUser ? "file:///var/lib/collie/login/" + root.currentUser + ".jpg" : ""
-    fillMode: Image.PreserveAspectCrop
-    smooth: true
-  }
-
-  // Keeps the text readable. A light theme's dark text needs far more of it over
-  // this dark picture than light text does.
-  Rectangle {
-    anchors.fill: parent
-    color: root.color
-    opacity: root.color.hslLightness > 0.5 ? 0.75 : 0.35
-  }
-
-  // The date spans two thirds of the clock's width, whatever the language.
-  TextMetrics {
-    id: dateMetrics
-    font.family: root.fontFamily
-    font.pixelSize: 100
-    font.weight: Font.DemiBold
-    text: dateLabel.text
-  }
-
   Column {
     anchors.top: parent.top
     anchors.topMargin: parent.height * 0.1
-    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.left: parent.left
+    anchors.leftMargin: parent.width * 0.06
 
     Text {
-      id: dateLabel
-      anchors.horizontalCenter: parent.horizontalCenter
       text: root.now.toLocaleDateString(Qt.locale(), "ddd d MMM")
       color: root.textColor
       font.family: root.fontFamily
-      font.pixelSize: Math.max(1, Math.round(100 * timeLabel.implicitWidth * 2 / 3 / Math.max(1, dateMetrics.advanceWidth)))
+      font.pixelSize: 32
       font.weight: Font.DemiBold
     }
 
     Text {
-      id: timeLabel
-      anchors.horizontalCenter: parent.horizontalCenter
       text: Qt.formatTime(root.now, "HH:mm")
       color: root.textColor
       font.family: root.fontFamily
@@ -145,69 +106,16 @@ Rectangle {
     }
   }
 
-  Column {
+  Text {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: entry.top
-    anchors.bottomMargin: 16
-    spacing: 10
-
-    Item {
-      anchors.horizontalCenter: parent.horizontalCenter
-      width: 68
-      height: 68
-
-      Rectangle {
-        anchors.fill: parent
-        radius: width / 2
-        color: Qt.tint(root.color, Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.28))
-        visible: picture.status !== Image.Ready
-
-        Text {
-          anchors.centerIn: parent
-          text: root.displayName.charAt(0).toUpperCase()
-          color: root.textColor
-          font.family: root.fontFamily
-          font.pixelSize: 37
-          font.weight: Font.DemiBold
-        }
-      }
-
-      Image {
-        id: picture
-        anchors.fill: parent
-        source: root.pictureUrl
-        fillMode: Image.PreserveAspectCrop
-        visible: false
-      }
-
-      Rectangle {
-        id: disc
-        anchors.fill: parent
-        radius: width / 2
-        visible: false
-        layer.enabled: true
-      }
-
-      MultiEffect {
-        anchors.fill: parent
-        visible: picture.status === Image.Ready
-        source: picture
-        maskEnabled: true
-        maskSource: disc
-        maskThresholdMin: 0.5
-        maskSpreadAtMin: 1.0
-      }
-    }
-
-    Text {
-      anchors.horizontalCenter: parent.horizontalCenter
-      textFormat: Text.PlainText
-      text: root.displayName
-      color: root.textColor
-      font.family: root.fontFamily
-      font.pixelSize: 16
-      font.weight: Font.DemiBold
-    }
+    anchors.bottomMargin: 14
+    textFormat: Text.PlainText
+    text: root.displayName
+    color: root.textColor
+    font.family: root.fontFamily
+    font.pixelSize: 16
+    font.weight: Font.DemiBold
   }
 
   Rectangle {
@@ -217,7 +125,7 @@ Rectangle {
     anchors.bottomMargin: parent.height * 0.12
     width: 300
     height: 46
-    radius: height / 2
+    radius: 10
     color: Qt.rgba(root.color.r, root.color.g, root.color.b, 0.8)
     border.width: 2
     border.color: root.loginFailed ? root.failedColor : root.accentColor

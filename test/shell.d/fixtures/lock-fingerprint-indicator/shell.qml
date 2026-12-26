@@ -51,7 +51,7 @@ ShellRoot {
           return
         }
 
-        var view = component.createObject(host, { width: 800, height: 600, loadBackground: false })
+        var view = component.createObject(host, { width: 800, height: 600 })
         if (!view) {
           root.fail("LockView failed to instantiate: " + component.errorString())
           return

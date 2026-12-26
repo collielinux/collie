@@ -11,7 +11,6 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 # one guard on a lock that must hold.
 run_node_test <<'JS'
 const fs = require('fs')
-const { displayName } = requireFromRoot('shell/plugins/lock/AccountModel.js')
 const serviceQml = fs.readFileSync(path.join(root, 'shell/plugins/lock/Service.qml'), 'utf8')
 
 assert(
@@ -24,13 +23,4 @@ assert(
     && /locked: root\.currentlyLocked\(\),/.test(serviceQml),
   'lock, isLocked and status decide from the current lock state'
 )
-
-const passwd = [
-  'root:x:0:0::/root:/bin/bash',
-  'rex:x:1000:1000:Rex & Hound,Room 1,,:/home/rex:/bin/bash',
-  'rexy:x:1001:1001::/home/rexy:/bin/bash'
-].join('\n')
-assert(displayName(passwd, 'rex') === 'Rex Rex Hound', 'the lock names an account by its full name alone')
-assert(displayName(passwd, 'rexy') === 'rexy', 'an account without a full name goes by its login name')
-assert(displayName('', 'rex') === 'rex', 'an account missing from passwd goes by its login name')
 JS

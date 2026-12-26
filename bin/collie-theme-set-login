@@ -1,12 +1,11 @@
 #!/bin/bash
 
-# collie:summary=Show the current wallpaper and theme colors on the login screen
+# collie:summary=Show the current theme colors on the login screen
 # collie:hidden=true
 
 # The login screen runs as its own user and cannot read anyone's home, so it
-# gets a small blurred copy of the wallpaper and the theme's colors, named after
-# the user it greets. etc/tmpfiles.d/collie-login.conf makes the directory,
-# writable by wheel.
+# gets a copy of the theme's colors, named after the user it greets.
+# etc/tmpfiles.d/collie-login.conf makes the directory, writable by wheel.
 set -euo pipefail
 
 login_dir=${COLLIE_LOGIN_DIR:-/var/lib/collie/login}
@@ -15,7 +14,7 @@ current="$HOME/.local/state/collie/current"
 
 [[ -d $login_dir && -w $login_dir ]] || exit 0
 
-# One at a time, reading the wallpaper only then, so the last change wins.
+# One at a time, reading the theme only then, so the last change wins.
 exec 9>"${XDG_RUNTIME_DIR:-/tmp}/collie-theme-set-login.lock"
 flock 9
 
@@ -37,15 +36,3 @@ if [[ -f $current/theme/colors.toml ]]; then
   publish json
 fi
 
-background=$(readlink -f "$current/background")
-[[ -f $background ]] || exit 0
-
-if [[ ${background,,} =~ \.(mp4|m4v|mov|webm|mkv|avi)$ ]]; then
-  background=$(bash "$COLLIE_PATH/shell/plugins/lock/poster.sh" "$background")
-fi
-
-# Blurred on a small copy, which looks the same enlarged and stays quick on
-# slow machines.
-magick "${background}[0]" -auto-orient -resize '480x270^' -gravity center -extent 480x270 \
-  -background black -alpha remove -blur 0x9 -resize 960x540 -strip -quality 90 "jpg:$staged/jpg"
-publish jpg

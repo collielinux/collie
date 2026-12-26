@@ -1,34 +1,25 @@
 import QtQuick
-import QtQuick.Effects
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "../panels/clock"
-import "../panels/elsewhen"
 
 Item {
   id: root
 
-  property string backgroundPath: ""
-  property string videoPosterPath: ""
-  property int backgroundVersion: 0
   property bool fingerprintConfigured: false
   property bool fingerprintUnavailable: false
   property bool authenticatingPassword: false
   property string failureMessage: ""
   property int failedAttempts: 0
   property bool inputEnabled: true
-  property bool loadBackground: true
   property string passwordText: ""
-  // Who is unlocking: the name under the picture, and the picture's path. With
-  // no picture the disc shows the name's first letter.
-  property string displayName: ""
-  property string avatarPath: ""
-  property int avatarVersion: 0
+  // Both blank until there is current weather to show.
+  property string weatherIcon: ""
+  property string weatherTemperature: ""
   property bool syncingPasswordText: false
 
   readonly property string placeholderText: Commons.I18n.t("lock.enterPassword")
-  readonly property int avatarSize: 68
   readonly property int fieldWidth: 300
   readonly property int fieldHeight: 46
   readonly property int outlineThickness: 2
@@ -48,9 +39,6 @@ Item {
   readonly property var inputBorderSpec: errorState
     ? Border.surfaceSpec("lock", "border-error", Commons.Color.lock.borderError, root.outlineThickness, "border-alpha")
     : Border.surfaceSpec("lock", "border-active", Commons.Color.lock.borderActive, root.outlineThickness, "border-alpha")
-
-  // A video wallpaper shows its still poster: nothing plays behind the lock.
-  readonly property bool video: Util.isVideoPath(root.backgroundPath)
 
   signal submitPassword(string password)
   signal passwordTextEdited(string password)
@@ -114,39 +102,6 @@ Item {
     anchors.fill: parent
     color: Commons.Color.background
 
-    BackgroundMedia {
-      id: wallpaper
-      objectName: "lockWallpaper"
-      anchors.fill: parent
-      path: root.loadBackground ? (root.video ? root.videoPosterPath : root.backgroundPath) : ""
-      version: root.backgroundVersion
-      // Decode only once sized, at the lock's own size: an unsized first
-      // request decoded the file at its native resolution, then again once
-      // sized. That size is what the lock service keeps decoded ahead of the
-      // lock, so the first frame has the wallpaper.
-      cached: true
-      constrainDecode: true
-      decodeSize: Qt.size(width, height)
-    }
-
-    MultiEffect {
-      anchors.fill: wallpaper
-      source: wallpaper
-      autoPaddingEnabled: false
-      blurEnabled: root.loadBackground && wallpaper.ready
-      blur: 1.0
-      blurMax: 128
-      blurMultiplier: 1.25
-      contrast: -0.08
-    }
-
-    // Keeps the text readable over any wallpaper. Dark text on a dark picture
-    // needs far more of it than light text on a bright one.
-    Rectangle {
-      anchors.fill: parent
-      color: Util.alpha(Commons.Color.background, Commons.Color.background.hslLightness > 0.5 ? 0.75 : 0.35)
-    }
-
     // The time shows no seconds, but the clock still ticks every second: timers
     // stand still during suspend, and one waiting for the next minute would
     // show the time the machine went to sleep for up to a minute after it woke.
@@ -158,42 +113,63 @@ Item {
       step: 1000
     }
 
-    // The date spans two thirds of the clock's width, whatever the language.
-    TextMetrics {
-      id: dateMetrics
-      font.family: Style.font.family
-      font.pixelSize: 100
-      font.weight: Font.DemiBold
-      text: lockClock.dateText
-    }
-
+    // One left-aligned block: the date and the weather in the same size, above
+    // and below the time.
     Column {
+      id: clockBlock
+      readonly property int detailSize: Math.round(Style.font.displayLarge * 1.15)
+
       anchors.top: parent.top
       anchors.topMargin: parent.height * 0.1
       anchors.left: parent.left
-      anchors.right: parent.right
+      anchors.leftMargin: parent.width * 0.06
 
       Text {
         textFormat: Text.PlainText
-        width: parent.width
+        anchors.left: parent.left
         text: lockClock.dateText
         color: Commons.Color.lock.text
         font.family: Style.font.family
-        font.pixelSize: Math.max(1, Math.round(100 * timeLabel.implicitWidth * 2 / 3 / Math.max(1, dateMetrics.advanceWidth)))
+        font.pixelSize: clockBlock.detailSize
         font.weight: Font.DemiBold
-        horizontalAlignment: Text.AlignHCenter
       }
 
       Text {
-        id: timeLabel
         textFormat: Text.PlainText
-        width: parent.width
+        anchors.left: parent.left
         text: lockClock.timeText
         color: Commons.Color.lock.text
         font.family: Style.font.family
         font.pixelSize: Math.round(Style.font.displayLarge * 3.5)
         font.weight: Font.Bold
-        horizontalAlignment: Text.AlignHCenter
+      }
+
+      Row {
+        objectName: "lockWeather"
+        anchors.left: parent.left
+        spacing: Style.space(10)
+        opacity: root.weatherTemperature.length > 0 ? 1 : 0
+
+        Behavior on opacity { NumberAnimation { duration: Style.duration(200); easing.type: Easing.BezierSpline; easing.bezierCurve: Style.easeOut } }
+
+        Text {
+          textFormat: Text.PlainText
+          anchors.verticalCenter: parent.verticalCenter
+          text: root.weatherIcon
+          color: Commons.Color.lock.text
+          font.family: Style.font.family
+          font.pixelSize: clockBlock.detailSize
+        }
+
+        Text {
+          textFormat: Text.PlainText
+          anchors.verticalCenter: parent.verticalCenter
+          text: root.weatherTemperature
+          color: Commons.Color.lock.text
+          font.family: Style.font.family
+          font.pixelSize: clockBlock.detailSize
+          font.weight: Font.DemiBold
+        }
       }
     }
 
@@ -202,37 +178,6 @@ Item {
       hoverEnabled: true
       onClicked: { root.wakeRequested(); root.forcePasswordFocus() }
       onPositionChanged: root.wakeRequested()
-    }
-
-    Column {
-      anchors.horizontalCenter: parent.horizontalCenter
-      anchors.bottom: inputField.top
-      anchors.bottomMargin: Style.space(16)
-      spacing: Style.space(10)
-
-      Avatar {
-        anchors.horizontalCenter: parent.horizontalCenter
-        size: root.avatarSize
-        edge: 0
-        name: root.displayName
-        source: root.avatarPath
-        stamp: root.avatarVersion
-        foreground: Commons.Color.lock.text
-        ground: Commons.Color.background
-      }
-
-      Text {
-        textFormat: Text.PlainText
-        anchors.horizontalCenter: parent.horizontalCenter
-        width: root.fieldWidth
-        text: root.displayName
-        color: Commons.Color.lock.text
-        font.family: Style.font.family
-        font.pixelSize: Style.font.heading
-        font.weight: Font.DemiBold
-        horizontalAlignment: Text.AlignHCenter
-        elide: Text.ElideRight
-      }
     }
 
     BorderSurface {
@@ -244,7 +189,7 @@ Item {
       anchors.bottomMargin: parent.height * 0.12
       color: Commons.Color.lock.background
       borderSpec: root.inputBorderSpec
-      radius: Style.cornerRadius > 0 ? height / 2 : 0
+      radius: Style.cornerRadius
       clip: true
 
       TextInput {
