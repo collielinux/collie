@@ -27,7 +27,7 @@ printf '%s\n' "${line#*:}"
 exit "${line%%:*}"
 EOF
 
-# Answers like geo.omarchy.org, or fails like curl -f with no network.
+# Answers like geo.embie.tech, or fails like curl -f with no network.
 cat >"$tmp_dir/curl" <<'EOF'
 #!/bin/bash
 printf '%s\n' "${@: -1}" >>"$GUM_DIR/curl-urls"
@@ -286,8 +286,8 @@ if grep -qE -- '--(value|selected)' "$GUM_ARGS"; then
   fail "timezone prompt leaves the search empty and the pick to the user" "$(cat "$GUM_ARGS")"
 fi
 grep -qF UTC "$tmp_dir/stdin.1" || fail "timezone prompt offers the system timezone list"
-[[ $(sort -u "$tmp_dir/curl-urls") == "https://geo.omarchy.org/" ]] || fail "timezone prompt asks only geo.omarchy.org" "$(cat "$tmp_dir/curl-urls")"
-pass "timezone prompt offers geo.omarchy.org's timezone first when it answers"
+[[ $(sort -u "$tmp_dir/curl-urls") == "https://geo.embie.tech/" ]] || fail "timezone prompt asks only geo.embie.tech" "$(cat "$tmp_dir/curl-urls")"
+pass "timezone prompt offers geo.embie.tech's timezone first when it answers"
 
 # An unnetworked first boot has no guess, and the fallback has to survive `set -e`
 run_prompt collie_prompt_timezone "0:America/Chicago"

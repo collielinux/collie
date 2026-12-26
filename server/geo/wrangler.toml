@@ -1,0 +1,11 @@
+# Deploy with `npx wrangler deploy` in this directory, signed in to the
+# Cloudflare account that has embie.tech.
+name = "collie-geo"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "geo.embie.tech", custom_domain = true }]
+
+# No request logs: they would hold people's addresses.
+[observability]
+enabled = false
