@@ -602,7 +602,6 @@ Panel {
     claude: "claude",
     codex: "codex",
     copilot: "copilot",
-    cursor: "cursor-agent",
     deepseek: "dsh",
     devin: "devin",
     grok: "grok",

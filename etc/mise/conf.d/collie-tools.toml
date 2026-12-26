@@ -15,7 +15,6 @@ claude = { version = "latest", lazy = true, auto_update = "4h", minimum_release_
 codex = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
 copilot = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
 crush = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
-cursor-agent = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }
 gh = { version = "latest", lazy = true, minimum_release_age = "0s" }
 ghui = { version = "latest", lazy = true, minimum_release_age = "0s" }
 grok = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }

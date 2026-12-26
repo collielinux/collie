@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Set and launch the default coding agent
-# collie:args=[pi|omp|opencode|ori|claude|codex|grok|agy|hermes|copilot|crush|cursor-agent|muse|kimi|qwen|dsh|mcode|kiro-cli|freebuff|kilo|devin|amp|commandcode]
+# collie:args=[pi|omp|opencode|ori|claude|codex|grok|agy|hermes|copilot|crush|muse|kimi|qwen|dsh|mcode|kiro-cli|freebuff|kilo|devin|amp|commandcode]
 # collie:examples=collie default agent | collie default agent codex | collie default agent claude
 
 installing=false
@@ -36,7 +36,6 @@ agy | antigravity | antigravity-cli | gemini | gemini-cli) agent="agy"; name="An
 hermes) agent="hermes"; name="Hermes"; agent_installer="collie-install-hermes-cli" ;;
 copilot | github-copilot) agent="copilot"; name="GitHub Copilot" ;;
 muse | muse-code | musecode) agent="muse"; name="Muse Code" ;;
-cursor | cursor-agent) agent="cursor-agent"; name="Cursor CLI" ;;
 kimi | kimi-code) agent="kimi"; name="Kimi"; agent_package="npm:@moonshot-ai/kimi-code" ;;
 qwen | qwen-code) agent="qwen"; name="Qwen Code" ;;
 dsh | deepseek | deepseek-harness)
@@ -64,7 +63,7 @@ devin | devin-cli)
 amp | ampcode) agent="amp"; name="Amp" ;;
 commandcode | command-code | cmdc) agent="commandcode"; name="Command Code"; agent_package="npm:command-code" ;;
 *)
-  echo "Usage: collie-default-agent <pi|omp|opencode|ori|claude|codex|grok|agy|hermes|copilot|crush|cursor-agent|muse|kimi|qwen|dsh|mcode|kiro-cli|freebuff|kilo|devin|amp|commandcode>"
+  echo "Usage: collie-default-agent <pi|omp|opencode|ori|claude|codex|grok|agy|hermes|copilot|crush|muse|kimi|qwen|dsh|mcode|kiro-cli|freebuff|kilo|devin|amp|commandcode>"
   exit 1
   ;;
 esac

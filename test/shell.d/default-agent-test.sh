@@ -196,7 +196,7 @@ lazy_config="$ROOT/etc/mise/conf.d/collie-tools.toml"
 [[ -f $lazy_config ]] || fail "Collie ships the system mise config"
 grep -Fx 'locked_scopes = ["project", "global"]' "$lazy_config" >/dev/null ||
   fail "system tools remain installable when the user enables locked mode"
-for tool in "$agy_package" "$grok_package" "$omp_package" "$crush_package" "$cursor_agent_package" "$muse_package"; do
+for tool in "$agy_package" "$grok_package" "$omp_package" "$crush_package" "$muse_package"; do
   grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, auto_update = \"4h\", minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
     fail "user setup declares $tool as a self-updating native lazy tool"
 done
@@ -242,12 +242,12 @@ for agent in "${!declared_option_bins[@]}"; do
       fail "user setup declares ${!tool_var} with ${option%%=*} inside its table"
   done
 done
-[[ $(grep -c 'auto_update = "4h"' "$lazy_config") == 21 ]] || fail "only the agent CLIs update themselves"
+[[ $(grep -c 'auto_update = "4h"' "$lazy_config") == 20 ]] || fail "only the agent CLIs update themselves"
 for tool in node uv; do
   grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
     fail "user setup declares $tool as a native lazy tool"
 done
-[[ $(grep -c 'lazy = true' "$lazy_config") == 31 ]] || fail "user setup declares every default mise tool as lazy"
+[[ $(grep -c 'lazy = true' "$lazy_config") == 29 ]] || fail "user setup declares every default mise tool as lazy"
 grep -Fx "reshim --system" "$mise_history" >/dev/null || fail "user setup builds the system lazy bootstrap shims"
 pass "user setup configures system lazy tools from registry shorthands"
 : >"$stub_log"
@@ -313,8 +313,7 @@ source "$ROOT/default/bash/aliases"
   fail "terminal alias launches the default agent inline"
 pass "terminal alias launches the default agent inline"
 
-grep -Fq 'o.bind("SUPER + SHIFT + CTRL + A", "Agent", "collie-agent --pick")' \
-  "$ROOT/default/niri/bindings/utilities.lua" ||
+grep -Eq 'Super\+Shift\+Ctrl\+A .*"collie-agent --pick"' "$ROOT/default/niri/binds.kdl" ||
   fail "agent launcher has a keyboard shortcut"
 pass "agent launcher has a keyboard shortcut"
 
@@ -368,8 +367,6 @@ declare -A expected_agents=(
   [commandcode]="commandcode"
   [command-code]="commandcode"
   [cmdc]="commandcode"
-  [cursor]="cursor-agent"
-  [cursor-agent]="cursor-agent"
   [muse]="muse"
   [muse-code]="muse"
   [musecode]="muse"
@@ -396,7 +393,6 @@ declare -A expected_packages=(
   [devin]="$devin_package"
   [amp]="$amp_package"
   [commandcode]="$commandcode_package"
-  [cursor-agent]="$cursor_agent_package"
   [muse]="$muse_package"
 )
 
@@ -479,33 +475,33 @@ mapfile -d '' -t agent_open_args <"$agent_open_log"
   fail "installed agent opens in a new terminal after selection"
 pass "installed agents select and open without notifications"
 
-# Cursor's installer links the wrapper's path, and the mise shims precede
+# An agent's own installer can link the wrapper's path, and the mise shims precede
 # ~/.local/bin, so a mise copy would shadow the user's own install.
-touch "$test_home/.local/bin/cursor-agent.official"
-chmod +x "$test_home/.local/bin/cursor-agent.official"
-ln -s cursor-agent.official "$test_home/.local/bin/cursor-agent"
+touch "$test_home/.local/bin/grok.official"
+chmod +x "$test_home/.local/bin/grok.official"
+ln -s grok.official "$test_home/.local/bin/grok"
 : >"$terminal_log"
 : >"$mise_log"
 : >"$agent_open_log"
-collie-default-agent cursor-agent
-[[ ! -s $terminal_log ]] || fail "an official Cursor CLI install needs no install terminal"
-[[ ! -s $mise_log ]] || fail "an official Cursor CLI install is left to itself by mise"
-[[ $(<"$agent_file") == "cursor-agent" ]] || fail "an official Cursor CLI install becomes the default"
+collie-default-agent grok
+[[ ! -s $terminal_log ]] || fail "an official Grok install needs no install terminal"
+[[ ! -s $mise_log ]] || fail "an official Grok install is left to itself by mise"
+[[ $(<"$agent_file") == "grok" ]] || fail "an official Grok install becomes the default"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
 [[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "collie-agent" ]] ||
-  fail "an official Cursor CLI install opens after selection"
-rm -f "$test_home/.local/bin/cursor-agent" "$test_home/.local/bin/cursor-agent.official"
+  fail "an official Grok install opens after selection"
+rm -f "$test_home/.local/bin/grok" "$test_home/.local/bin/grok.official"
 printf '%s\n' copilot >"$agent_file"
-pass "selecting an official Cursor CLI install skips mise"
+pass "selecting an official Grok install skips mise"
 
 # A file nothing can run is not an install; the wrapper is still wanted.
-touch "$test_home/.local/bin/cursor-agent"
+touch "$test_home/.local/bin/grok"
 : >"$terminal_log"
-collie-default-agent cursor-agent
+collie-default-agent grok
 mapfile -d '' -t terminal_args <"$terminal_log"
-[[ ${terminal_args[*]} == "collie-default-agent --install cursor-agent" ]] ||
-  fail "a dead file at the wrapper's path still installs Cursor CLI"
-rm -f "$test_home/.local/bin/cursor-agent"
+[[ ${terminal_args[*]} == "collie-default-agent --install grok" ]] ||
+  fail "a dead file at the wrapper's path still installs Grok"
+rm -f "$test_home/.local/bin/grok"
 pass "a dead file at the wrapper's path does not pass for an install"
 
 : >"$agent_open_log"
@@ -723,7 +719,6 @@ assert_launch codex env -u CODEX_HOME COLLIE_AGENT_CODEX_HOME= codex --approve-f
 assert_launch muse muse --approval-mode never -- "Review this project"
 assert_launch crush crush run "Review this project"
 assert_launch grok env -u GROK_HOME COLLIE_AGENT_GROK_HOME= grok --permission-mode bypassPermissions -- "Review this project"
-assert_launch cursor-agent cursor-agent --yolo --trust agent -- "Review this project"
 assert_launch hermes env -u HERMES_SESSION_SOURCE hermes chat --yolo --tui "--query=Review this project"
 assert_launch agy agy --dangerously-skip-permissions --prompt-interactive "Review this project"
 assert_launch copilot copilot --allow-all --interactive "Review this project"
@@ -776,7 +771,6 @@ assert_bypass codex env -u CODEX_HOME COLLIE_AGENT_CODEX_HOME= codex --approve-f
 assert_bypass muse muse --approval-mode never
 assert_bypass crush crush --yolo
 assert_bypass grok env -u GROK_HOME COLLIE_AGENT_GROK_HOME= grok --permission-mode bypassPermissions
-assert_bypass cursor-agent cursor-agent --yolo --trust
 assert_bypass hermes hermes --yolo
 assert_bypass agy agy --dangerously-skip-permissions
 assert_bypass copilot copilot --allow-all
@@ -854,7 +848,7 @@ pass "agent launcher reports a missing default command"
 # every agent and whether or not it is wrapped in env or bash.
 lazy_shims="$test_tmp/lazy-shims"
 mkdir -p "$lazy_shims"
-for agent in cursor-agent muse claude kiro-cli devin amp dsh hermes; do
+for agent in muse claude kiro-cli devin amp dsh hermes; do
   printf '#!/bin/bash\nprintf "official %s\\n"\n' "$agent" >"$test_home/.local/bin/$agent"
   printf '#!/bin/bash\nprintf "lazy shim %s\\n"\n' "$agent" >"$lazy_shims/$agent"
   chmod +x "$test_home/.local/bin/$agent" "$lazy_shims/$agent"
