@@ -28,6 +28,8 @@ node = { version = "latest", lazy = true, minimum_release_age = "0s" }
 "npm:@kilocode/cli" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["kilo"], minimum_release_age = "0s" }
 "npm:@minimax-ai/code" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["mcode"], minimum_release_age = "0s", allow_builds = "better-sqlite3" }
 "npm:@moonshot-ai/kimi-code" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["kimi"], minimum_release_age = "0s" }
+# mise holds back package names younger than 30 days as possible fakes. This one was checked by hand, so it is exempt.
+"npm:@outcasts/cli" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["outcast"], minimum_release_age = "0s", allow_low_downloads = true }
 "npm:cf" = { version = "latest", lazy = true, lazy_bins = ["cf"], minimum_release_age = "0s" }
 "npm:command-code" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["commandcode"], minimum_release_age = "0s" }
 "npm:freebuff" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["freebuff"], minimum_release_age = "0s" }
