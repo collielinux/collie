@@ -312,6 +312,12 @@ Panel {
     return false
   }
 
+  // The bar shows how much of each provider's fullest limit is used, beside
+  // that provider's mark. One without limits (a prepaid balance, or local
+  // history alone) has no percentage to show, and a vertical bar no room.
+  readonly property var meteredProviders: providers.filter(function(p) { return !!bindingWindow(p) })
+  readonly property bool showMeters: meteredProviders.length > 0 && !(bar && bar.vertical)
+
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)) }
   function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
@@ -1105,11 +1111,64 @@ Panel {
     bar: root.bar
     text: "󱚣"
     active: root.alarming
+    // The providers' own marks take the plain agent glyph's place.
+    iconComponent: root.showMeters ? noGlyph : null
+    slotSize: root.showMeters ? meters.implicitWidth + Style.space(14) : Style.bar.iconSlot
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.RightButton) root.launchAgent()
       else if (buttonCode === Qt.MiddleButton) root.refreshNow()
       else root.toggle()
     }
+
+    Row {
+      id: meters
+      visible: root.showMeters
+      anchors.centerIn: parent
+      spacing: Style.space(12)
+      scale: button.pressScale
+
+      Repeater {
+        model: root.showMeters ? root.meteredProviders : []
+
+        Row {
+          id: meter
+          required property var modelData
+          readonly property real used: root.bindingWindow(modelData).percent
+
+          spacing: Style.space(5)
+
+          ProviderIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            provider: meter.modelData
+            candidates: root.iconCandidatesForProvider(meter.modelData, root.colorLuminance(button.foreground) < 0.5 ? "white" : "black")
+            size: Style.bar.iconSize
+          }
+
+          // Centered by figure height, like every other label on the bar.
+          Text {
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: (meterMetrics.descent - meterMetrics.ascent + meterMetrics.tightBoundingRect("0").height) / 2
+            textFormat: Text.PlainText
+            text: Commons.I18n.formatNumber(Math.round(meter.used * 100)) + "%"
+            color: meter.used >= 0.9 ? button.activeColor : button.foreground
+            font.family: button.fontFamily
+            font.pixelSize: Style.font.body
+            renderType: Text.NativeRendering
+          }
+        }
+      }
+    }
+  }
+
+  FontMetrics {
+    id: meterMetrics
+    font.family: button.fontFamily
+    font.pixelSize: Style.font.body
+  }
+
+  Component {
+    id: noGlyph
+    Item {}
   }
 
   KeyboardPanel {
