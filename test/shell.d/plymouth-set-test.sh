@@ -17,7 +17,6 @@ plymouth_theme_assets=(
   logo.png
   collie.plymouth
   collie.script
-  preview-unlock.png
   progress_bar.png
   progress_box.png
 )
@@ -42,9 +41,8 @@ allowlisted_sddm_assets=$(printf '%s\n' "${sddm_default_assets[@]}" | LC_ALL=C s
   fail "SDDM refresh allowlist differs from the packaged asset set" "$packaged_sddm_assets"
 pass "SDDM refresh allowlist covers every packaged asset"
 
-# collie-plymouth-set-by-theme hands over a theme's unlock.png from
-# ~/.config/collie/themes. Both installed copies are world-readable, so a
-# symlink there must not republish whatever it points at.
+# Both installed copies of the logo are world-readable, so a symlinked one must
+# not republish whatever it points at.
 printf 'not yours\n' >"$secret"
 ln -s "$secret" "$test_tmp/logo-link.png"
 
@@ -72,116 +70,6 @@ else
     fail "collie-plymouth-set retains its root-invocation guard"
 fi
 pass "the logo descriptor can only be opened by an unprivileged caller"
-
-# Appearance > Unlock picks a theme by name and hands the answer to
-# collie-launch-floating-terminal-with-presentation, which joins its arguments
-# into a script and runs that with `bash -c`. So the name is shell source
-# unless the action quotes it -- and the name is a directory name under
-# ~/.config/collie/themes, which a theme installed from a git repo gets from
-# the repo URL. `a';id;'b` is a legal directory name.
-require_command node
-
-unlock_action=$(node -e '
-  const fs = require("fs")
-  const path = require("path")
-  const menu = require(path.join(process.env.ROOT, "shell/plugins/menu/MenuModel.js"))
-  const items = menu.parseMenuJsonc(fs.readFileSync(path.join(process.env.ROOT, "default/collie/collie-menu.jsonc"), "utf8"))
-  process.stdout.write(items.find(item => item.id === "appearance.unlock").action)
-')
-
-[[ -n $unlock_action ]] || fail "the shipped menu still carries a appearance.unlock action"
-
-stub_dir="$test_tmp/stubs"
-mkdir -p "$stub_dir"
-
-canary="$test_tmp/canary"
-set_args="$test_tmp/set-args"
-reset_marker="$test_tmp/reset-ran"
-
-# What a name that got reparsed would reach. It is a command rather than a
-# `touch` so that no quoting of the test's own paths is involved.
-cat >"$stub_dir/collie-test-canary" <<STUB
-#!/bin/bash
-printf 'ran\n' >"$canary"
-STUB
-
-cat >"$stub_dir/collie-plymouth-switcher" <<'STUB'
-#!/bin/bash
-printf '%s\n' "$COLLIE_TEST_UNLOCK_NAME"
-STUB
-
-# Run the real presentation wrapper while replacing only its terminal launcher.
-# The launcher stub executes the final `bash -c` locally instead of opening a
-# terminal window.
-ln -s "$ROOT/bin/collie-launch-floating-terminal-with-presentation" "$stub_dir/collie-launch-floating-terminal-with-presentation"
-
-cat >"$stub_dir/collie-restart-gum" <<'STUB'
-#!/bin/bash
-:
-STUB
-
-cat >"$stub_dir/setsid" <<'STUB'
-#!/bin/bash
-while (( $# >= 3 )); do
-  if [[ $1 == "bash" && $2 == "-c" ]]; then
-    exec bash -c "$3"
-  fi
-  shift
-done
-exit 97
-STUB
-
-# Records what actually arrived, so a name that survived as data is told apart
-# from one that arrived split or partly eaten.
-cat >"$stub_dir/collie-plymouth-set-by-theme" <<'STUB'
-#!/bin/bash
-printf '%s\n' "$#" "$@" >"$COLLIE_TEST_SET_ARGS"
-STUB
-
-cat >"$stub_dir/collie-plymouth-reset" <<'STUB'
-#!/bin/bash
-printf 'ran\n' >"$COLLIE_TEST_RESET_MARKER"
-STUB
-
-for command in collie-show-logo collie-show-done; do
-  printf '#!/bin/bash\nexit 0\n' >"$stub_dir/$command"
-done
-
-chmod +x "$stub_dir"/*
-
-run_unlock_action() {
-  rm -f "$canary" "$set_args" "$reset_marker"
-
-  PATH="$stub_dir:$PATH" \
-    COLLIE_TEST_UNLOCK_NAME="$1" \
-    COLLIE_TEST_SET_ARGS="$set_args" \
-    COLLIE_TEST_RESET_MARKER="$reset_marker" \
-    bash -c "$unlock_action" >/dev/null 2>&1
-}
-
-# A directory name cannot hold a slash or a NUL, and everything else is fair
-# game -- these are the shapes that would run on the way to the picker.
-for name in "a';collie-test-canary;'b" 'a$(collie-test-canary)b' 'a`collie-test-canary`b' 'a b' '-a'; do
-  run_unlock_action "$name"
-
-  [[ ! -e $canary ]] || fail "a theme name reaches the unlock screen as data, not as shell" "ran for: $name"
-  [[ $(cat "$set_args" 2>/dev/null) == $'1\n'"$name" ]] ||
-    fail "the unlock screen gets the theme name whole" "$name: $(cat "$set_args" 2>/dev/null)"
-done
-
-pass "a theme name cannot carry a command into the unlock screen"
-
-# The two ordinary paths still work: a named theme is applied, and `default`
-# resets rather than being looked up as a theme.
-run_unlock_action "tokyo-night"
-[[ $(cat "$set_args" 2>/dev/null) == $'1\ntokyo-night' ]] ||
-  fail "an ordinary theme name still reaches collie-plymouth-set-by-theme" "$(cat "$set_args" 2>/dev/null)"
-
-run_unlock_action "default"
-[[ -e $reset_marker ]] || fail "picking default still resets the unlock screen"
-[[ ! -e $set_args ]] || fail "picking default does not look up a theme named default" "$(cat "$set_args")"
-
-pass "the unlock picker still applies a theme and still resets on default"
 
 fake_bin="$test_tmp/bin"
 root_tools="$test_tmp/root-tools"

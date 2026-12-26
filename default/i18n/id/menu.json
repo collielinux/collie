@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Melayang"
   },
-  "appearance.unlock": {
-    "label": "Buka Kunci"
-  },
   "trigger.toggle": {
     "label": "Alihkan"
   },

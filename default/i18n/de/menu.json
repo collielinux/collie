@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Schwebend"
   },
-  "appearance.unlock": {
-    "label": "Entsperren"
-  },
   "trigger.toggle": {
     "label": "Umschalten"
   },

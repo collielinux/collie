@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "ভাসমান"
   },
-  "appearance.unlock": {
-    "label": "আনলক"
-  },
   "trigger.toggle": {
     "label": "টগল"
   },

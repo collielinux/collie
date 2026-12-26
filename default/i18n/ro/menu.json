@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Plutitor"
   },
-  "appearance.unlock": {
-    "label": "Deblochează"
-  },
   "trigger.toggle": {
     "label": "Comută"
   },

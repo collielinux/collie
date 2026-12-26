@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Lumulutang"
   },
-  "appearance.unlock": {
-    "label": "I-unlock"
-  },
   "trigger.toggle": {
     "label": "I-toggle"
   },

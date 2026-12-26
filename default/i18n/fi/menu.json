@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Kelluva"
   },
-  "appearance.unlock": {
-    "label": "Avaa lukitus"
-  },
   "trigger.toggle": {
     "label": "Kytke"
   },

@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Pływające"
   },
-  "appearance.unlock": {
-    "label": "Odblokuj"
-  },
   "trigger.toggle": {
     "label": "Przełącz"
   },

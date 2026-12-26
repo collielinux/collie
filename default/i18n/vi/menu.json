@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Nổi"
   },
-  "appearance.unlock": {
-    "label": "Mở khóa"
-  },
   "trigger.toggle": {
     "label": "Bật/tắt"
   },

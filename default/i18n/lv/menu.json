@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Peldošs"
   },
-  "appearance.unlock": {
-    "label": "Atbloķēt"
-  },
   "trigger.toggle": {
     "label": "Pārslēgt"
   },

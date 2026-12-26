@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Lebdeče"
   },
-  "appearance.unlock": {
-    "label": "Odkleni"
-  },
   "trigger.toggle": {
     "label": "Preklopi"
   },

@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Plávajúce"
   },
-  "appearance.unlock": {
-    "label": "Odomknúť"
-  },
   "trigger.toggle": {
     "label": "Prepnúť"
   },

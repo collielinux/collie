@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Foluaineach"
   },
-  "appearance.unlock": {
-    "label": "Díghlasáil"
-  },
   "trigger.toggle": {
     "label": "Scoránaigh"
   },

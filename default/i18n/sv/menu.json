@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Flytande"
   },
-  "appearance.unlock": {
-    "label": "Lås upp"
-  },
   "trigger.toggle": {
     "label": "Växla"
   },

@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Yüzen"
   },
-  "appearance.unlock": {
-    "label": "Kilidi Aç"
-  },
   "trigger.toggle": {
     "label": "Aç/Kapat"
   },

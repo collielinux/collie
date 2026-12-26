@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Плаващо"
   },
-  "appearance.unlock": {
-    "label": "Отключи"
-  },
   "trigger.toggle": {
     "label": "Превключи"
   },

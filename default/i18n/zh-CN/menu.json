@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "浮动"
   },
-  "appearance.unlock": {
-    "label": "解锁"
-  },
   "trigger.toggle": {
     "label": "开关"
   },

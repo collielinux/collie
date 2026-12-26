@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "플로팅"
   },
-  "appearance.unlock": {
-    "label": "잠금 해제"
-  },
   "trigger.toggle": {
     "label": "토글"
   },

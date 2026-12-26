@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "மிதக்கும்"
   },
-  "appearance.unlock": {
-    "label": "திற"
-  },
   "trigger.toggle": {
     "label": "மாற்று"
   },

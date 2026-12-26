@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "شناور"
   },
-  "appearance.unlock": {
-    "label": "باز کردن قفل"
-  },
   "trigger.toggle": {
     "label": "روشن/خاموش"
   },

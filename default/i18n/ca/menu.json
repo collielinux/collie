@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Flotant"
   },
-  "appearance.unlock": {
-    "label": "Desbloqueja"
-  },
   "trigger.toggle": {
     "label": "Commuta"
   },

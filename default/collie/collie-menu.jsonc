@@ -115,7 +115,6 @@
   "appearance.dock.position.right": {"icon":"󰁔","label":"Right Dock","checked":"[[ $(collie-dock position) == \"right\" ]]","action":"collie-dock position right"},
   "appearance.animations-on": {"icon":"󰗘","label":"Animations On","when":"collie-wm-animations-off","action":"collie-toggle-animations"},
   "appearance.animations-off": {"icon":"󰗘","label":"Animations Off","when":"! collie-wm-animations-off","action":"collie-toggle-animations"},
-  "appearance.unlock": {"icon":"󰟵","label":"Unlock","aliases":["unlock"],"action":"unlock=$(collie-plymouth-switcher); if [[ $unlock == default ]]; then collie-launch-floating-terminal-with-presentation collie-plymouth-reset; elif [[ -n $unlock ]]; then collie-launch-floating-terminal-with-presentation \"collie-plymouth-set-by-theme $(printf %q \"$unlock\")\"; fi"},
 
   // Trigger
   "trigger.toggle": {"icon":"󰔎","label":"Toggle","aliases":["toggle","toggles"]},

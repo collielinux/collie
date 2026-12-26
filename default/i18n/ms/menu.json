@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Terapung"
   },
-  "appearance.unlock": {
-    "label": "Buka Kunci"
-  },
   "trigger.toggle": {
     "label": "Togol"
   },

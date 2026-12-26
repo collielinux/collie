@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Αιωρούμενα"
   },
-  "appearance.unlock": {
-    "label": "Ξεκλείδωμα"
-  },
   "trigger.toggle": {
     "label": "Εναλλαγή"
   },

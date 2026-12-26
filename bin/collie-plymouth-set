@@ -200,7 +200,6 @@ run_root_transaction() {
       logo.png
       collie.plymouth
       collie.script
-      preview-unlock.png
       progress_bar.png
       progress_box.png
     )

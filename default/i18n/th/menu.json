@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "ลอย"
   },
-  "appearance.unlock": {
-    "label": "ปลดล็อก"
-  },
   "trigger.toggle": {
     "label": "สลับ"
   },

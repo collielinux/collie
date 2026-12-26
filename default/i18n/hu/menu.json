@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Lebegő"
   },
-  "appearance.unlock": {
-    "label": "Feloldás"
-  },
   "trigger.toggle": {
     "label": "Kapcsoló"
   },

@@ -263,9 +263,6 @@
   "appearance.animations-off": {
     "label": "Animations Off"
   },
-  "appearance.unlock": {
-    "label": "Unlock"
-  },
   "trigger.toggle": {
     "label": "Toggle"
   },

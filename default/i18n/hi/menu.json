@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "फ़्लोटिंग"
   },
-  "appearance.unlock": {
-    "label": "अनलॉक करें"
-  },
   "trigger.toggle": {
     "label": "टॉगल"
   },

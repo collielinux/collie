@@ -6,7 +6,7 @@ Collie themes live under `themes/<name>/` in the source tree (installed at
 `colors.toml`; Collie generates the active theme files from
 `default/themed/*.tpl` when `collie-theme-set <name>` runs.
 
-Beyond `colors.toml` and hand-written config overrides, a first-party theme can ship `backgrounds/` (users overlay their own via `~/.config/collie/backgrounds/<name>/`; the active image is the `~/.local/state/collie/current/background` symlink), `preview.png` and `preview-unlock.png` for the theme switcher, `icons.theme`, `keyboard.rgb`, `unlock.png`, and a `light.mode` marker file.
+Beyond `colors.toml` and hand-written config overrides, a first-party theme can ship `backgrounds/` (users overlay their own via `~/.config/collie/backgrounds/<name>/`; the active image is the `~/.local/state/collie/current/background` symlink), `preview.png` for the theme switcher, `icons.theme`, `keyboard.rgb`, and a `light.mode` marker file.
 
 A theme can pair a still background with a silent intro video using matching filenames: `backgrounds/0-winding-road.webp` and `backgrounds/intros/0-winding-road.mp4`. The video plays automatically at login, when switching to that theme with this background selected, and when this background is chosen within the current theme (`collie-theme-bg-set`, `collie-theme-bg-next`, the background picker, or reselecting the theme). No registration, checksum file or manual setting is needed. Supported video extensions are `mp4`, `m4v`, `mov`, `webm`, `mkv` and `avi`. Intro videos stay inside the nested `intros/` directory so the background picker does not list them as looping wallpapers. An image selected from another directory looks for its intro in that directory's own `intros/`, so a same-named custom image cannot inherit a theme's video.
 

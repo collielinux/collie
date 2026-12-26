@@ -255,9 +255,6 @@
   "appearance.workspace-layout.floating": {
     "label": "Suzuvchi"
   },
-  "appearance.unlock": {
-    "label": "Qulfdan ochish"
-  },
   "trigger.toggle": {
     "label": "Almashtirish"
   },
