@@ -28,7 +28,6 @@ verify_kernel_headers() {
   local kernel=linux-collie
   local release
   release=$(uname -r)
-  collie-hw-aarch64 && kernel=linux-omarchy
   collie-pkg-present linux-t2 && kernel=linux-t2
 
   [[ $(cat "/usr/lib/modules/$release/pkgbase") == "$kernel" ]] ||

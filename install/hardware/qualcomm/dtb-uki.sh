@@ -9,7 +9,7 @@ if collie-hw-aarch64-qualcomm; then
   # those come first, so the trees match the kernel that boots.
   dtb_root=${COLLIE_QUALCOMM_DTB_ROOT:-/boot/dtbs}
   dtb_dir=$dtb_root/qcom
-  for kernel_dtb_dir in "$dtb_root"/linux-omarchy*/qcom; do
+  for kernel_dtb_dir in "$dtb_root"/linux-collie*/qcom "$dtb_root"/linux-omarchy*/qcom; do
     if [[ -d $kernel_dtb_dir ]]; then
       dtb_dir=$kernel_dtb_dir
       break

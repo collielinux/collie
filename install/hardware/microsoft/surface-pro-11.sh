@@ -19,7 +19,7 @@ if collie-hw-aarch64-qualcomm && collie-hw-match-device-tree microsoft,denali-ol
   # and X Plus models share. Collie's kernel carries the tree, found the way
   # dtb-uki.sh finds it; without it the list stays and an earlier pin goes.
   surface_pro11_dtb=""
-  for dtb in "$dtb_root"/linux-omarchy*/qcom/x1e80100-microsoft-denali-oled.dtb; do
+  for dtb in "$dtb_root"/linux-{collie,omarchy}*/qcom/x1e80100-microsoft-denali-oled.dtb; do
     if [[ -f $dtb ]]; then
       surface_pro11_dtb=$dtb
       break

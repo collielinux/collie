@@ -38,9 +38,9 @@ run_setup() (
 
 surface_pro11() {
   local dir=$1
-  mkdir -p "$dir/proc/device-tree" "$dir/dtbs/linux-omarchy/qcom"
+  mkdir -p "$dir/proc/device-tree" "$dir/dtbs/linux-collie/qcom"
   printf 'microsoft,denali-oled\0microsoft,denali\0qcom,x1e80100\0' >"$dir/proc/device-tree/compatible"
-  : >"$dir/dtbs/linux-omarchy/qcom/x1e80100-microsoft-denali-oled.dtb"
+  : >"$dir/dtbs/linux-collie/qcom/x1e80100-microsoft-denali-oled.dtb"
 }
 
 matching="$scratch/matching"
@@ -52,7 +52,7 @@ cat >"$matching/kernel/uki.conf" <<'CONF'
 Cmdline=@/etc/kernel/cmdline
 # BEGIN COLLIE QUALCOMM DEVICE TREES
 [UKI]
-DeviceTreeAuto=/boot/dtbs/linux-omarchy/qcom/x1e80100-microsoft-denali-oled.dtb /boot/dtbs/linux-omarchy/qcom/x1e80100-crd.dtb
+DeviceTreeAuto=/boot/dtbs/linux-collie/qcom/x1e80100-microsoft-denali-oled.dtb /boot/dtbs/linux-collie/qcom/x1e80100-crd.dtb
 # END COLLIE QUALCOMM DEVICE TREES
 CONF
 run_setup "$matching" >/dev/null
@@ -68,7 +68,7 @@ grep -Fxq 'Cmdline=@/etc/kernel/cmdline' "$matching/kernel/uki.conf" ||
   fail "unrelated UKI settings are preserved"
 ! grep -q 'DeviceTreeAuto' "$matching/kernel/uki.conf" ||
   fail "the shared device-tree list is replaced, since the Denali models share an SMBIOS identity"
-(( $(grep -c "^DeviceTree=$matching/dtbs/linux-omarchy/qcom/x1e80100-microsoft-denali-oled.dtb\$" "$matching/kernel/uki.conf") == 1 )) ||
+(( $(grep -c "^DeviceTree=$matching/dtbs/linux-collie/qcom/x1e80100-microsoft-denali-oled.dtb\$" "$matching/kernel/uki.conf") == 1 )) ||
   fail "the UKI embeds the OLED model's device tree exactly once across reruns"
 (( $(find "$matching/kernel" -type f | wc -l) == 1 )) ||
   fail "no temporary UKI configuration is left behind"
@@ -123,14 +123,14 @@ printf '# BEGIN COLLIE QUALCOMM DEVICE TREES\n[UKI]\nDeviceTreeAuto=/boot/dtbs/q
 fresh="$scratch/fresh"
 surface_pro11 "$fresh"
 run_setup "$fresh" >/dev/null
-grep -Fxq "DeviceTree=$fresh/dtbs/linux-omarchy/qcom/x1e80100-microsoft-denali-oled.dtb" "$fresh/kernel/uki.conf" ||
+grep -Fxq "DeviceTree=$fresh/dtbs/linux-collie/qcom/x1e80100-microsoft-denali-oled.dtb" "$fresh/kernel/uki.conf" ||
   fail "a missing UKI configuration is created with the OLED model's device tree"
 [[ $(stat -c %a "$fresh/kernel/uki.conf") == "644" ]] ||
   fail "a created UKI configuration is readable like the one dtb-uki.sh writes"
 
 no_dtb="$scratch/no-dtb"
 surface_pro11 "$no_dtb"
-rm "$no_dtb/dtbs/linux-omarchy/qcom/x1e80100-microsoft-denali-oled.dtb"
+rm "$no_dtb/dtbs/linux-collie/qcom/x1e80100-microsoft-denali-oled.dtb"
 mkdir -p "$no_dtb/kernel"
 printf '[UKI]\nDeviceTreeAuto=/boot/dtbs/qcom/x1e80100-microsoft-denali-oled.dtb\n' >"$no_dtb/kernel/uki.conf"
 cp -p "$no_dtb/kernel/uki.conf" "$scratch/no-dtb-uki.conf"
@@ -144,7 +144,7 @@ stale_pin="$scratch/stale-pin"
 surface_pro11 "$stale_pin"
 run_setup "$stale_pin" >/dev/null
 printf '# BEGIN COLLIE QUALCOMM DEVICE TREES\n[UKI]\nDeviceTreeAuto=/boot/dtbs/qcom/x1e80100-crd.dtb\n# END COLLIE QUALCOMM DEVICE TREES\n' >>"$stale_pin/kernel/uki.conf"
-rm -r "$stale_pin/dtbs/linux-omarchy"
+rm -r "$stale_pin/dtbs/linux-collie"
 run_setup "$stale_pin" >/dev/null
 ! grep -q '^DeviceTree=' "$stale_pin/kernel/uki.conf" ||
   fail "a pin to a device tree that is gone is removed, so the UKI still builds"
@@ -153,10 +153,10 @@ grep -Fxq 'DeviceTreeAuto=/boot/dtbs/qcom/x1e80100-crd.dtb' "$stale_pin/kernel/u
 
 renamed="$scratch/renamed"
 surface_pro11 "$renamed"
-mv "$renamed/dtbs/linux-omarchy" "$renamed/dtbs/linux-omarchy-aarch64"
+mv "$renamed/dtbs/linux-collie" "$renamed/dtbs/linux-collie-aarch64"
 run_setup "$renamed" >/dev/null
-grep -Fxq "DeviceTree=$renamed/dtbs/linux-omarchy-aarch64/qcom/x1e80100-microsoft-denali-oled.dtb" "$renamed/kernel/uki.conf" ||
-  fail "the device tree is found under any linux-omarchy package directory, as dtb-uki.sh finds it"
+grep -Fxq "DeviceTree=$renamed/dtbs/linux-collie-aarch64/qcom/x1e80100-microsoft-denali-oled.dtb" "$renamed/kernel/uki.conf" ||
+  fail "the device tree is found under any linux-collie package directory, as dtb-uki.sh finds it"
 
 for model in 'microsoft,denali\0qcom,x1p64100' 'lenovo,yoga-slim7x\0qcom,x1e80100'; do
   other="$scratch/other"

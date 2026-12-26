@@ -7,7 +7,7 @@ collie-hw-aarch64-n1x || return 0
 
 echo "Detected NVIDIA N1x platform, applying platform configuration..."
 
-# The installer puts linux-omarchy and its headers on the machine, and the N1x
+# The installer puts linux-collie and its headers on the machine, and the N1x
 # package list names them. Leave no other kernel for Limine to show.
 collie-pkg-drop linux linux-headers linux-aarch64 linux-aarch64-headers
 
@@ -52,7 +52,7 @@ ACTION=="add", SUBSYSTEM=="module", KERNEL=="cppc_cpufreq", RUN+="/usr/bin/sh -c
 ACTION=="online", SUBSYSTEM=="cpu", TEST=="cpufreq/auto_select", ATTR{cpufreq/auto_select}="0", ATTR{cpufreq/scaling_max_freq}="$attr{cpufreq/cpuinfo_max_freq}", ATTR{cpufreq/scaling_min_freq}="$attr{cpufreq/cpuinfo_min_freq}", ATTR{cpufreq/auto_select}="1"
 RULES
 
-# USB4: linux-omarchy drives the USB4 host routers, keeps them powered and
+# USB4: linux-collie drives the USB4 host routers, keeps them powered and
 # keeps a tunnel root port awake while a dock's PCIe tunnel runs through it.
 # The firmware leaves those root ports unconfigured, so reserve bus numbers and
 # windows for docks behind them. A dock or adapter is approved through
@@ -91,10 +91,10 @@ fi
 rescue_cmdline="$root_cmdline initramfs_async=0 console=tty0 acpi=nospcr plymouth.enable=0 nomodeset module_blacklist=nvidia,nvidia_drm,nvidia_modeset,nvidia_uvm,nvidia_peermem,nouveau modprobe.blacklist=nvidia,nvidia_drm,nvidia_modeset,nvidia_uvm,nvidia_peermem,nouveau nvidia_drm.modeset=0 systemd.unit=multi-user.target fbcon=map:0 loglevel=7 ignore_loglevel systemd.show_status=1 systemd.log_target=console vt.global_cursor_default=1"
 printf '%s\n' \
   '# N1x: a text-console rescue entry sits right below the normal one; see install/hardware/n1x.sh.' \
-  'MKINITCPIO_FALLBACK=linux-omarchy' \
+  'MKINITCPIO_FALLBACK=linux-collie' \
   "KERNEL_CMDLINE[fallback]=\"$rescue_cmdline\"" \
   'EXCLUDE_SNAPSHOT_ENTRIES="Windows*, windows*, *fallback"' \
-  'BOOT_ORDER="linux-omarchy, linux-omarchy-fallback, *, Snapshots"' \
+  'BOOT_ORDER="linux-collie, linux-collie-fallback, *, Snapshots"' \
   > /etc/limine-entry-tool.d/zz-collie-n1x-boot-order.conf
 
 # GPU policy, decided by the system firmware version.
@@ -116,7 +116,7 @@ bios_version=$(cat /sys/class/dmi/id/bios_version 2>/dev/null || true)
 rm -f /etc/modprobe.d/nvidia.conf /etc/mkinitcpio.conf.d/50-nvidia.conf /etc/modprobe.d/collie-n1x-nvidia-disable.conf
 if [[ ! $bios_version =~ ^0\. ]]; then
   echo "N1x firmware $bios_version: GPU drives the panel"
-  collie-pkg-add linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver
+  collie-pkg-add linux-collie-nvidia-open nvidia-utils libva-nvidia-driver
   cat > /etc/modprobe.d/nvidia.conf <<'CONF'
 options nvidia_drm modeset=1 fbdev=1
 CONF

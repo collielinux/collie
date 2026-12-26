@@ -218,7 +218,7 @@ run_leaf() {
   } | paste -sd '|'
 }
 
-# n1x.sh drops every kernel but linux-omarchy, so its gate is the one thing
+# n1x.sh drops every kernel but linux-collie, so its gate is the one thing
 # standing between it and any other machine.
 leaves=(
   hardware/apple/fix-spi-keyboard.sh
