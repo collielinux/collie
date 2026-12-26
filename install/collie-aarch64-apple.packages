@@ -3,12 +3,12 @@
 # Macs or other aarch64 machines. The kernel and boot chain come with the
 # Mac's image, as the kernel and bootloader do from the ISO on x86_64. What a
 # Mac cannot work without (its speaker stack, audio server and GPU driver)
-# comes as omarchy-mac's dependencies, so a new Mac driver needs no change
+# comes as collie-mac's dependencies, so a new Mac driver needs no change
 # here; the rest are defaults an owner may remove.
 
-# The Mac's runtime and boot packages (omacom/omarchy-mac-pkgs).
-omarchy-mac
-omarchy-mac-boot
+# The Mac's runtime and boot packages (collielinux/collie-silicon-pkgs).
+collie-mac
+collie-mac-boot
 
 # Picks the startup volume (macOS or Collie) from Linux.
 asahi-bless

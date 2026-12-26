@@ -55,13 +55,13 @@ Registration is code in `bin/collie-lifecycle-dispatch`, not configuration. No f
 
 | Platform | Implementation directory | Package | Required operations |
 | --- | --- | --- | --- |
-| `aarch64-apple` | `/usr/lib/omarchy/mac-boot` | `omarchy-mac-boot` | all its operations |
-| `aarch64-apple`: `setup-system`, `setup-user`, `post-install`, `pre-remove`, `enable-fingerprint`, `disable-fingerprint` | `/usr/lib/omarchy/mac` | `omarchy-mac` | none |
+| `aarch64-apple` | `/usr/lib/collie/mac-boot` | `collie-mac-boot` | all its operations |
+| `aarch64-apple`: `setup-system`, `setup-user`, `post-install`, `pre-remove`, `enable-fingerprint`, `disable-fingerprint` | `/usr/lib/collie/mac` | `collie-mac` | none |
 | `x86`, `aarch64`, `aarch64-qualcomm`, `aarch64-n1x`, `aarch64-gb10` | none | none | none: every operation is a no-op, and callers keep their generic path |
 
 The entrypoint for an operation is `<implementation directory>/<operation>`. A registered platform's required operations must be shipped. Its optional operations may be left out, and then they are no-ops.
 
-On a Mac, owner provisioning and factory reset have no other path, so their operations are required: a Mac without `omarchy-mac-boot`'s entrypoints stops before the owner form or before the reset is confirmed, with the dispatcher's error naming the package, where the generic Limine path would leave the boot-partition key behind or rebuild a UKI the Mac does not boot. `luks-slots` is required because the Mac's boot checks prove the disk's key slots. `update-verify` is required because nothing else checks what an update left in a Mac's boot chain. `update-takeover` is required because a Mac's boot chain and image write files no package owns, so a Mac whose boot package can't vouch for a takeover keeps its files and the update stops at the conflict. `setup-boot` is required because the Mac's boot setup has no other path in hardware setup: a Mac whose `omarchy-mac-boot` lacks it stops the hardware leaf, asking for the update, where an optional operation would skip the Limine activation. System and user setup and the app-install hooks belong to the Mac's runtime package, `omarchy-mac`, not its boot package, and are optional: a Mac without `omarchy-mac` gets Collie's generic setup and installs.
+On a Mac, owner provisioning and factory reset have no other path, so their operations are required: a Mac without `collie-mac-boot`'s entrypoints stops before the owner form or before the reset is confirmed, with the dispatcher's error naming the package, where the generic Limine path would leave the boot-partition key behind or rebuild a UKI the Mac does not boot. `luks-slots` is required because the Mac's boot checks prove the disk's key slots. `update-verify` is required because nothing else checks what an update left in a Mac's boot chain. `update-takeover` is required because a Mac's boot chain and image write files no package owns, so a Mac whose boot package can't vouch for a takeover keeps its files and the update stops at the conflict. `setup-boot` is required because the Mac's boot setup has no other path in hardware setup: a Mac whose `collie-mac-boot` lacks it stops the hardware leaf, asking for the update, where an optional operation would skip the Limine activation. System and user setup and the app-install hooks belong to the Mac's runtime package, `collie-mac`, not its boot package, and are optional: a Mac without `collie-mac` gets Collie's generic setup and installs.
 
 ## Trust rules
 
@@ -90,7 +90,7 @@ Failing closed holds on every platform: where `collie-hw-platform` can't settle 
 
 ### Factory reset (`bin/collie-system-factory-reset`)
 
-- `reset_boot_owner` resolves the four reset operations before the reset is confirmed. If all resolve, the platform owns the factory root's boot chain; if none do, the generic path runs unchanged (x86, Snapdragon, the N1x, the GB10, other aarch64: throwaway slot, keyfile in the Limine UKI, `limine-update`, `verify_limine_hashes`). If only some resolve, or resolution fails (a Mac without `omarchy-mac-boot`'s entrypoints), the reset stops before anything changes.
+- `reset_boot_owner` resolves the four reset operations before the reset is confirmed. If all resolve, the platform owns the factory root's boot chain; if none do, the generic path runs unchanged (x86, Snapdragon, the N1x, the GB10, other aarch64: throwaway slot, keyfile in the Limine UKI, `limine-update`, `verify_limine_hashes`). If only some resolve, or resolution fails (a Mac without `collie-mac-boot`'s entrypoints), the reset stops before anything changes.
 - Where the platform owns it, the order is: authorise with the current passphrase and stage the throwaway in the factory root's `/var/lib/collie/provisioning/luks-key`; `reset-prepare`; `reset-verify`; add the throwaway slot; switch the subvolumes; `reset-commit` with the throwaway on standard input. The slot comes after verification, so a failed rebuild adds no credential, and the platform writes its boot-time key only after the switch, so a power loss before it leaves the previous root asking for its password, never unlocked unattended.
 - Any failure before the switch runs `reset-rollback` (once `reset-prepare` started), then revokes the slot this attempt added (found by the throwaway key when the add was not confirmed) and deletes the clone: the previous root stays the one that boots, with its boot files and encryption state. Operation output goes to the reset log; a failure shows the operation's last line.
 - Everything else stays as it is: the @factory clone, identity and account scrub, provisioning markers and units, LUKS discovery, the passphrase check, the throwaway slot, and the subvolume switch.
@@ -135,13 +135,13 @@ Collie has no disk recovery key: the disk, the login user and root share one pas
 
 ## Platform files
 
-A platform's runtime package describes its hardware in files under the platform root, `/usr/share/omarchy-platform/`, without an operation and without a branch in Collie's code: display hints, camera cutouts, audio nodes, keyrings, key names and fingerprint readers (see [file-layout.md](file-layout.md#platform-root)). Only the one installed platform package owns the root, and Collie ships nothing in it. The root is fixed: no environment variable moves it, and a development checkout in `COLLIE_PATH` doesn't replace it. A missing root or file means no platform additions. It changes no binds, settings or gestures: Collie behaves the same on every machine.
+A platform's runtime package describes its hardware in files under the platform root, `/usr/share/collie-platform/`, without an operation and without a branch in Collie's code: display hints, camera cutouts, audio nodes, keyrings, key names and fingerprint readers (see [file-layout.md](file-layout.md#platform-root)). Only the one installed platform package owns the root, and Collie ships nothing in it. The root is fixed: no environment variable moves it, and a development checkout in `COLLIE_PATH` doesn't replace it. A missing root or file means no platform additions. It changes no binds, settings or gestures: Collie behaves the same on every machine.
 
 - **Key names: `key-names`**, one `<keysym> <name>` per line, which the keybindings menu shows in place of the keysym (a MacBook's `XF86MonBrightnessUp` is its F2 key). Its tests run copies of the menu that read a fixture root (`platform_root_copy` in `base-test.sh`).
 
 ## Apple Silicon
 
-`omarchy-mac-boot`, from omacom/omarchy-mac-pkgs, implements the Apple boot operations as small entrypoints around its boot modules and installs them in `/usr/lib/omarchy/mac-boot`. `omarchy-mac`, from the same repository, implements `setup-system`, `setup-user`, `post-install`, `pre-remove`, `enable-fingerprint` and `disable-fingerprint` in `/usr/lib/omarchy/mac`. Their documentation describes each one. Nothing Apple-specific lives in Collie beyond the registration above.
+`collie-mac-boot`, from collielinux/collie-silicon-pkgs, implements the Apple boot operations as small entrypoints around its boot modules and installs them in `/usr/lib/collie/mac-boot`. `collie-mac`, from the same repository, implements `setup-system`, `setup-user`, `post-install`, `pre-remove`, `enable-fingerprint` and `disable-fingerprint` in `/usr/lib/collie/mac`. Their documentation describes each one. Nothing Apple-specific lives in Collie beyond the registration above.
 
 ## Snapdragon
 
@@ -150,7 +150,7 @@ Snapdragon laptops are `aarch64-qualcomm`, which registers no package: they boot
 ## Tests
 
 - `test/shell.d/lifecycle-dispatch-test.sh` covers the dispatcher on every platform fixture:
-  - the setup, app-install and fingerprint operations: no-ops off Apple, `omarchy-mac`'s directory on Apple (never `omarchy-mac-boot`'s), no-ops without `omarchy-mac`, the user operations refused as root and given only their allowlisted environment
+  - the setup, app-install and fingerprint operations: no-ops off Apple, `collie-mac`'s directory on Apple (never `collie-mac-boot`'s), no-ops without `collie-mac`, the user operations refused as root and given only their allowlisted environment
   - no-ops on x86 and plain aarch64, even with Mac entrypoints on disk
   - Apple with and without the boot package, and with one too old to ship an operation
   - arguments, exit status and the cleared environment

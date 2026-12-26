@@ -165,7 +165,7 @@ sed -i "s/^HOOKS=.*/HOOKS=(base udev autodetect modconf kms keyboard keymap cons
 assert_hooks "a Mac with a stock busybox line and no asahi hook gets the systemd baseline" aarch64-apple "$apple_hooks"
 
 # A platform fragment sorts after the baseline and before collie_hooks.conf,
-# as omarchy-mac-boot's 90- drop-ins do. Its hooks must reach the image.
+# as collie-mac-boot's 90- drop-ins do. Its hooks must reach the image.
 new_etc
 drop_in 90-platform-fragment.conf <<'CONF'
 _fragment_hooks=()
@@ -286,16 +286,16 @@ KERNEL_MODULES="" KERNEL_BUILTINS=thunderbolt assert_composed "a kernel with thu
 
 # Apple Silicon's boot package ships mkinitcpio drop-ins 90- to 94- that sort
 # after the HOOKS baseline and add the Asahi firmware and systemd unlock hooks
-# to it. The fixtures are the drop-ins omarchy-mac-boot 20260926-1.45 installs,
+# to it. The fixtures are the drop-ins collie-mac-boot 20260926-1.45 installs,
 # as read from an encrypted M1 Pro, byte for byte the same as
-# omarchy-mac-boot/files/etc/mkinitcpio.conf.d in omacom/omarchy-mac-pkgs at
+# collie-mac-boot/files/etc/mkinitcpio.conf.d in collielinux/collie-silicon-pkgs at
 # 4399105 (MIT). The encryption drop-in leaves a line carrying busybox encrypt
 # alone, since that is a Mac unlocked through cryptdevice=, so the baseline must
 # give a Mac the systemd line. No kernel modules here: the HID drop-in adds
 # only what modinfo finds.
 mac_etc() {
   new_etc
-  cp "$ROOT"/test/shell.d/fixtures/omarchy-mac-boot-mkinitcpio/*.conf "$etc/mkinitcpio.conf.d/"
+  cp "$ROOT"/test/shell.d/fixtures/collie-mac-boot-mkinitcpio/*.conf "$etc/mkinitcpio.conf.d/"
   sed -i "s/^HOOKS=.*/HOOKS=($1)/" "$etc/mkinitcpio.conf"
 }
 
@@ -304,7 +304,7 @@ mac_files() {
 }
 
 # The HOOKS the M1 Pro builds its encrypted image from today.
-mac_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block asahi omarchy-vendorfw omarchy-mac-encrypt sd-encrypt filesystems fsck"
+mac_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block asahi collie-vendorfw collie-mac-encrypt sd-encrypt filesystems fsck"
 alarm_systemd="base systemd autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
 alarm_busybox="base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck"
 

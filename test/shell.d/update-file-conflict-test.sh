@@ -306,13 +306,13 @@ pass "a clean upgrade runs a single pacman transaction"
 require_platform_fixtures "the platform's say over a takeover"
 
 boot_package="$test_tmp/boot-package"
-mkdir -p "$boot_package/usr/lib/omarchy/mac-boot"
-cat >"$boot_package/usr/lib/omarchy/mac-boot/update-takeover" <<SH
+mkdir -p "$boot_package/usr/lib/collie/mac-boot"
+cat >"$boot_package/usr/lib/collie/mac-boot/update-takeover" <<SH
 #!/bin/bash
 printf '%s\\n' "\$@" >"$test_tmp/vouched"
 exit "\$(cat "$test_tmp/takeover-status")"
 SH
-chmod 755 "$boot_package/usr/lib/omarchy/mac-boot/update-takeover"
+chmod 755 "$boot_package/usr/lib/collie/mac-boot/update-takeover"
 chmod -R go-w "$boot_package"
 
 fresh_work
@@ -340,7 +340,7 @@ pass "apple: a takeover the boot package refuses moves nothing"
 
 # A Mac without its boot package, or with one too old to answer, keeps the files.
 older="$test_tmp/older-boot-package"
-mkdir -p "$older/usr/lib/omarchy/mac-boot" "$older/var/lib/pacman/local/omarchy-mac-boot-20260921-10"
+mkdir -p "$older/usr/lib/collie/mac-boot" "$older/var/lib/pacman/local/collie-mac-boot-20260921-10"
 for root in "$test_tmp/no-boot-package" "$older"; do
   fresh_work
   echo "ours" >"$stray"
@@ -349,7 +349,7 @@ for root in "$test_tmp/no-boot-package" "$older"; do
     fail "a Mac whose boot package can't answer keeps the files" "$root"
   fi
   [[ -f $stray && ! -e $replaced$stray ]] || fail "a Mac whose boot package can't answer moves nothing" "$root"
-  grep -Fq omarchy-mac-boot "$test_tmp/err" || fail "the refusal names the boot package" "$(cat "$test_tmp/err")"
+  grep -Fq collie-mac-boot "$test_tmp/err" || fail "the refusal names the boot package" "$(cat "$test_tmp/err")"
 done
 pass "apple: a Mac whose boot package can't answer keeps the files"
 

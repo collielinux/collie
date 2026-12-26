@@ -7,7 +7,7 @@ backlight_path="${COLLIE_BACKLIGHT_PATH:-/sys/class/backlight}"
 
 # The platform package may name backlights to skip and to prefer (see
 # docs/file-layout.md).
-displays_conf=/usr/share/omarchy-platform/displays.conf
+displays_conf=/usr/share/collie-platform/displays.conf
 skips=()
 prefers=()
 if [[ -r $displays_conf ]]; then

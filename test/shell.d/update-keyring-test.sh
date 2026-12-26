@@ -132,7 +132,7 @@ chmod +x "$stub_bin/collie-pkg-add"
 # The platform's keyrings list is read at a fixed path; the test runs a copy
 # rewritten to read a fixture there.
 platform_keyrings="$test_tmp/platform-keyrings"
-sed "s|/usr/share/omarchy-platform/keyrings|$platform_keyrings|" "$ROOT/bin/collie-update-keyring" >"$test_tmp/collie-update-keyring"
+sed "s|/usr/share/collie-platform/keyrings|$platform_keyrings|" "$ROOT/bin/collie-update-keyring" >"$test_tmp/collie-update-keyring"
 chmod +x "$test_tmp/collie-update-keyring"
 
 run_keyring() {

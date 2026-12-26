@@ -89,15 +89,15 @@ fi
 
 # x86, plain aarch64, Snapdragon, N1x and GB10 machines have no registered
 # package: every operation is a no-op there and callers keep their generic path.
-# Apple Silicon's boot operations belong to omarchy-mac-boot, and its system and
-# user setup and app-install hooks to omarchy-mac (both omacom/omarchy-mac-pkgs).
+# Apple Silicon's boot operations belong to collie-mac-boot, and its system and
+# user setup and app-install hooks to collie-mac (both collielinux/collie-silicon-pkgs).
 # Provisioning and factory reset have no other path on a Mac, only update-verify
 # checks what an update left in its boot chain, its boot checks prove the kept
 # LUKS slots that luks-slots records, and hardware setup has no other way to run
 # the Mac's boot setup (setup-boot), so those operations are required. So is
 # update-takeover: the Mac boot chain and its image own files no package does,
 # and a Mac whose boot package can't vouch for a takeover keeps them. Setup and
-# the app-install hooks are optional: a Mac without omarchy-mac keeps Collie's
+# the app-install hooks are optional: a Mac without collie-mac keeps Collie's
 # generic setup and installs. So are the fingerprint hooks, which turn on a
 # reader the platform keeps off until the owner agrees (a Mac's Touch ID).
 # Moving an operation to required also changes apple_optional in
@@ -106,13 +106,13 @@ fi
 case $platform:$operation in
   aarch64-apple:setup-system | aarch64-apple:setup-user | aarch64-apple:post-install | aarch64-apple:pre-remove | \
     aarch64-apple:enable-fingerprint | aarch64-apple:disable-fingerprint)
-    implementation=/usr/lib/omarchy/mac
-    package=omarchy-mac
+    implementation=/usr/lib/collie/mac
+    package=collie-mac
     required=()
     ;;
   aarch64-apple:*)
-    implementation=/usr/lib/omarchy/mac-boot
-    package=omarchy-mac-boot
+    implementation=/usr/lib/collie/mac-boot
+    package=collie-mac-boot
     required=(
       provision-prepare provision-commit provision-verify
       reset-prepare reset-verify reset-commit reset-rollback

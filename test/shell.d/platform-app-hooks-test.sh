@@ -5,7 +5,7 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 # Browser and Steam installs, and Steam's removal, call the platform's own
-# hooks through the real dispatcher: a Mac fixture with omarchy-mac's
+# hooks through the real dispatcher: a Mac fixture with collie-mac's
 # entrypoints, and x86.
 
 require_platform_fixtures "app-install hooks on platform fixtures"
@@ -19,15 +19,15 @@ fake_platform "$tmp/x86" x86
 # The hooks record what they were called with and which flags files the
 # browser install had written by then.
 lifecycle=$tmp/lifecycle
-mkdir -p "$lifecycle/usr/lib/omarchy/mac"
+mkdir -p "$lifecycle/usr/lib/collie/mac"
 for operation in post-install pre-remove; do
-  cat >"$lifecycle/usr/lib/omarchy/mac/$operation" <<SH
+  cat >"$lifecycle/usr/lib/collie/mac/$operation" <<SH
 #!/bin/bash
 printf '%s %s\n' "$operation" "\$*" >>"$tmp/calls"
 ls "\$HOME/.config" 2>/dev/null | grep -- '-flags.conf$' >"$tmp/flags-at-hook" || true
 [[ ! -e $tmp/fail ]]
 SH
-  chmod 755 "$lifecycle/usr/lib/omarchy/mac/$operation"
+  chmod 755 "$lifecycle/usr/lib/collie/mac/$operation"
 done
 chmod -R go-w "$lifecycle"
 

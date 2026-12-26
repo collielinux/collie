@@ -48,7 +48,7 @@ use_ddc_display() {
 # I2C buses, slowly, so only a connector with a ddc node is probed. Everywhere
 # else every external monitor is.
 monitor_may_have_ddc() {
-  local displays_conf=/usr/share/omarchy-platform/displays.conf directive argument
+  local displays_conf=/usr/share/collie-platform/displays.conf directive argument
   [[ -r $displays_conf ]] || return 0
 
   while IFS=$' \t\r' read -r directive argument || [[ -n $directive ]]; do

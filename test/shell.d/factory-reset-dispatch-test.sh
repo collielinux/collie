@@ -29,7 +29,7 @@ awk '
 # The fake boot package: each entrypoint records its call, reset-commit its
 # standard input, and reset-verify fails on request.
 lifecycle=$tmp/lifecycle
-mac_boot=$lifecycle/usr/lib/omarchy/mac-boot
+mac_boot=$lifecycle/usr/lib/collie/mac-boot
 mkdir -p "$mac_boot"
 for operation in reset-prepare reset-verify reset-commit reset-rollback; do
   cat >"$mac_boot/$operation" <<SH
@@ -314,13 +314,13 @@ pass "apple: an unencrypted reset rebuilds and verifies the boot files without a
 fixture
 mv "$mac_boot" "$tmp/mac-boot.off"
 if run owner apple; then fail "apple without the boot package: the reset refuses"; fi
-grep -q 'reset-prepare on aarch64-apple needs omarchy-mac-boot' "$tmp/out" || fail "apple without the boot package: the package is named" "$(cat "$tmp/out")"
+grep -q 'reset-prepare on aarch64-apple needs collie-mac-boot' "$tmp/out" || fail "apple without the boot package: the package is named" "$(cat "$tmp/out")"
 mkdir -p "$mac_boot"
 cp -p "$tmp/mac-boot.off/reset-prepare" "$tmp/mac-boot.off/reset-verify" "$mac_boot/"
 chmod -R go-w "$lifecycle"
 run owner x86 && [[ $(cat "$tmp/out") == "generic" ]] || fail "x86: a partial boot package on disk is ignored" "$(cat "$tmp/out")"
 if run owner apple; then fail "apple with part of the boot package: the reset refuses"; fi
-grep -q 'reset-commit on aarch64-apple needs omarchy-mac-boot' "$tmp/out" || fail "apple with part of the boot package: the missing operation is named" "$(cat "$tmp/out")"
+grep -q 'reset-commit on aarch64-apple needs collie-mac-boot' "$tmp/out" || fail "apple with part of the boot package: the missing operation is named" "$(cat "$tmp/out")"
 rm -rf "$mac_boot"
 mv "$tmp/mac-boot.off" "$mac_boot"
 pass "apple: without the boot package's reset operations, or with only some of them, the reset refuses naming the package"
@@ -330,7 +330,7 @@ pass "apple: without the boot package's reset operations, or with only some of t
 mkdir -p "$tmp/half"
 cat >"$tmp/half/collie-lifecycle-dispatch" <<SH
 #!/bin/bash
-[[ \$* != "--resolve reset-prepare" ]] || echo /usr/lib/omarchy/mac-boot/reset-prepare
+[[ \$* != "--resolve reset-prepare" ]] || echo /usr/lib/collie/mac-boot/reset-prepare
 SH
 chmod +x "$tmp/half/collie-lifecycle-dispatch"
 fixture

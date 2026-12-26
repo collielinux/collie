@@ -5,7 +5,7 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 # The two setup leaves and first run call the platform's own setup through the
-# real dispatcher: a Mac fixture with omarchy-mac's entrypoints, and x86.
+# real dispatcher: a Mac fixture with collie-mac's entrypoints, and x86.
 
 hardware_leaf="$ROOT/install/hardware/platform-setup.sh"
 user_leaf="$ROOT/install/user/platform-setup.sh"
@@ -19,15 +19,15 @@ fake_platform "$tmp/apple" aarch64-apple
 fake_platform "$tmp/x86" x86
 
 lifecycle=$tmp/lifecycle
-mkdir -p "$lifecycle/usr/lib/omarchy/mac" "$lifecycle/usr/lib/omarchy/mac-boot"
+mkdir -p "$lifecycle/usr/lib/collie/mac" "$lifecycle/usr/lib/collie/mac-boot"
 for entry in mac/setup-system mac/setup-user mac-boot/setup-boot; do
   operation=${entry#*/}
-  cat >"$lifecycle/usr/lib/omarchy/$entry" <<SH
+  cat >"$lifecycle/usr/lib/collie/$entry" <<SH
 #!/bin/bash
 { printf '%s' "$operation"; (( \$# == 0 )) || printf ' %s' "\$@"; echo; } >>"$tmp/ran"
 [[ ! -e $tmp/fail && ! -e $tmp/fail-$operation ]]
 SH
-  chmod 755 "$lifecycle/usr/lib/omarchy/$entry"
+  chmod 755 "$lifecycle/usr/lib/collie/$entry"
 done
 chmod -R go-w "$lifecycle"
 
@@ -59,13 +59,13 @@ if leaf apple "$hardware_leaf"; then
 fi
 [[ $(cat "$tmp/ran") == "setup-boot" ]] || fail "apple: setup-system waits for a boot setup that failed" "$(cat "$tmp/ran")"
 rm -f "$tmp/fail-setup-boot"
-mv "$lifecycle/usr/lib/omarchy/mac-boot/setup-boot" "$tmp/setup-boot.saved"
+mv "$lifecycle/usr/lib/collie/mac-boot/setup-boot" "$tmp/setup-boot.saved"
 if leaf apple "$hardware_leaf"; then
   fail "apple: a Mac whose boot package lacks setup-boot fails the leaf instead of skipping its boot setup"
 fi
-grep -q "setup-boot on aarch64-apple needs omarchy-mac-boot" "$tmp/output" || fail "apple: the failure names the boot package" "$(cat "$tmp/output")"
-mv "$tmp/setup-boot.saved" "$lifecycle/usr/lib/omarchy/mac-boot/setup-boot"
-pass "apple: the system setup leaf runs omarchy-mac-boot's setup-boot, then omarchy-mac's setup-system, says when it is an image's first boot, and fails with either"
+grep -q "setup-boot on aarch64-apple needs collie-mac-boot" "$tmp/output" || fail "apple: the failure names the boot package" "$(cat "$tmp/output")"
+mv "$tmp/setup-boot.saved" "$lifecycle/usr/lib/collie/mac-boot/setup-boot"
+pass "apple: the system setup leaf runs collie-mac-boot's setup-boot, then collie-mac's setup-system, says when it is an image's first boot, and fails with either"
 
 touch "$tmp/fail"
 leaf x86 "$hardware_leaf" COLLIE_IMAGE_DEFERRED_HARDWARE=1 || fail "x86: the system setup leaf is a no-op" "$(cat "$tmp/output")"
@@ -88,7 +88,7 @@ mkdir -p "$tmp/image/var/lib/collie/image"
 leaf apple "$user_leaf" COLLIE_IMAGE_ROOT="$tmp/image" || fail "apple: the user setup leaf succeeds in an image build"
 [[ ! -e $tmp/ran && $(cat "$tmp/output") == *"waits for first run on the machine"* ]] ||
   fail "apple: an image build leaves the platform's user setup to first run" "$(cat "$tmp/output")"
-pass "apple: the user setup leaf runs omarchy-mac's setup-user, fails with it, and waits for the machine in an image build"
+pass "apple: the user setup leaf runs collie-mac's setup-user, fails with it, and waits for the machine in an image build"
 
 touch "$tmp/fail"
 leaf x86 "$user_leaf" COLLIE_IMAGE_ROOT="$tmp/booted" || fail "x86: the user setup leaf is a no-op" "$(cat "$tmp/output")"

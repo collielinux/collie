@@ -506,16 +506,16 @@ require_platform_fixtures() {
 }
 
 # A script reads the installed platform package's files from the fixed
-# /usr/share/omarchy-platform, which nothing in its environment moves. Copies
+# /usr/share/collie-platform, which nothing in its environment moves. Copies
 # script $1 to $2 reading fixture root $3 instead (a directory that doesn't
 # exist stands for no platform package), the way the security tests rewrite
 # other fixed paths.
 platform_root_copy() {
   local script="$1" copy="$2" fixture="$3"
 
-  sed -e "s|/usr/share/omarchy-platform|$fixture|g" "$script" >"$copy" &&
+  sed -e "s|/usr/share/collie-platform|$fixture|g" "$script" >"$copy" &&
     chmod +x "$copy" || fail "copy $script for a fixture platform root"
-  grep -qF -- "$fixture" "$copy" && ! grep -qF /usr/share/omarchy-platform "$copy" ||
+  grep -qF -- "$fixture" "$copy" && ! grep -qF /usr/share/collie-platform "$copy" ||
     fail "$(basename -- "$script") reads the platform root from the fixture"
 }
 
