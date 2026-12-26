@@ -264,8 +264,8 @@ assert(
       }
     })
   }
-  assertDeepEqual(shown({}), ['autohide'], 'menu offers Auto-hide Dock while the dock stays up')
-  assertDeepEqual(shown({ autohide: true }), ['always-on'], 'menu offers Always-on Dock while the dock hides')
+  assertDeepEqual(shown({ autohide: false }), ['autohide'], 'menu offers Auto-hide Dock while the dock stays up')
+  assertDeepEqual(shown({}), ['always-on'], 'menu offers Always-on Dock while the dock hides, as it does by default')
   fs.rmSync(home, { recursive: true, force: true })
 }
 

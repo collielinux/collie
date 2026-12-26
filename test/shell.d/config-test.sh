@@ -366,7 +366,7 @@ if bar_background glassy >/dev/null 2>&1; then
   fail "a bar whose blur can't be turned on reports failure"
 fi
 chmod u+w "$toggles_dir"
-[[ $(bar_background) == "none" && ! -f $glass_toggle ]] || fail "a bar whose blur can't be turned on keeps its old background" "$(bar_background)"
+[[ $(bar_background) == "opaque" && ! -f $glass_toggle ]] || fail "a bar whose blur can't be turned on keeps its old background" "$(bar_background)"
 pass "a bar whose blur can't change keeps its old background"
 
 HOME="$TMPDIR/home" COLLIE_PATH="$ROOT" collie-bar set collie.bluetooth enabled false --json
