@@ -307,15 +307,12 @@ assertDeepEqual(bar.entrySettings({ id: 'collie.clock', format: 'HH:mm' }), { fo
 assertEqual(bar.entryId({ id: 'collie.clock' }), 'collie.clock', 'bar extracts object entry ids')
 assertEqual(bar.entryId('collie.clock'), 'collie.clock', 'bar extracts string entry ids')
 
-// The section list lives in Util for QML and in BarModel and TrayModel for
-// plain JS; all three run the bar the same way.
+// The section list lives in Util for QML and in BarModel for plain JS; both
+// run the bar the same way.
 const utilSource = fs.readFileSync(root + '/shell/Commons/Util.qml', 'utf8')
 const utilSections = JSON.parse(utilSource.match(/readonly property var barSections: (\[[^\]]*\])/)[1])
 assertDeepEqual(bar.sections, ['left', 'centerBegin', 'center', 'centerEnd', 'right', 'tray'], 'the bar runs left, centerBegin, center, centerEnd, right, with tray in the tray\'s drawer')
 assertDeepEqual(utilSections, bar.sections, 'Util and BarModel list the same bar sections')
-const trayModel = requireFromRoot('shell/plugins/bar/widgets/TrayModel.js')
-for (const section of bar.sections)
-  assert(trayModel.layoutHasWidget({ [section]: ['collie.dropbox'] }, 'collie.dropbox'), `the tray finds a widget in ${section}`)
 
 // Panel tabbing and positional hotkeys take the center as one section.
 for (const region of ['centerBegin', 'center', 'centerEnd'])
