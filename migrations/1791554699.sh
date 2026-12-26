@@ -3,11 +3,11 @@ echo "Switch to Collie's power-profiles-daemon build with CPPC support for ARM l
 # Stock power-profiles-daemon has no driver for cppc_cpufreq, so ARM laptops
 # only get placeholder profiles that change nothing. pacman -Q also answers for
 # the provided name, so check for the Collie build itself.
-if collie-pkg-present power-profiles-daemon && collie-pkg-missing omarchy-power-profiles-daemon; then
+if collie-pkg-present power-profiles-daemon && collie-pkg-missing collie-power-profiles-daemon; then
   # One transaction with --ask 4 so pacman accepts replacing the conflicting
   # power-profiles-daemon in place; dependents stay satisfied through the
   # provides.
-  sudo pacman -S --noconfirm --ask 4 omarchy-power-profiles-daemon
+  sudo pacman -S --noconfirm --ask 4 collie-power-profiles-daemon
 
   # The running daemon keeps the old binary until restarted, and only the new
   # one offers a performance profile, so reapply the AC/battery choice after.
