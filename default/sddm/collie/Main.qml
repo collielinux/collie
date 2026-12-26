@@ -32,35 +32,65 @@ Rectangle {
   }
 
   // SDDM's user model offers name, real name and more, in that order.
-  function loadUser() {
-    for (var i = 0; i < userModel.rowCount(); i++) {
-      var index = userModel.index(i, 0)
-      if (userModel.data(index, Qt.UserRole + 1) !== currentUser) continue
+  property int userIndex: 0
+  readonly property int userCount: userModel.rowCount()
 
-      displayName = userModel.data(index, Qt.UserRole + 2) || currentUser
-      return
+  function userField(row, field) {
+    return (userModel.data(userModel.index(row, 0), Qt.UserRole + field) || "").toString()
+  }
+
+  function showUser(row) {
+    userIndex = row
+    currentUser = userField(row, 1)
+    displayName = userField(row, 2) || currentUser
+    loginFailed = false
+    password.text = ""
+    loadLook()
+    password.forceActiveFocus()
+  }
+
+  // The user who logged in last, or the first one before anyone has.
+  function showLastUser() {
+    for (var i = 0; i < userCount; i++) {
+      if (userField(i, 1) === userModel.lastUser) return showUser(i)
     }
+    if (userCount > 0) showUser(0)
+  }
+
+  function switchUser(step) {
+    if (userCount > 1) showUser((userIndex + step + userCount) % userCount)
+  }
+
+  // The packaged colors, for a user who has saved none.
+  property var packagedLook: null
+
+  function applyLook(look) {
+    root.color = look.background
+    root.textColor = look.foreground
+    root.accentColor = look.accent
   }
 
   // The theme colors collie-theme-set-login left. Another user's file, so only
   // plain hex colors are taken from it.
   function loadLook() {
+    // As text: a color kept in an object goes on following its property.
+    if (!packagedLook) packagedLook = { background: String(root.color), foreground: String(root.textColor), accent: String(root.accentColor) }
     if (!currentUser) return
+    var user = currentUser
     var request = new XMLHttpRequest()
     request.onreadystatechange = function() {
-      if (request.readyState !== XMLHttpRequest.DONE) return
+      if (request.readyState !== XMLHttpRequest.DONE || user !== root.currentUser) return
       try {
         var look = JSON.parse(request.responseText)
         var valid = function(value) { return /^#[0-9a-fA-F]{6}$/.test(value) }
-        if (!valid(look.background) || !valid(look.foreground) || !valid(look.accent)) return
-        root.color = look.background
-        root.textColor = look.foreground
-        root.accentColor = look.accent
+        if (!valid(look.background) || !valid(look.foreground) || !valid(look.accent)) look = packagedLook
+        applyLook(look)
       } catch (e) {
-        // Nothing saved yet: keep the packaged colors.
+        // Nothing saved yet.
+        applyLook(packagedLook)
       }
     }
-    request.open("GET", "file:///var/lib/collie/login/" + currentUser + ".json")
+    request.open("GET", "file:///var/lib/collie/login/" + user + ".json")
     request.send()
   }
 
@@ -106,16 +136,61 @@ Rectangle {
     }
   }
 
-  Text {
-    anchors.horizontalCenter: parent.horizontalCenter
+  // Who is logging in. With more than one account, pointing here brings up an
+  // arrow on each side to switch; Left and Right do the same from the keyboard.
+  Item {
+    id: userSwitcher
+    anchors.horizontalCenter: entry.horizontalCenter
     anchors.bottom: entry.top
-    anchors.bottomMargin: 14
-    textFormat: Text.PlainText
-    text: root.displayName
-    color: root.textColor
-    font.family: root.fontFamily
-    font.pixelSize: 16
-    font.weight: Font.DemiBold
+    anchors.bottomMargin: 6
+    width: entry.width
+    height: 36
+
+    HoverHandler { id: switcherHover }
+
+    Text {
+      anchors.centerIn: parent
+      width: parent.width - 2 * parent.height
+      horizontalAlignment: Text.AlignHCenter
+      elide: Text.ElideRight
+      textFormat: Text.PlainText
+      text: root.displayName
+      color: root.textColor
+      font.family: root.fontFamily
+      font.pixelSize: 16
+      font.weight: Font.DemiBold
+    }
+
+    Repeater {
+      model: root.userCount > 1 ? [-1, 1] : []
+
+      Rectangle {
+        required property int modelData
+        x: modelData < 0 ? 0 : userSwitcher.width - width
+        width: height
+        height: userSwitcher.height
+        radius: 10
+        color: Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, arrowArea.containsMouse ? 0.12 : 0)
+        opacity: switcherHover.hovered ? 1 : 0
+
+        Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+
+        Text {
+          anchors.centerIn: parent
+          text: parent.modelData < 0 ? "\u2039" : "\u203A"
+          color: root.textColor
+          font.family: root.fontFamily
+          font.pixelSize: 24
+        }
+
+        MouseArea {
+          id: arrowArea
+          anchors.fill: parent
+          hoverEnabled: true
+          onClicked: root.switchUser(parent.modelData)
+        }
+      }
+    }
   }
 
   Rectangle {
@@ -155,6 +230,9 @@ Rectangle {
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
           sddm.login(root.currentUser, password.text, root.sessionIndex)
           event.accepted = true
+        } else if (text.length === 0 && (event.key === Qt.Key_Left || event.key === Qt.Key_Right)) {
+          root.switchUser(event.key === Qt.Key_Left ? -1 : 1)
+          event.accepted = true
         }
       }
     }
@@ -173,8 +251,7 @@ Rectangle {
   }
 
   Component.onCompleted: {
-    loadUser()
-    loadLook()
+    showLastUser()
     password.forceActiveFocus()
   }
 }
