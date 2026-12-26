@@ -2,8 +2,6 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
-import QtQuick.Effects
-import QtQuick.Shapes
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -59,8 +57,7 @@ Item {
   property int expandedHeight: 475
   property int sliceWidth: 108
   property int sliceHeight: 432
-  property int sliceSpacing: -30
-  property int skewOffset: 28
+  property int sliceSpacing: 12
   property int bottomChromeHeight: showLabels ? (filterable ? 104 : 74) : (filterable ? 60 : 30)
   // Render only what fits on this display, plus one prefetch slice per side.
   readonly property int previewRadius: Math.max(1, Math.min(16, Math.ceil((panel.width - expandedWidth) / (2 * (sliceWidth + sliceSpacing))) + 1))
@@ -91,9 +88,8 @@ Item {
   }
 
   // The card renders at opacity 0 until every visible preview has decoded
-  // and its masked layers have presented, so the picker lands in one
-  // complete frame instead of flashing its images in as each asynchronous
-  // decode and layer upload finishes.
+  // and been presented, so the picker lands in one complete frame instead of
+  // flashing its images in as each asynchronous decode finishes.
   function allPreviewsSettled() {
     if (!opened || !imagesLoaded || layoutSettled || imageArray.length === 0 || imageCards.count === 0) return false
     for (var i = 0; i < imageCards.count; i++) {
@@ -641,7 +637,7 @@ Item {
     }
 
     // Count presented frames while the card pre-renders below; two frames
-    // prove its masked layers uploaded on this fresh surface.
+    // prove its images uploaded on this fresh surface.
     FrameAnimation {
       running: root.opened && !root.layoutSettled && root.renderedFrames < 2
       onTriggered: {
@@ -758,44 +754,8 @@ Item {
               y: selected ? 0 : (root.expandedHeight - root.sliceHeight) / 2
               z: selected ? 100 : 50 - Math.min(Math.abs(relativeIndex), 40)
 
-              readonly property real skAbs: Math.abs(root.skewOffset)
-              readonly property real topLeft: root.skewOffset >= 0 ? skAbs : 0
-              readonly property real topRight: root.skewOffset >= 0 ? width : width - skAbs
-              readonly property real bottomRight: root.skewOffset >= 0 ? width - skAbs : width
-              readonly property real bottomLeft: root.skewOffset >= 0 ? 0 : skAbs
-
-              Item {
-                id: maskShape
-                anchors.fill: parent
-                visible: false
-                layer.enabled: true
-
-                Shape {
-                  anchors.fill: parent
-                  antialiasing: true
-                  preferredRendererType: Shape.CurveRenderer
-                  ShapePath {
-                    fillColor: "white"
-                    strokeColor: "transparent"
-                    startX: item.topLeft; startY: 0
-                    PathLine { x: item.topRight; y: 0 }
-                    PathLine { x: item.bottomRight; y: item.height }
-                    PathLine { x: item.bottomLeft; y: item.height }
-                    PathLine { x: item.topLeft; y: 0 }
-                  }
-                }
-              }
-
               Item {
                 anchors.fill: parent
-                layer.enabled: true
-                layer.smooth: true
-                layer.effect: MultiEffect {
-                  maskEnabled: true
-                  maskSource: maskShape
-                  maskThresholdMin: 0.3
-                  maskSpreadAtMin: 0.3
-                }
 
                 Rectangle { anchors.fill: parent; color: root.dimColor }
 
@@ -825,20 +785,11 @@ Item {
                 }
               }
 
-              Shape {
+              Rectangle {
                 anchors.fill: parent
-                antialiasing: true
-                preferredRendererType: Shape.CurveRenderer
-                ShapePath {
-                  fillColor: "transparent"
-                  strokeColor: item.selected ? root.selectedBorder : root.unselectedBorder
-                  strokeWidth: item.selected ? 3 : 1
-                  startX: item.topLeft; startY: 0
-                  PathLine { x: item.topRight; y: 0 }
-                  PathLine { x: item.bottomRight; y: item.height }
-                  PathLine { x: item.bottomLeft; y: item.height }
-                  PathLine { x: item.topLeft; y: 0 }
-                }
+                color: "transparent"
+                border.color: item.selected ? root.selectedBorder : root.unselectedBorder
+                border.width: item.selected ? 3 : 1
               }
 
               MouseArea {
