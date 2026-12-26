@@ -62,18 +62,20 @@ for platform in $platforms; do
     server=$(sed -n '/^\[omarchy\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
     [[ $server == "https://pkgs.omarchy.org/$channel/\$arch" ]] ||
       fail "$platform $channel: Collie's $channel repository" "$server"
-    # The Arch mirror is the same channel's: x86's at <channel>-mirror, Arch
-    # Linux ARM's at arm-<channel>-mirror, edge without the channel.
-    case $platform in
-      x86) host=mirror.omarchy.org layout='$repo/os/$arch' ;;
-      *) host=arm-mirror.omarchy.org layout='$arch/$repo' ;;
-    esac
-    [[ $channel == "edge" ]] || host=${host/mirror/$channel-mirror}
+    # x86 takes Arch from Arch's own mirrors on every channel. Arch Linux ARM's
+    # is the channel's: arm-<channel>-mirror, edge without the channel.
     mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist-$channel")
-    [[ $mirror == "https://$host/$layout" ]] || fail "$platform $channel: the $channel Arch mirror" "$mirror"
+    if [[ $platform == "x86" ]]; then
+      [[ $mirror != *omarchy* && $mirror == 'https://geo.mirror.pkgbuild.com/$repo/os/$arch'* ]] ||
+        fail "$platform $channel: Arch's own mirrors" "$mirror"
+    else
+      host=arm-mirror.omarchy.org
+      [[ $channel == "edge" ]] || host=${host/mirror/$channel-mirror}
+      [[ $mirror == "https://$host/"'$arch/$repo' ]] || fail "$platform $channel: the $channel Arch mirror" "$mirror"
+    fi
   done
 done
-pass "every platform has templates for stable, rc and edge, each with its repositories in order and its channel's mirrors"
+pass "every platform has templates for stable, rc and edge, each with its repositories in order and its mirrors"
 
 # collie-version-channel names each template pair's channel: the menu's
 # checkmarks and a refresh with no channel go by it.
@@ -86,6 +88,10 @@ for platform in $platforms; do
     cp "$templates/mirrorlist-$channel" "$work/mirrorlist"
     said=$(bash "$work/version-channel")
     [[ $said == "$channel" ]] || fail "$platform $channel: collie-version-channel names it" "$said"
+    # A pacman.conf written before it named its channel.
+    sed -i '/^# Collie channel:/d' "$work/pacman.conf"
+    said=$(bash "$work/version-channel")
+    [[ $said == "$channel" ]] || fail "$platform $channel: collie-version-channel knows an older pacman.conf" "$said"
   done
 done
 pass "collie-version-channel names the channel of every platform's templates"

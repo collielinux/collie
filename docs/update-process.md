@@ -261,7 +261,7 @@ update icon launches `collie-update` in a floating terminal.
 
 Updates install whatever the active channel points at. `collie-channel-set
 <stable|beta|dev>` switches channels: stable and beta select
-which pacman repo the mirrorlist points at (beta uses the `rc` templates; `rc` and `edge` are accepted as its old names) and install the `collie-desktop` package through a guard-allowed pacman run, while `dev` uses the `edge` templates and `collie-desktop-dev`, and links
+which repositories pacman.conf lists (beta uses the `rc` templates; `rc` and `edge` are accepted as its old names) and install the `collie-desktop` package through a guard-allowed pacman run, while `dev` uses the `edge` templates and `collie-desktop-dev`, and links
 the runtime to a checkout of the `dev` branch via the dev-link mechanism, after which
 `collie update` fast-forwards that checkout instead of upgrading a package.
 The refresh before that swap ignores `collie-desktop-dev` and `collie-settings-dev` on stable and rc, so an old build of them still listed in those repositories can't replace an edge machine's tree before the swap installs the release.
@@ -272,8 +272,8 @@ Every platform has its own pacman.conf and mirrorlist for each channel it offers
 
 There is no version file at runtime. `collie-version` derives the version from
 `pacman -Q` on whichever package is installed, or reports `dev (<hash>)` for a
-linked checkout, and `collie-version-channel` sniffs the mirrorlist and
-pacman.conf to answer which channel is active.
+linked checkout, and `collie-version-channel` reads the
+`# Collie channel:` comment in pacman.conf to answer which channel is active.
 
 ## Update-related binaries
 

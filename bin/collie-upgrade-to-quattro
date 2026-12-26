@@ -318,18 +318,16 @@ discover_hyprland_signature() {
 channel=$(normalize_channel "${channel_override:-stable}")
 
 collie_server='https://cpkgs.embie.tech/collie/$arch'
+mirror_server='https://geo.mirror.pkgbuild.com/$repo/os/$arch'
 
 case "$channel" in
   stable)
-    mirror_server='https://stable-mirror.omarchy.org/$repo/os/$arch'
     package_server='https://pkgs.omarchy.org/stable/$arch'
     ;;
   rc)
-    mirror_server='https://rc-mirror.omarchy.org/$repo/os/$arch'
     package_server='https://pkgs.omarchy.org/edge/$arch'
     ;;
   edge)
-    mirror_server='https://mirror.omarchy.org/$repo/os/$arch'
     package_server='https://pkgs.omarchy.org/edge/$arch'
     ;;
 esac

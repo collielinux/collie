@@ -37,15 +37,12 @@ apply stable
 chmod 644 "$TARGET_ROOT/etc/pacman.conf"
 pass "refresh keeps existing config file modes"
 
+tuna='Server = https://mirrors.tuna.tsinghua.edu.cn/archlinux/$repo/os/$arch'
+ustc='Server = https://mirrors.ustc.edu.cn/archlinux/$repo/os/$arch'
 printf 'cn\n' > "$TARGET_ROOT/etc/collie/region"
 for channel in stable rc edge; do
-  case "$channel" in
-    stable) host=stable-mirror.omarchy ;;
-    rc) host=rc-mirror.omarchy ;;
-    edge) host=mirror.omarchy ;;
-  esac
   apply "$channel"
-  expected=$(printf 'Server = https://%s.cn/$repo/os/$arch\nServer = https://%s.org/$repo/os/$arch' "$host" "$host")
+  expected=$(printf '%s\n' "$tuna" "$ustc" && cat "$ROOT/default/pacman/mirrorlist-$channel")
   [[ $(<"$TARGET_ROOT/etc/pacman.d/mirrorlist") == "$expected" ]] || fail "$channel mirror order and variables"
   # The template plus one line: the China copy of [omarchy] ahead of .org.
   sed "/^\[omarchy\]\$/a Server = https://pkgs.omarchy.cn/$channel/\$arch" \
@@ -57,7 +54,7 @@ for channel in stable rc edge; do
   cmp "$TARGET_ROOT/etc/pacman.conf.bak" "$TARGET_ROOT/etc/pacman.conf"
   cmp "$TARGET_ROOT/etc/pacman.d/mirrorlist.bak" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
 done
-pass "China puts its channel and [omarchy] mirrors first, keeps the global ones as fallback, and is idempotent"
+pass "China puts its Arch and [omarchy] mirrors first, keeps the global ones as fallback, and is idempotent"
 
 cp "$TARGET_ROOT/etc/pacman.conf" "$scratch/before.conf"
 cp "$TARGET_ROOT/etc/pacman.d/mirrorlist" "$scratch/before.mirrors"
@@ -92,8 +89,8 @@ mkdir -p "$scratch/rendered"
 rg -qxF 'Server = https://pkgs.omarchy.org/rc/$arch' "$scratch/rendered/pacman.conf"
 [[ $(grep -A2 -xF '[omarchy]' "$scratch/rendered/pacman.conf") == $'[omarchy]\nServer = https://pkgs.omarchy.cn/rc/$arch\nServer = https://pkgs.omarchy.org/rc/$arch' ]] ||
   fail "render puts the China [omarchy] server first"
-[[ $(<"$scratch/rendered/mirrorlist") == $'Server = https://rc-mirror.omarchy.cn/$repo/os/$arch\nServer = https://rc-mirror.omarchy.org/$repo/os/$arch' ]] ||
-  fail "render puts the regional channel mirror first"
+[[ $(head -n 1 "$scratch/rendered/mirrorlist") == "$tuna" ]] ||
+  fail "render puts the regional Arch mirror first"
 cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
 pass "render builds the regional channel files without touching the target"
 
@@ -134,7 +131,8 @@ region = Path(os.environ["ROOT"]) / "default/regions/cn"
 # Mirrors of the same repositories only: no new repository, so no new signing keys.
 for fragment in region.glob("pacman/*.prepend"):
     for line in fragment.read_text().splitlines():
-        assert line.startswith("Server = https://") and ".omarchy.cn/" in line, (fragment.name, line)
+        hosts = (".omarchy.cn/",) if fragment.name.startswith("collie-") else ("mirrors.tuna.tsinghua.edu.cn/archlinux/", "mirrors.ustc.edu.cn/archlinux/")
+        assert line.startswith("Server = https://") and any(host in line for host in hosts), (fragment.name, line)
 PY
 pass "China profile only reorders mirrors of the repositories every install already trusts"
 
