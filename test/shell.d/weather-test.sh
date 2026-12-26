@@ -61,6 +61,9 @@ assertEqual(weather.formatTemp(22, false), '22°C', 'weather formats metric temp
 assertEqual(weather.shouldUseImperial('', 'en_US', ''), true, 'weather falls back to US locale for imperial units')
 assertEqual(weather.shouldUseImperial('', 'en_US', 'Denmark'), false, 'weather prefers reported metric country over US locale')
 assertEqual(weather.shouldUseImperial('', 'da_DK', 'United States of America'), true, 'weather prefers reported imperial country over metric locale')
+const zones = '# tzdb\nAR\t-3436-05827\tAmerica/Argentina/Buenos_Aires\tBuenos Aires\nUS\t+404251-0740023\tAmerica/New_York\tEastern\nDE\t+5230+01322\tEurope/Berlin\tmost'
+assertEqual(weather.shouldUseImperial('', 'en_US', weather.countryForTimezone(zones, 'Europe/Berlin')), false, 'weather goes metric by time zone, over a US locale')
+assertEqual(weather.shouldUseImperial('', 'de_DE', weather.countryForTimezone(zones, 'America/New_York')), true, 'weather goes imperial by time zone, over a metric locale')
 assertEqual(weather.shouldUseImperial('metric', 'en_US', 'United States of America'), false, 'weather metric override wins')
 assertEqual(weather.shouldUseImperial('imperial', 'da_DK', 'Denmark'), true, 'weather imperial override wins')
 assertEqual(weather.dayName('2026-05-25'), 'Monday', 'weather derives day names')

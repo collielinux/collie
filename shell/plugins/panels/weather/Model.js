@@ -127,8 +127,20 @@ function countryUsesImperial(countryName) {
     .toLowerCase()
   if (!country) return null
   if (country === "us" || country === "usa" || country === "united states" || country === "united states of america") return true
+  if (country === "lr" || country === "mm") return true
   if (country === "liberia" || country === "myanmar" || country === "burma") return true
   return false
+}
+
+// The two-letter code of the country a time zone belongs to, from the text of
+// /usr/share/zoneinfo/zone.tab: code, coordinates and zone, tab-separated.
+function countryForTimezone(zoneTab, timezone) {
+  var lines = String(zoneTab || "").split("\n")
+  for (var i = 0; i < lines.length; i++) {
+    var fields = lines[i].split("\t")
+    if (fields.length >= 3 && fields[0].charAt(0) !== "#" && fields[2] === timezone) return fields[0]
+  }
+  return ""
 }
 
 function shouldUseImperial(unitOverride, localeName, countryName) {
@@ -300,6 +312,7 @@ if (typeof module !== "undefined") {
     normalizedUnit: normalizedUnit,
     localeUsesImperial: localeUsesImperial,
     countryUsesImperial: countryUsesImperial,
+    countryForTimezone: countryForTimezone,
     shouldUseImperial: shouldUseImperial,
     dayName: dayName,
     openMeteoForecastDays: openMeteoForecastDays,
