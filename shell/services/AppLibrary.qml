@@ -279,17 +279,20 @@ Item {
         var parts = String(line).split("\t")
         if (parts.length !== 2) return
         root.pendingStyledIcons[parts[0]] = parts[1]
-        if (!styledIconsBatch.running) styledIconsBatch.start()
+        if (!iconStyler.running) showStyledIcons.restart()
       }
     }
-    onExited: root.styleIcons()
+    onExited: {
+      showStyledIcons.restart()
+      root.styleIcons()
+    }
   }
 
-  // Shows the icons as they are drawn, a batch at a time. Started by each line
-  // rather than the exit, which can come before the last lines.
+  // Shows the drawings together once all are done, so a style change never
+  // leaves a mix on screen. The wait is for lines that arrive after the exit.
   Timer {
-    id: styledIconsBatch
-    interval: 200
+    id: showStyledIcons
+    interval: 50
     onTriggered: root.styledIcons = Object.assign({}, root.styledIcons, root.pendingStyledIcons)
   }
 

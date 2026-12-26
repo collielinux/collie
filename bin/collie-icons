@@ -23,9 +23,8 @@ USAGE
 # ------------------------------------------------------------------- rendering
 #
 # The shell runs `collie-icons render <style> <accent> <icon file>...` for the
-# icons it is about to show. It prints "<icon file><TAB><styled file>" for each,
-# the ones drawn before first. An icon that cannot be drawn prints nothing, and
-# the shell shows it as it is.
+# icons it is about to show. It prints "<icon file><TAB><styled file>" for each.
+# An icon that cannot be drawn prints nothing, and the shell shows it as it is.
 
 # Part of the cache's path: raise it when a change here should redraw everything.
 RENDER_VERSION=1
