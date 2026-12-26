@@ -18,8 +18,8 @@ separate `collie-pkgs` repository, under `pkgbuilds/`):
   plymouth theme, sddm theme, branding, plus the limine/snapper configs
   (mkinitcpio hooks, limine-entry-tool drop-ins, snapper template, the
   `default/limine/` and `default/snapper/` trees, and the boot/snapshot
-  story end-to-end). Also ships the three debug binaries
-  (`collie-debug`, `collie-debug-idle`, `collie-upload-log`) needed by
+  story end-to-end). Also ships the two debug binaries
+  (`collie-debug`, `collie-debug-idle`) needed by
   the live ISO env.
 
 Two other packages live in `collie-pkgs` but stand alone:
@@ -73,8 +73,7 @@ collie/                            built into          installed at
 bin/collie-*                  ──►  collie             /usr/bin/collie-*
                                                         (and symlinks in /usr/share/collie/bin/)
 bin/collie-debug,
-bin/collie-debug-idle,
-bin/collie-upload-log         ──►  collie-settings    /usr/bin/  (needed before collie is installed)
+bin/collie-debug-idle         ──►  collie-settings    /usr/bin/  (needed before collie is installed)
 
 default/libalpm/hooks/*.hook
                                 ──►  collie             /usr/share/libalpm/hooks/*.hook

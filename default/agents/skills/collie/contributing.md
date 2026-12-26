@@ -23,9 +23,8 @@ collie version
 # Generate the diagnostic log (also written to /tmp/collie-debug.log)
 collie debug --no-sudo --print
 
-# Interactive variant: `collie debug` offers to upload the log to
-# logs.omarchy.org (expires after 24h) and prints a shareable URL to
-# include in the issue.
+# Interactive variant: `collie debug` shows the log or saves it in the
+# current directory. Nothing is uploaded.
 ```
 
 **Capture the problem on screen.** A screenshot or short recording of the bug
@@ -45,7 +44,7 @@ gh issue create --repo collielinux/collie --title "..." --body "..."
 ```
 
 Include: what happened, what was expected, steps to reproduce, system details,
-the debug log URL (or attached log), and the capture.
+the debug log as an attachment, and the capture. The log names the machine and lists its hardware and packages, so have the user read it before it goes in a public issue.
 
 ## Submitting a PR
 

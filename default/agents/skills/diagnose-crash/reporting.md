@@ -85,8 +85,7 @@ gh issue create --repo collielinux/collie --title "..." --body "..."
 
 Include what happened, what was expected, steps to reproduce, system details from
 `collie version`, and diagnostics from `collie debug --no-sudo --print` (which
-also writes `/tmp/collie-debug.log`; the interactive `collie debug` can upload
-it and print a shareable URL worth including).
+also writes `/tmp/collie-debug.log`, worth attaching once the user has read it).
 
 `gh` cannot attach media. If a screenshot would help, save one and give the user
 the path to drag into the web form.
