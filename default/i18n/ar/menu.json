@@ -462,9 +462,6 @@
     "label": "الإملاء الصوتي",
     "title": "الإملاء الصوتي الافتراضي"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "الطرفية",
     "title": "الطرفية الافتراضية"
@@ -850,9 +847,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"

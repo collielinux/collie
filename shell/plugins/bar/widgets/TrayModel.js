@@ -1,49 +1,3 @@
-function text(value) {
-  return String(value || "").toLowerCase()
-}
-
-function itemNamed(item, name) {
-  if (!item) return false
-  return text(item.id).indexOf(name) !== -1
-    || text(item.title).indexOf(name) !== -1
-    || text(item.tooltipTitle).indexOf(name) !== -1
-}
-
-function entryId(entry) {
-  if (typeof entry === "string") return entry
-  if (entry && typeof entry === "object") {
-    var id = entry.id
-    if (id !== undefined && id !== null && String(id) !== "") return String(id)
-  }
-  return ""
-}
-
-function layoutHasWidget(layout, id) {
-  var sections = ["left", "centerBegin", "center", "centerEnd", "right", "tray"]
-  for (var s = 0; s < sections.length; s++) {
-    var entries = layout && layout[sections[s]]
-    if (!Array.isArray(entries)) continue
-    for (var i = 0; i < entries.length; i++) {
-      if (entryId(entries[i]) === id) return true
-    }
-  }
-  return false
-}
-
-// A bar widget that stands in for an app's tray item takes its place: the app's
-// own icon would only show the same thing twice.
-var widgetsForTrayItems = [
-  { widget: "superwhisper.panel", item: "superwhisper" }
-]
-
-function ownedByCollie(item, layout) {
-  for (var i = 0; i < widgetsForTrayItems.length; i++) {
-    var owner = widgetsForTrayItems[i]
-    if (itemNamed(item, owner.item) && layoutHasWidget(layout, owner.widget)) return true
-  }
-  return false
-}
-
 // The stretch of the tray section, from `start` and `length` long along the
 // bar, that the drawer's clip, from `clipStart` and `clipLength` long, shows:
 // { start, length }, or null while it shows none of it. An empty section
@@ -61,10 +15,6 @@ function shownSpan(clipStart, clipLength, start, length) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    shownSpan: shownSpan,
-    itemNamed: itemNamed,
-    entryId: entryId,
-    layoutHasWidget: layoutHasWidget,
-    ownedByCollie: ownedByCollie
+    shownSpan: shownSpan
   }
 }

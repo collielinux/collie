@@ -462,9 +462,6 @@
     "label": "Ovozli kiritish",
     "title": "Standart ovozli kiritish"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "Terminal",
     "title": "Standart terminal"
@@ -850,9 +847,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"

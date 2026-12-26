@@ -462,9 +462,6 @@
     "label": "ඩික්ටේෂනය",
     "title": "පෙරනිමි ඩික්ටේෂනය"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "ටර්මිනලය",
     "title": "පෙරනිමි ටර්මිනලය"
@@ -850,9 +847,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"

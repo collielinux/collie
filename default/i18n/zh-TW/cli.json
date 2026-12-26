@@ -107,7 +107,6 @@
   "default.terminalSet": "%1 已設為預設終端機",
   "dictation.hexReady": "Hex 聽寫已就緒",
   "dictation.hint": "按住 Right Alt 聽寫，或按 Alt + Space 切換。",
-  "dictation.superwhisperReady": "Superwhisper 聽寫已就緒",
   "directBoot.disable": "停用直接開機（移除 Collie EFI 項目）？",
   "directBoot.setup": "設定直接開機（快照開機將需透過 bios 進行）？",
   "display.restartFootForFontSize": "重新啟動 Foot 以套用新的終端機字型大小",

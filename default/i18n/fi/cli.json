@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 on nyt oletuspääte",
   "dictation.hexReady": "Hex-sanelu valmis",
   "dictation.hint": "Pidä oikea Alt pohjassa sanelua varten tai vaihda Alt + Space -näppäimillä.",
-  "dictation.superwhisperReady": "Superwhisper-sanelu valmis",
   "directBoot.disable": "Poistetaanko suora käynnistys käytöstä (poistaa Collie EFI -merkinnän)?",
   "directBoot.setup": "Määritetäänkö suora käynnistys (tilannevedoksesta käynnistys on tehtävä biosin kautta)?",
   "display.restartFootForFontSize": "Käynnistä Foot uudelleen ottaaksesi uuden päätteen fonttikoon käyttöön",

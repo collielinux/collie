@@ -462,9 +462,6 @@
     "label": "Диктовка",
     "title": "Диктовка по умолчанию"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "Терминал",
     "title": "Терминал по умолчанию"
@@ -850,9 +847,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"

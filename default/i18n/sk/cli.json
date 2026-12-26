@@ -109,7 +109,6 @@
   "default.terminalSet": "%1 je teraz predvolený terminál",
   "dictation.hexReady": "Diktovanie Hex pripravené",
   "dictation.hint": "Na diktovanie podržte pravý Alt, alebo prepnite Alt + Space.",
-  "dictation.superwhisperReady": "Diktovanie Superwhisper pripravené",
   "directBoot.disable": "Vypnúť priamy boot (odstrániť záznam EFI pre Collie)?",
   "directBoot.setup": "Nastaviť priamy boot (spúšťanie zo snímok potom len cez bios)?",
   "display.restartFootForFontSize": "Reštartujte Foot pre použitie novej veľkosti písma terminálu",

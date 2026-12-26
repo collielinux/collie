@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 artık varsayılan terminal",
   "dictation.hexReady": "Hex Dikte Hazır",
   "dictation.hint": "Dikte için Sağ Alt tuşunu basılı tutun veya Alt + Space ile açıp kapatın.",
-  "dictation.superwhisperReady": "Superwhisper Dikte Hazır",
   "directBoot.disable": "Doğrudan önyükleme devre dışı bırakılsın mı (Collie EFI girdisi kaldırılır)?",
   "directBoot.setup": "Doğrudan önyükleme kurulsun mu (anlık görüntüden önyükleme BIOS üzerinden yapılmalıdır)?",
   "display.restartFootForFontSize": "Yeni terminal yazı tipi boyutunu uygulamak için Foot'u yeniden başlatın",

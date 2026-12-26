@@ -109,7 +109,6 @@
   "default.terminalSet": "%1 ara és el terminal per defecte",
   "dictation.hexReady": "Dictat de Hex a punt",
   "dictation.hint": "Mantingues premut l'Alt dret per dictar, o alterna amb Alt + Space.",
-  "dictation.superwhisperReady": "Dictat de Superwhisper a punt",
   "directBoot.disable": "Desactivar l'arrencada directa (eliminar l'entrada EFI d'Collie)?",
   "directBoot.setup": "Configurar l'arrencada directa (l'arrencada des d'instantànies s'haurà de fer des de la BIOS)?",
   "display.restartFootForFontSize": "Reinicia Foot per aplicar la nova mida de lletra del terminal",

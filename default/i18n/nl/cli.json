@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 is nu de standaardterminal",
   "dictation.hexReady": "Hex-dicteren klaar",
   "dictation.hint": "Houd Right Alt ingedrukt om te dicteren, of zet dicteren aan/uit met Alt + Space.",
-  "dictation.superwhisperReady": "Superwhisper-dicteren klaar",
   "directBoot.disable": "Direct opstarten uitschakelen (Collie EFI-vermelding verwijderen)?",
   "directBoot.setup": "Direct opstarten instellen (snapshot opstarten kan dan alleen via bios)?",
   "display.restartFootForFontSize": "Herstart Foot om de nieuwe lettergrootte van de terminal toe te passen",

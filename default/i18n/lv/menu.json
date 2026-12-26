@@ -462,9 +462,6 @@
     "label": "Diktēšana",
     "title": "Noklusējuma diktēšana"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "Terminālis",
     "title": "Noklusējuma terminālis"
@@ -850,9 +847,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"

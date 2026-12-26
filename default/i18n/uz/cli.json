@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 endi standart terminal",
   "dictation.hexReady": "Hex ovozli kiritish tayyor",
   "dictation.hint": "Ovozli kiritish uchun Oʻng Alt ni bosib turing yoki Alt + Space bilan almashtiring.",
-  "dictation.superwhisperReady": "Superwhisper ovozli kiritish tayyor",
   "directBoot.disable": "Toʻgʻridan-toʻgʻri yuklanish oʻchirilsinmi (Collie EFI yozuvi olib tashlanadi)?",
   "directBoot.setup": "Toʻgʻridan-toʻgʻri yuklanish sozlansinmi (snapshot yuklanishi bios orqali qilinishi kerak)?",
   "display.restartFootForFontSize": "Yangi terminal shrift oʻlchamini qoʻllash uchun Foot ni qayta boshlang",

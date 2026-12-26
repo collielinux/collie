@@ -107,7 +107,6 @@
   "default.terminalSet": "%1 が既定のターミナルになりました",
   "dictation.hexReady": "Hex 音声入力の準備が完了しました",
   "dictation.hint": "右 Alt を長押しで音声入力、Alt + Space で切り替え。",
-  "dictation.superwhisperReady": "Superwhisper 音声入力の準備が完了しました",
   "directBoot.disable": "ダイレクトブートを無効にしますか（Collie EFI エントリを削除します）？",
   "directBoot.setup": "ダイレクトブートを設定しますか（スナップショットの起動は bios から行う必要があります）？",
   "display.restartFootForFontSize": "新しいターミナルフォントサイズを適用するにはFootを再起動してください",

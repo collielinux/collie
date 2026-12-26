@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 is now the default terminal",
   "dictation.hexReady": "Hex Dictation Ready",
   "dictation.hint": "Hold Right Alt to dictate, or toggle with Alt + Space.",
-  "dictation.superwhisperReady": "Superwhisper Dictation Ready",
   "directBoot.disable": "Disable direct boot (remove Collie EFI entry)?",
   "directBoot.setup": "Setup direct boot (so snapshot booting must be done via bios)?",
   "display.restartFootForFontSize": "Restart Foot to apply the new terminal font size",

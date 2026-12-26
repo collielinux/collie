@@ -108,7 +108,6 @@
   "default.terminalSet": "Το %1 είναι πλέον το προεπιλεγμένο τερματικό",
   "dictation.hexReady": "Η υπαγόρευση Hex είναι έτοιμη",
   "dictation.hint": "Κρατήστε πατημένο το Right Alt για υπαγόρευση ή πατήστε Alt + Space για εναλλαγή.",
-  "dictation.superwhisperReady": "Η υπαγόρευση Superwhisper είναι έτοιμη",
   "directBoot.disable": "Απενεργοποίηση απευθείας εκκίνησης (αφαίρεση καταχώρισης EFI του Collie);",
   "directBoot.setup": "Ρύθμιση απευθείας εκκίνησης (η εκκίνηση από στιγμιότυπα θα γίνεται μέσω BIOS);",
   "display.restartFootForFontSize": "Επανεκκίνησε το Foot για εφαρμογή του νέου μεγέθους γραμματοσειράς τερματικού",

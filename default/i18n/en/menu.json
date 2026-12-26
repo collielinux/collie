@@ -551,9 +551,6 @@
   "setup.default.dictation.hex": {
     "label": "Hex"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "Terminal",
     "title": "Default Terminal"
@@ -945,9 +942,6 @@
   },
   "remove.dictation.hex": {
     "label": "Hex"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"

@@ -110,7 +110,6 @@
   "default.terminalSet": "%1 тепер типовий термінал",
   "dictation.hexReady": "Диктування Hex готове",
   "dictation.hint": "Утримуйте правий Alt, щоб диктувати, або перемикайте за допомогою Alt + Space.",
-  "dictation.superwhisperReady": "Диктування Superwhisper готове",
   "directBoot.disable": "Вимкнути пряме завантаження (видалити запис Collie EFI)?",
   "directBoot.setup": "Налаштувати пряме завантаження (щоб завантаження зі знімків виконувалося через bios)?",
   "display.restartFootForFontSize": "Перезапустіть Foot, щоб застосувати новий розмір шрифту термінала",

@@ -12,8 +12,18 @@ hex_state() {
 }
 
 start() {
+  local result
+
+  # Hex comes preinstalled without its speech model. Its installer enables the
+  # service last, so until then the first dictation opens the setup, where the
+  # download shows its progress.
+  if ! systemctl --user is-enabled --quiet hex.service; then
+    collie-default-dictation hex
+    return
+  fi
+
   hex dictation start
-  local result=$?
+  result=$?
   if (( result == not_running )); then
     hex start >/dev/null && hex dictation start
   else

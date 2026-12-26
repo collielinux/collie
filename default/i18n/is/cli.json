@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 er nú sjálfgefinn terminal",
   "dictation.hexReady": "Hex upplestur tilbúinn",
   "dictation.hint": "Haltu inni hægri Alt fyrir upplestur, eða skiptu með Alt + Space.",
-  "dictation.superwhisperReady": "Superwhisper upplestur tilbúinn",
   "directBoot.disable": "Slökkva á beinni ræsingu (fjarlægja Collie EFI-færslu)?",
   "directBoot.setup": "Setja upp beina ræsingu (þá þarf að ræsa skyndimyndir í gegnum BIOS)?",
   "display.restartFootForFontSize": "Endurræstu Foot til að nota nýju leturstærð terminalsins",

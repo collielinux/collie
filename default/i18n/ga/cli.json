@@ -111,7 +111,6 @@
   "default.terminalSet": "Is é %1 an críochfort réamhshocraithe anois",
   "dictation.hexReady": "Deachtú Hex réidh",
   "dictation.hint": "Coinnigh Alt ar dheis síos chun deachtú, nó scoránaigh le Alt + Space.",
-  "dictation.superwhisperReady": "Deachtú Superwhisper réidh",
   "directBoot.disable": "Tosú díreach a dhíchumasú (iontráil EFI Collie a bhaint)?",
   "directBoot.setup": "Tosú díreach a shocrú (caithfear tosú seatanna a dhéanamh tríd an bios)?",
   "display.restartFootForFontSize": "Atosaigh Foot chun méid nua clú an chríochfoirt a chur i bhfeidhm",

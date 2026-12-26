@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 এখন ডিফল্ট টার্মিনাল",
   "dictation.hexReady": "Hex ডিকটেশন প্রস্তুত",
   "dictation.hint": "ডিকটেশনের জন্য Right Alt ধরে রাখুন, বা Alt + Space দিয়ে টগল করুন।",
-  "dictation.superwhisperReady": "Superwhisper ডিকটেশন প্রস্তুত",
   "directBoot.disable": "ডিরেক্ট বুট বন্ধ করবেন (Collie EFI এন্ট্রি সরাবেন)?",
   "directBoot.setup": "ডিরেক্ট বুট সেট আপ করবেন (তাই স্ন্যাপশট বুট bios দিয়ে করতে হবে)?",
   "display.restartFootForFontSize": "নতুন টার্মিনাল ফন্ট সাইজ প্রয়োগ করতে Foot পুনরায় চালু করুন",

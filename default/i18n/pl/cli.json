@@ -110,7 +110,6 @@
   "default.terminalSet": "%1 jest teraz domyślnym terminalem",
   "dictation.hexReady": "Dyktowanie Hex gotowe",
   "dictation.hint": "Przytrzymaj prawy Alt, aby dyktować, lub przełącz za pomocą Alt + Space.",
-  "dictation.superwhisperReady": "Dyktowanie Superwhisper gotowe",
   "directBoot.disable": "Wyłączyć bezpośredni rozruch (usunąć wpis EFI Collie)?",
   "directBoot.setup": "Ustawić bezpośredni rozruch (rozruch ze snapshotu tylko przez bios)?",
   "display.restartFootForFontSize": "Uruchom ponownie Foot, aby zastosować nowy rozmiar czcionki terminala",

@@ -462,9 +462,6 @@
     "label": "ডিকটেশন",
     "title": "ডিফল্ট ডিকটেশন"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "টার্মিনাল",
     "title": "ডিফল্ট টার্মিনাল"
@@ -850,9 +847,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"

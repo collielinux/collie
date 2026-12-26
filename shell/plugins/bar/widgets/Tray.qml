@@ -186,18 +186,12 @@ BarWidget {
     return "drawer"
   }
 
-  function ownedByCollie(item) {
-    var layout = root.bar && root.bar.layoutConfig ? root.bar.layoutConfig : null
-    return TrayModel.ownedByCollie(item, layout)
-  }
-
   function bucket(category) {
     var values = SystemTray.items.values
     var result = []
     for (var i = 0; i < values.length; i++) {
       var item = values[i]
       if (item.status === Status.Passive) continue
-      if (ownedByCollie(item)) continue
       if (category === "all") {
         result.push(item)
         continue

@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 е терминалът по подразбиране",
   "dictation.hexReady": "Hex диктовката е готова",
   "dictation.hint": "Задръжте Right Alt за диктовка или превключете с Alt + Space.",
-  "dictation.superwhisperReady": "Superwhisper диктовката е готова",
   "directBoot.disable": "Да се изключи директното стартиране (премахване на Collie EFI записа)?",
   "directBoot.setup": "Да се настрои директно стартиране (стартирането от моментна снимка ще е през bios)?",
   "display.restartFootForFontSize": "Рестартирай Foot за новия размер на шрифта на терминала",

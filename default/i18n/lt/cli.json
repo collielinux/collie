@@ -109,7 +109,6 @@
   "default.terminalSet": "%1 dabar yra numatytasis terminalas",
   "dictation.hexReady": "Hex diktavimas paruoštas",
   "dictation.hint": "Laikykite dešinįjį Alt diktavimui arba perjunkite su Alt + Space.",
-  "dictation.superwhisperReady": "Superwhisper diktavimas paruoštas",
   "directBoot.disable": "Išjungti tiesioginį paleidimą (pašalinti Collie EFI įrašą)?",
   "directBoot.setup": "Nustatyti tiesioginį paleidimą (momentines kopijas paleisti reikės per BIOS)?",
   "display.restartFootForFontSize": "Paleiskite Foot iš naujo, kad pritaikytumėte naują terminalo šrifto dydį",

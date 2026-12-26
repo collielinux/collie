@@ -2,7 +2,7 @@
 
 # collie:summary=Get or set the default dictation backend
 # collie:args=[backend]
-# collie:examples=collie default dictation | collie default dictation superwhisper
+# collie:examples=collie default dictation | collie default dictation hex
 
 if (($# > 1)); then
   echo "Usage: collie default dictation [backend]" >&2

@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 اکنون ترمینال پیش‌فرض است",
   "dictation.hexReady": "دیکته Hex آماده است",
   "dictation.hint": "برای دیکته Alt راست را نگه دارید، یا با Alt + Space تغییر وضعیت دهید.",
-  "dictation.superwhisperReady": "دیکته Superwhisper آماده است",
   "directBoot.disable": "بوت مستقیم غیرفعال شود (ورودی EFI‏ Collie حذف شود)؟",
   "directBoot.setup": "بوت مستقیم راه‌اندازی شود (پس بوت اسنپ‌شات باید از طریق bios انجام شود)؟",
   "display.restartFootForFontSize": "برای اعمال اندازه قلم جدید ترمینال، Foot را دوباره اجرا کنید",

@@ -107,7 +107,6 @@
   "default.terminalSet": "%1이(가) 이제 기본 터미널입니다",
   "dictation.hexReady": "Hex 받아쓰기 준비 완료",
   "dictation.hint": "오른쪽 Alt를 누른 채 받아쓰기하거나 Alt + Space로 전환하세요.",
-  "dictation.superwhisperReady": "Superwhisper 받아쓰기 준비 완료",
   "directBoot.disable": "직접 부팅을 비활성화할까요 (Collie EFI 항목 삭제)?",
   "directBoot.setup": "직접 부팅을 설정할까요 (스냅샷 부팅은 bios에서 해야 합니다)?",
   "display.restartFootForFontSize": "새 터미널 글꼴 크기를 적용하려면 Foot을 다시 시작하세요",

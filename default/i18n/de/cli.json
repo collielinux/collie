@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 ist jetzt das Standard-Terminal",
   "dictation.hexReady": "Hex-Diktat bereit",
   "dictation.hint": "Rechte Alt gedrückt halten zum Diktieren oder mit Alt + Space umschalten.",
-  "dictation.superwhisperReady": "Superwhisper-Diktat bereit",
   "directBoot.disable": "Direktstart deaktivieren (Collie EFI-Eintrag entfernen)?",
   "directBoot.setup": "Direktstart einrichten (Snapshot-Start dann nur über BIOS)?",
   "display.restartFootForFontSize": "Starte Foot neu, um die neue Terminal-Schriftgröße anzuwenden",

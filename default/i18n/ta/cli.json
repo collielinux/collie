@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 இப்போது இயல்புநிலை முனையம்",
   "dictation.hexReady": "Hex சொல்வதெழுதுதல் தயார்",
   "dictation.hint": "சொல்வதெழுத வலது Alt ஐ அழுத்திப் பிடிக்கவும், அல்லது Alt + Space உடன் மாற்றவும்.",
-  "dictation.superwhisperReady": "Superwhisper சொல்வதெழுதுதல் தயார்",
   "directBoot.disable": "நேரடி பூட்டை முடக்கவா (Collie EFI உள்ளீட்டை நீக்கவா)?",
   "directBoot.setup": "நேரடி பூட்டை அமைக்கவா (அப்போது snapshot பூட் bios வழியாகவே செய்ய வேண்டும்)?",
   "display.restartFootForFontSize": "புதிய முனைய எழுத்துரு அளவைப் பயன்படுத்த Foot ஐ மறுதொடக்கம் செய்யவும்",

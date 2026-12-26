@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 most az alapértelmezett terminál",
   "dictation.hexReady": "Hex diktálás kész",
   "dictation.hint": "Tartsd nyomva a Right Alt billentyűt a diktáláshoz, vagy kapcsold az Alt + Space billentyűkkel.",
-  "dictation.superwhisperReady": "Superwhisper diktálás kész",
   "directBoot.disable": "Letiltod a közvetlen indítást (Collie EFI-bejegyzés eltávolítása)?",
   "directBoot.setup": "Beállítod a közvetlen indítást (a pillanatfelvételről indítás ezután bios-ból megy)?",
   "display.restartFootForFontSize": "Indítsd újra a Foot alkalmazást az új terminálbetűmérethez",

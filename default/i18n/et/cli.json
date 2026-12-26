@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 on nüüd vaiketerminal",
   "dictation.hexReady": "Hex dikteerimine valmis",
   "dictation.hint": "Dikteerimiseks hoia all paremat Alt klahvi või lülita Alt + Space abil.",
-  "dictation.superwhisperReady": "Superwhisperi dikteerimine valmis",
   "directBoot.disable": "Keela otselaadimine (eemalda Collie EFI kirje)?",
   "directBoot.setup": "Seadista otselaadimine (hetketõmmisest laadimine käib siis bios kaudu)?",
   "display.restartFootForFontSize": "Uue terminali kirjasuuruse rakendamiseks taaskäivita Foot",

@@ -108,7 +108,6 @@
   "default.terminalSet": "%1 දැන් පෙරනිමි ටර්මිනලයයි",
   "dictation.hexReady": "Hex ඩික්ටේෂනය සූදානම්",
   "dictation.hint": "ඩික්ටේට් කිරීමට දකුණු Alt ඔබාගෙන සිටින්න, නැතිනම් Alt + Space යොදා ටොගල් කරන්න.",
-  "dictation.superwhisperReady": "Superwhisper ඩික්ටේෂනය සූදානම්",
   "directBoot.disable": "සෘජු ඇරඹුම අක්‍රිය කරන්නද (Collie EFI ඇතුළත් කිරීම ඉවත් කරන්න)?",
   "directBoot.setup": "සෘජු ඇරඹුම සකසන්නද (එවිට snapshot ඇරඹුම bios හරහා කළ යුතුය)?",
   "display.restartFootForFontSize": "අලුත් ටර්මිනල් ෆොන්ට ප්‍රමාණය යෙදීමට Foot නැවත අරඹන්න",

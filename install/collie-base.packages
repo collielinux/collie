@@ -54,6 +54,7 @@ gum
 gvfs-mtp
 gvfs-nfs
 gvfs-smb
+hex-bin
 hype
 imagemagick
 imv
@@ -120,7 +121,6 @@ signed
 slurp
 socat
 starship
-superwhisper-bin
 sushi
 system-config-printer
 tesseract

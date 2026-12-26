@@ -7,20 +7,6 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 run_node_test "tray model helpers" <<'JS'
 const tray = requireFromRoot('shell/plugins/bar/widgets/TrayModel.js')
 
-assert(tray.itemNamed({ id: 'dropbox-client' }, 'dropbox'), 'tray matches item ids')
-assert(tray.itemNamed({ title: 'Dropbox' }, 'dropbox'), 'tray matches item titles')
-assert(!tray.itemNamed({ id: 'nextcloud' }, 'dropbox'), 'tray ignores items named for something else')
-
-const layout = {
-  left: [{ id: 'collie.menu' }],
-  center: [],
-  right: [{ id: 'collie.dropbox' }, { id: 'collie.tray' }]
-}
-
-assert(!tray.ownedByCollie({ id: 'nextcloud' }, layout), 'tray keeps unrelated tray items')
-assert(tray.ownedByCollie({ id: 'superwhisper' }, { left: [], center: [], right: [{ id: 'superwhisper.panel' }] }), 'tray suppresses superwhisper when its panel widget is in bar')
-assert(!tray.ownedByCollie({ id: 'superwhisper' }, { left: [], center: [], right: [] }), 'tray keeps superwhisper when its panel widget is absent')
-
 // The bar outlines as much of the tray section as the sliding drawer shows,
 // never past the drawer.
 assertDeepEqual(tray.shownSpan(0, 100, 20, 30), { start: 20, length: 30 }, 'a section inside the open drawer shows whole')

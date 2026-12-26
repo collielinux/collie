@@ -109,7 +109,6 @@
   "default.terminalSet": "%1 é agora o terminal predefinido",
   "dictation.hexReady": "Ditado Hex pronto",
   "dictation.hint": "Mantenha premido o Alt direito para ditar, ou alterne com Alt + Space.",
-  "dictation.superwhisperReady": "Ditado Superwhisper pronto",
   "directBoot.disable": "Desativar o arranque direto (remover a entrada EFI do Collie)?",
   "directBoot.setup": "Configurar o arranque direto (arranque de snapshots só via BIOS)?",
   "display.restartFootForFontSize": "Reinicia o Foot para aplicar o novo tamanho de letra do terminal",

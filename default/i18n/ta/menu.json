@@ -462,9 +462,6 @@
     "label": "சொல்வதெழுதுதல்",
     "title": "இயல்புநிலை சொல்வதெழுதுதல்"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.terminal": {
     "label": "முனையம்",
     "title": "இயல்புநிலை முனையம்"
@@ -850,9 +847,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.ai.grok-bot": {
     "label": "Grok Bot"
