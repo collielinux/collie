@@ -34,6 +34,7 @@ Build on these rather than writing a new open/close animation:
 - `shell/Ui/PopupCard.qml` - the same grow and fade for tray and media popups.
 - `shell/Ui/Button.qml` - a button held down scales to 0.97. The `MouseArea` takes `1 / root.scale`, so only the drawing shrinks and a press near the edge still clicks.
 - `shell/plugins/menu/Menu.qml` - one highlight for the whole list travels to the row under the cursor (`cursorRow`), and only when the cursor moved rather than the rows (`cursorGlides`).
+- `shell/plugins/image-picker/ImagePicker.qml` - the theme and wallpaper picker. Its cards glide and resize to their next place together (`CardMotion`), and each picture is drawn once at full size and only cropped on the way. It grows and fades in, fades out when dismissed, and closes at once on a pick.
 - `shell/plugins/notifications/Service.qml` - one scene clock for the whole deck. A change snapshots where every card is now and retargets from there, so a move interrupted by another never jumps. A Behavior per card would restart from scratch on every retarget.
 
 ## Pitfalls

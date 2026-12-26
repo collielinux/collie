@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
+import QtQuick.Shapes
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -58,12 +59,31 @@ Item {
   property int sliceWidth: 108
   property int sliceHeight: 432
   property int sliceSpacing: 12
+  // The big preview wants a softer corner than a control does. A theme with
+  // sharp corners keeps them.
+  readonly property int cardRadius: Style.cornerRadius > 0 ? Style.cornerRadius + 6 : 0
+  readonly property int glideTime: 240
   property int bottomChromeHeight: showLabels ? (filterable ? 104 : 74) : (filterable ? 60 : 30)
   // Render only what fits on this display, plus one prefetch slice per side.
   readonly property int previewRadius: Math.max(1, Math.min(16, Math.ceil((panel.width - expandedWidth) / (2 * (sliceWidth + sliceSpacing))) + 1))
   onPreviewRadiusChanged: updateVisibleItems()
 
-  onOpenedChanged: if (!opened) { layoutSettled = false; renderedFrames = 0; deleteConfirmOpen = false; pendingDeleteTheme = ""; deleteSelectionPath = ""; awaitingDeleteRefresh = false }
+  // How far the picker has arrived, 0 to 1: it grows and fades in, and fades
+  // out faster when dismissed. A pick closes at once, since the theme or
+  // wallpaper it sets changes the whole screen.
+  property bool fading: false
+  property real reveal: opened && layoutSettled ? 1 : 0
+  Behavior on reveal {
+    enabled: root.opened || root.fading
+    NumberAnimation {
+      duration: Style.duration(root.opened ? 200 : 130)
+      easing.type: Easing.Bezier
+      easing.bezierCurve: Style.easeOut
+    }
+  }
+  onRevealChanged: if (reveal === 0) fading = false
+
+  onOpenedChanged: if (opened) fading = false; else { layoutSettled = false; renderedFrames = 0; deleteConfirmOpen = false; pendingDeleteTheme = ""; deleteSelectionPath = ""; awaitingDeleteRefresh = false }
 
   PreviewHold {
     id: previewHold
@@ -225,6 +245,7 @@ Item {
     requestActive = false
     selectionFile = ""
     doneFile = ""
+    fading = opened && reveal > 0
     root.opened = false
   }
 
@@ -353,6 +374,13 @@ Item {
   }
 
   ListModel { id: visibleImages }
+
+  // Off until the picker shows, so it opens with every card in place.
+  component CardMotion: NumberAnimation {
+    duration: root.layoutSettled ? Style.duration(root.glideTime) : 0
+    easing.type: Easing.Bezier
+    easing.bezierCurve: Style.easeOut
+  }
 
 
   function currentThemePreview() {
@@ -626,8 +654,11 @@ Item {
 
   OverlayWindow {
     id: panel
-    shown: root.opened
-    shownKeyboardFocus: root.imagesLoaded ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    shown: root.opened || root.fading
+    // A picker on its way out gives the keyboard and the pointer back at once.
+    mask: root.opened ? null : noInput
+    Region { id: noInput }
+    shownKeyboardFocus: root.opened && root.imagesLoaded ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.namespace: "collie-image-selector"
 
     MouseArea {
@@ -656,8 +687,9 @@ Item {
 
     Item {
       id: card
-      visible: root.opened && root.imagesLoaded && root.imageArray.length > 0
-      opacity: root.layoutSettled ? 1 : 0
+      visible: panel.shown && root.imagesLoaded && root.imageArray.length > 0
+      opacity: root.reveal
+      scale: 0.97 + 0.03 * root.reveal
       width: Math.min(parent.width - 80, root.expandedWidth + 13 * (root.sliceWidth + root.sliceSpacing) + 40)
       height: root.expandedHeight + Style.space(30) + root.bottomChromeHeight
       anchors.centerIn: parent
@@ -746,50 +778,79 @@ Item {
               onSelectedChanged: if (selected && previewReady) root.neighborImagesEnabled = true
 
               readonly property real readingX: selected ? carousel.previewX : (relativeIndex < 0 ? carousel.previewX + relativeIndex * carousel.itemStep : carousel.previewX + root.expandedWidth + root.sliceSpacing + (relativeIndex - 1) * carousel.itemStep)
+              readonly property real slotWidth: selected ? root.expandedWidth : root.sliceWidth
               // A mirrored (right-to-left) layout runs the carousel from the
               // right, so the next image sits where the reading continues.
-              x: carousel.mirrored ? carousel.width - readingX - width : readingX
-              width: selected ? root.expandedWidth : root.sliceWidth
+              x: carousel.mirrored ? carousel.width - readingX - slotWidth : readingX
+              width: slotWidth
               height: selected ? root.expandedHeight : root.sliceHeight
               y: selected ? 0 : (root.expandedHeight - root.sliceHeight) / 2
               z: selected ? 100 : 50 - Math.min(Math.abs(relativeIndex), 40)
 
-              Item {
+              // Every card glides to its next place as the selection moves. All
+              // four run alike, so neighbors keep their spacing on the way.
+              Behavior on x { CardMotion {} }
+              Behavior on y { CardMotion {} }
+              Behavior on width { CardMotion {} }
+              Behavior on height { CardMotion {} }
+
+              Rectangle { anchors.fill: parent; radius: root.cardRadius; color: root.dimColor }
+
+              // Decoded and drawn once at the expanded card's size, off the GUI
+              // thread; the card only shows more or less of it, so gliding never
+              // reloads or redraws a picture.
+              // Departing cards release their images instead of retaining
+              // every preview visited in a large collection.
+              Image {
+                id: image
+                width: root.expandedWidth
+                height: root.expandedHeight
+                visible: false
+                layer.enabled: status === Image.Ready
+                layer.smooth: true
+                // Queue the selected preview first; neighbors must not delay
+                // the image the user opened the picker to see.
+                source: previewHold.held && (item.selected || root.neighborImagesEnabled) && item.thumbnailPath ? Util.fileUrl(item.thumbnailPath) : ""
+                sourceSize.width: Math.ceil(root.expandedWidth * Screen.devicePixelRatio)
+                sourceSize.height: Math.ceil(root.expandedHeight * Screen.devicePixelRatio)
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                cache: false
+                smooth: true
+                onStatusChanged: if (item.selected && (status === Image.Ready || status === Image.Error)) root.neighborImagesEnabled = true
+              }
+
+              Shape {
                 anchors.fill: parent
-
-                Rectangle { anchors.fill: parent; color: root.dimColor }
-
-                Image {
-                  id: image
-                  anchors.fill: parent
-                  // Decode at the expanded card's physical size, off the GUI
-                  // thread. Keep that size during navigation to avoid reloads.
-                  // Departing cards release their images instead of retaining
-                  // every preview visited in a large collection.
-                  // Queue the selected preview first; neighbors must not delay
-                  // the image the user opened the picker to see.
-                  source: previewHold.held && (item.selected || root.neighborImagesEnabled) && item.thumbnailPath ? Util.fileUrl(item.thumbnailPath) : ""
-                  sourceSize.width: Math.ceil(root.expandedWidth * Screen.devicePixelRatio)
-                  sourceSize.height: Math.ceil(root.expandedHeight * Screen.devicePixelRatio)
-                  fillMode: Image.PreserveAspectCrop
-                  asynchronous: true
-                  cache: false
-                  smooth: true
-                  opacity: status === Image.Ready ? 1 : 0
-                  onStatusChanged: if (item.selected && (status === Image.Ready || status === Image.Error)) root.neighborImagesEnabled = true
+                preferredRendererType: Shape.CurveRenderer
+                opacity: image.status === Image.Ready ? 1 : 0
+                Behavior on opacity {
+                  enabled: root.layoutSettled
+                  NumberAnimation { duration: Style.duration(160); easing.type: Easing.OutCubic }
                 }
 
-                Rectangle {
-                  anchors.fill: parent
-                  color: Util.alpha(root.dimColor, item.selected ? 0 : 0.42)
+                ShapePath {
+                  strokeWidth: -1
+                  fillItem: image
+                  fillTransform: PlanarTransform.fromTranslate((item.width - image.width) / 2, (item.height - image.height) / 2)
+                  PathRectangle { width: item.width; height: item.height; radius: root.cardRadius }
                 }
               }
 
               Rectangle {
                 anchors.fill: parent
-                color: "transparent"
+                radius: root.cardRadius
+                color: Util.alpha(root.dimColor, item.selected ? 0 : 0.42)
                 border.color: item.selected ? root.selectedBorder : root.unselectedBorder
                 border.width: item.selected ? 3 : 1
+                Behavior on color {
+                  enabled: root.layoutSettled
+                  ColorAnimation { duration: Style.duration(root.glideTime); easing.type: Easing.OutCubic }
+                }
+                Behavior on border.color {
+                  enabled: root.layoutSettled
+                  ColorAnimation { duration: Style.duration(root.glideTime); easing.type: Easing.OutCubic }
+                }
               }
 
               MouseArea {
