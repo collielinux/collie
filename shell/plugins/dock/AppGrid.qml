@@ -13,6 +13,10 @@ Item {
   property var dock: null
 
   property bool opened: false
+  // Whether the menu opened the grid, which makes Escape a step back to it.
+  property bool fromMenu: false
+  signal menuRequested()
+
   // While an app is dragged out toward the dock, the grid steps aside so the
   // dock shows through, and the app's icon follows the pointer. The grid keeps
   // the pointer for as long as the button is held, and tells the dock where it
@@ -51,7 +55,8 @@ Item {
   readonly property int gridWidth: columns * cellWidth
   readonly property int cardHeight: Math.min(panel.height - screenMargin * 2, inset * 2 + headerHeight + headerSpacing + visibleRows * cellHeight)
 
-  function open() {
+  function open(fromMenu) {
+    root.fromMenu = fromMenu === true
     root.selectedIndex = 0
     if (root.appLibrary) root.appLibrary.refreshIcons()
     // The cells from last time are reused when nothing changed, so the grid
@@ -247,7 +252,10 @@ Item {
           } else if (event.key === Qt.Key_Escape) {
             if (root.menuEntry) root.menuEntry = null
             else if (root.filterText) root.setFilter("")
-            else root.close()
+            else {
+              root.close()
+              if (root.fromMenu) root.menuRequested()
+            }
           } else if (Util.editsFilter(event, root.filterText)) {
             root.setFilter(Util.editedFilter(event, root.filterText))
           } else if (Util.readingKey(event) === Qt.Key_Left) {

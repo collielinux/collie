@@ -260,6 +260,8 @@ Item {
     target: "collie.dock"
 
     function apps(): void { appGrid.toggle() }
+    // Opened from the menu, so Escape goes back there.
+    function appsFromMenu(): void { appGrid.open(true) }
   }
 
   // An app dragged out of the app grid: the grid holds the pointer and
@@ -309,5 +311,6 @@ Item {
     id: appGrid
     appLibrary: root.appLibrary
     dock: root
+    onMenuRequested: if (root.shell) root.shell.summon("collie.menu", '{"menu":"root"}')
   }
 }
