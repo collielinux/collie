@@ -3,7 +3,7 @@
 # collie:summary=Install VS Code and configure Collie defaults for secrets, updates, and theme
 
 echo "Installing VSCode..."
-collie-pkg-add visual-studio-code-bin
+collie-pkg-aur-add visual-studio-code-bin
 
 mkdir -p ~/.vscode ~/.config/Code/User
 

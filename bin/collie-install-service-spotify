@@ -7,7 +7,7 @@ set -e
 
 if collie-hw-x86; then
   echo "Installing Spotify..."
-  collie-pkg-add spotify
+  collie-pkg-aur-add spotify
 
   echo "Opening Spotify..."
   setsid uwsm-app -- /usr/bin/spotify >/dev/null 2>&1 &

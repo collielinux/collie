@@ -16,13 +16,14 @@ cat >"$mock_bin/collie-pkg-add" <<'SH'
 printf 'pkg:%s\n' "$*" >>"$COLLIE_TEST_LOG"
 exit "${COLLIE_TEST_PKG_STATUS:-0}"
 SH
+cp "$mock_bin/collie-pkg-add" "$mock_bin/collie-pkg-aur-add"
 
 cat >"$mock_bin/collie-font-set" <<'SH'
 #!/bin/bash
 printf 'font:%s\n' "$*" >>"$COLLIE_TEST_LOG"
 SH
 
-for command in collie-pkg-aur-add collie-install-emacs omazed collie-theme-set-vscode collie-install-gaming-gpu-lib32 collie-lifecycle-dispatch; do
+for command in collie-install-emacs omazed collie-theme-set-vscode collie-install-gaming-gpu-lib32 collie-lifecycle-dispatch; do
   cat >"$mock_bin/$command" <<'SH'
 #!/bin/bash
 exit 0
@@ -80,7 +81,7 @@ presentation_command=$(<"$COLLIE_TEST_PRESENTATION")
 
 [[ $presentation_command == *'echo Installing\ Example\ App...;'* ]] ||
   fail "generic installer shell-quotes the display name" "$presentation_command"
-[[ $presentation_command == *'collie-pkg-add alpha beta && (setsid uwsm-app -- gtk-launch Disk\ Usage >/dev/null 2>&1 &)'* ]] ||
+[[ $presentation_command == *'collie-pkg-aur-add alpha beta && (setsid uwsm-app -- gtk-launch Disk\ Usage >/dev/null 2>&1 &)'* ]] ||
   fail "generic installer waits for packages and detaches only the scoped launch" "$presentation_command"
 pass "generic installer waits for packages and detaches only the scoped launch"
 
@@ -109,13 +110,13 @@ bash "$ROOT/bin/collie-install-app" "LM Studio" "lmstudio-bin"
 presentation_command=$(<"$COLLIE_TEST_PRESENTATION")
 [[ $presentation_command == *'echo Installing\ LM\ Studio...;'* ]] ||
   fail "install-app shell-quotes the display name" "$presentation_command"
-[[ $presentation_command == *'collie-pkg-add lmstudio-bin'* ]] ||
+[[ $presentation_command == *'collie-pkg-aur-add lmstudio-bin'* ]] ||
   fail "install-app still passes the package list through" "$presentation_command"
 pass "install-app shell-quotes the display name"
 
 bash "$ROOT/bin/collie-install-app" "Example App" "alpha beta"
 presentation_command=$(<"$COLLIE_TEST_PRESENTATION")
-[[ $presentation_command == 'echo Installing\ Example\ App...; collie-pkg-add alpha beta' ]] ||
+[[ $presentation_command == 'echo Installing\ Example\ App...; collie-pkg-aur-add alpha beta' ]] ||
   fail "install-app builds the presentation command with no stray argument" "$presentation_command"
 : >"$COLLIE_TEST_LOG"
 run_presentation
@@ -196,11 +197,11 @@ pass "install-app keeps every package when the list is newline-separated"
 
 env SHELLOPTS=errexit bash "$ROOT/bin/collie-install-app" "Example App" "alpha beta" ||
   fail "install-app builds its command under an inherited errexit"
-[[ $(<"$COLLIE_TEST_PRESENTATION") == 'echo Installing\ Example\ App...; collie-pkg-add alpha beta' ]] ||
+[[ $(<"$COLLIE_TEST_PRESENTATION") == 'echo Installing\ Example\ App...; collie-pkg-aur-add alpha beta' ]] ||
   fail "install-app builds the same command under an inherited errexit" "$(<"$COLLIE_TEST_PRESENTATION")"
 env SHELLOPTS=errexit bash "$ROOT/bin/collie-install-and-launch" "Example App" "alpha beta" "Disk Usage" ||
   fail "install-and-launch builds its command under an inherited errexit"
-grep -Fq 'collie-pkg-add alpha beta' "$COLLIE_TEST_PRESENTATION" ||
+grep -Fq 'collie-pkg-aur-add alpha beta' "$COLLIE_TEST_PRESENTATION" ||
   fail "install-and-launch keeps its package list under an inherited errexit" "$(<"$COLLIE_TEST_PRESENTATION")"
 pass "the installers build their command under an inherited errexit"
 

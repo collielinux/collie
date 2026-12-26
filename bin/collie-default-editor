@@ -45,9 +45,9 @@ if collie-cmd-missing "$editor"; then
   else
     case "$selection" in
     code) collie-install-editor-vscode ;;
-    cursor) collie-pkg-add cursor-bin ;;
+    cursor) collie-pkg-aur-add cursor-bin ;;
     zed) collie-install-editor-zed ;;
-    sublime_text) collie-pkg-add sublime-text-4 ;;
+    sublime_text) collie-pkg-aur-add sublime-text-4 ;;
     helix) collie-install-editor-helix ;;
     vim) collie-pkg-add vim ;;
     emacs) collie-install-editor-emacs ;;

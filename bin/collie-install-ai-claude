@@ -6,7 +6,7 @@
 set -euo pipefail
 
 echo "Installing Claude..."
-collie-pkg-add claude-desktop
+collie-pkg-aur-add claude-desktop
 
 echo "Opening Claude..."
 setsid uwsm-app -- /usr/bin/claude-desktop >/dev/null 2>&1 &
