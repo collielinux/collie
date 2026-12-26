@@ -12,6 +12,17 @@ if ((EUID != 0)); then
   exit 0
 fi
 
+# Root is only safe here in a mount namespace of its own: the mounts below cover
+# /run, /var and /home. A root shell gets one first, or it would hide the real
+# ones from the whole machine.
+if [[ $(readlink /proc/self/ns/mnt) == "$(readlink /proc/$PPID/ns/mnt)" ]]; then
+  if unshare --mount true 2>/dev/null; then
+    exec unshare --mount --propagation private bash "$0"
+  fi
+  skip "mount namespace unavailable; skipping root Windows VM boundary probe"
+  exit 0
+fi
+
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
