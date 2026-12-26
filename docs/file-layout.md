@@ -215,6 +215,10 @@ without a file conflict. Instead their sources (under `etc/` in the repo;
 Tradeoff: user edits to those files get clobbered on every `collie-settings`
 upgrade. This is documented in the PKGBUILD.
 
+## Firmware logo
+
+`default/systemd/system/plymouth-quit.service.d/10-collie-clear-firmware-logo.conf` ships through `collie-settings` to the same path under `/usr/lib/systemd/system/`. It blanks the kernel's framebuffer just before Plymouth quits, so the firmware's logo doesn't reappear whenever one compositor hands the display to the next.
+
 ## Locate indexing
 
 `default/systemd/system/plocate-updatedb.service.d/10-collie.conf` ships through `collie-settings` to `/usr/lib/systemd/system/plocate-updatedb.service.d/10-collie.conf`. It replaces the existing service's `ExecStart` with `updatedb --prune-bind-mounts=no --add-prunepaths=/.snapshots`, keeping Btrfs subvolume mounts searchable and excluding Snapper snapshots. The upstream service retains its timer, resource limits, and sandbox; Collie's existing AC-power condition still applies.
