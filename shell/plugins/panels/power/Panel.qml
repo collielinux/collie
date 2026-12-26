@@ -20,11 +20,12 @@ Panel {
   property string activeProfile: ""
   property int profileIndex: 0
   property bool cursorActive: false
+  // Whether the cursor is on the Stay Awake switch rather than a profile.
+  property bool awakeFocused: false
+  readonly property var idleService: bar && bar.shell && typeof bar.shell.firstPartyServiceFor === "function"
+    ? bar.shell.firstPartyServiceFor("collie.idle") : null
+  readonly property bool stayAwake: !!idleService && idleService.stayAwake === true
   readonly property bool showPercentage: setting("showPercentage", false) === true
-  // With the percentage shown the button paints a text block wider than an
-  // icon, so the open-panel mark takes the painted width instead of the
-  // icon-sized fraction of the slot the fallback assumes.
-  readonly property real openPanelIndicatorWidth: showPercentage && !button.vertical ? button.glyphPaintedWidth : 0
   readonly property bool batteryPresent: {
     var device = UPower.displayDevice
     return !!(device && device.isPresent)
@@ -46,6 +47,10 @@ Panel {
   function activateSelectedProfile() {
     if (profileIndex < 0 || profileIndex >= profiles.length) return
     setProfile(profiles[profileIndex])
+  }
+
+  function toggleStayAwake() {
+    if (idleService) idleService.setIdleEnabled(stayAwake)
   }
 
   function batteryIcon() {
@@ -206,6 +211,7 @@ Panel {
       var idx = profiles.indexOf(activeProfile)
       profileIndex = idx >= 0 ? idx : 0
       cursorActive = false
+      awakeFocused = false
     }
   }
 
@@ -315,10 +321,14 @@ Panel {
       implicitHeight: column.implicitHeight
       onMoveRequested: function(dx, dy) {
         if (!root.cursorActive) { root.cursorActive = true; return }
-        if (dx !== 0) root.selectProfileByDelta(dx)
-        else if (dy !== 0) root.selectProfileByDelta(dy)
+        if (dy !== 0) root.awakeFocused = dy > 0 && !!root.idleService
+        else if (dx !== 0 && !root.awakeFocused) root.selectProfileByDelta(dx)
       }
-      onActivateRequested: if (root.cursorActive) root.activateSelectedProfile()
+      onActivateRequested: {
+        if (!root.cursorActive) return
+        if (root.awakeFocused) root.toggleStayAwake()
+        else root.activateSelectedProfile()
+      }
       onCloseRequested: root.close()
       onTabRequested: function(direction) { root.switchPanel(direction) }
 
@@ -503,16 +513,81 @@ Panel {
                 verticalPadding: Style.spacing.controlPaddingY + Style.space(2)
                 bordered: true
                 active: root.activeProfile === modelData
-                hasCursor: root.cursorActive && root.profileIndex === index
+                hasCursor: root.cursorActive && !root.awakeFocused && root.profileIndex === index
                 onClicked: root.setProfile(modelData)
                 onHovered: function(h) {
                   if (h) {
                     root.cursorActive = true
+                    root.awakeFocused = false
                     root.profileIndex = index
                   }
                 }
               }
             }
+          }
+        }
+
+        // ---------- Stay awake ----------
+        PanelSeparator {
+          visible: awakeRow.visible
+          foreground: root.bar.foreground
+        }
+
+        Item {
+          id: awakeRow
+          visible: !!root.idleService
+          width: parent.width
+          implicitHeight: awakeSwitch.implicitHeight
+
+          Text {
+            id: awakeIcon
+            textFormat: Text.PlainText
+            text: ""
+            color: root.stayAwake ? Commons.Color.accent : root.bar.foreground
+            font.family: root.bar.fontFamily
+            font.pixelSize: Style.font.title
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+          }
+
+          Text {
+            textFormat: Text.PlainText
+            text: Commons.I18n.t("bar.stayAwake")
+            color: root.bar.foreground
+            font.family: root.bar.fontFamily
+            font.pixelSize: Style.font.body
+            elide: Text.ElideRight
+            anchors.left: awakeIcon.right
+            anchors.leftMargin: Style.space(12)
+            anchors.right: awakeSwitch.left
+            anchors.rightMargin: Style.space(10)
+            anchors.verticalCenter: parent.verticalCenter
+          }
+
+          // The whole row flips the switch, so the switch leaves clicks to it.
+          MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onContainsMouseChanged: if (containsMouse) {
+              root.cursorActive = true
+              root.awakeFocused = true
+            }
+            onClicked: root.toggleStayAwake()
+          }
+
+          ToggleSwitch {
+            id: awakeSwitch
+            interactive: false
+            cursorRing: true
+            checked: root.stayAwake
+            hasCursor: root.cursorActive && root.awakeFocused
+            foreground: root.bar.foreground
+            // The room its cursor ring takes hangs past the column's edge, so
+            // the switch lines up with everything above it.
+            anchors.right: parent.right
+            anchors.rightMargin: -cursorPad
+            anchors.verticalCenter: parent.verticalCenter
           }
         }
       }

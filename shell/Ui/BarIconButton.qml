@@ -16,7 +16,7 @@ WidgetButton {
   // A label shifts the icon within the centered group.
   readonly property real opticalCenterErrorX:
     content.x + opticalCanvas.x + (glyph.visible ? glyph.paintedCenterX : customIcon.width / 2 + customIcon.centerErrorX) - root.width / 2
-      - (label.visible ? (label.implicitWidth + Style.space(4)) / 2 : 0)
+      + (label.visible ? (label.implicitWidth + Style.space(4)) / 2 : 0)
   readonly property real opticalCenterErrorY:
     content.y + (glyph.visible ? glyph.paintedCenterY : customIcon.height / 2 + customIcon.centerErrorY) - root.height / 2
   readonly property real glyphPaintedWidth: glyph.visible ? glyph.paintedWidth : 0
@@ -50,8 +50,9 @@ WidgetButton {
       textFormat: Text.PlainText
       text: root.labelText
       font.family: root.fontFamily
-      font.pixelSize: root.fontSize
+      font.pixelSize: Style.font.body
       color: root.active && root.useActiveColor ? root.activeColor : root.foreground
+      x: root.canvasSize + Style.space(4)
       y: (parent.height - height) / 2
         + (labelMetrics.descent - labelMetrics.ascent + labelMetrics.tightBoundingRect("0").height) / 2
       renderType: Text.NativeRendering
@@ -64,7 +65,6 @@ WidgetButton {
 
     Item {
       id: opticalCanvas
-      x: label.visible ? label.implicitWidth + Style.space(4) : 0
       width: root.canvasSize
       height: root.canvasSize
 
