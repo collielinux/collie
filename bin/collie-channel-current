@@ -14,7 +14,7 @@ fi
 
 # collie-desktop-dev / collie-settings-dev are only shipped from the edge package
 # repo, so their presence alone means edge. collie-desktop / collie-settings come
-# from either the stable or rc mirror, distinguished by collie-version-channel
+# from either the stable or rc (beta) mirror, distinguished by collie-version-channel
 # (which reports the mirror as its first token).
 if pacman -Q collie-desktop-dev collie-settings-dev >/dev/null 2>&1; then
   echo edge
@@ -22,7 +22,7 @@ elif pacman -Q collie-desktop collie-settings >/dev/null 2>&1; then
   channel=$(collie-version-channel 2>/dev/null | awk '{ print $1 }')
   case "$channel" in
     stable) echo stable ;;
-    rc) echo rc ;;
+    rc) echo beta ;;
     *) echo unknown ;;
   esac
 else

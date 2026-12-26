@@ -66,7 +66,7 @@ checkout="$SUDO_TEST_HOME/collie"
 mkdir -p "$checkout/.git" "$checkout/shell"
 
 for source in edge dev; do
-  for channel in stable rc; do
+  for channel in stable beta; do
     reset_boundary
     printf 'collie-desktop-dev 4.0.0.r7052.ga6dcc31-1\ncollie-settings-dev 4.0.0.r7052.ga6dcc31-1\n' >"$SUDO_TEST_INSTALLED_FILE"
     root=$SUDO_TEST_ROOT

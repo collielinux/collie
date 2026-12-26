@@ -260,10 +260,9 @@ update icon launches `collie-update` in a floating terminal.
 ## Channels and versions
 
 Updates install whatever the active channel points at. `collie-channel-set
-<stable|rc|edge|dev>` switches channels: the three package channels select
-which pacman repo the mirrorlist points at (and swap between the `collie-desktop` and
-`collie-desktop-dev` packages through a guard-allowed pacman run), while `dev` links
-the runtime to a git checkout via the dev-link mechanism, after which
+<stable|beta|dev>` switches channels: stable and beta select
+which pacman repo the mirrorlist points at (beta uses the `rc` templates; `rc` and `edge` are accepted as its old names) and install the `collie-desktop` package through a guard-allowed pacman run, while `dev` uses the `edge` templates and `collie-desktop-dev`, and links
+the runtime to a checkout of the `dev` branch via the dev-link mechanism, after which
 `collie update` fast-forwards that checkout instead of upgrading a package.
 The refresh before that swap ignores `collie-desktop-dev` and `collie-settings-dev` on stable and rc, so an old build of them still listed in those repositories can't replace an edge machine's tree before the swap installs the release.
 Channel switching runs the `pre-refresh-pacman` hook once, during its refresh

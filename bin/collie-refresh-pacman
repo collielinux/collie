@@ -6,6 +6,7 @@
 set -e
 
 channel="${1:-}"
+[[ $channel != "beta" ]] || channel=rc
 if [[ -n $channel && $channel != "stable" && $channel != "rc" && $channel != "edge" ]]; then
   echo "Invalid channel: $channel" >&2
   exit 2
@@ -20,7 +21,8 @@ templates=$(collie_pacman_templates "$platform") || exit 1
 if [[ -z $channel ]]; then
   channel=$(collie-channel-current) || exit 1
   case "$channel" in
-    stable | rc | edge) ;;
+    stable | edge) ;;
+    beta) channel=rc ;;
     # A linked checkout uses the edge packages, just like channel-set dev.
     dev) channel=edge ;;
     unknown) channel=$(collie_pacman_default_channel "$platform") || exit 1 ;;

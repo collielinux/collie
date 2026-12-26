@@ -986,11 +986,8 @@
   "update.channel.stable": {
     "label": "穩定版"
   },
-  "update.channel.rc": {
-    "label": "RC"
-  },
-  "update.channel.edge": {
-    "label": "Edge"
+  "update.channel.beta": {
+    "label": "測試版"
   },
   "update.channel.dev": {
     "label": "開發版"

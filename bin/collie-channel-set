@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Set the Collie package channel.
-# collie:args=<stable|rc|edge|dev>
+# collie:args=<stable|beta|dev>
 # collie:requires-sudo=true
 
 set -euo pipefail
@@ -11,7 +11,7 @@ trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-usage() { echo "Usage: collie-channel-set [stable|rc|edge|dev]"; }
+usage() { echo "Usage: collie-channel-set [stable|beta|dev]"; }
 fail() { echo "Error: $*" >&2; exit 1; }
 
 confirm_dev() {
@@ -62,7 +62,7 @@ link_dev_checkout() {
   local checkout="$1" required
   # Skip file contents only old history holds, like retired theme videos; git
   # fetches whatever a checkout needs when it needs it.
-  [[ -d $checkout/.git ]] || git clone --filter=blob:none https://github.com/collielinux/collie.git "$checkout"
+  [[ -d $checkout/.git ]] || git clone --branch dev --filter=blob:none https://github.com/collielinux/collie.git "$checkout"
   validate_dev_region "$checkout"
 
   # Check the destination before changing /etc/collie.conf or sudo's path.
@@ -104,13 +104,12 @@ case "$channel" in
     pacman_channel=stable
     packages=(collie-desktop collie-settings)
     ;;
-  rc)
+  # Beta uses the rc templates, named for the Arch mirror they follow. rc and
+  # edge are the names beta replaced.
+  beta | rc | edge)
+    channel=beta
     pacman_channel=rc
     packages=(collie-desktop collie-settings)
-    ;;
-  edge)
-    pacman_channel=edge
-    packages=(collie-desktop-dev collie-settings-dev)
     ;;
   dev)
     pacman_channel=edge

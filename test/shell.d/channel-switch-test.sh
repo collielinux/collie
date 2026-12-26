@@ -58,23 +58,24 @@ PY
 run_channel() {
   "$COLLIE_PATH/bin/collie-channel-set" "$@" >"$boundary_tmp/output" 2>&1
 }
-for channel in stable rc edge dev; do
+for channel in stable beta dev; do
   reset_boundary
   run_channel "$channel" || fail "$channel failed" "$(<"$boundary_tmp/output")"
   assert_channel_order
   pass "$channel runs the refresh hook before the transaction and hands off to one update authorization"
 done
 
-# Every aarch64 platform switches to all four channels, copying its own
+# Every aarch64 platform switches to all three channels, copying its own
 # templates.
 for platform in aarch64 aarch64-apple; do
   case $platform in
-    aarch64-apple) templates=default/pacman/aarch64-apple channels="stable rc edge dev" ;;
-    *) templates=default/pacman/aarch64 channels="stable rc edge dev" ;;
+    aarch64-apple) templates=default/pacman/aarch64-apple channels="stable beta dev" ;;
+    *) templates=default/pacman/aarch64 channels="stable beta dev" ;;
   esac
   for channel in $channels; do
     # dev refreshes from the checkout it links, on edge.
     pacman_channel=$channel root=$SUDO_TEST_ROOT
+    [[ $channel != "beta" ]] || pacman_channel=rc
     [[ $channel != "dev" ]] || pacman_channel=edge root=$SUDO_TEST_HOME/collie
     reset_boundary
     SUDO_TEST_PLATFORM=$platform run_channel "$channel" || fail "$platform $channel failed" "$(<"$boundary_tmp/output")"
@@ -100,7 +101,7 @@ pass "a platform without a stable template refuses stable before any change"
 # A channel the platform has no template for stops before anything, the dev
 # confirmation included.
 mv "$SUDO_TEST_ROOT/default/pacman/aarch64-apple/pacman-edge.conf" "$boundary_tmp/saved-template"
-for channel in edge dev; do
+for channel in dev; do
   reset_boundary
   if SUDO_TEST_PLATFORM=aarch64-apple run_channel "$channel"; then fail "a channel without a template was accepted ($channel)"; fi
   if grep -Eq '^step:|^sudo ' "$SUDO_TEST_LOG"; then fail "$channel was refused before any change" "$(<"$SUDO_TEST_LOG")"; fi

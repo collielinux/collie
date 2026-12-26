@@ -986,11 +986,8 @@
   "update.channel.stable": {
     "label": "ස්ථායි"
   },
-  "update.channel.rc": {
-    "label": "RC"
-  },
-  "update.channel.edge": {
-    "label": "Edge"
+  "update.channel.beta": {
+    "label": "බීටා"
   },
   "update.channel.dev": {
     "label": "Dev"
