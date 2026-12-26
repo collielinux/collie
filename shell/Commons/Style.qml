@@ -368,13 +368,6 @@ QtObject {
   // pointer: it starts at once and settles without a bounce.
   readonly property var easeOut: [0.23, 1.0, 0.32, 1.0, 1.0, 1.0]
 
-  function refresh() {
-  }
-
-  function scheduleRefresh() {
-    refreshTimer.restart()
-  }
-
   // Pull typography, bar dimensions, state tokens, and spacing out of the
   // shell.toml dict that Color already parsed. Called by Commons.Color.loadShell so
   // a single parse pass feeds both singletons.
@@ -493,8 +486,5 @@ QtObject {
     onLoadFailed: root.resolveFontFamily()
   }
 
-  Component.onCompleted: {
-    refresh()
-    resolveFontFamily()
-  }
+  Component.onCompleted: resolveFontFamily()
 }

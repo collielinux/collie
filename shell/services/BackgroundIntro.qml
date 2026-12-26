@@ -108,7 +108,6 @@ Item {
     if (themeToken && (themeColors || themeShell)) {
       Commons.Color.loadColors(Util.decodeBase64(themeColors))
       Commons.Color.loadShell(Util.decodeBase64(themeShell))
-      Style.scheduleRefresh()
     }
     cover = false
     themeToken = ""

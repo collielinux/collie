@@ -1739,7 +1739,6 @@ ShellRoot {
       try { shellRaw = Qt.atob(String(shellB64 || "")) } catch (e2) { shellRaw = "" }
       Commons.Color.loadColors(colorsRaw)
       Commons.Color.loadShell(shellRaw)
-      Style.scheduleRefresh()
       return "ok"
     }
 
