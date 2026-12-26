@@ -9,6 +9,9 @@ Item {
 
   property var settings: ({})
 
+  // Off for a copy with no icon on the bar, while no panel shows its state.
+  property bool polling: true
+
   property bool installed: false
   property bool running: false
   property bool needsLogin: false
@@ -459,7 +462,7 @@ Item {
     id: refreshTimer
     interval: root.refreshIntervalSec * 1000
     repeat: true
-    running: true
+    running: root.polling
     triggeredOnStart: true
     onTriggered: root.refresh()
   }
@@ -472,7 +475,7 @@ Item {
     property int ticks: 0
     interval: 2000
     repeat: true
-    running: true
+    running: root.polling
     onTriggered: {
       ticks += 1
       if (root.running || ticks >= 15) startupRamp.running = false

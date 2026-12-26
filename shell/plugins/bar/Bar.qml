@@ -110,16 +110,29 @@ Item {
   // in its hostedPanels, an object of panels by id.
   function slotPanel(slot, id) {
     if (!slot || !slot.activeItem) return null
-    if (slot.moduleName === id) return slot.activeItem
-    var hosted = slot.activeItem.hostedPanels
-    return hosted && hosted[id] ? hosted[id] : null
+    return slot.moduleName === id ? slot.activeItem : hostedPanel(slot.activeItem, id)
+  }
+
+  // A hosted panel can host others in turn, as the network one does Tailscale's.
+  function hostedPanel(item, id) {
+    var hosted = item ? item.hostedPanels : null
+    if (!hosted) return null
+    if (hosted[id]) return hosted[id]
+    for (var key in hosted) {
+      var nested = hostedPanel(hosted[key], id)
+      if (nested) return nested
+    }
+    return null
   }
 
   function slotHoldsPanel(slot, owner) {
     if (!slot || !slot.activeItem || !owner) return false
-    if (slot.activeItem === owner) return true
-    var hosted = slot.activeItem.hostedPanels
-    for (var id in hosted) if (hosted[id] === owner) return true
+    return slot.activeItem === owner || hostsPanel(slot.activeItem, owner)
+  }
+
+  function hostsPanel(item, owner) {
+    var hosted = item ? item.hostedPanels : null
+    for (var id in hosted) if (hosted[id] === owner || hostsPanel(hosted[id], owner)) return true
     return false
   }
 

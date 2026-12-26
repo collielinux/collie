@@ -8,6 +8,7 @@ import qs.Ui
 import qs.Commons
 import qs.Commons as Commons
 import "Model.js" as Model
+import "../tailscale" as Tailscale
 
 Panel {
   id: root
@@ -119,10 +120,57 @@ Panel {
   property bool wifiActionFocused: false
   property bool cursorActive: false
 
+  // Tailscale's panel, once it is installed: the one on the bar, or else a copy
+  // built here without an icon, which Bar.hostedPanel finds.
+  property var tailscale: null
+  readonly property var hostedPanels: ({ "collie.tailscale": tailscaleHost.item })
+  readonly property string tailscaleStatus: {
+    if (!tailscale) return ""
+    var service = tailscale.service
+    if (service.lastError !== "") return service.lastError
+    if (service.needsLogin) return Commons.I18n.t("tailscale.authorizeDevice")
+    if (!service.active) return Commons.I18n.t("tailscale.disconnectedMeta")
+    return [service.selfName, service.selfIp].filter(function(part) { return part !== "" }).join("  ·  ")
+  }
+  onTailscaleChanged: if (!tailscale && focusSection === "tailscale") focusSection = "dns"
+
+  function findTailscale(installed) {
+    if (!installed) {
+      tailscale = null
+      tailscaleHost.active = false
+      return
+    }
+    var placed = bar && typeof bar.findPanelWidget === "function" ? bar.findPanelWidget("collie.tailscale") : null
+    if (!placed) tailscaleHost.active = true
+    tailscale = placed || tailscaleHost.item
+  }
+
+  Loader {
+    id: tailscaleHost
+    anchors.fill: parent
+    visible: false
+    active: false
+    sourceComponent: {
+      var registry = root.bar ? root.bar.barWidgetRegistry : null
+      var widget = registry ? registry.widgets["collie.tailscale"] : null
+      return widget ? widget.component : null
+    }
+    onLoaded: {
+      item.bar = Qt.binding(function() { return root.bar })
+      item.polling = Qt.binding(function() { return root.opened })
+    }
+  }
+
+  Process {
+    id: tailscaleCheck
+    command: ["which", "tailscale"]
+    onExited: function(exitCode) { root.findTailscale(exitCode === 0) }
+  }
+
   // Keyboard focus zone for the panel. j/k crosses row boundaries:
   // header actions ⇄ portal ⇄ band ⇄ DNS row ⇄ Wi-Fi networks. h/l move
   // within header actions, band pills, or DNS providers.
-  property string focusSection: "dns"  // "header" | "portal" | "band" | "dns" | "wifi"
+  property string focusSection: "dns"  // "header" | "portal" | "band" | "dns" | "tailscale" | "wifi"
   property int headerIndex: 0
   readonly property bool canDisconnect: !!connectedWifiNetwork
   readonly property bool headerHasDisconnect: false
@@ -325,6 +373,7 @@ Panel {
   onOpenedChanged: {
     if (opened) {
       refresh(true)
+      tailscaleCheck.running = true
       selectedIndex = wifiNetworks.length > 0 ? 0 : -1
       wifiActionFocused = false
       focusSection = hasCaptivePortal ? "portal" : (wifiNetworks.length > 0 ? "wifi" : "dns")
@@ -1224,15 +1273,24 @@ Panel {
                 root.focusSection = "header"
                 root.headerIndex = 0
               }
+            } else if (root.tailscale) {
+              root.focusSection = "tailscale"
             } else if (root.wifiNetworks.length > 0) {
               root.focusSection = "wifi"
               if (root.selectedIndex < 0) root.selectedIndex = 0
             }
+          } else if (root.focusSection === "tailscale") {
+            if (dy < 0) {
+              root.focusSection = "dns"
+            } else if (root.wifiNetworks.length > 0) {
+              root.focusSection = "wifi"
+              root.selectedIndex = 0
+            }
           } else {  // wifi
-            // k from the top row escapes back up to the DNS row rather than
+            // k from the top row escapes back up to the row above rather than
             // wrapping around to the bottom of the list.
             if (dy < 0 && root.selectedIndex <= 0) {
-              root.focusSection = "dns"
+              root.focusSection = root.tailscale ? "tailscale" : "dns"
               root.wifiActionFocused = false
             }
             else root.selectByDelta(dy)
@@ -1251,6 +1309,7 @@ Panel {
           else if (root.focusSection === "portal") root.openCaptivePortal()
           else if (root.focusSection === "band") root.activateBand()
           else if (root.focusSection === "dns") root.activateDns()
+          else if (root.focusSection === "tailscale") root.tailscale.open()
           else root.activateSelected()
         }
       }
@@ -1259,6 +1318,7 @@ Panel {
       onTextKey: function(t) {
         if (t === "r" || t === "R") root.refresh()
         else if (t === "w" || t === "W") root.toggleNetwork()
+        else if ((t === "t" || t === "T") && root.tailscale) root.tailscale.service.toggleTailscale()
       }
 
     Column {
@@ -1692,6 +1752,100 @@ Panel {
         }
       }
 
+      PanelSeparator {
+        visible: tailscaleRow.visible
+        foreground: root.bar.foreground
+      }
+
+      // Tailscale, once installed: the switch here, the rest a click away in
+      // its own panel.
+      CursorSurface {
+        id: tailscaleRow
+        readonly property var service: root.tailscale ? root.tailscale.service : null
+
+        visible: !!service
+        width: parent.width
+        implicitHeight: tailscaleText.implicitHeight + Style.space(16)
+        height: implicitHeight
+        foreground: root.bar.foreground
+        hasCursor: root.cursorActive && root.focusSection === "tailscale"
+
+        HoverHandler {
+          onHoveredChanged: if (hovered) {
+            root.cursorActive = true
+            root.focusSection = "tailscale"
+          }
+        }
+
+        MouseArea {
+          anchors.fill: parent
+          cursorShape: Qt.PointingHandCursor
+          onClicked: root.tailscale.open()
+        }
+
+        Tailscale.TailscaleIcon {
+          id: tailscaleMark
+          anchors.left: parent.left
+          anchors.leftMargin: Style.space(10)
+          anchors.verticalCenter: parent.verticalCenter
+          iconSize: Style.font.title
+          color: root.bar.foreground
+          badgeColor: root.bar.urgent
+          opacity: tailscaleRow.service && tailscaleRow.service.active ? 1 : 0.5
+          warning: !!tailscaleRow.service && tailscaleRow.service.needsLogin
+        }
+
+        Column {
+          id: tailscaleText
+          anchors.left: tailscaleMark.right
+          anchors.leftMargin: Style.space(10)
+          anchors.right: tailscaleSwitch.left
+          anchors.rightMargin: Style.space(8)
+          anchors.verticalCenter: parent.verticalCenter
+
+          Text {
+            width: parent.width
+            textFormat: Text.PlainText
+            text: "Tailscale"
+            color: root.bar.foreground
+            font.family: root.bar.fontFamily
+            font.pixelSize: Style.font.body
+            elide: Text.ElideRight
+          }
+
+          Text {
+            width: parent.width
+            textFormat: Text.PlainText
+            text: root.tailscaleStatus
+            color: Util.alpha(root.bar.foreground, 0.65)
+            font.family: root.bar.fontFamily
+            font.pixelSize: Style.font.caption
+            elide: Text.ElideRight
+          }
+        }
+
+        ToggleSwitch {
+          id: tailscaleSwitch
+          anchors.right: tailscaleMore.left
+          anchors.rightMargin: Style.space(4)
+          anchors.verticalCenter: parent.verticalCenter
+          checked: !!tailscaleRow.service && tailscaleRow.service.active
+          foreground: root.bar.foreground
+          onToggled: tailscaleRow.service.toggleTailscale()
+        }
+
+        Text {
+          id: tailscaleMore
+          anchors.right: parent.right
+          anchors.rightMargin: Style.space(10)
+          anchors.verticalCenter: parent.verticalCenter
+          textFormat: Text.PlainText
+          text: Commons.I18n.rightToLeft ? "󰅁" : "󰅂"
+          color: Util.alpha(root.bar.foreground, 0.65)
+          font.family: root.bar.fontFamily
+          font.pixelSize: Style.font.body
+        }
+      }
 
       // Wi-Fi networks (only if a Wi-Fi station is available).
       PanelSeparator {

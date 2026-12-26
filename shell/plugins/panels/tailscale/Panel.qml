@@ -24,6 +24,11 @@ Panel {
   readonly property Item peerList: panel.loadedContent ? panel.loadedContent.peerList : null
   readonly property var sharedCopyPopup: panel.loadedContent ? panel.loadedContent.sharedCopyPopup : null
 
+  readonly property alias service: tailscale
+  // The network panel builds a copy with no icon on the bar, and turns this
+  // off while neither panel is open.
+  property bool polling: true
+
   property string focusSection: "header"
   property int headerIndex: 0
   property int accountIndex: 0
@@ -460,6 +465,7 @@ Panel {
   Service {
     id: tailscale
     settings: root.settings
+    polling: root.polling || root.opened
     peersWanted: root.opened
   }
 

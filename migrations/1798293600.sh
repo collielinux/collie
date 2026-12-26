@@ -13,10 +13,6 @@ if [[ -s $config_file ]] && jq -e '
   and (.bar.layout.right | ids - ["collie.tailscale"]) == ["collie.tray", "collie.keyboard-layout", "collie.agents", "collie.bluetooth", "collie.network", "collie.audio", "collie.monitor", "collie.power"]
 ' "$config_file" >/dev/null 2>&1; then
   position=$(collie-bar position)
-  has_tailscale=$(jq 'any(.bar.layout.right[]; (if type == "object" then .id else . end) == "collie.tailscale")' "$config_file")
   collie-bar defaults
   collie-bar position "$position"
-  if [[ $has_tailscale == "true" ]]; then
-    collie-bar put collie.tailscale
-  fi
 fi

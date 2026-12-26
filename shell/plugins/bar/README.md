@@ -68,7 +68,7 @@ Example `shell.json` (bar subtree only shown):
 
 | `collie.control-center` | One icon for Wi-Fi, Bluetooth, display and volume; hosts those four panels and opens them, so their hotkeys work without their own icons | left = popup · right = mute · scroll = volume |
 | `collie.audio` | Volume icon + popup with master slider, output-device picker, per-app mixer | left = popup · right = mute · middle = popup · scroll = volume |
-| `collie.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, IP and speed readings, a QR code to join from, DNS provider selection | left = popup |
+| `collie.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, IP and speed readings, a QR code to join from, DNS provider selection, and a Tailscale switch once it is installed | left = popup |
 | `collie.tailscale` | Tailscale status, connection switcher, machine browser, and copy actions | left = popup · right = toggle · middle = refresh |
 | `collie.agents` | Icon and used percentage of the current limit for each signed-in AI provider (the plain agent icon without one) + popup with limits, pace, today, last week, and all-time model breakdown | left = panel · right = launch agent · middle = next subscription |
 | `collie.power` | Battery/AC icon + popup with battery stats, power profiles, and a stay-awake switch | left = popup · right = toggle percentage |
@@ -187,6 +187,6 @@ richer popup plugins live in feature directories such as `../panels/audio/`,
 `manifest.json`. Bar layout ids are namespaced, e.g. `collie.audio`,
 `collie.network`, and `collie.clock`.
 
-A widget can answer for other panels by exposing `hostedPanels`, an object of widget id to panel item. The bar then opens those ids from hotkeys, summons and Tab as if they were placed, and marks the host as open. A widget placed on the bar itself wins over a hosted one. `collie.control-center` works this way.
+A widget can answer for other panels by exposing `hostedPanels`, an object of widget id to panel item. The bar then opens those ids from hotkeys, summons and Tab as if they were placed, and marks the host as open. A hosted panel can host others in turn. A widget placed on the bar itself wins over a hosted one. `collie.control-center` works this way.
 
 Third-party widgets ship as separate plugins under `~/.config/collie/plugins/<plugin-id>/` with their own `manifest.json` declaring `kinds: ["bar-widget"]` and a `barWidget` entry point. See the [shell reference](../../../docs/collie-shell.md#plugin-manifest) for the manifest schema. Rescan, enable, and place third-party plugins with `collie-shell shell rescanPlugins`, `collie plugin enable`, and `collie bar move`.
