@@ -228,7 +228,7 @@ Panel {
   }
 
   function activateHeader() {
-    if (headerIndex === qrHeaderIndex) summonWifiQr()
+    if (headerIndex === qrHeaderIndex) toggleWifiQr()
     else if (headerIndex === speedHeaderIndex) summonSpeedTest()
     else if (headerIndex === toggleHeaderIndex) toggleNetwork()
   }
@@ -333,6 +333,7 @@ Panel {
       syncBandIndex()
       cursorActive = hasCaptivePortal
     } else {
+      hideWifiQr()
       // Drop a restart armed by this open: without it a close/reopen inside
       // the 100ms window reuses the running timer and re-enables the scanner
       // almost immediately, undoing the deferral #6605 restored.
@@ -516,7 +517,10 @@ Panel {
     ? kind + ":" + wifiDevice.name
     : (kind === "ethernet" && wiredDevice ? kind + ":" + wiredDevice.name : "")
 
-  onConnectionKeyChanged: Qt.callLater(checkConnectivity)
+  onConnectionKeyChanged: {
+    hideWifiQr()
+    Qt.callLater(checkConnectivity)
+  }
   onConnectivityChecksEnabledChanged: Qt.callLater(checkConnectivity)
   onHasCaptivePortalChanged: {
     if (hasCaptivePortal && opened && passwordSsid === "") {
@@ -554,6 +558,43 @@ Panel {
     repeat: true
     running: root.restricted && root.connectivityChecksEnabled
     onTriggered: root.checkConnectivity()
+  }
+
+  // The connection's QR code, beside its details. It carries the Wi-Fi
+  // password, so it's made when asked for and dropped when the panel closes
+  // or the network changes.
+  property bool qrShown: false
+  property var qrRows: []
+  property string qrError: ""
+  readonly property bool qrVisible: qrShown && qrRows.length > 0
+
+  function toggleWifiQr() {
+    if (qrShown) { hideWifiQr(); return }
+    if (!canShareWifi || qrProc.running) return
+    qrShown = true
+    qrProc.command = ["collie-network-qr", info.iface]
+    qrProc.running = true
+  }
+
+  function hideWifiQr() {
+    qrShown = false
+    qrProc.running = false
+    qrRows = []
+    qrError = ""
+  }
+
+  onCanShareWifiChanged: if (!canShareWifi) hideWifiQr()
+
+  Process {
+    id: qrProc
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: if (root.qrShown) root.qrRows = Model.parseQrRows(text)
+    }
+    stderr: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: if (root.qrShown) root.qrError = String(text || "").trim()
+    }
   }
 
   // The share card is its own panel plugin (collie.wifiqr) so a replacement
@@ -1264,7 +1305,7 @@ Panel {
             hasCursor: root.qrHeaderHasCursor
             Layout.alignment: Qt.AlignVCenter
             onHovered: function(on) { if (on) root.setHeaderCursor(root.qrHeaderIndex) }
-            onClicked: root.summonWifiQr()
+            onClicked: root.toggleWifiQr()
           }
 
           PanelActionButton {
@@ -1384,14 +1425,31 @@ Panel {
       }
 
       // Connection details: transfer metrics first, then IP/Gateway.
-      Column {
+      // With the QR code up, they stack in one column beside it, and clicking
+      // the code opens it large enough to scan from across a table.
+      Row {
         visible: !!root.info.iface
         width: parent.width
-        spacing: Style.spacing.labelGap
+        spacing: Style.space(16)
+
+        QrCode {
+          id: qrCode
+          visible: root.qrVisible
+          rows: root.qrRows
+          extent: Style.space(165)
+          minimumModuleSize: 3
+          radius: Math.min(Style.cornerRadius, Style.space(6))
+
+          MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.summonWifiQr()
+          }
+        }
 
         GridLayout {
-          width: parent.width
-          columns: 4
+          width: parent.width - (qrCode.visible ? qrCode.width + parent.spacing : 0)
+          columns: root.qrVisible ? 2 : 4
           columnSpacing: Style.space(20)
           rowSpacing: Style.spacing.labelGap
 
@@ -1433,6 +1491,17 @@ Panel {
             tooltipText: Commons.I18n.t("network.copyGateway")
           }
         }
+      }
+
+      Text {
+        visible: root.qrError !== ""
+        width: parent.width
+        textFormat: Text.PlainText
+        text: root.qrError
+        color: root.bar.urgent
+        font.family: root.bar.fontFamily
+        font.pixelSize: Style.font.bodySmall
+        wrapMode: Text.Wrap
       }
 
       // Wi-Fi band selection. Only on Wi-Fi, and only when the network answers

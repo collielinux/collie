@@ -265,45 +265,13 @@ Item {
             horizontalAlignment: Text.AlignHCenter
           }
 
-          // Render every QR module as an integer-sized native rectangle. This
-          // stays crisp and avoids temporary images and file-cache races. Only
-          // the dark modules paint, so the white canvas can keep its rounded
-          // corners; the spec quiet zone baked into the matrix keeps the code
-          // itself clear of them.
-          Rectangle {
-            id: qrCanvas
-            readonly property int moduleSize: root.qrSize > 0
-              ? Math.max(4, Math.floor(Style.space(240) / root.qrSize))
-              : 0
-
+          QrCode {
             visible: root.showingQr
-            width: root.qrSize * moduleSize
-            height: width
-            color: "white"
+            rows: root.qrRows
+            extent: Style.space(240)
+            minimumModuleSize: 4
             radius: Style.cornerRadius
             Layout.alignment: Qt.AlignHCenter
-
-            Grid {
-              anchors.fill: parent
-              columns: root.qrSize
-              // A mirrored QR code does not scan: modules stay left to right
-              // in right-to-left languages too.
-              LayoutMirroring.enabled: false
-
-              Repeater {
-                model: root.qrSize * root.qrSize
-
-                Rectangle {
-                  required property int index
-                  readonly property int matrixRow: Math.floor(index / root.qrSize)
-                  readonly property int matrixColumn: index % root.qrSize
-
-                  width: qrCanvas.moduleSize
-                  height: qrCanvas.moduleSize
-                  color: root.qrRows[matrixRow].charAt(matrixColumn) === "1" ? "#111111" : "transparent"
-                }
-              }
-            }
           }
 
           Text {

@@ -414,8 +414,17 @@ function shouldRepromptPassphrase(reason, needsCredentials, reasons) {
   return reason === r.NoSecrets || reason === r.WifiAuthTimeout
 }
 
+// The square 0/1 module matrix collie-network-qr prints. A malformed one comes
+// back empty rather than drawing a code that cannot scan.
+function parseQrRows(raw) {
+  var rows = String(raw || "").trim().split(/\r?\n/)
+  var square = rows.every(function(row) { return row.length === rows.length && /^[01]+$/.test(row) })
+  return square ? rows : []
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
+    parseQrRows: parseQrRows,
     parseNetworkStatus: parseNetworkStatus,
     wifiIconFor: wifiIconFor,
     connectionIcon: connectionIcon,
