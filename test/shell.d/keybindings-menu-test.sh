@@ -46,6 +46,12 @@ grep -Fq 'Super + E → Launch editor' <<<"$printed" || fail "print lists a user
 grep -Fq 'Super + 3 → Switch to workspace 3' <<<"$printed" || fail "print lists a native action binding" "$printed"
 pass "keybindings print lists Niri binds with their descriptions"
 
+printf 'E Edit\n' >"$test_tmp/key-names"
+platform_root_copy "$ROOT/bin/collie-menu-keybindings" "$stub_bin/collie-menu-keybindings" "$test_tmp"
+printed=$(HOME="$home" XDG_STATE_HOME="$home/.local/state" COLLIE_PATH="$ROOT" "$stub_bin/collie-menu-keybindings" --print)
+grep -Fxq 'Super + Edit → Launch editor' <<<"$printed" || fail "print names a key the way the platform's keyboard prints it" "$printed"
+pass "keybindings print uses the platform's key names"
+
 run_menu 'Super + E → Launch editor'
 [[ $(<"$test_tmp/actions.log") == "editor" ]] || fail "selecting a spawn-sh binding runs its command"
 pass "selecting a spawn-sh binding runs its command"
