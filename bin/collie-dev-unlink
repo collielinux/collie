@@ -56,6 +56,9 @@ printf 'export COLLIE_PATH="%s"\n' "$default_target" | sudo tee /etc/collie.conf
 # points at — and keeps trusting a user-writable directory for root's commands.
 sudo rm -f "$sudoers_file"
 
+# Niri's generated config names the tree it was written from too.
+COLLIE_PATH="$default_target" collie-wm-config
+
 echo "Pointed Collie at $default_target"
 echo
 

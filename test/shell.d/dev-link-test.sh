@@ -61,7 +61,7 @@ run_dev() {
     COLLIE_DEV_TEST_LOG="$log_file" \
     COLLIE_DEV_TEST_CONF="$conf_file" \
     COLLIE_DEV_TEST_SUDOERS="$sudoers_file" \
-    PATH="$stub_bin:$PATH" \
+    PATH="$stub_bin:$PATH:$ROOT/bin" \
     "$ROOT/bin/collie-dev-$command" "$@"
 }
 
@@ -104,6 +104,20 @@ if grep -Eq '^(gum|reboot)' "$log_file"; then
   fail "dev link --no-reboot skips the reboot prompt" "$(cat "$log_file")"
 fi
 pass "dev link --no-reboot skips the reboot prompt"
+
+# Niri's environment block names the tree too, and beats the session's.
+niri_env="$test_tmp/home/.local/state/collie/niri/environment.generated.kdl"
+linked=$(make_checkout linked)
+mkdir -p "$linked/default/niri"
+touch "$linked/default/niri/config.kdl"
+cp "$ROOT/bin/collie-wm-config" "$linked/bin/"
+PATH="$linked/bin:$PATH" run_dev link "$linked" --no-reboot >/dev/null
+grep -Fqx "    COLLIE_PATH \"$linked\"" "$niri_env" ||
+  fail "dev link points the Niri session at the checkout" "$(cat "$niri_env")"
+PATH="$linked/bin:$PATH" run_dev unlink --no-reboot >/dev/null
+grep -Fqx '    COLLIE_PATH "/usr/share/collie"' "$niri_env" && ! grep -Fq "$linked" "$niri_env" ||
+  fail "dev unlink takes the checkout out of the Niri session" "$(cat "$niri_env")"
+pass "dev link and unlink move the Niri session"
 
 # A path sudoers would have to escape, not one the shell alone handles.
 quoted_checkout=$(make_checkout 'check "out"')

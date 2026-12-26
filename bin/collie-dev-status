@@ -48,7 +48,12 @@ if (( linked )); then
   echo "dev-link: configured"
   echo "  /etc/collie.conf -> COLLIE_PATH=$configured"
   echo "  sudo resolves collie-* from: $(sudo_bin_dir)"
-  echo "  status: reboot required before all session layers use this checkout"
+  session=$(systemctl --user show-environment 2>/dev/null | sed -n 's/^COLLIE_PATH=//p' | tail -n1) || true
+  if [[ $session == "$configured" ]]; then
+    echo "  status: the desktop session uses this checkout"
+  else
+    echo "  status: reboot required before all session layers use this checkout"
+  fi
 else
   echo "dev-link: inactive"
   if (( conf_present )); then

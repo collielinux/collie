@@ -224,7 +224,8 @@ HEADER
   new_path="$collie_bin"
   IFS=: read -ra path_entries <<<"${PATH:-/usr/local/bin:/usr/bin}"
   for entry in "${path_entries[@]}"; do
-    [[ -n $entry && $entry != "$collie_bin" ]] && new_path+=":$entry"
+    # Another Collie tree's bin would stay behind after switching trees.
+    [[ -n $entry && $entry != "$collie_bin" && ! -f ${entry%/bin}/default/niri/config.kdl ]] && new_path+=":$entry"
   done
 
   printf '    XCURSOR_SIZE %s\n' '"24"'

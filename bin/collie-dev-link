@@ -114,6 +114,12 @@ fi
 
 sudo install -Dm440 -o root -g root "$staged_sudoers" "$sudoers_file"
 
+# Niri's generated config names the tree it was written from, and its
+# environment block beats the one the session starts with.
+if [[ -x $target/bin/collie-wm-config ]]; then
+  COLLIE_PATH="$target" PATH="$target/bin:$PATH" "$target/bin/collie-wm-config"
+fi
+
 echo "Pointed Collie at $target"
 echo "sudo now resolves collie-* from $target/bin"
 echo
