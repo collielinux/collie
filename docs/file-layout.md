@@ -23,7 +23,7 @@ separate `collie-pkgs` repository, under `pkgbuilds/`):
   the live ISO env.
 
 Two other packages live in `collie-pkgs` but stand alone:
-`omarchy-keyring` (GPG keys for pacman) and `collie-nvim` (the Neovim
+`collie-keyring` (GPG keys for pacman) and `collie-nvim` (the Neovim
 setup; independently seeds `/etc/skel`).
 
 Some trees ship in neither package and exist only in the repo: `agents/skills/` (contributor task guides), `docs/`,

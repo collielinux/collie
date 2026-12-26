@@ -856,7 +856,7 @@ configure_region() {
     printf '%s\n' "$region" >"$marker"
   fi
   # Re-render pacman for the region with the channel this machine installed.
-  channel=$(sed -n 's|^Server = https://pkgs\.omarchy\.[a-z]*/\([a-z]*\)/.*|\1|p' "$pacman_conf" | head -1)
+  channel=$(sed -nE 's/^# Collie channel: (stable|rc|edge)$/\1/p' "$pacman_conf" | head -1)
   if [[ -n $channel && -x $COLLIE_PATH/bin/collie-apply-pacman ]]; then
     "$COLLIE_PATH/bin/collie-apply-pacman" "$channel" "${COLLIE_REGION_TARGET:-/}" 2>&1 || true
   fi

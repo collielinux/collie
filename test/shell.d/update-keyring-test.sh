@@ -14,7 +14,7 @@ mkdir -p "$stub_bin"
 # Behavior is driven by env vars so each case can pick its failure point:
 # KEYRING_TEST_PKG_MISSING     exit status of collie-pkg-missing (default 1: installed)
 # KEYRING_TEST_LIST_FAIL_ON    which --list-keys call fails, counted per run (default: none)
-# KEYRING_TEST_RECV_STATUS     exit status of --recv-keys (default 0)
+# KEYRING_TEST_ADD_STATUS      exit status of --add, Collie's own key (default 0)
 # KEYRING_TEST_REINSTALL_STATUS exit status of the archlinux-keyring refresh (default 0)
 # KEYRING_TEST_WARN=1          pacman prints --needed's notice and another warning
 # KEYRING_TEST_ALARM_TRUST     starting validity of the Arch Linux ARM key: f (trusted),
@@ -74,8 +74,9 @@ if [[ $1 == "pacman-key" && $2 == "--list-keys" ]]; then
   exit 0
 fi
 
-if [[ $1 == "pacman-key" && $2 == "--recv-keys" ]]; then
-  exit "${KEYRING_TEST_RECV_STATUS:-0}"
+if [[ $1 == "pacman-key" && $2 == "--add" ]]; then
+  [[ -f $3 ]] || exit 1
+  exit "${KEYRING_TEST_ADD_STATUS:-0}"
 fi
 
 if [[ $1 == "pacman-key" && $2 == "--lsign-key" ]]; then
@@ -87,7 +88,7 @@ if [[ $1 == "pacman" && $* == *archlinux-keyring* ]]; then
   # warning that must still reach the person running the update.
   if [[ ${KEYRING_TEST_WARN:-0} == 1 ]]; then
     echo "warning: archlinux-keyring-20260909-1 is up to date -- skipping" >&2
-    echo "warning: omarchy-keyring-20251027-1 is up to date -- skipping" >&2
+    echo "warning: collie-keyring-20261220-1 is up to date -- skipping" >&2
     echo "warning: some other warning" >&2
     echo " there is nothing to do"
   fi
@@ -154,7 +155,7 @@ grep -F "Keys are correct" "$test_tmp/ok.out" >/dev/null ||
   fail "update-keyring reports success when the keyring is healthy" "$(cat "$test_tmp/ok.out")"
 pass "update-keyring reports success when the keyring is healthy"
 
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tcollie-keyring$' "$log_file" ||
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tcollie-keyring$' "$log_file" ||
   fail "update-keyring refreshes the Arch and Collie keyrings, installing only newer ones" "$(cat "$log_file")"
 pass "update-keyring refreshes the Arch and Collie keyrings, installing only newer ones"
 
@@ -170,13 +171,13 @@ for platform in aarch64-apple aarch64; do
   : >"$log_file"
   rm -f "$test_tmp/list-calls"
   KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=$platform run_keyring >"$test_tmp/arm.out"
-  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tcollie-keyring\tarchlinuxarm-keyring$' "$log_file" ||
+  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tcollie-keyring\tarchlinuxarm-keyring$' "$log_file" ||
     fail "update-keyring also refreshes Arch Linux ARM's keyring on $platform" "$(cat "$log_file")"
 done
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_ARM=1 run_keyring >"$test_tmp/x86.out"
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tcollie-keyring$' "$log_file" ||
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tcollie-keyring$' "$log_file" ||
   fail "x86 refreshes only Arch's keyring, even with Arch Linux ARM's installed" "$(cat "$log_file")"
 pass "aarch64 machines also refresh Arch Linux ARM's keyring where it is installed, x86 never"
 
@@ -187,7 +188,7 @@ printf 'asahi-alarm-keyring' >>"$platform_keyrings"
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64-apple KEYRING_TEST_INSTALLED=asahi-alarm-keyring run_keyring >"$test_tmp/platform.out"
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tcollie-keyring\tarchlinuxarm-keyring\tasahi-alarm-keyring$' "$log_file" ||
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tcollie-keyring\tarchlinuxarm-keyring\tasahi-alarm-keyring$' "$log_file" ||
   fail "update-keyring refreshes the installed keyrings the platform names, once each" "$(cat "$log_file")"
 pass "update-keyring refreshes the installed keyrings the platform names, once each"
 
@@ -199,7 +200,7 @@ for listed in 'asahi-alarm-keyring;reboot' '../asahi-alarm-keyring' 'asahi-alarm
     fail "update-keyring carries on past a platform list line naming $listed" "$(cat "$test_tmp/invalid.out")"
   grep -qF "skipping $listed" "$test_tmp/invalid.out" ||
     fail "update-keyring warns about $listed" "$(cat "$test_tmp/invalid.out")"
-  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tcollie-keyring\tasahi-alarm-keyring$' "$log_file" ||
+  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tcollie-keyring\tasahi-alarm-keyring$' "$log_file" ||
     fail "update-keyring skips $listed and still refreshes the valid keyrings, and nothing else" "$(cat "$log_file")"
 done
 rm -f "$platform_keyrings"
@@ -212,25 +213,25 @@ KEYRING_TEST_PKG_MISSING=0 run_keyring >"$test_tmp/populate.out"
 
 grep -F "Keys are correct" "$test_tmp/populate.out" >/dev/null ||
   fail "update-keyring populates a missing keyring and reports success" "$(cat "$test_tmp/populate.out")"
-for expected in 'recv-keys' 'lsign-key' $'pkg-add\tomarchy-keyring'; do
-  grep -Eq "$expected" "$log_file" ||
+for expected in '--add' 'lsign-key' $'pkg-add\tcollie-keyring'; do
+  grep -Eq -- "$expected" "$log_file" ||
     fail "update-keyring populates a missing keyring and reports success" "$(cat "$log_file")"
 done
 pass "update-keyring populates a missing keyring and reports success"
 
-# recv-keys failing must stop the script, not end in "Keys are correct".
+# The key failing to import must stop the script, not end in "Keys are correct".
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_RECV_STATUS=1 run_keyring >"$test_tmp/recv.out" 2>&1; then
-  fail "update-keyring fails when recv-keys fails"
+if KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_ADD_STATUS=1 run_keyring >"$test_tmp/recv.out" 2>&1; then
+  fail "update-keyring fails when Collie's key does not import"
 fi
 if grep -F "Keys are correct" "$test_tmp/recv.out" >/dev/null; then
-  fail "update-keyring fails when recv-keys fails" "$(cat "$test_tmp/recv.out")"
+  fail "update-keyring fails when Collie's key does not import" "$(cat "$test_tmp/recv.out")"
 fi
 if grep -q 'lsign-key' "$log_file"; then
-  fail "update-keyring stops at the failed recv instead of signing anyway" "$(cat "$log_file")"
+  fail "update-keyring stops at the failed import instead of signing anyway" "$(cat "$log_file")"
 fi
-pass "update-keyring fails when recv-keys fails"
+pass "update-keyring fails when Collie's key does not import"
 
 # A failed archlinux-keyring reinstall must not end in success either.
 : >"$log_file"
@@ -281,7 +282,7 @@ KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ALARM_TRUST= run_k
 grep -F "Keys are correct" "$test_tmp/arm-populate.out" >/dev/null ||
   fail "update-keyring populates an installed Arch Linux ARM keyring" "$(cat "$test_tmp/arm-populate.out")"
 populate_line=$(grep -nE $'^sudo\tpacman-key\t--populate\tarchlinuxarm$' "$log_file" | cut -d: -f1 || true)
-refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tcollie-keyring\tarchlinuxarm-keyring$' "$log_file" | cut -d: -f1 || true)
+refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tcollie-keyring\tarchlinuxarm-keyring$' "$log_file" | cut -d: -f1 || true)
 [[ -n $populate_line && -n $refresh_line ]] && (( populate_line < refresh_line )) ||
   fail "update-keyring populates an installed Arch Linux ARM keyring before the refresh" "$(cat "$log_file")"
 pass "update-keyring populates an installed Arch Linux ARM keyring before the refresh"
@@ -295,8 +296,8 @@ grep -F "Keys are correct" "$test_tmp/arm-recv.out" >/dev/null ||
   fail "update-keyring bootstraps a missing Arch Linux ARM keyring" "$(cat "$test_tmp/arm-recv.out")"
 for expected in $'^sudo\tpacman-key\t--recv-keys\t'"$alarm_key"$'\t--keyserver\tkeyserver.ubuntu.com$' \
   $'^sudo\tpacman-key\t--lsign-key\t'"$alarm_key"'$' \
-  $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tcollie-keyring\tarchlinuxarm-keyring$'; do
-  grep -Eq "$expected" "$log_file" ||
+  $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tcollie-keyring\tarchlinuxarm-keyring$'; do
+  grep -Eq -- "$expected" "$log_file" ||
     fail "update-keyring bootstraps a missing Arch Linux ARM keyring" "$(cat "$log_file")"
 done
 pass "update-keyring bootstraps a missing Arch Linux ARM keyring"

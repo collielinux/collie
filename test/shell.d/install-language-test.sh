@@ -64,7 +64,7 @@ printf '#!/bin/bash\necho "apply $*" >>"$REGION_LOG"\n' >"$region_root/collie/bi
 chmod +x "$region_root/collie/bin/collie-apply-pacman"
 export COLLIE_FORM_DEFAULTS=$region_root/etc/collie/form-defaults COLLIE_REGION_FILE=$region_root/etc/collie/region \
   COLLIE_PACMAN_CONF=$region_root/etc/pacman.conf COLLIE_REGION_TARGET=$region_root REGION_LOG=$region_root/log
-printf '[omarchy]\nServer = https://pkgs.omarchy.cn/stable/$arch\nServer = https://pkgs.omarchy.org/stable/$arch\n' >"$COLLIE_PACMAN_CONF"
+printf '# Collie channel: stable\n' >"$COLLIE_PACMAN_CONF"
 settle() {
   timezone=$1
   printf 'cn\n' >"$COLLIE_REGION_FILE"

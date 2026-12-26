@@ -2,11 +2,7 @@
 
 # collie:summary=Print the active Collie package channel
 
-# Every channel's pacman.conf names itself in a comment. One written before
-# that is told by the [omarchy] repository it uses, which follows the channel.
+# Every channel's pacman.conf names itself in a comment.
 channel=$(sed -nE 's/^# Collie channel: (stable|rc|edge)$/\1/p' /etc/pacman.conf | head -n 1)
-if [[ -z $channel ]]; then
-  channel=$(sed -nE 's#^Server = https://pkgs\.omarchy\.org/(stable|rc|edge)/.*#\1#p' /etc/pacman.conf | head -n 1)
-fi
 
 echo "${channel:-unknown}"

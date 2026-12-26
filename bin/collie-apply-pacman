@@ -68,18 +68,12 @@ if [[ $region == "global" || $platform != "x86" ]]; then
   cp "$templates/mirrorlist-$channel" "$staging/mirrorlist"
 else
   profile="$COLLIE_PATH/default/regions/$region/pacman"
-  for fragment in "collie-$channel.prepend" "mirrorlist-$channel.prepend"; do
-    [[ -r $profile/$fragment ]] || { echo "Region $region lacks $profile/$fragment" >&2; exit 1; }
-  done
+  fragment="mirrorlist-$channel.prepend"
+  [[ -r $profile/$fragment ]] || { echo "Region $region lacks $profile/$fragment" >&2; exit 1; }
   # pacman tries servers in order, so each regional mirror leads and the
-  # channel's own server stays as the fallback, for [omarchy] and for Arch.
-  awk -v fragment="$profile/collie-$channel.prepend" '
-    { print }
-    $0 == "[omarchy]" { while ((getline line < fragment) > 0) print line; found++ }
-    END { exit found == 1 ? 0 : 1 }
-  ' "$templates/pacman-$channel.conf" > "$staging/pacman.conf" ||
-    { echo "pacman-$channel.conf has no single [omarchy] section" >&2; exit 1; }
-  cat "$profile/mirrorlist-$channel.prepend" "$templates/mirrorlist-$channel" > "$staging/mirrorlist"
+  # channel's own servers stay as the fallback.
+  cp "$templates/pacman-$channel.conf" "$staging/pacman.conf"
+  cat "$profile/$fragment" "$templates/mirrorlist-$channel" > "$staging/mirrorlist"
 fi
 
 if [[ -z $render_dir ]]; then
