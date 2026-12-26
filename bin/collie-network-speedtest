@@ -1,20 +1,120 @@
-#!/bin/bash
+#!/usr/bin/python3 -I
 
 # collie:summary=Measure live internet speed for one direction
 # collie:group=network
 # collie:args=[down|up]
 
-client=${COLLIE_SPEEDTEST_BINARY:-/usr/lib/omarchy/speedtest}
+# Prints megabits per second, one line at a time, as the measurement settles.
+# Several connections move data to or from Cloudflare's public speed test
+# servers at once, since a single one rarely fills a fast link.
 
-if (( $# != 1 )) || [[ $1 != "down" && $1 != "up" ]]; then
-  echo "Usage: collie-network-speedtest [down|up]" >&2
-  exit 2
-elif [[ ! -x $client ]]; then
-  echo "The speed test client is missing: install the omarchy-speedtest package" >&2
-  exit 1
-else
-  # The client replaces this script, so the panel stopping it stops the
-  # transfers, and checks it still belongs to the panel that started it.
-  export OMARCHY_SPEEDTEST_PARENT_PID=$PPID
-  exec "$client" "$1"
-fi
+import http.client
+import os
+import ssl
+import sys
+import threading
+import time
+from urllib.parse import urlsplit
+
+SITE = os.environ.get("COLLIE_SPEEDTEST_URL", "https://speed.cloudflare.com")
+WORKERS = 6
+# Large, because Cloudflare turns away a client that asks too often, and under
+# the 100 MB it refuses outright.
+REQUEST_BYTES = 50_000_000
+BLOCK = 64 * 1024
+WARM_UP = 1.5  # seconds TCP gets to reach full speed, left out of the result
+MEASURE = 5.0
+INTERVAL = 0.25
+
+
+class Transfer:
+    def __init__(self, direction):
+        self.direction = direction
+        self.moved = [0] * WORKERS
+        self.error = None
+
+    def connect(self):
+        site = urlsplit(SITE)
+        if site.scheme == "https":
+            return http.client.HTTPSConnection(site.netloc, timeout=8, context=ssl.create_default_context())
+        return http.client.HTTPConnection(site.netloc, timeout=8)
+
+    def upload_body(self, worker):
+        block = os.urandom(BLOCK)
+        for _ in range(REQUEST_BYTES // BLOCK):
+            yield block
+            self.moved[worker] += BLOCK
+
+    def request(self, connection, worker):
+        if self.direction == "down":
+            connection.request("GET", f"/__down?bytes={REQUEST_BYTES}")
+        else:
+            length = REQUEST_BYTES // BLOCK * BLOCK
+            connection.request("POST", "/__up", body=self.upload_body(worker),
+                               headers={"Content-Length": str(length), "Content-Type": "application/octet-stream"})
+        response = connection.getresponse()
+        if response.status != 200:
+            raise OSError(f"{urlsplit(SITE).hostname} answered {response.status}")
+        while block := response.read(BLOCK):
+            if self.direction == "down":
+                self.moved[worker] += len(block)
+
+    def work(self, worker):
+        try:
+            connection = self.connect()
+            while True:
+                self.request(connection, worker)
+        except (OSError, http.client.HTTPException) as error:
+            self.error = error
+
+    def total(self):
+        return sum(self.moved)
+
+
+def main():
+    if sys.argv[1:] not in (["down"], ["up"]):
+        print("Usage: collie-network-speedtest [down|up]", file=sys.stderr)
+        return 2
+
+    transfer = Transfer(sys.argv[1])
+    workers = [threading.Thread(target=transfer.work, args=(n,), daemon=True) for n in range(WORKERS)]
+    for worker in workers:
+        worker.start()
+
+    # The panel that started this may go away without stopping it.
+    parent = os.getppid()
+    start = time.monotonic()
+    since, before = start, 0
+    measuring = False
+    while True:
+        time.sleep(INTERVAL)
+        now, moved = time.monotonic(), transfer.total()
+        if os.getppid() != parent:
+            return 1
+        if not any(worker.is_alive() for worker in workers):
+            # A very fast link can use up what the server allows early. What it
+            # reported by then stands, once it had a second to settle.
+            if measuring and now - since >= 1:
+                break
+            print(f"Speed test failed: {transfer.error}", file=sys.stderr)
+            return 1
+        if moved > before:
+            print(f"{(moved - before) * 8 / (now - since) / 1e6:.1f}", flush=True)
+        if not measuring and now - start >= WARM_UP:
+            measuring = True
+            since, before = now, moved
+        elif measuring and now - since >= MEASURE:
+            break
+
+    if moved == before:
+        print("Speed test failed: no data got through", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    status = main()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    # The connections are still busy; leave without waiting for them.
+    os._exit(status)
