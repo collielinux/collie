@@ -53,6 +53,13 @@ fi
 # An aarch64 machine's Arch Linux ARM repositories are signed with keys of
 # their own, so its keyring is kept current the same way.
 keyrings=(archlinux-keyring collie-keyring)
+# On a machine that came from Omarchy's repository, collie-keyring takes the
+# place of omarchy-keyring. Only the full upgrade can make that swap: here pacman
+# would stop to ask, and the packages that still need the old one are not
+# upgraded yet. Collie's key is already trusted, from above.
+if collie-pkg-present omarchy-keyring; then
+  keyrings=(archlinux-keyring)
+fi
 if collie-hw-aarch64 && { collie-pkg-present archlinuxarm-keyring || (( alarm_keyring_missing )); }; then
   keyrings+=(archlinuxarm-keyring)
 fi

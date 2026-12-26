@@ -164,6 +164,14 @@ if grep -F "is up to date" "$test_tmp/ok.err" >/dev/null || ! grep -Fx "warning:
 fi
 pass "update-keyring hides only the up-to-date notice of a current keyring"
 
+# collie-keyring replaces omarchy-keyring, which pacman refuses outside a full upgrade.
+: >"$log_file"
+rm -f "$test_tmp/list-calls"
+KEYRING_TEST_INSTALLED=omarchy-keyring run_keyring >"$test_tmp/omarchy.out"
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring$' "$log_file" ||
+  fail "update-keyring leaves replacing omarchy-keyring to the full upgrade" "$(cat "$log_file")"
+pass "update-keyring leaves replacing omarchy-keyring to the full upgrade"
+
 # An aarch64 machine keeps Arch Linux ARM's keyring current alongside Arch's.
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
