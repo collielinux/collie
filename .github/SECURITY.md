@@ -6,7 +6,7 @@ if you think that you have found a security vulnerability in collie, pls tell us
 
 [send pipebomb here](https://x.com/embeputer)
 
-pls don't report vulns on github issues, discord, twitter, etc until they have been fixed
+pls don't report vulns on github issues, discord, twitter (public posts, use the link above and dm me), etc until they have been fixed
 
 ## What is a vulnerability?
 
