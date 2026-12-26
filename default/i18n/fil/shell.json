@@ -202,6 +202,7 @@
   "common.search": "Maghanap...",
   "common.uninstall": "I-uninstall",
   "common.uninstallConfirm": "Gusto mo bang i-uninstall ang %1?",
+  "controlCenter.volume": "Volume",
   "diskSpeedtest.failed": "Nabigo ang disk speed test",
   "diskSpeedtest.read": "PAGBASA",
   "diskSpeedtest.write": "PAGSULAT",

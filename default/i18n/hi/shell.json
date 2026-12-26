@@ -202,6 +202,7 @@
   "common.search": "खोजें...",
   "common.uninstall": "अनइंस्टॉल करें",
   "common.uninstallConfirm": "क्या आप %1 अनइंस्टॉल करना चाहते हैं?",
+  "controlCenter.volume": "वॉल्यूम",
   "diskSpeedtest.failed": "डिस्क स्पीड टेस्ट विफल",
   "diskSpeedtest.read": "रीड",
   "diskSpeedtest.write": "राइट",

@@ -194,6 +194,7 @@
   "common.search": "ค้นหา...",
   "common.uninstall": "ถอนการติดตั้ง",
   "common.uninstallConfirm": "ถอนการติดตั้ง %1 ไหม?",
+  "controlCenter.volume": "ระดับเสียง",
   "diskSpeedtest.failed": "ทดสอบความเร็วดิสก์ไม่สำเร็จ",
   "diskSpeedtest.read": "อ่าน",
   "diskSpeedtest.write": "เขียน",

@@ -218,6 +218,7 @@
   "common.search": "Пошук...",
   "common.uninstall": "Видалити",
   "common.uninstallConfirm": "Видалити %1?",
+  "controlCenter.volume": "Гучність",
   "diskSpeedtest.failed": "Тест швидкості диска не вдався",
   "diskSpeedtest.read": "ЧИТАННЯ",
   "diskSpeedtest.write": "ЗАПИС",

@@ -202,6 +202,7 @@
   "common.search": "جستجو...",
   "common.uninstall": "حذف نصب",
   "common.uninstallConfirm": "%1 حذف نصب شود؟",
+  "controlCenter.volume": "میزان صدا",
   "diskSpeedtest.failed": "تست سرعت دیسک ناموفق بود",
   "diskSpeedtest.read": "خواندن",
   "diskSpeedtest.write": "نوشتن",

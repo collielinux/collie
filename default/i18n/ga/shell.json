@@ -226,6 +226,7 @@
   "common.search": "Cuardaigh...",
   "common.uninstall": "Díshuiteáil",
   "common.uninstallConfirm": "Díshuiteáil %1?",
+  "controlCenter.volume": "Airde fuaime",
   "diskSpeedtest.failed": "Theip ar thástáil luais diosca",
   "diskSpeedtest.read": "LÉAMH",
   "diskSpeedtest.write": "SCRÍOBH",

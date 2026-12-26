@@ -202,6 +202,7 @@
   "common.search": "Zoeken...",
   "common.uninstall": "Verwijderen",
   "common.uninstallConfirm": "Wil je %1 verwijderen?",
+  "controlCenter.volume": "Volume",
   "diskSpeedtest.failed": "Schijfsnelheidstest mislukt",
   "diskSpeedtest.read": "LEZEN",
   "diskSpeedtest.write": "SCHRIJVEN",

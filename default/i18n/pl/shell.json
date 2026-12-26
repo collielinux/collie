@@ -218,6 +218,7 @@
   "common.search": "Szukaj...",
   "common.uninstall": "Odinstaluj",
   "common.uninstallConfirm": "Odinstalować %1?",
+  "controlCenter.volume": "Głośność",
   "diskSpeedtest.failed": "Test prędkości dysku nie powiódł się",
   "diskSpeedtest.read": "ODCZYT",
   "diskSpeedtest.write": "ZAPIS",

@@ -202,6 +202,7 @@
   "common.search": "Qidirish...",
   "common.uninstall": "Olib tashlash",
   "common.uninstallConfirm": "%1 ni olib tashlamoqchimisiz?",
+  "controlCenter.volume": "Tovush balandligi",
   "diskSpeedtest.failed": "Disk tezligi testi bajarilmadi",
   "diskSpeedtest.read": "OʻQISH",
   "diskSpeedtest.write": "YOZISH",

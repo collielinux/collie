@@ -202,6 +202,7 @@
   "common.search": "Søg...",
   "common.uninstall": "Afinstaller",
   "common.uninstallConfirm": "Vil du afinstallere %1?",
+  "controlCenter.volume": "Lydstyrke",
   "diskSpeedtest.failed": "Diskhastighedstest mislykkedes",
   "diskSpeedtest.read": "LÆSNING",
   "diskSpeedtest.write": "SKRIVNING",

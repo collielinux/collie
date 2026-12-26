@@ -194,6 +194,7 @@
   "common.search": "Cari...",
   "common.uninstall": "Hapus Pemasangan",
   "common.uninstallConfirm": "Hapus pemasangan %1?",
+  "controlCenter.volume": "Volume",
   "diskSpeedtest.failed": "Uji kecepatan disk gagal",
   "diskSpeedtest.read": "BACA",
   "diskSpeedtest.write": "TULIS",

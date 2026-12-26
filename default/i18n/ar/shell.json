@@ -234,6 +234,7 @@
   "common.search": "بحث...",
   "common.uninstall": "إلغاء التثبيت",
   "common.uninstallConfirm": "هل تريد إلغاء تثبيت %1؟",
+  "controlCenter.volume": "مستوى الصوت",
   "diskSpeedtest.failed": "فشل اختبار سرعة القرص",
   "diskSpeedtest.read": "قراءة",
   "diskSpeedtest.write": "كتابة",

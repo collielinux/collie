@@ -210,6 +210,7 @@
   "common.search": "Pretraži...",
   "common.uninstall": "Deinstaliraj",
   "common.uninstallConfirm": "Želite li deinstalirati %1?",
+  "controlCenter.volume": "Glasnoća",
   "diskSpeedtest.failed": "Test brzine diska nije uspio",
   "diskSpeedtest.read": "ČITANJE",
   "diskSpeedtest.write": "PISANJE",

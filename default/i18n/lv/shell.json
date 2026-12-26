@@ -210,6 +210,7 @@
   "common.search": "Meklēt...",
   "common.uninstall": "Atinstalēt",
   "common.uninstallConfirm": "Vai atinstalēt %1?",
+  "controlCenter.volume": "Skaļums",
   "diskSpeedtest.failed": "Diska ātruma tests neizdevās",
   "diskSpeedtest.read": "LASĪŠANA",
   "diskSpeedtest.write": "RAKSTĪŠANA",

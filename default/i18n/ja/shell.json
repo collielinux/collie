@@ -194,6 +194,7 @@
   "common.search": "検索...",
   "common.uninstall": "アンインストール",
   "common.uninstallConfirm": "%1 をアンインストールしますか？",
+  "controlCenter.volume": "音量",
   "diskSpeedtest.failed": "ディスク速度測定に失敗しました",
   "diskSpeedtest.read": "読み取り",
   "diskSpeedtest.write": "書き込み",

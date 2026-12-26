@@ -202,6 +202,7 @@
   "common.search": "Tafuta...",
   "common.uninstall": "Ondoa",
   "common.uninstallConfirm": "Je, unataka kuondoa %1?",
+  "controlCenter.volume": "Kiwango cha sauti",
   "diskSpeedtest.failed": "Kipimo cha kasi ya diski kimeshindwa",
   "diskSpeedtest.read": "SOMA",
   "diskSpeedtest.write": "ANDIKA",

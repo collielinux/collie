@@ -194,6 +194,7 @@
   "common.search": "搜尋...",
   "common.uninstall": "解除安裝",
   "common.uninstallConfirm": "要解除安裝 %1 嗎？",
+  "controlCenter.volume": "音量",
   "diskSpeedtest.failed": "磁碟速度測試失敗",
   "diskSpeedtest.read": "讀取",
   "diskSpeedtest.write": "寫入",

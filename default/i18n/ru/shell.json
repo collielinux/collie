@@ -218,6 +218,7 @@
   "common.search": "Поиск...",
   "common.uninstall": "Деинсталлировать",
   "common.uninstallConfirm": "Деинсталлировать %1?",
+  "controlCenter.volume": "Громкость",
   "diskSpeedtest.failed": "Тест скорости диска не удался",
   "diskSpeedtest.read": "ЧТЕНИЕ",
   "diskSpeedtest.write": "ЗАПИСЬ",

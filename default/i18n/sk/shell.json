@@ -210,6 +210,7 @@
   "common.search": "Hľadať...",
   "common.uninstall": "Odinštalovať",
   "common.uninstallConfirm": "Chcete odinštalovať %1?",
+  "controlCenter.volume": "Hlasitosť",
   "diskSpeedtest.failed": "Test rýchlosti disku zlyhal",
   "diskSpeedtest.read": "ČÍTANIE",
   "diskSpeedtest.write": "ZÁPIS",

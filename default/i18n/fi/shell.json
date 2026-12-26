@@ -202,6 +202,7 @@
   "common.search": "Hae...",
   "common.uninstall": "Poista asennus",
   "common.uninstallConfirm": "Haluatko poistaa %1?",
+  "controlCenter.volume": "Äänenvoimakkuus",
   "diskSpeedtest.failed": "Levyn nopeustesti epäonnistui",
   "diskSpeedtest.read": "LUKU",
   "diskSpeedtest.write": "KIRJOITUS",

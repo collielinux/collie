@@ -202,6 +202,7 @@
   "common.search": "தேடு...",
   "common.uninstall": "நிறுவல் நீக்கு",
   "common.uninstallConfirm": "%1 ஐ நிறுவல் நீக்க விரும்புகிறீர்களா?",
+  "controlCenter.volume": "ஒலியளவு",
   "diskSpeedtest.failed": "டிஸ்க் வேகச் சோதனை தோல்வியடைந்தது",
   "diskSpeedtest.read": "படிப்பு",
   "diskSpeedtest.write": "எழுத்து",

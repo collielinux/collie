@@ -104,12 +104,31 @@ Item {
   // a panel taking over in the same section can start its card from there.
   property var popoutCard: null
 
+  // The panel for an id in a slot: the slot's own widget, or one that widget
+  // hosts without the panel having an icon of its own on the bar. The control
+  // center hosts the network, Bluetooth, display and audio panels this way,
+  // in its hostedPanels, an object of panels by id.
+  function slotPanel(slot, id) {
+    if (!slot || !slot.activeItem) return null
+    if (slot.moduleName === id) return slot.activeItem
+    var hosted = slot.activeItem.hostedPanels
+    return hosted && hosted[id] ? hosted[id] : null
+  }
+
+  function slotHoldsPanel(slot, owner) {
+    if (!slot || !slot.activeItem || !owner) return false
+    if (slot.activeItem === owner) return true
+    var hosted = slot.activeItem.hostedPanels
+    for (var id in hosted) if (hosted[id] === owner) return true
+    return false
+  }
+
   // The section a panel's widget sits in, the center's pieces counted as one,
   // as keyboard switching between panels counts them.
   function popoutSectionOf(owner) {
     for (var i = 0; i < moduleSlots.length; i++) {
       var slot = moduleSlots[i]
-      if (slot && slot.activeItem === owner) return BarModel.navigationRegions(slot.region).join(" ")
+      if (slotHoldsPanel(slot, owner)) return BarModel.navigationRegions(slot.region).join(" ")
     }
     return ""
   }
@@ -139,7 +158,7 @@ Item {
     if (!owner) return false
     for (var i = 0; i < moduleSlots.length; i++) {
       var slot = moduleSlots[i]
-      if (slot && slot.activeItem === owner) return slot.region === "tray"
+      if (slotHoldsPanel(slot, owner)) return slot.region === "tray"
     }
     return false
   }
@@ -875,7 +894,7 @@ Item {
     var currentSlot = null
     for (var i = 0; i < moduleSlots.length; i++) {
       var slot = moduleSlots[i]
-      if (slot && slot.activeItem === owner) {
+      if (slotHoldsPanel(slot, owner)) {
         currentSlot = slot
         break
       }
@@ -910,8 +929,8 @@ Item {
     if (!id) return items
     for (var i = 0; i < widgetHosts.length; i++) {
       var host = widgetHosts[i]
-      if (!host || !host.activeItem || host.moduleName !== id) continue
-      items.push(host.activeItem)
+      var item = slotPanel(host, id)
+      if (item) items.push(item)
     }
     return items
   }
@@ -938,18 +957,22 @@ Item {
     var id = String(pluginId || "")
     if (!id) return null
     var candidates = []
+    var hosted = []
     for (var i = 0; i < moduleSlots.length; i++) {
       var slot = moduleSlots[i]
-      if (!slot || !slot.activeItem) continue
-      if (slot.moduleName !== id) continue
-      var item = slot.activeItem
+      var item = slotPanel(slot, id)
+      if (!item) continue
       if (typeof item.open !== "function" || typeof item.close !== "function" || item.opened === undefined) continue
-      candidates.push({ slot: slot, screenName: slotScreenName(slot), opened: item.opened === true })
+      var row = { slot: slot, screenName: slotScreenName(slot), opened: item.opened === true }
+      if (slot.moduleName === id) candidates.push(row)
+      else hosted.push(row)
     }
+    // A panel with an icon of its own opens from there.
+    if (candidates.length === 0) candidates = hosted
     // One copy per monitor, some of which may not be drawn. See
     // BarModel.pickPanelSlot for which one a hotkey acts on.
     var chosen = BarModel.pickPanelSlot(candidates, focusedScreenName())
-    return chosen ? chosen.activeItem : null
+    return slotPanel(chosen, id)
   }
 
   function summonBarWidget(pluginId) {
@@ -2861,7 +2884,7 @@ Item {
     // moment its poof starts, though its entry stays in the layout until
     // the poof has played.
     readonly property bool removalPending: root.isPendingRemoval(widgetKey)
-    readonly property bool panelOpen: root.activePopout === slot.activeItem
+    readonly property bool panelOpen: root.slotHoldsPanel(slot, root.activePopout)
     // Modules bigger than the mark they want (a text label in a padded slot,
     // a multi-line stack on a vertical bar) can say how long the open-panel
     // dot should be along the bar, so it tracks what the module paints

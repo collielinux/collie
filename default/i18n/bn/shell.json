@@ -202,6 +202,7 @@
   "common.search": "খুঁজুন...",
   "common.uninstall": "আনইনস্টল",
   "common.uninstallConfirm": "আপনি কি %1 আনইনস্টল করতে চান?",
+  "controlCenter.volume": "ভলিউম",
   "diskSpeedtest.failed": "ডিস্ক গতি পরীক্ষা ব্যর্থ",
   "diskSpeedtest.read": "পঠন",
   "diskSpeedtest.write": "লিখন",

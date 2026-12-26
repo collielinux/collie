@@ -202,6 +202,7 @@
   "common.search": "تلاش کریں...",
   "common.uninstall": "ان انسٹال کریں",
   "common.uninstallConfirm": "کیا آپ %1 ان انسٹال کرنا چاہتے ہیں؟",
+  "controlCenter.volume": "والیوم",
   "diskSpeedtest.failed": "ڈسک رفتار ٹیسٹ ناکام",
   "diskSpeedtest.read": "پڑھنا",
   "diskSpeedtest.write": "لکھنا",

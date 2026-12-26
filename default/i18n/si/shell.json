@@ -202,6 +202,7 @@
   "common.search": "සොයන්න...",
   "common.uninstall": "අස්ථාපනය",
   "common.uninstallConfirm": "%1 අස්ථාපනය කරන්නද?",
+  "controlCenter.volume": "ශබ්ද ප්‍රමාණය",
   "diskSpeedtest.failed": "ඩිස්ක වේග පරීක්ෂාව අසමත්යි",
   "diskSpeedtest.read": "කියවීම",
   "diskSpeedtest.write": "ලිවීම",

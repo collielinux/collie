@@ -194,6 +194,7 @@
   "common.search": "搜索...",
   "common.uninstall": "卸载",
   "common.uninstallConfirm": "要卸载 %1 吗？",
+  "controlCenter.volume": "音量",
   "diskSpeedtest.failed": "磁盘测速失败",
   "diskSpeedtest.read": "读取",
   "diskSpeedtest.write": "写入",

@@ -210,6 +210,7 @@
   "common.search": "Procurar...",
   "common.uninstall": "Desinstalar",
   "common.uninstallConfirm": "Queres desinstalar %1?",
+  "controlCenter.volume": "Volume",
   "diskSpeedtest.failed": "O teste de velocidade do disco falhou",
   "diskSpeedtest.read": "LEITURA",
   "diskSpeedtest.write": "ESCRITA",

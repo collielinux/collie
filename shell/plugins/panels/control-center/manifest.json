@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "collie.control-center",
+  "name": "Control Center",
+  "version": "1.0.0",
+  "author": "Collie",
+  "description": "Wi-Fi, Bluetooth, brightness, and volume in one panel",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Control Center",
+    "description": "Wi-Fi, Bluetooth, brightness, and volume in one panel",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

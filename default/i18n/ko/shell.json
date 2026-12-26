@@ -194,6 +194,7 @@
   "common.search": "검색...",
   "common.uninstall": "제거",
   "common.uninstallConfirm": "%1을(를) 제거하시겠습니까?",
+  "controlCenter.volume": "음량",
   "diskSpeedtest.failed": "디스크 속도 테스트 실패",
   "diskSpeedtest.read": "읽기",
   "diskSpeedtest.write": "쓰기",
