@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Restableix el defecte"
   },
+  "appearance.menu": {
+    "label": "Estil del menú"
+  },
+  "appearance.menu.full": {
+    "label": "Menú complet"
+  },
+  "appearance.menu.compact": {
+    "label": "Menú compacte"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

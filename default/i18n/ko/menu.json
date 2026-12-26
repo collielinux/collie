@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "기본값 복원"
   },
+  "appearance.menu": {
+    "label": "메뉴 스타일"
+  },
+  "appearance.menu.full": {
+    "label": "전체 메뉴"
+  },
+  "appearance.menu.compact": {
+    "label": "간단한 메뉴"
+  },
   "appearance.dock": {
     "label": "독"
   },

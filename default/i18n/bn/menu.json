@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "ডিফল্ট পুনরুদ্ধার"
   },
+  "appearance.menu": {
+    "label": "মেনুর ধরন"
+  },
+  "appearance.menu.full": {
+    "label": "পূর্ণ মেনু"
+  },
+  "appearance.menu.compact": {
+    "label": "সংক্ষিপ্ত মেনু"
+  },
   "appearance.dock": {
     "label": "ডক"
   },

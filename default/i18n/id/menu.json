@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Pulihkan Bawaan"
   },
+  "appearance.menu": {
+    "label": "Gaya Menu"
+  },
+  "appearance.menu.full": {
+    "label": "Menu Lengkap"
+  },
+  "appearance.menu.compact": {
+    "label": "Menu Ringkas"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

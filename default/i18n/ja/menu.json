@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "デフォルトに戻す"
   },
+  "appearance.menu": {
+    "label": "メニューのスタイル"
+  },
+  "appearance.menu.full": {
+    "label": "フルメニュー"
+  },
+  "appearance.menu.compact": {
+    "label": "コンパクトメニュー"
+  },
   "appearance.dock": {
     "label": "ドック"
   },

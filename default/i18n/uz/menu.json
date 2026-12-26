@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Standartni tiklash"
   },
+  "appearance.menu": {
+    "label": "Menyu uslubi"
+  },
+  "appearance.menu.full": {
+    "label": "Toʻliq menyu"
+  },
+  "appearance.menu.compact": {
+    "label": "Ixcham menyu"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

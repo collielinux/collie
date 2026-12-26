@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Επαναφορά προεπιλογής"
   },
+  "appearance.menu": {
+    "label": "Στυλ μενού"
+  },
+  "appearance.menu.full": {
+    "label": "Πλήρες μενού"
+  },
+  "appearance.menu.compact": {
+    "label": "Συμπαγές μενού"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

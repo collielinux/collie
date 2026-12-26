@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "இயல்புநிலையை மீட்டமை"
   },
+  "appearance.menu": {
+    "label": "மெனு பாணி"
+  },
+  "appearance.menu.full": {
+    "label": "முழு மெனு"
+  },
+  "appearance.menu.compact": {
+    "label": "சுருக்க மெனு"
+  },
   "appearance.dock": {
     "label": "டாக்"
   },

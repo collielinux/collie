@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "استعادة الافتراضي"
   },
+  "appearance.menu": {
+    "label": "نمط القائمة"
+  },
+  "appearance.menu.full": {
+    "label": "قائمة كاملة"
+  },
+  "appearance.menu.compact": {
+    "label": "قائمة مدمجة"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "طے شدہ بحال کریں"
   },
+  "appearance.menu": {
+    "label": "مینو کا انداز"
+  },
+  "appearance.menu.full": {
+    "label": "مکمل مینو"
+  },
+  "appearance.menu.compact": {
+    "label": "مختصر مینو"
+  },
   "appearance.dock": {
     "label": "ڈاک"
   },

@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# collie:summary=Control the Collie menu (toggle / summon / close / refresh)
-# collie:args=[toggle|summon|close|refresh|ping] [route]
-# collie:examples=collie menu | collie menu toggle system | collie menu summon appearance.theme | collie menu refresh
+# collie:summary=Control the Collie menu (toggle / summon / close / refresh / style)
+# collie:args=[toggle|summon|close|refresh|ping] [route] | style [full|compact]
+# collie:examples=collie menu | collie menu toggle system | collie menu summon appearance.theme | collie menu refresh | collie menu style compact
 
 # Thin wrapper around the standard plugin IPC surface. The menu is the
 # first-party `collie.menu` plugin; routes are passed as JSON payload.
@@ -29,6 +29,16 @@ case "$verb" in
   refresh | ping)
     exec collie-shell shell call collie.menu "$verb" "{}"
     ;;
+  style)
+    source collie-shell-config
+    if (( $# < 2 )); then
+      jq -r '.menu.style // "full"' "$(source_file)"
+    else
+      (( $# == 2 )) && [[ $2 =~ ^(full|compact)$ ]] || fail "style must be full or compact"
+      commit "$NORMALIZE | .menu.style = \$style" --arg style "$2"
+      echo "Menu style set to $2"
+    fi
+    ;;
   -h | --help | help)
     cat <<USAGE
 Usage: collie menu [verb] [route]
@@ -39,6 +49,9 @@ Verbs:
   close            Close the menu if it is visible.
   refresh          Re-parse the menu JSONC files.
   ping             Health check.
+  style [full|compact]
+                   Open as the whole menu, or as just a search line that
+                   Down expands; prints the current style when given none.
 
 Route is an item id (e.g. setup.power) or alias (e.g. power). Defaults to
 "root", which opens the top-level menu.

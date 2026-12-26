@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Відновити типові"
   },
+  "appearance.menu": {
+    "label": "Стиль меню"
+  },
+  "appearance.menu.full": {
+    "label": "Повне меню"
+  },
+  "appearance.menu.compact": {
+    "label": "Компактне меню"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

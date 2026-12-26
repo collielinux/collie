@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "คืนค่าเริ่มต้น"
   },
+  "appearance.menu": {
+    "label": "รูปแบบเมนู"
+  },
+  "appearance.menu.full": {
+    "label": "เมนูเต็ม"
+  },
+  "appearance.menu.compact": {
+    "label": "เมนูกะทัดรัด"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

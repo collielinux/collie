@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Standard wiederherstellen"
   },
+  "appearance.menu": {
+    "label": "Menüstil"
+  },
+  "appearance.menu.full": {
+    "label": "Volles Menü"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompaktes Menü"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

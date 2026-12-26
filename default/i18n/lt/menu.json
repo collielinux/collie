@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Atkurti numatytąjį"
   },
+  "appearance.menu": {
+    "label": "Meniu stilius"
+  },
+  "appearance.menu.full": {
+    "label": "Visas meniu"
+  },
+  "appearance.menu.compact": {
+    "label": "Glaustas meniu"
+  },
   "appearance.dock": {
     "label": "Dokas"
   },

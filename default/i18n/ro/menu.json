@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Restabilește implicit"
   },
+  "appearance.menu": {
+    "label": "Stil meniu"
+  },
+  "appearance.menu.full": {
+    "label": "Meniu complet"
+  },
+  "appearance.menu.compact": {
+    "label": "Meniu compact"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

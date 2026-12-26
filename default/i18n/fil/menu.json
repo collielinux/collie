@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Ibalik ang Default"
   },
+  "appearance.menu": {
+    "label": "Estilo ng Menu"
+  },
+  "appearance.menu.full": {
+    "label": "Buong Menu"
+  },
+  "appearance.menu.compact": {
+    "label": "Compact na Menu"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

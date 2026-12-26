@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Palauta oletus"
   },
+  "appearance.menu": {
+    "label": "Valikon tyyli"
+  },
+  "appearance.menu.full": {
+    "label": "Täysi valikko"
+  },
+  "appearance.menu.compact": {
+    "label": "Tiivis valikko"
+  },
   "appearance.dock": {
     "label": "Telakka"
   },

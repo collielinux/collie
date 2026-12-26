@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Endurheimta sjálfgildi"
   },
+  "appearance.menu": {
+    "label": "Stíll valmyndar"
+  },
+  "appearance.menu.full": {
+    "label": "Full valmynd"
+  },
+  "appearance.menu.compact": {
+    "label": "Þétt valmynd"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

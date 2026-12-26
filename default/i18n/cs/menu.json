@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Obnovit výchozí"
   },
+  "appearance.menu": {
+    "label": "Styl nabídky"
+  },
+  "appearance.menu.full": {
+    "label": "Úplná nabídka"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompaktní nabídka"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

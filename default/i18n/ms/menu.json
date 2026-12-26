@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Pulihkan Lalai"
   },
+  "appearance.menu": {
+    "label": "Gaya Menu"
+  },
+  "appearance.menu.full": {
+    "label": "Menu Penuh"
+  },
+  "appearance.menu.compact": {
+    "label": "Menu Padat"
+  },
   "appearance.dock": {
     "label": "Dok"
   },

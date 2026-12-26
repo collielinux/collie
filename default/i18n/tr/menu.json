@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Varsayılanı Geri Yükle"
   },
+  "appearance.menu": {
+    "label": "Menü Stili"
+  },
+  "appearance.menu.full": {
+    "label": "Tam Menü"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompakt Menü"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

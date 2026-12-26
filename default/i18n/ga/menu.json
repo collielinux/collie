@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Athchóirigh réamhshocrú"
   },
+  "appearance.menu": {
+    "label": "Stíl an roghchláir"
+  },
+  "appearance.menu.full": {
+    "label": "Roghchlár iomlán"
+  },
+  "appearance.menu.compact": {
+    "label": "Roghchlár dlúth"
+  },
   "appearance.dock": {
     "label": "Duga"
   },

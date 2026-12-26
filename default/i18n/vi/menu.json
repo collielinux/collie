@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Khôi phục mặc định"
   },
+  "appearance.menu": {
+    "label": "Kiểu menu"
+  },
+  "appearance.menu.full": {
+    "label": "Menu đầy đủ"
+  },
+  "appearance.menu.compact": {
+    "label": "Menu thu gọn"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

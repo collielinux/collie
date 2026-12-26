@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "डिफ़ॉल्ट पुनर्स्थापित करें"
   },
+  "appearance.menu": {
+    "label": "मेनू शैली"
+  },
+  "appearance.menu.full": {
+    "label": "पूरा मेनू"
+  },
+  "appearance.menu.compact": {
+    "label": "संक्षिप्त मेनू"
+  },
   "appearance.dock": {
     "label": "डॉक"
   },

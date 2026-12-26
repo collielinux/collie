@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Återställ standard"
   },
+  "appearance.menu": {
+    "label": "Menystil"
+  },
+  "appearance.menu.full": {
+    "label": "Fullständig meny"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompakt meny"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

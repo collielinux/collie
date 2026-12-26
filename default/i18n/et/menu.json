@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Taasta vaikimisi"
   },
+  "appearance.menu": {
+    "label": "Menüü stiil"
+  },
+  "appearance.menu.full": {
+    "label": "Täismenüü"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompaktne menüü"
+  },
   "appearance.dock": {
     "label": "Dokk"
   },

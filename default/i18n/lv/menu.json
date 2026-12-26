@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Atjaunot noklusējumu"
   },
+  "appearance.menu": {
+    "label": "Izvēlnes stils"
+  },
+  "appearance.menu.full": {
+    "label": "Pilna izvēlne"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompakta izvēlne"
+  },
   "appearance.dock": {
     "label": "Doks"
   },

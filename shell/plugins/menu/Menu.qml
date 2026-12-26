@@ -122,6 +122,13 @@ Item {
   property bool rowsLoaded: false
   property string activeMenu: "root"
   property string filterText: ""
+  // The compact menu opens as just its search line. Typing brings up the
+  // matches; Down, or stepping into a submenu, brings up the whole list.
+  // Compact covers the visit, so the card keeps its width and its place.
+  readonly property var menuConfig: root.shell && root.shell.shellConfig && root.shell.shellConfig.menu ? root.shell.shellConfig.menu : ({})
+  property bool compact: false
+  property bool expanded: false
+  readonly property bool collapsed: root.compact && !root.expanded && !root.dmenuActive && !root.filterText
   // Resets of filterText reach the search line; its edits come back through setFilter.
   onFilterTextChanged: if (filterInput.text !== filterText) filterInput.text = filterText
   property int selectedIndex: 0
@@ -156,7 +163,7 @@ Item {
   readonly property real rowReservedBorderLeft: Border.left(selectedBorderSpec)
   readonly property real rowReservedBorderRight: Border.right(selectedBorderSpec)
   readonly property int cornerRadius: Style.cornerRadius
-  property int contentMargin: Style.spacing.panelPadding
+  property int contentMargin: root.compact ? Style.space(10) : Style.spacing.panelPadding
   property int headerHeight: Math.max(Style.space(34), Style.font.title + Style.spacing.controlPaddingY * 2)
   property int contentSpacing: Style.spacing.md
   property int baseRowHeight: Math.max(Style.space(50), Style.font.body + Style.spacing.rowPaddingX * 2)
@@ -168,11 +175,11 @@ Item {
   property int dividerHeight: Style.space(17)
   property bool searchDivider: false
   property int layoutSerial: 0
-  property int cardWidth: Math.min(root.dmenuActive ? Style.space(root.dmenuWidth) : ((root.activeMenu === "trigger.capture.screenrecord" || root.activeMenu === "appearance.font" || root.activeMenu === "update.kernel" || root.keysProviderFor(root.activeMenu)) ? Style.space(520) : Style.space(300)), panel.width - Style.gapsOut * 2)
+  property int cardWidth: Math.min(root.dmenuActive ? Style.space(root.dmenuWidth) : ((root.activeMenu === "trigger.capture.screenrecord" || root.activeMenu === "appearance.font" || root.activeMenu === "update.kernel" || root.keysProviderFor(root.activeMenu)) || root.compact ? Style.space(520) : Style.space(300)), panel.width - Style.gapsOut * 2)
   property int visibleRowsHeight: root.dmenuActive ? dmenuRowListHeight(layoutSerial, displayModel.count, filterText) : rowListHeight(layoutSerial, displayModel.count, filterText, searchDivider)
   property int cardHeight: root.dmenuActive
     ? Math.min(contentMargin * 2 + headerHeight + (mode === "input" ? 0 : contentSpacing + visibleRowsHeight), panel.height - Style.gapsOut * 2)
-    : Math.min(contentMargin * 2 + headerHeight + contentSpacing + visibleRowsHeight, panel.height - Style.gapsOut * 2)
+    : Math.min(contentMargin * 2 + headerHeight + (root.collapsed ? 0 : contentSpacing + visibleRowsHeight), panel.height - Style.gapsOut * 2)
 
   function finishRequest(selection) {
     if (!root.requestActive || !root.doneFile) {
@@ -215,7 +222,7 @@ Item {
   // Uses panel.cardTop rather than effectiveCardTop: the centered top is
   // derived from the card height, which this value feeds.
   function availableRowsHeight() {
-    var top = panel.cardTop >= 0 ? panel.cardTop : Style.gapsOut
+    var top = root.compact ? panel.compactTop : (panel.cardTop >= 0 ? panel.cardTop : Style.gapsOut)
     var available = panel.height - top - Style.gapsOut - root.contentMargin * 2 - root.headerHeight - root.contentSpacing
     // The starting menu sets the ceiling along with the offset: drilling into
     // a longer submenu scrolls behind the fold instead of growing the card.
@@ -885,6 +892,13 @@ Item {
     selectedIndex = target
   }
 
+  function expand() {
+    root.expanded = true
+    root.selectedIndex = 0
+    root.settleCursor()
+    root.revealCursor()
+  }
+
   function setFilter(nextFilter) {
     panel.freezeCardTop()
     root.cursorGlides = false
@@ -900,6 +914,7 @@ Item {
     panel.freezeCardTop()
     root.cursorGlides = false
     if (!root.item(id)) id = "root"
+    root.expanded = true
     if (pushHistory && id !== root.activeMenu) root.navStack = root.navStack.concat([root.activeMenu])
     root.activeMenu = id
     root.filterText = ""
@@ -1056,6 +1071,8 @@ Item {
     selectionFile = ""
     doneFile = ""
     activeMenu = root.item(initialMenu) ? initialMenu : "root"
+    compact = activeMenu === "root" && menuConfig.style === "compact"
+    expanded = !compact
     navStack = []
     filterText = ""
     selectedIndex = 0
@@ -1077,6 +1094,7 @@ Item {
   }
 
   function openDmenu(payload) {
+    root.compact = false
     requestSerial += 1
     mode = payload.mode === "input" ? "input" : "select"
     dmenuPrompt = String(payload.prompt || (mode === "input" ? Commons.I18n.t("menu.inputPrompt") : Commons.I18n.t("menu.selectPrompt")))
@@ -1394,9 +1412,11 @@ Item {
     property int cardTop: -1
     property int maxRowsHeight: -1
     readonly property int centeredTop: Math.max(Style.gapsOut, Math.round((height - root.cardHeight) / 2))
-    readonly property int effectiveCardTop: cardTop >= 0 ? cardTop : centeredTop
+    // The compact menu's search line stays put, with room below for the list.
+    readonly property int compactTop: Math.max(Style.gapsOut, Math.round(height * 0.24))
+    readonly property int effectiveCardTop: root.compact ? compactTop : (cardTop >= 0 ? cardTop : centeredTop)
     function freezeCardTop() {
-      if (shown && cardTop < 0) {
+      if (shown && cardTop < 0 && !root.compact) {
         cardTop = effectiveCardTop
         maxRowsHeight = root.visibleRowsHeight
       }
@@ -1463,6 +1483,11 @@ Item {
           } else if ((event.key === Qt.Key_Backspace || Util.readingKey(event) === Qt.Key_Left) && !root.filterText) {
             root.goBack()
             event.accepted = true
+          } else if (root.collapsed && [Qt.Key_Up, Qt.Key_Down, Qt.Key_PageUp, Qt.Key_PageDown, Qt.Key_Return, Qt.Key_Enter].indexOf(event.key) !== -1) {
+            root.expand()
+            event.accepted = true
+          } else if (root.collapsed && Util.readingKey(event) === Qt.Key_Right) {
+            event.accepted = true
           } else if (event.key === Qt.Key_Up) {
             root.select(-1)
             event.accepted = true
@@ -1522,10 +1547,60 @@ Item {
           radius: root.cornerRadius
           color: "transparent"
 
+          Text {
+            id: compactMark
+            visible: root.compact
+            anchors.left: parent.left
+            anchors.leftMargin: Style.space(8)
+            anchors.verticalCenter: parent.verticalCenter
+            text: "\ue900"
+            color: Commons.Color.accent
+            font.family: "collie"
+            font.pixelSize: Style.font.iconLarge
+          }
+
+          Row {
+            id: compactHint
+            opacity: root.collapsed ? 1 : 0
+            visible: opacity > 0
+            anchors.right: parent.right
+            anchors.rightMargin: Style.space(8)
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: Style.space(12)
+
+            Behavior on opacity { NumberAnimation { duration: Style.duration(120) } }
+
+            Text {
+              textFormat: Text.PlainText
+              text: "↓ " + Commons.I18n.t("menu.showAll")
+              color: root.foreground
+              opacity: 0.58
+              font.family: root.fontFamily
+              font.pixelSize: Style.font.body
+
+              MouseArea {
+                anchors.fill: parent
+                anchors.margins: -Style.space(8)
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.expand()
+              }
+            }
+
+            Text {
+              textFormat: Text.PlainText
+              text: "Esc" // i18n: ignore
+              color: root.foreground
+              opacity: 0.58
+              font.family: root.fontFamily
+              font.pixelSize: Style.font.body
+            }
+          }
+
           FilterInput {
             id: filterInput
-            anchors.left: parent.left
-            anchors.right: parent.right
+            anchors.left: root.compact ? compactMark.right : parent.left
+            anchors.leftMargin: root.compact ? Style.space(12) : 0
+            anchors.right: root.collapsed ? compactHint.left : parent.right
             anchors.verticalCenter: parent.verticalCenter
             keyHandler: keyCatcher
             // Input-method commits bypass key handling, so the dialog has to refuse them here.
@@ -1541,7 +1616,7 @@ Item {
             anchors.fill: filterInput
             verticalAlignment: Text.AlignVCenter
             visible: !root.filterText && !filterInput.preeditText
-            text: root.dmenuActive ? (root.dmenuPrompt + "…") : ((root.item(root.activeMenu) ? (root.item(root.activeMenu).title || root.item(root.activeMenu).label) : "Go") + "…")
+            text: root.dmenuActive ? (root.dmenuPrompt + "…") : root.compact && root.activeMenu === "root" ? Commons.I18n.t("menu.compactPrompt") : ((root.item(root.activeMenu) ? (root.item(root.activeMenu).title || root.item(root.activeMenu).label) : "Go") + "…")
             color: root.foreground
             opacity: 0.58
             font.family: root.fontFamily
@@ -1554,6 +1629,7 @@ Item {
         Item {
           width: cardContents.finalWidth
           height: root.visibleRowsHeight
+          visible: !root.collapsed
           opacity: 1 - 0.7 * Math.abs(root.rowsShift)
           transform: Translate { x: root.rowsShift * Style.space(28) * (Commons.I18n.rightToLeft ? -1 : 1) }
 

@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Gjenopprett standard"
   },
+  "appearance.menu": {
+    "label": "Menystil"
+  },
+  "appearance.menu.full": {
+    "label": "Full meny"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompakt meny"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

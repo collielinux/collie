@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Възстанови"
   },
+  "appearance.menu": {
+    "label": "Стил на менюто"
+  },
+  "appearance.menu.full": {
+    "label": "Пълно меню"
+  },
+  "appearance.menu.compact": {
+    "label": "Компактно меню"
+  },
   "appearance.dock": {
     "label": "Док"
   },

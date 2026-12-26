@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "恢复默认"
   },
+  "appearance.menu": {
+    "label": "菜单样式"
+  },
+  "appearance.menu.full": {
+    "label": "完整菜单"
+  },
+  "appearance.menu.compact": {
+    "label": "紧凑菜单"
+  },
   "appearance.dock": {
     "label": "程序坞"
   },

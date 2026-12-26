@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "بازیابی پیش‌فرض"
   },
+  "appearance.menu": {
+    "label": "سبک منو"
+  },
+  "appearance.menu.full": {
+    "label": "منوی کامل"
+  },
+  "appearance.menu.compact": {
+    "label": "منوی فشرده"
+  },
   "appearance.dock": {
     "label": "داک"
   },

@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Obnovi privzeto"
   },
+  "appearance.menu": {
+    "label": "Slog menija"
+  },
+  "appearance.menu.full": {
+    "label": "Polni meni"
+  },
+  "appearance.menu.compact": {
+    "label": "Strnjeni meni"
+  },
   "appearance.dock": {
     "label": "Dok"
   },

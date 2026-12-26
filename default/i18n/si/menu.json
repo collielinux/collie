@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "පෙරනිමිය යළි පිහිටුවන්න"
   },
+  "appearance.menu": {
+    "label": "මෙනු විලාසය"
+  },
+  "appearance.menu.full": {
+    "label": "සම්පූර්ණ මෙනුව"
+  },
+  "appearance.menu.compact": {
+    "label": "සංක්ෂිප්ත මෙනුව"
+  },
   "appearance.dock": {
     "label": "ඩොක්"
   },

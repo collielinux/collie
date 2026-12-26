@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "שחזור ברירת מחדל"
   },
+  "appearance.menu": {
+    "label": "סגנון תפריט"
+  },
+  "appearance.menu.full": {
+    "label": "תפריט מלא"
+  },
+  "appearance.menu.compact": {
+    "label": "תפריט קומפקטי"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Rejesha chaguomsingi"
   },
+  "appearance.menu": {
+    "label": "Mtindo wa menyu"
+  },
+  "appearance.menu.full": {
+    "label": "Menyu kamili"
+  },
+  "appearance.menu.compact": {
+    "label": "Menyu fupi"
+  },
   "appearance.dock": {
     "label": "Dock"
   },

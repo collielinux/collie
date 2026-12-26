@@ -167,6 +167,10 @@ link is followed to its target. The default Niri bindings in
 `default/niri/binds.kdl` all go through this surface
 (SUPER+SPACE toggles root, SUPER+ESCAPE the system menu, and so on).
 
+## Compact style
+
+`collie menu style compact` (Appearance › Menu Style) stores `menu.style` in `shell.json`. The root menu then opens as just its search line: typing brings up the matches, and Down brings up the whole list. Routes that open a submenu directly, and the select and input modes, look the same in both styles.
+
 ## Select and input modes
 
 The same plugin doubles as the system's dmenu. `collie-menu-select` and

@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Врати подразумевано"
   },
+  "appearance.menu": {
+    "label": "Стил менија"
+  },
+  "appearance.menu.full": {
+    "label": "Пун мени"
+  },
+  "appearance.menu.compact": {
+    "label": "Компактан мени"
+  },
   "appearance.dock": {
     "label": "Док"
   },

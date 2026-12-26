@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Vrati zadano"
   },
+  "appearance.menu": {
+    "label": "Stil izbornika"
+  },
+  "appearance.menu.full": {
+    "label": "Puni izbornik"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompaktni izbornik"
+  },
   "appearance.dock": {
     "label": "Dok"
   },

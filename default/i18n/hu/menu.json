@@ -236,6 +236,15 @@
   "appearance.branding.screensaver.default": {
     "label": "Alap visszaállítása"
   },
+  "appearance.menu": {
+    "label": "Menü stílusa"
+  },
+  "appearance.menu.full": {
+    "label": "Teljes menü"
+  },
+  "appearance.menu.compact": {
+    "label": "Kompakt menü"
+  },
   "appearance.dock": {
     "label": "Dokk"
   },

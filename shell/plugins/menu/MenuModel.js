@@ -435,6 +435,7 @@ var GUARD_READERS = [
   "collie-dns",
   "collie-dock autohide",
   "collie-dock position",
+  "collie-menu style",
   "collie-wm-corners",
   "collie-wm-window-transparency",
   "collie-shell notifications isDnd",
