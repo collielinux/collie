@@ -13,7 +13,8 @@ if grep -q '^\[omarchy\]' /etc/pacman.conf && grep -q '^\[collie\]' /etc/pacman.
   sudo rm -f /var/lib/pacman/sync/omarchy.db /var/lib/pacman/sync/omarchy.db.sig /var/lib/pacman/sync/omarchy.files
 fi
 
-collie-pkg-drop omarchy-keyring
+# collie-keyring replaces the omarchy-keyring package in the next package
+# update: an older collie-desktop still depends on it here.
 if sudo pacman-key --list-keys 40DFB630FF42BCFFB047046CF0134EE680CAC571 &>/dev/null; then
   sudo pacman-key --delete 40DFB630FF42BCFFB047046CF0134EE680CAC571
 fi
