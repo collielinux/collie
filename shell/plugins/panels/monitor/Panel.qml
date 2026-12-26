@@ -770,7 +770,11 @@ Panel {
 
       ScrollView {
         id: scrollArea
+        // Reaches past the content on both sides, so the clip leaves room for
+        // slider highlights and the outer borders of full-width rows.
         anchors.fill: parent
+        anchors.leftMargin: -panelColumn.bleed
+        anchors.rightMargin: -panelColumn.bleed
         clip: true
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
         ScrollBar.vertical.policy: panelColumn.implicitHeight > height ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
@@ -782,14 +786,10 @@ Panel {
 
         Column {
           id: panelColumn
-          width: scrollArea.availableWidth
+          readonly property real bleed: Style.space(6)
+          x: bleed
+          width: scrollArea.availableWidth - bleed * 2
           spacing: Style.space(14)
-
-          // A slider's row is as tall as its knob plus a control gap, with the
-          // thin track centered in it. Rows of pills and the layout map are
-          // padded by the room around that track, so every section shows the
-          // same gap above and below what's drawn.
-          readonly property real sliderInset: Math.round((textSizeRow.height - textSizeSlider.trackHeight) / 2)
 
           // ---------- Hero: the shown display, and the picker ----------
           Item {
@@ -926,15 +926,15 @@ Panel {
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
-                anchors.rightMargin: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
               }
             }
 
             CursorSurface {
               id: brightnessRow
-              width: parent.width
-              height: brightnessSlider.implicitHeight + Style.spacing.controlGap
+              x: -panelColumn.bleed
+              width: parent.width + panelColumn.bleed * 2
+              height: brightnessSlider.knobSize + Style.spacing.sm
               hasCursor: root.cursorActive && root.focusSection === "brightness" && root.selectedIndex === -1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(brightnessRow)
               foreground: root.bar.foreground
@@ -944,8 +944,8 @@ Panel {
                 id: brightnessSlider
                 bar: root.bar
                 anchors.fill: parent
-                anchors.leftMargin: Style.space(6)
-                anchors.rightMargin: Style.space(6)
+                anchors.leftMargin: panelColumn.bleed
+                anchors.rightMargin: panelColumn.bleed
                 minimum: 1
                 maximum: 100
                 step: 1
@@ -997,15 +997,15 @@ Panel {
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
-                anchors.rightMargin: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
               }
             }
 
             CursorSurface {
               id: textSizeRow
-              width: parent.width
-              height: textSizeSlider.implicitHeight + Style.spacing.controlGap
+              x: -panelColumn.bleed
+              width: parent.width + panelColumn.bleed * 2
+              height: textSizeSlider.knobSize + Style.spacing.sm
               hasCursor: root.cursorActive && root.focusSection === "textsize" && root.selectedIndex === -1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(textSizeRow)
               foreground: root.bar.foreground
@@ -1015,8 +1015,8 @@ Panel {
                 id: textSizeSlider
                 bar: root.bar
                 anchors.fill: parent
-                anchors.leftMargin: Style.space(6)
-                anchors.rightMargin: Style.space(6)
+                anchors.leftMargin: panelColumn.bleed
+                anchors.rightMargin: panelColumn.bleed
                 minimum: 0
                 maximum: root.textSizeStops.length - 1
                 step: 1
@@ -1041,8 +1041,7 @@ Panel {
           Column {
             visible: root.current !== null && root.current.scales.length > 0
             width: parent.width
-            spacing: Style.space(6) + panelColumn.sliderInset
-            bottomPadding: panelColumn.sliderInset
+            spacing: Style.space(8)
 
             PanelSectionHeader {
               text: Commons.I18n.t("monitor.scale")
@@ -1054,7 +1053,7 @@ Panel {
               id: scaleGrid
               width: parent.width
               columns: Math.max(1, root.current ? root.current.scales.length : 1)
-              spacing: Style.spacing.xs
+              spacing: Style.spacing.md
 
               readonly property real cellWidth: (width - spacing * (columns - 1)) / columns
 
@@ -1083,8 +1082,7 @@ Panel {
           Column {
             visible: root.current !== null && root.current.resolutions.length > 0
             width: parent.width
-            spacing: Style.space(6) + panelColumn.sliderInset
-            bottomPadding: panelColumn.sliderInset
+            spacing: Style.space(8)
 
             Item {
               width: parent.width
@@ -1108,7 +1106,6 @@ Panel {
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
-                anchors.rightMargin: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
               }
             }
@@ -1117,7 +1114,7 @@ Panel {
               id: resolutionGrid
               width: parent.width
               columns: Math.max(1, root.current ? root.current.resolutions.length : 1)
-              spacing: Style.spacing.xs
+              spacing: Style.spacing.md
 
               readonly property real cellWidth: (width - spacing * (columns - 1)) / columns
 
@@ -1145,8 +1142,7 @@ Panel {
           Column {
             visible: root.current !== null && root.current.refreshes.length > 0
             width: parent.width
-            spacing: Style.space(6) + panelColumn.sliderInset
-            bottomPadding: panelColumn.sliderInset
+            spacing: Style.space(8)
 
             Item {
               width: parent.width
@@ -1170,7 +1166,6 @@ Panel {
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
-                anchors.rightMargin: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
               }
             }
@@ -1179,7 +1174,7 @@ Panel {
               id: refreshGrid
               width: parent.width
               columns: Math.max(1, root.current ? root.current.refreshes.length : 1)
-              spacing: Style.spacing.xs
+              spacing: Style.spacing.md
 
               readonly property real cellWidth: (width - spacing * (columns - 1)) / columns
 
@@ -1207,7 +1202,7 @@ Panel {
           Column {
             visible: root.layoutShown
             width: parent.width
-            spacing: Style.space(6)
+            spacing: Style.space(8)
 
             Item {
               width: parent.width
@@ -1223,21 +1218,18 @@ Panel {
               }
             }
 
-            // Padded like a slider's track, around a map as tall as the arrangement.
-            // No row box: the keyboard cursor shows on the shown display instead.
+            // As tall as the arrangement. No row box: the keyboard cursor shows on the shown display instead.
             Item {
               id: layoutRow
               readonly property bool hasCursor: root.layoutMovable && root.cursorActive && root.focusSection === "layout"
               width: parent.width
-              height: layoutMap.implicitHeight + panelColumn.sliderInset * 2
+              height: layoutMap.implicitHeight
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(layoutRow)
 
               LayoutMap {
                 id: layoutMap
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.leftMargin: Style.space(6)
-                anchors.rightMargin: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
                 height: implicitHeight
                 hasCursor: layoutRow.hasCursor

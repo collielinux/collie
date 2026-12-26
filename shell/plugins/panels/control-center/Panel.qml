@@ -166,7 +166,7 @@ Panel {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        spacing: Style.space(14)
+        spacing: Style.space(10)
 
         Row {
           id: tiles
@@ -328,10 +328,13 @@ Panel {
     signal rightClicked()
 
     width: parent.width
-    implicitHeight: controlColumn.implicitHeight + Style.space(16)
+    implicitHeight: controlColumn.implicitHeight + Style.space(20)
     height: implicitHeight
     foreground: root.bar.foreground
     hasCursor: root.cursorActive && root.focused === part
+    // The same card as the tiles above.
+    bordered: true
+    color: hasCursor ? fill : Style.normalFillFor(foreground, accent)
 
     HoverHandler {
       onHoveredChanged: if (hovered) {
@@ -412,6 +415,7 @@ Panel {
         id: slider
         visible: control.available
         width: parent.width
+        height: knobSize + Style.spacing.sm
         bar: root.bar
         maximum: 100
         integer: true

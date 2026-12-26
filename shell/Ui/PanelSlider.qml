@@ -19,9 +19,9 @@ Item {
   property real knobSize: Math.max(14, Math.round(Style.spacing.controlHeight * 0.38))
   property real liveValue: value
 
-  // macOS-style notches. When > 1, that many evenly-spaced tick marks are cut
-  // into the track (drawn in the panel background color, so only the part
-  // crossing the track shows). Purely visual — snapping is the caller's job via
+  // macOS-style notches. When > 1, that many evenly-spaced stops are marked,
+  // the inner ones cut into the track (drawn in the panel background color, so
+  // only the part crossing the track shows). Purely visual — snapping is the caller's job via
   // `integer`/`step` or an index-based value. Default 0 leaves the track plain.
   property int tickCount: 0
   property color tickColor: bar ? bar.background : Commons.Color.background
@@ -41,11 +41,14 @@ Item {
   readonly property real range: Math.max(0.0001, maximum - minimum)
   readonly property real progress: Math.max(0, Math.min(1, (liveValue - minimum) / range))
   readonly property bool _hot: mouseArea.containsMouse || root.dragging
+  // The track spans the full width so it lines up with whatever sits above and
+  // below it; the knob stops flush with either end instead of hanging over.
+  readonly property real travel: Math.max(0, track.width - knobSize)
   // In a mirrored (right-to-left) layout the anchored fill already starts at
   // the right; the knob, ticks, and pointer are placed by x, so they flip here.
   readonly property bool mirrored: LayoutMirroring.enabled
   function trackX(fraction) {
-    return track.x + track.width * (root.mirrored ? 1 - fraction : fraction)
+    return root.knobSize / 2 + root.travel * (root.mirrored ? 1 - fraction : fraction)
   }
 
   Rectangle {
@@ -53,8 +56,6 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.leftMargin: root.knobSize / 2
-    anchors.rightMargin: root.knobSize / 2
     height: root.trackHeight
     radius: height / 2
     color: root.trackColor
@@ -67,7 +68,7 @@ Item {
     height: track.height
     radius: track.radius
     color: root.fillColor
-    width: track.width * root.progress
+    width: root.knobSize / 2 + root.travel * root.progress
 
     Behavior on width {
       enabled: !root.dragging
@@ -76,7 +77,8 @@ Item {
   }
 
   Repeater {
-    model: root.tickCount > 1 ? root.tickCount : 0
+    // The track's own ends mark the first and last stops.
+    model: Math.max(0, root.tickCount - 2)
     Rectangle {
       required property int index
       width: Math.max(1, Style.space(2))
@@ -84,7 +86,7 @@ Item {
       radius: 1
       color: root.tickColor
       anchors.verticalCenter: track.verticalCenter
-      x: root.trackX(index / (root.tickCount - 1)) - width / 2
+      x: root.trackX((index + 1) / (root.tickCount - 1)) - width / 2
     }
   }
 
@@ -117,8 +119,8 @@ Item {
     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
     function valueFromX(x) {
-      if (track.width <= 0) return root.minimum
-      var fraction = Math.max(0, Math.min(1, (x - track.x) / track.width))
+      if (root.travel <= 0) return root.minimum
+      var fraction = Math.max(0, Math.min(1, (x - root.knobSize / 2) / root.travel))
       if (root.mirrored) fraction = 1 - fraction
       var raw = root.minimum + fraction * root.range
       if (root.integer) raw = Math.round(raw)

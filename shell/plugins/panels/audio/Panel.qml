@@ -796,7 +796,11 @@ Panel {
 
       ScrollView {
         id: scrollArea
+        // Reaches past the content on both sides, so the clip leaves room for
+        // slider highlights and the outer borders of full-width rows.
         anchors.fill: parent
+        anchors.leftMargin: -panelColumn.bleed
+        anchors.rightMargin: -panelColumn.bleed
         clip: true
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
         ScrollBar.vertical.policy: panelColumn.implicitHeight > height ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
@@ -808,7 +812,9 @@ Panel {
 
         Column {
           id: panelColumn
-          width: scrollArea.availableWidth
+          readonly property real bleed: Style.space(6)
+          x: bleed
+          width: scrollArea.availableWidth - bleed * 2
           spacing: Style.space(14)
 
           // ---------- Hero: speaker icon · title/status ----------
@@ -838,7 +844,9 @@ Panel {
               checked: root.anyAudible
               hasCursor: root.headerHasCursor
               foreground: root.bar.foreground
+              // The cursor ring hangs past the edge so the switch itself lines up.
               anchors.right: parent.right
+              anchors.rightMargin: -cursorPad
               anchors.verticalCenter: parent.verticalCenter
               onHovered: function(on) { if (on) root.setHeaderCursor() }
               onToggled: root.toggleAllMuted()
@@ -919,7 +927,6 @@ Panel {
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
-                anchors.rightMargin: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
                 opacity: root.outputMuted ? 0.5 : 1.0
               }
@@ -927,8 +934,9 @@ Panel {
 
             CursorSurface {
               id: outputSliderRow
-              width: parent.width
-              height: outputSlider.implicitHeight + Style.spacing.controlGap
+              x: -panelColumn.bleed
+              width: parent.width + panelColumn.bleed * 2
+              height: outputSlider.knobSize + Style.spacing.sm
               hasCursor: root.cursorActive && root.focusSection === "output" && root.selectedIndex === -1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(outputSliderRow)
               foreground: root.bar.foreground
@@ -938,8 +946,8 @@ Panel {
                 id: outputSlider
                 bar: root.bar
                 anchors.fill: parent
-                anchors.leftMargin: Style.space(6)
-                anchors.rightMargin: Style.space(6)
+                anchors.leftMargin: panelColumn.bleed
+                anchors.rightMargin: panelColumn.bleed
                 minimum: 0
                 maximum: 1
                 step: 0.05
@@ -1006,7 +1014,6 @@ Panel {
                 font.pixelSize: Style.font.caption
                 font.bold: true
                 anchors.right: parent.right
-                anchors.rightMargin: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
                 opacity: root.inputMuted ? 0.5 : 1.0
               }
@@ -1015,8 +1022,11 @@ Panel {
             CursorSurface {
               id: inputSliderRow
               visible: !!root.source
-              width: parent.width
-              height: inputControls.implicitHeight + Style.spacing.controlGap
+              x: -panelColumn.bleed
+              width: parent.width + panelColumn.bleed * 2
+              height: root.inputLevelShown
+                ? inputControls.implicitHeight + Style.spacing.sm
+                : inputSlider.knobSize + Style.spacing.sm
               hasCursor: root.cursorActive && root.focusSection === "input" && root.selectedIndex === -1
               onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(inputSliderRow)
               foreground: root.bar.foreground
@@ -1027,16 +1037,15 @@ Panel {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: parent.top
-                anchors.leftMargin: Style.space(6)
-                anchors.rightMargin: Style.space(6)
-                // Alone, the slider centres in the row the way the output slider does.
-                anchors.topMargin: root.inputLevelShown ? 0 : Style.spacing.controlGap / 2
+                anchors.leftMargin: panelColumn.bleed
+                anchors.rightMargin: panelColumn.bleed
                 spacing: Style.space(5)
 
                 PanelSlider {
                   id: inputSlider
                   bar: root.bar
                   width: parent.width
+                  height: knobSize + Style.spacing.sm
                   minimum: 0
                   maximum: 1
                   step: 0.05

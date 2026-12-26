@@ -719,7 +719,9 @@ Panel {
             checked: !!root.adapter && root.adapter.enabled
             hasCursor: root.headerHasCursor
             foreground: root.bar.foreground
+            // The cursor ring hangs past the edge so the switch itself lines up.
             anchors.right: parent.right
+            anchors.rightMargin: -cursorPad
             anchors.verticalCenter: parent.verticalCenter
             onHovered: function(on) { if (on) root.setHeaderCursor() }
             onToggled: root.toggleBluetooth()

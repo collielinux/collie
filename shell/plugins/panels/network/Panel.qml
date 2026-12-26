@@ -1389,6 +1389,8 @@ Panel {
             hasCursor: root.toggleHeaderHasCursor
             foreground: root.bar.foreground
             Layout.alignment: Qt.AlignVCenter
+            // The cursor ring hangs past the edge so the switch itself lines up.
+            Layout.rightMargin: -cursorPad
             onHovered: function(on) { if (on) root.setHeaderCursor(root.toggleHeaderIndex) }
             onToggled: root.toggleNetwork()
 
