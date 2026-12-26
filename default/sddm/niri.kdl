@@ -34,3 +34,8 @@ layout {
 animations {
     off
 }
+
+binds {
+    // The desktop's key for the next keyboard layout.
+    Super+I { switch-layout "next"; }
+}

@@ -1,0 +1,52 @@
+#!/bin/bash
+
+# collie:summary=Keep the login screen's battery, network and keyboard readings current
+# collie:hidden=true
+
+# SDDM's greeter can run nothing itself and reports none of these on Wayland, so
+# Niri starts this beside it. Writes one JSON file the login screen reads, in the
+# directory etc/tmpfiles.d/collie-login.conf makes, and ends with that Niri.
+
+COLLIE_ROOT=${COLLIE_PATH:-/usr/share/collie}
+status_dir=${COLLIE_LOGIN_STATUS_DIR:-/run/collie-login}
+power_supply_path=${COLLIE_POWER_SUPPLY_PATH:-/sys/class/power_supply}
+
+# The first battery that powers the machine; a wireless mouse has one too, and
+# the kernel marks it "Device".
+battery_json() {
+  local supply charging=false
+  for supply in "$power_supply_path"/*; do
+    [[ -r $supply/capacity && $(<"$supply/type") == "Battery" ]] || continue
+    [[ -r $supply/scope && $(<"$supply/scope") == "Device" ]] && continue
+    [[ $(<"$supply/status") == "Discharging" ]] || charging=true
+    printf '{"percent":%d,"charging":%s}' "$(<"$supply/capacity")" "$charging"
+    return
+  done
+  printf 'null'
+}
+
+write_status() {
+  local kind signal layout staged
+  IFS=$'\t' read -r kind signal < <("$COLLIE_ROOT/bin/collie-network-status" | awk -F'\t' '{ print $1 "\t" $3 }')
+  layout=$(niri msg --json keyboard-layouts 2>/dev/null | jq -r '.names[.current_idx] // ""')
+  staged=$(mktemp "$status_dir/.status.XXXXXX") || return
+  jq -cn --arg network "$kind" --arg signal "${signal:-0}" --arg layout "$layout" --argjson battery "$(battery_json)" \
+    '{$network, signal: ($signal | tonumber? // 0), $layout, $battery}' >"$staged" &&
+    chmod 0644 "$staged" && mv -f "$staged" "$status_dir/status.json"
+}
+
+write_status
+[[ ${1:-} == "--once" ]] && exit
+
+# A layout change is an event. The battery and network have none a login screen
+# can hear without a session, so those are read again every ten seconds.
+exec {events}< <(niri msg --json event-stream)
+while :; do
+  if read -r -t 10 -u "$events" event; then
+    [[ $event == *KeyboardLayout* ]] && write_status
+  elif (( $? > 128 )); then
+    write_status
+  else
+    break
+  fi
+done

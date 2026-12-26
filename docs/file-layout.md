@@ -88,7 +88,7 @@ version                        ──►  collie             /usr/share/collie/v
 config/**                      ──►  collie-settings    /etc/skel/.config/**         (seeds new users)
                                                         /usr/share/collie/config/** (resync source)
 etc/tmpfiles.d/collie-login.conf
-                               ──►  collie-settings    /etc/tmpfiles.d/             (/var/lib/collie/login, what the login screen shows)
+                               ──►  collie-settings    /etc/tmpfiles.d/             (/var/lib/collie/login and /run/collie-login, what the login screen shows)
 etc/fastfetch/config.jsonc     ──►  collie-settings    /etc/fastfetch/config.jsonc
 etc/xdg/kitty/kitty.conf       ──►  collie-settings    /etc/xdg/kitty/kitty.conf
 etc/mpv/mpv.conf               ──►  collie-settings    /etc/mpv/mpv.conf            (hardware decoding; ~/.config/mpv wins)

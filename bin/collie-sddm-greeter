@@ -9,6 +9,7 @@ greeter_config="${XDG_RUNTIME_DIR:-/tmp}/collie-sddm-niri-$$.kdl"
 {
   cat "$COLLIE_ROOT/default/sddm/niri.kdl"
   "$COLLIE_ROOT/bin/collie-wm-config" --keyboard
+  printf 'spawn-at-startup "%s"\n' "$COLLIE_ROOT/bin/collie-sddm-status"
 } >"$greeter_config"
 
 niri --config "$greeter_config"
