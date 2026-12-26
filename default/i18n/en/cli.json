@@ -361,5 +361,7 @@
   "windowsVm.usernamePlaceholder": "Username (Press enter to use default: %1)",
   "xbox.rebootNeeded": "Reboot needed to finish setup. Reboot now?",
   "update.niriReboot": "Niri has been updated. Reboot?",
-  "share.chooserClosed": "The file chooser could not be opened"
+  "share.chooserClosed": "The file chooser could not be opened",
+  "windows.fitOff": "Windows keep their own width",
+  "windows.fitOn": "Windows share the screen width"
 }

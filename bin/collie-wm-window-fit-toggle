@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# collie:summary=Toggle whether the windows of a workspace share the screen width equally
+
+collie-toggle window-fit-off
+
+if collie-toggle-enabled window-fit-off; then
+  collie-notification-send -g 󰖲 "$(collie-i18n windows.fitOff)"
+else
+  collie-notification-send -g 󰖲 "$(collie-i18n windows.fitOn)"
+fi
