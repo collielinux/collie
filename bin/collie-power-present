@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Returns true if external power is connected.
+# collie:hidden=true
 
 power_supply_path="${COLLIE_POWER_SUPPLY_PATH:-/sys/class/power_supply}"
 

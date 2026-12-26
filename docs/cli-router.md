@@ -92,7 +92,8 @@ belongs to a group when either its metadata group or its filename group
 matches, listed under the route that fits the group being viewed: `collie
 menu --help` shows `collie-menu-keybindings` as `collie menu keybindings`, while a
 group-root command like `collie transcode` stands alone. On the fast path, group help loads
-only that group's filename-prefixed binaries rather than everything.
+only that group's filename-prefixed binaries rather than everything. Hidden commands
+stay out, except in a group (or prefix) that has nothing else, such as `collie hw`.
 
 The top-level `collie` listing is driven entirely by the hand-curated
 `GROUP_DESCRIPTIONS` table in `bin/collie`, which also titles each group's
@@ -105,7 +106,8 @@ means deliberately not doing so.
 
 ## Introspection
 
-`collie commands` prints every non-hidden command with its summary, plus an
+`collie commands` prints every non-hidden command (the ones people type; helpers
+that only the shell, menu or other commands call are hidden) with its summary, plus an
 alias table. `--all` includes hidden commands, `--markdown` emits a table, and
 `--json` emits full records: route, binary, group, name, summary, flags, args,
 examples, aliases, `filename_route`, and `routes` (the union of everything

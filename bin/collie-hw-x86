@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Detect whether the CPU is x86_64.
+# collie:hidden=true
 
 [[ $(uname -m) == "x86_64" ]]

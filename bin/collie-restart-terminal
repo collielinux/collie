@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Reload supported terminal emulators after config changes
+# collie:hidden=true
 
 if [[ -f ~/.config/alacritty/alacritty.toml ]]; then
   touch ~/.config/alacritty/alacritty.toml

@@ -3,6 +3,7 @@
 # collie:summary=Regenerate the AI agent usage data files
 # collie:args=[--force] [--limits-only] [--except <agent>] [agent...]
 # collie:examples=collie agent usage-update | collie agent usage-update claude | collie agent usage-update --except codex
+# collie:hidden=true
 
 # Each collie-agent-usage-<agent> collector prints one display-ready JSON
 # record; this writes them to ~/.local/state/collie/agents/usage/ where the

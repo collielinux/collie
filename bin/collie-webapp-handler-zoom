@@ -2,6 +2,7 @@
 
 # collie:summary=Open Zoom web meetings from browser protocol links
 # collie:args=[url]
+# collie:hidden=true
 
 url="$1"
 web_url="https://app.zoom.us/wc/home"

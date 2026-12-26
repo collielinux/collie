@@ -4,6 +4,7 @@
 # collie:group=menu
 # collie:name=plugin
 # collie:args=<enable|disable|clone|remove>
+# collie:hidden=true
 
 set -euo pipefail
 

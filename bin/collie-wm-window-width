@@ -3,6 +3,7 @@
 # collie:summary=Cycle the focused window's preset width
 # collie:args=<save|restore>
 # collie:examples=collie wm window width save | collie-wm-window-width restore
+# collie:hidden=true
 
 set -euo pipefail
 

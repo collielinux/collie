@@ -3,6 +3,7 @@
 # collie:summary=Open a captive portal's sign-in window, pausing any Tailscale exit node until online
 # collie:group=network
 # collie:args=<url>
+# collie:hidden=true
 
 set -euo pipefail
 

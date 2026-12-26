@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 # collie:summary=Detect whether Niri renders on the CPU (llvmpipe or softpipe) instead of a GPU
 # collie:args=[--print]
+# collie:hidden=true
 """Exit 0 when the session's GL renderer is a software rasterizer, 1 when it
 is a GPU, and 2 when the renderer can't be read. --print also writes the GL
 renderer's name.

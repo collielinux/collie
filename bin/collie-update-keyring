@@ -2,6 +2,7 @@
 
 # collie:summary=Ensure the Collie, Arch and (on aarch64) Arch Linux ARM keyring packages are installed and populated
 # collie:requires-sudo=true
+# collie:hidden=true
 
 # collie-update runs this under set -e as a trusted pre-step, so a failed recv
 # or a broken keyring has to stop this script here, not surface later as

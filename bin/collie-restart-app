@@ -2,6 +2,7 @@
 
 # collie:summary=Restart an application by killing it and relaunching via uwsm.
 # collie:args=<application-name> [application-args...]
+# collie:hidden=true
 
 pkill -x -- "$1"
 setsid uwsm-app -- "$@" >/dev/null 2>&1 &

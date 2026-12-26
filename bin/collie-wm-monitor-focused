@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Print the name of the currently focused monitor.
+# collie:hidden=true
 
 source "$(dirname "$0")/collie-wm-common"
 

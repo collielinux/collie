@@ -4,6 +4,7 @@
 # collie:group=bluetooth
 # collie:args=[pair|connect|disconnect|forget] <address>
 # collie:examples=collie bluetooth device connect 00:11:22:33:44:55
+# collie:hidden=true
 
 set -e
 

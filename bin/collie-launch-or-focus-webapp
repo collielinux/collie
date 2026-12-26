@@ -2,6 +2,7 @@
 
 # collie:summary=Launch or focus on a given web app identified by the window-pattern.
 # collie:args=<window-pattern> <url-and-flags...>
+# collie:hidden=true
 
 if (($# == 0)); then
   echo "Usage: collie-launch-or-focus-webapp [window-pattern] [url-and-flags...]"

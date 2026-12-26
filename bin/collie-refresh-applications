@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Ensure default application launchers are installed.
+# collie:hidden=true
 
 # Copy .desktop declarations
 mkdir -p ~/.local/share/applications

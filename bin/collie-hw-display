@@ -2,6 +2,7 @@
 
 # collie:summary=Print the most likely display backlight device.
 # collie:examples=collie-hw-display
+# collie:hidden=true
 
 backlight_path="${COLLIE_BACKLIGHT_PATH:-/sys/class/backlight}"
 

@@ -4,6 +4,7 @@
 # collie:args=[--repeat=<count>] [--keep-cache]
 # collie:examples=collie dev benchmark theme switcher | collie dev benchmark theme-switcher --repeat=10
 # collie:aliases=collie dev benchmark theme-switcher
+# collie:hidden=true
 
 set -euo pipefail
 

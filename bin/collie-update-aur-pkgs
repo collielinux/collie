@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Update AUR packages if any are installed
+# collie:hidden=true
 
 # mise exports GOROOT and GOBIN for its own Go. collie-upgrade-to-quattro runs
 # this with the system PATH but the caller's environment, so /usr/bin/go would

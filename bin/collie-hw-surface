@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Detect whether the computer is a Microsoft Surface device.
+# collie:hidden=true
 
 [[ $(cat /sys/class/dmi/id/sys_vendor 2>/dev/null) == "Microsoft Corporation" ]] &&
   collie-hw-match "Surface"

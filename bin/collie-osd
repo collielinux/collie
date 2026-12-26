@@ -3,6 +3,7 @@
 # collie:summary=Show the Collie Quickshell on-screen display
 # collie:args=[-i|--icon <icon>] [-m|--message <text>] [-p|--progress <0-100>] [-d|--duration <ms>]
 # collie:examples=collie osd -i brightness -p 50 | collie osd -m "Hello"
+# collie:hidden=true
 
 set -euo pipefail
 

@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Launch Spotify or start its installer when missing.
+# collie:hidden=true
 
 set -e
 

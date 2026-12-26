@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Detect whether the computer has an NVIDIA GPU without GSP firmware (Maxwell/Pascal/Volta).
+# collie:hidden=true
 
 # Bounded at both ends, because the callers install the 580xx driver on a match
 # and it supports exactly this span. GSP firmware arrived with Turing, which is

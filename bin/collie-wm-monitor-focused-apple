@@ -2,6 +2,7 @@
 
 # collie:summary=Return success if the focused or named monitor is an Apple display.
 # collie:args=[monitor]
+# collie:hidden=true
 
 source "$(dirname "$0")/collie-wm-common"
 

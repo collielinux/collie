@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Remove all web apps installed via collie-webapp-install.
+# collie:hidden=true
 
 set -e
 

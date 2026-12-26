@@ -3,6 +3,7 @@
 # collie:summary=Measure Collie CLI response times
 # collie:args=[--repeat=<count>]
 # collie:examples=collie dev benchmark cli | collie dev benchmark cli --repeat=10
+# collie:hidden=true
 
 set -euo pipefail
 

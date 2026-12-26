@@ -2,6 +2,7 @@
 
 # collie:summary=Launch a URL as a web app in the default supported browser
 # collie:args=<url>
+# collie:hidden=true
 
 browser=$(collie-cmd-default-browser)
 

@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Detect an Intel SOF-capable audio DSP
+# collie:hidden=true
 
 lspci | grep -qiE '(Multimedia audio controller|Audio device).*Intel'

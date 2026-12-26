@@ -3,6 +3,7 @@
 # collie:summary=Save incoming Taildrop files and announce them
 # collie:args=[--once] [directory]
 # collie:examples=collie tailscale receive | collie tailscale receive --once ~/Desktop
+# collie:hidden=true
 
 set -euo pipefail
 

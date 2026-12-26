@@ -2,6 +2,7 @@
 
 # collie:summary=Prune superseded versions from the pacman package cache
 # collie:requires-sudo=true
+# collie:hidden=true
 
 set -e
 

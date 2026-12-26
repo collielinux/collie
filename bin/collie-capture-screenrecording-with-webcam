@@ -2,6 +2,7 @@
 
 # collie:summary=Pick a webcam and start a screen recording with it
 # collie:examples=collie capture screenrecording-with-webcam
+# collie:hidden=true
 
 mapfile -t devices < <(collie-capture-webcam-list)
 if (( ${#devices[@]} == 0 )); then

@@ -2,5 +2,6 @@
 
 # collie:summary=Check if a toggle is enabled (flag file exists)
 # collie:args=<flag-name>
+# collie:hidden=true
 
 [[ -f "$HOME/.local/state/collie/toggles/$1" ]]

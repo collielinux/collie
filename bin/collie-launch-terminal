@@ -2,6 +2,7 @@
 
 # collie:summary=Launch a terminal in the active terminal's current directory
 # collie:args=[--pid=<terminal-pid>] [command...]
+# collie:hidden=true
 
 pid=""
 if [[ ${1:-} == --pid=* ]]; then

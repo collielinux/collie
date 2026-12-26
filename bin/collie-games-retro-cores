@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=List installed RetroArch core names
+# collie:hidden=true
 
 set -e
 

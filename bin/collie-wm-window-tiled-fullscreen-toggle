@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Toggle tiled fullscreen for the focused window
+# collie:hidden=true
 
 niri msg action toggle-windowed-fullscreen >/dev/null

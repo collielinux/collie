@@ -4,6 +4,7 @@
 # collie:group=dev
 # collie:args=[package-name] [path-to-checkout]
 # collie:examples=collie dev pkg-test | collie dev pkg-test collie-desktop-dev ~/Work/collie/collie
+# collie:hidden=true
 
 set -euo pipefail
 

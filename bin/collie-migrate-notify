@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Notify the user when Collie has pending migrations
+# collie:hidden=true
 
 set -euo pipefail
 

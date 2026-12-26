@@ -2,6 +2,7 @@
 
 # collie:summary=Run a named hook from ~/.config/collie/hooks/<name> and ~/.config/collie/hooks/<name>.d/.
 # collie:args=[name] [args...]
+# collie:hidden=true
 
 set -e
 

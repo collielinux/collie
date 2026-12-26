@@ -2,6 +2,7 @@
 
 # collie:summary=Prompt for sudo once and keep the credential alive in the background.
 # collie:requires-sudo=true
+# collie:hidden=true
 
 sudo -v
 while true; do sudo -n true; sleep 60; done 2>/dev/null &

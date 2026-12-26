@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Returns true when running on a laptop (has a lid or laptop chassis).
+# collie:hidden=true
 
 acpi_lid="${COLLIE_ACPI_LID_PATH:-/proc/acpi/button/lid}"
 input_class="${COLLIE_INPUT_CLASS_PATH:-/sys/class/input}"

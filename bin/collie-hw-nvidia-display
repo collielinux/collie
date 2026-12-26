@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Detect whether NVIDIA drives the display (rather than a hybrid iGPU).
+# collie:hidden=true
 
 # On hybrid laptops the display is usually wired to the integrated GPU while
 # the NVIDIA card only handles offloaded rendering. Forcing NVIDIA's VA-API and

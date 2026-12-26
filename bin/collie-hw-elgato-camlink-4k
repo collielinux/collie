@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Detect whether an Elgato Cam Link 4K is plugged in.
+# collie:hidden=true
 
 grep -qsx "Cam Link 4K" /sys/bus/usb/devices/*/product

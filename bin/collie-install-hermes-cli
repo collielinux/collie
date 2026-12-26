@@ -4,6 +4,7 @@
 # collie:args=<--check|--now|--retire-mise>
 # collie:examples=collie install hermes cli --now | collie install hermes cli --check
 # collie:requires-sudo=true
+# collie:hidden=true
 
 # There is one Hermes on a machine, and it is the desktop app's. hermes-desktop
 # ships upstream's installer and the release it was built from, and that

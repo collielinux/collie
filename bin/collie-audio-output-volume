@@ -3,6 +3,7 @@
 # collie:summary=Adjust output volume and show the Collie OSD
 # collie:args=<raise|lower|mute-toggle|+N|-N>
 # collie:examples=collie audio output volume raise | collie audio output volume lower | collie audio output volume mute-toggle | collie audio output volume +1
+# collie:hidden=true
 
 action="${1:-}"
 

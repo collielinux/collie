@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Returns a formatted weather status string with temperature and wind speed.
+# collie:hidden=true
 
 place=$(collie-weather-location 2>/dev/null)
 

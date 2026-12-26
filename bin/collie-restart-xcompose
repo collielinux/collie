@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Restart the XCompose input method service (fcitx5) to apply new compose key settings.
+# collie:hidden=true
 
 set -euo pipefail
 

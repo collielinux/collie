@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Detect whether Vulkan is available.
+# collie:hidden=true
 
 [[ -d /usr/share/vulkan/icd.d ]] &&
   find /usr/share/vulkan/icd.d -maxdepth 1 -name "*.json" -print -quit | grep -q .

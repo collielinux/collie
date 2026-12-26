@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Toggle whether the windows of a workspace share the screen width equally
+# collie:hidden=true
 
 collie-toggle window-fit-off
 

@@ -4,6 +4,7 @@
 # collie:group=capture
 # collie:args=<smaller|larger|reset|small|medium|large>
 # collie:examples=collie capture webcam resize smaller | collie-capture-webcam-resize reset
+# collie:hidden=true
 
 set -euo pipefail
 

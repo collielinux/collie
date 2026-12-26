@@ -2,6 +2,7 @@
 
 # collie:summary=Toggle permanent window-manager flags by adding or removing a Niri config fragment.
 # collie:args=<flag-name> [on|off|toggle]
+# collie:hidden=true
 
 usage() {
   echo "Usage: collie-wm-toggle <flag-name> [on|off|toggle]" >&2

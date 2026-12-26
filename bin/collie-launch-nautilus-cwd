@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Launch Files in the active terminal's current directory
+# collie:hidden=true
 
 exec setsid uwsm-app -- nautilus --new-window "$(collie-cmd-terminal-cwd)"

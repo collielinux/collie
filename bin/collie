@@ -30,19 +30,13 @@ GROUP_DESCRIPTIONS[agent]="AI coding agents, their usage, and subscription accou
 GROUP_DESCRIPTIONS[ascii]="Text drawn as ASCII art"
 GROUP_DESCRIPTIONS[audio]="Audio input and output controls"
 GROUP_DESCRIPTIONS[bar]="Collie shell bar layout and settings"
-GROUP_DESCRIPTIONS[battery]="Battery status helpers"
 GROUP_DESCRIPTIONS[bluetooth]="Bluetooth device controls"
-GROUP_DESCRIPTIONS[branch]="Collie git branch management"
 GROUP_DESCRIPTIONS[branding]="About and screensaver branding"
 GROUP_DESCRIPTIONS[brightness]="Display and keyboard brightness"
 GROUP_DESCRIPTIONS[capture]="Screenshots and screen recording"
 GROUP_DESCRIPTIONS[channel]="Collie release channel management"
-GROUP_DESCRIPTIONS[clipboard]="Clipboard helpers"
-GROUP_DESCRIPTIONS[cmd]="Command and shortcut helpers"
-GROUP_DESCRIPTIONS[config]="System configuration helpers"
 GROUP_DESCRIPTIONS[crash]="Crash notification controls"
 GROUP_DESCRIPTIONS[debug]="Diagnostics and support logs"
-GROUP_DESCRIPTIONS[finalize]="Finalize user setup"
 GROUP_DESCRIPTIONS[default]="Default application selection"
 GROUP_DESCRIPTIONS[dev]="Collie development tools"
 GROUP_DESCRIPTIONS[disk]="Disk performance helpers"
@@ -51,31 +45,24 @@ GROUP_DESCRIPTIONS[display]="Display and text scaling"
 GROUP_DESCRIPTIONS[dns]="DNS resolver configuration"
 GROUP_DESCRIPTIONS[dock]="Dock shown on floating workspaces"
 GROUP_DESCRIPTIONS[drive]="Drive selection and encryption"
-GROUP_DESCRIPTIONS[file]="File selection helpers"
 GROUP_DESCRIPTIONS[font]="Font management"
 GROUP_DESCRIPTIONS[games]="Game launchers and helpers"
 GROUP_DESCRIPTIONS[hibernation]="Hibernation setup and removal"
 GROUP_DESCRIPTIONS[hook]="User hook runner"
-GROUP_DESCRIPTIONS[hw]="Hardware detection and controls"
 GROUP_DESCRIPTIONS[wm]="Window manager, monitor, and toggle controls"
 GROUP_DESCRIPTIONS[icons]="How app icons look"
 GROUP_DESCRIPTIONS[install]="Optional software installers"
-GROUP_DESCRIPTIONS[installed]="Installed optional service checks"
 GROUP_DESCRIPTIONS[launch]="Application launchers"
 GROUP_DESCRIPTIONS[kernel]="Default boot kernel selection"
 GROUP_DESCRIPTIONS[keyboard]="Keyboard top row and Fn-lock"
 GROUP_DESCRIPTIONS[language]="Display language and system locale"
 GROUP_DESCRIPTIONS[menu]="Collie menu commands"
 GROUP_DESCRIPTIONS[migrate]="Migration runner"
-GROUP_DESCRIPTIONS[monitor]="Monitor status helpers"
 GROUP_DESCRIPTIONS[network]="Network status helpers"
 GROUP_DESCRIPTIONS[notification]="Notification helpers"
-GROUP_DESCRIPTIONS[mise]="Mise tool wrappers"
-GROUP_DESCRIPTIONS[osd]="On-screen display status helpers"
 GROUP_DESCRIPTIONS[pkg]="Package management helpers"
 GROUP_DESCRIPTIONS[plugin]="Collie shell plugin and bar widget management"
 GROUP_DESCRIPTIONS[plymouth]="Plymouth boot theme management"
-GROUP_DESCRIPTIONS[power]="Power supply detection"
 GROUP_DESCRIPTIONS[powerprofiles]="Power profile management"
 GROUP_DESCRIPTIONS[refresh]="Reset config to defaults"
 GROUP_DESCRIPTIONS[reinstall]="Reinstall and reset workflows"
@@ -83,7 +70,6 @@ GROUP_DESCRIPTIONS[reminder]="Desktop notification reminders"
 GROUP_DESCRIPTIONS[remove]="Removal workflows"
 GROUP_DESCRIPTIONS[restart]="Restart Collie components"
 GROUP_DESCRIPTIONS[setup]="Interactive setup wizards"
-GROUP_DESCRIPTIONS[shell]="Collie shell IPC helpers"
 GROUP_DESCRIPTIONS[snapshot]="System snapshots"
 GROUP_DESCRIPTIONS[sudo]="Sudo configuration helpers"
 GROUP_DESCRIPTIONS[system]="System status, reboot, shutdown, logout, and lock"
@@ -96,7 +82,6 @@ GROUP_DESCRIPTIONS[update]="Collie and system updates"
 GROUP_DESCRIPTIONS[version]="Version and channel information"
 GROUP_DESCRIPTIONS[weather]="Weather status"
 GROUP_DESCRIPTIONS[webapp]="Web app launchers"
-GROUP_DESCRIPTIONS[wifi]="Wi-Fi helpers"
 GROUP_DESCRIPTIONS[windows]="Windows VM management"
 
 join_words() {
@@ -884,6 +869,9 @@ show_group_help() {
 
   if [[ -n $rows ]]; then
     print_command_table "$rows"
+  elif [[ $include_all != "true" && -n $(sorted_group_keys "$group" true) ]]; then
+    # Asked for by name, a group of nothing but hidden commands shows them.
+    show_group_help "$group" true | tail -n +2
   else
     echo "  No documented commands found. Try: collie commands --all"
   fi
@@ -891,6 +879,7 @@ show_group_help() {
 
 show_prefix_help() {
   local prefix="$1"
+  local include_all="${2:-false}"
   local prefix_with_space="$prefix "
   local key=""
   local rows=""
@@ -900,9 +889,13 @@ show_prefix_help() {
     if [[ ${COMMAND_USAGE[$key]} == $prefix_with_space* ]]; then
       rows+="${COMMAND_USAGE[$key]}"$'\t'$'\t'"${COMMAND_SUMMARY[$key]}"$'\n'
     fi
-  done < <(sorted_keys false)
+  done < <(sorted_keys "$include_all")
 
-  [[ -n $rows ]] || return 1
+  if [[ -z $rows ]]; then
+    [[ $include_all != "true" ]] || return 1
+    show_prefix_help "$prefix" true
+    return
+  fi
 
   echo "${prefix#collie } commands:"
   print_command_table "$rows"

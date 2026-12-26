@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Prompt for confirmation before starting an update
+# collie:hidden=true
 
 gum style --border normal --padding "1 2" \
   "$(collie-i18n update.ready)" \

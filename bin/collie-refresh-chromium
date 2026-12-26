@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Refresh the ~/.config/chromium-flags.conf file from the Collie defaults.
+# collie:hidden=true
 
 CONFIG_FILE="$HOME/.config/chromium-flags.conf"
 INSTALL_GOOGLE_ACCOUNTS=false

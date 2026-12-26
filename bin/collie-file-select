@@ -3,6 +3,7 @@
 # collie:summary=Pick files with the desktop file chooser
 # collie:args=[--title <title>] [--multiple] [--directory] [--extensions "<ext ext...>"]
 # collie:examples=collie file select --title "Send with Tailscale" --multiple | collie file select --title "Pick image" --extensions "png svg" | collie file select --title "Share folder" --directory
+# collie:hidden=true
 
 # Python rather than bash, alone among the commands here, because the portal
 # answers a request with a Response signal addressed to the connection that

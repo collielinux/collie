@@ -4,6 +4,7 @@
 # collie:group=system
 # collie:name=wake
 # collie:examples=collie system wake
+# collie:hidden=true
 
 collie-brightness-display on
 collie-brightness-keyboard restore

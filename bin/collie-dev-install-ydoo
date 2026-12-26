@@ -2,6 +2,7 @@
 
 # collie:summary=Install and enable ydotool mouse automation for Collie development
 # collie:requires-sudo=true
+# collie:hidden=true
 
 set -euo pipefail
 

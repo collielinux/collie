@@ -2,6 +2,7 @@
 
 # collie:summary=Dismiss a notification by summary substring. Used by the first-run notifications to dismiss them after clicking for action.
 # collie:args=<summary>
+# collie:hidden=true
 
 if (($# == 0)); then
   echo "Usage: collie-notification-dismiss <summary>"

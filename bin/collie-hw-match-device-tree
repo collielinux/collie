@@ -2,6 +2,7 @@
 
 # collie:summary=Match against the device tree's top-level compatible strings (whole string, case-insensitive).
 # collie:args=<compatibles...>
+# collie:hidden=true
 
 # Bash folds case by the session's locale, and a Turkish one turns I into a
 # dotless i that no compatible string holds.

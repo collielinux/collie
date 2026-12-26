@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Print the active Collie package channel
+# collie:hidden=true
 
 # Every channel's pacman.conf names itself in a comment.
 channel=$(sed -nE 's/^# Collie channel: (stable|rc|edge)$/\1/p' /etc/pacman.conf | head -n 1)

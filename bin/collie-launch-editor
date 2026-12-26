@@ -2,6 +2,7 @@
 
 # collie:summary=Launch the default editor selected via Collie defaults.
 # collie:args=[--inline] <path>
+# collie:hidden=true
 
 default_editor="$HOME/.local/state/collie/defaults/editor"
 

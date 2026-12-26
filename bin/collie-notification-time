@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Show the current time and date notification
+# collie:hidden=true
 
 # Day and month names follow the Collie language right away, rather than
 # LC_TIME, which only catches up with it at the next login. One timestamp feeds

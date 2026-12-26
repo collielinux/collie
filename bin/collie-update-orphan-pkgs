@@ -4,6 +4,7 @@
 # collie:args=[-y]
 # collie:examples=collie update orphan-pkgs | collie update orphan-pkgs -y
 # collie:requires-sudo=true
+# collie:hidden=true
 
 set -e
 

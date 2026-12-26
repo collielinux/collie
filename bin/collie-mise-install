@@ -2,6 +2,7 @@
 
 # collie:summary=Install a small mise-backed wrapper for a given tool.
 # collie:args=<package> [command-name [bin-name]]
+# collie:hidden=true
 
 if [[ -z $1 ]]; then
   echo "Usage: collie-mise-install <package> [command-name [bin-name]]"

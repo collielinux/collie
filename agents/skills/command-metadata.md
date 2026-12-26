@@ -14,7 +14,9 @@ Supported metadata keys:
 - `# collie:args=...` - usage arguments
 - `# collie:examples=...` - examples separated with ` | `
 - `# collie:alias=...` / `# collie:aliases=...` - alternate routes
-- `# collie:hidden=true` - hide from default command listings
+- `# collie:hidden=true` - hide from default command listings. Use it for every
+  command a person would not type: one that only the shell, the menu, a
+  keybinding or another command calls
 - `# collie:requires-sudo=true` - mark commands that require sudo
 
 Only use `collie:examples` where there are args that need explaining.

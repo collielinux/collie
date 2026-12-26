@@ -4,6 +4,7 @@
 # collie:group=install
 # collie:name=gaming gpu-lib32
 # collie:requires-sudo=true
+# collie:hidden=true
 
 set -e
 

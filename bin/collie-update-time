@@ -2,6 +2,7 @@
 
 # collie:summary=Restart system time synchronization
 # collie:requires-sudo=true
+# collie:hidden=true
 
 echo "Updating time..."
 sudo systemctl restart systemd-timesyncd

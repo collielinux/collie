@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Check the update log for known failure conditions
+# collie:hidden=true
 
 update_log="/tmp/collie-update.log"
 

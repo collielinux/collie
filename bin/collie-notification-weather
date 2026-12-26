@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Toggle the current weather panel
+# collie:hidden=true
 
 collie-shell shell toggle collie.weather

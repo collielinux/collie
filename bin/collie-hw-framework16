@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Detect whether the computer is a Framework Laptop 16.
+# collie:hidden=true
 
 [[ $(cat /sys/class/dmi/id/sys_vendor 2>/dev/null) == "Framework" ]] &&
   collie-hw-match "Laptop 16"

@@ -2,6 +2,7 @@
 
 # collie:summary=Create a new Collie migration in the current source tree.
 # collie:args=[--no-edit]
+# collie:hidden=true
 
 set -euo pipefail
 

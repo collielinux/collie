@@ -3,6 +3,7 @@
 # collie:summary=Print the directory holding a theme, preferring a user-installed copy
 # collie:args=<theme-name>
 # collie:examples=collie theme dir puppy
+# collie:hidden=true
 
 theme="${1:-}"
 

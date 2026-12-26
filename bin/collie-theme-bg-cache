@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Cache background switcher thumbnails for the current theme
+# collie:hidden=true
 
 theme_name=$(cat "$HOME/.local/state/collie/current/theme.name" 2>/dev/null)
 

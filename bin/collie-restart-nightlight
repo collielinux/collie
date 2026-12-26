@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Restart the nightlight service (used for blue light filtering/night light).
+# collie:hidden=true
 
 state_file="${XDG_STATE_HOME:-$HOME/.local/state}/collie/nightlight-temperature"
 temp=$(<"$state_file" 2>/dev/null || echo 6500)

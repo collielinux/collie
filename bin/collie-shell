@@ -3,6 +3,7 @@
 # collie:summary=Send an IPC call to the running Collie shell
 # collie:args=[-q] <target> <method> [args...]
 # collie:examples=collie shell shell ping | collie-shell shell toggle collie.menu '{"menu":"root"}'
+# collie:hidden=true
 
 QUIET=0
 if [[ ${1:-} == "-q" ]]; then

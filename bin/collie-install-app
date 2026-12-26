@@ -3,6 +3,7 @@
 # collie:summary=Install a packaged app, surfacing the install in a floating terminal
 # collie:args=<display-name> <packages>
 # collie:examples=collie install app 'LM Studio' lmstudio-bin
+# collie:hidden=true
 
 name="${1-}"
 packages="${2-}"

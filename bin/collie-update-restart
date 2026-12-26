@@ -2,6 +2,7 @@
 
 # collie:summary=Prompt for required reboot or service restarts after updates
 # collie:args=[--services-only|--reboot-only]
+# collie:hidden=true
 
 kernel_modules_path="${COLLIE_KERNEL_MODULES_PATH:-/usr/lib/modules}"
 

@@ -2,6 +2,7 @@
 # collie:summary=Add branded glyphs to the Collie icon font
 # collie:args=[list|add] <name> <svg-file-or-url> [--codepoint U+E9xx] [--font PATH]
 # collie:examples=collie dev font list | collie dev font add ollama https://simpleicons.org/icons/ollama.svg
+# collie:hidden=true
 """Append monochrome SVG marks to default/fonts/collie/collie.ttf.
 
 The font is a private-use icon font: the menu renders a mark by setting

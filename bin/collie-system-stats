@@ -3,6 +3,7 @@
 # collie:summary=Print CPU and memory stats for the shell
 # collie:group=system
 # collie:args=[--bar-widget]
+# collie:hidden=true
 
 bar_widget_stats() {
   awk '

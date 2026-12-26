@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Update the active Collie dev checkout
+# collie:hidden=true
 
 set -euo pipefail
 

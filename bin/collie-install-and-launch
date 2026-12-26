@@ -3,6 +3,7 @@
 # collie:summary=Install a packaged app and launch it once it finishes
 # collie:args=<display-name> <packages> <desktop-id>
 # collie:examples=collie install and launch Cursor cursor-bin cursor
+# collie:hidden=true
 
 name="${1-}"
 packages="${2-}"

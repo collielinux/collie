@@ -3,6 +3,7 @@
 # collie:summary=Show or adjust Apple Studio Display and Apple XDR Display brightness using asdcontrol.
 # collie:args=[--no-osd] [+N%|N%-|N%]
 # collie:examples=collie brightness display apple | collie brightness display apple +5% | collie brightness display apple --no-osd 50%
+# collie:hidden=true
 
 # Only cache under the user-private runtime dir. With no XDG_RUNTIME_DIR we skip
 # caching (detect every run) rather than fall back to a predictable, world-writable

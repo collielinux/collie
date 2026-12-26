@@ -2,6 +2,7 @@
 
 # collie:summary=Launch the default browser as determined by xdg-settings.
 # collie:args=[url]
+# collie:hidden=true
 
 default_browser=$(collie-cmd-default-browser)
 

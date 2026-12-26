@@ -3,6 +3,7 @@
 # collie:summary=Launch the installed Battle.net client via umu-launcher + GE-Proton.
 # collie:args=[--with-mangohud]
 # collie:examples=collie launch battlenet | collie launch battlenet --with-mangohud
+# collie:hidden=true
 
 set -e
 

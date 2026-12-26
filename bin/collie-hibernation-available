@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Check if hibernation is supported
+# collie:hidden=true
 
 SYS_POWER_PATH="${COLLIE_SYS_POWER_PATH:-/sys/power}"
 SWAPS_PATH="${COLLIE_SWAPS_PATH:-/proc/swaps}"

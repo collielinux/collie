@@ -3,6 +3,7 @@
 # collie:summary=Print PulseAudio sink or source availability for the shell
 # collie:group=audio
 # collie:args=[sources]
+# collie:hidden=true
 
 # With "sources", print source availability instead: a jack input such as a
 # headset microphone reports its port unavailable while nothing is plugged in.

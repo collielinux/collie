@@ -3,6 +3,7 @@
 # collie:summary=Diagnose a crashed process with the default coding agent
 # collie:args=<pid> [comm] [exe] [signal]
 # collie:examples=collie agent crash 1516893
+# collie:hidden=true
 
 # Clicked from a "Process crashed:" notification, or run by hand against any PID
 # in `coredumpctl list`. The method lives in the diagnose-crash skill so it is

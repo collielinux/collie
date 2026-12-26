@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Print the detected touchpad or trackpad device name
+# collie:hidden=true
 
 input_class="${COLLIE_INPUT_CLASS_PATH:-/sys/class/input}"
 for event in "$input_class"/event*; do

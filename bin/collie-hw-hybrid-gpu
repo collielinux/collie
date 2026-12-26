@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Detect whether the system has an active hybrid GPU configuration
+# collie:hidden=true
 
 # Count display controllers (PCI class 0x03) from the cached sysfs IDs rather
 # than lspci, which reads PCI config space and resumes a runtime-suspended

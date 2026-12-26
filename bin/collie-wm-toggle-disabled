@@ -2,5 +2,6 @@
 
 # collie:summary=Check if a window-manager toggle is currently disabled (missing).
 # collie:args=<flag-name>
+# collie:hidden=true
 
 [[ ! -f "${XDG_STATE_HOME:-$HOME/.local/state}/collie/toggles/wm/$1.kdl" ]]

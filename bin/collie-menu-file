@@ -5,6 +5,7 @@
 # collie:name=file
 # collie:args=label paths formats [menu args...]
 # collie:examples=collie menu file "Select image" "$HOME/Pictures" "jpg png webp"|collie-menu-file "Select media" "$HOME/Pictures:$HOME/Videos" "jpg png mp4 mov" --width 800
+# collie:hidden=true
 
 set -euo pipefail
 

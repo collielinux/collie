@@ -1,6 +1,7 @@
 #!/bin/bash -p
 
 # collie:summary=Detect whether the computer is an NVIDIA N1x laptop.
+# collie:hidden=true
 
 # Callers run this by absolute path, from systemd and from the shell, so use the
 # detector shipped beside it rather than whichever one PATH finds. -p keeps a

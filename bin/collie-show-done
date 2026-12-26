@@ -2,6 +2,7 @@
 
 # collie:summary=Display a "Done!" or "Failed!" message and wait for user to press any key.
 # collie:args=[exit-code]
+# collie:hidden=true
 
 code="${1:-0}"
 

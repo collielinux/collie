@@ -3,6 +3,7 @@
 # collie:summary=Generate a Wi-Fi QR matrix for the shell
 # collie:group=network
 # collie:args=[--meta] [interface]
+# collie:hidden=true
 
 set -euo pipefail
 

@@ -3,6 +3,7 @@
 # collie:summary=Show or adjust DDC/CI display brightness for a Niri monitor.
 # collie:args=<monitor> [+N%|N%-|N%]
 # collie:examples=collie-brightness-display-ddc DP-1 | collie-brightness-display-ddc DP-1 50%
+# collie:hidden=true
 
 monitor="${1:-}"
 step="${2:-}"

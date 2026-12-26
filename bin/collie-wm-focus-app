@@ -3,6 +3,7 @@
 # collie:summary=Focus a window by application identity
 # collie:args=<app-name>
 # collie:examples=collie wm focus app Slack
+# collie:hidden=true
 
 usage() {
   echo "Usage: collie-wm-focus-app <app-name>" >&2

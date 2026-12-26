@@ -104,8 +104,9 @@ collie restart --help
 # Show help for a specific command (does not execute it)
 collie theme set --help
 
-# Machine-readable listing (binary, route, summary, args, aliases)
-collie commands --json
+# Machine-readable listing (binary, route, summary, args, aliases), including the
+# helpers that `collie commands` leaves out because people rarely type them
+collie commands --all --json
 
 # Read a command's source to understand it
 cat $(which collie-theme-set)
@@ -237,7 +238,7 @@ When user requests system changes:
 4. **Is it automation?** Follow [`hooks.md`](hooks.md); use `collie hook install` and the hook `.d` directories
 5. **Is it a package install?** Use `collie pkg add <pkgs...>` (or `collie pkg aur add <pkgs...>` for AUR-only packages)
 6. **Is it built-in shell/plugin code?** Follow [`plugins.md`](plugins.md); clone it with `collie plugin clone`, never edit the packaged copy
-7. **Unsure if command exists?** Run `collie commands` (or `collie <group> --help` for one group)
+7. **Unsure if command exists?** Run `collie commands --all` (or `collie <group> --help` for one group)
 
 ### Reminder Requests
 

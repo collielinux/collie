@@ -2,6 +2,7 @@
 
 # collie:summary=Record N1x hardware and boot evidence to /var/log/collie-n1x-probe.log, on demand.
 # collie:requires-sudo=true
+# collie:hidden=true
 
 log=/var/log/collie-n1x-probe.log
 exec > >(tee "$log") 2>&1

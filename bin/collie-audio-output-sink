@@ -4,6 +4,7 @@
 # collie:args=[sink-name]
 # collie:group=audio
 # collie:examples=collie audio output sink | collie audio output sink collie_speaker_tuning
+# collie:hidden=true
 
 set -uo pipefail
 

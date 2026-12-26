@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Returns true if a battery is present on the system.
+# collie:hidden=true
 
 # Not every battery is called BAT*: Apple Silicon reports macsmc-battery and
 # some Framework and Chromebook firmware CMB0, so decide by type, not by name.

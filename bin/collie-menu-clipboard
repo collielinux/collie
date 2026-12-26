@@ -2,5 +2,6 @@
 # collie:summary=Launch the clipboard manager
 # collie:group=menu
 # collie:examples=collie menu clipboard
+# collie:hidden=true
 
 collie-shell shell toggle collie.clipboard

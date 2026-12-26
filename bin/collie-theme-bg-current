@@ -2,6 +2,7 @@
 
 # collie:summary=Show current background
 # collie:examples=collie theme bg current
+# collie:hidden=true
 
 BACKGROUND_PATH=$(readlink -f "$HOME/.local/state/collie/current/background" 2>/dev/null)
 

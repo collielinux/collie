@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Install the native messaging host for the Copy URL Chromium extension
+# collie:hidden=true
 
 set -euo pipefail
 

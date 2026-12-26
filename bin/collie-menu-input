@@ -5,6 +5,7 @@
 # collie:name=input
 # collie:args=prompt [menu args...]
 # collie:examples=collie menu input Reminder|collie-menu-input "Reminder in minutes" --width 400
+# collie:hidden=true
 
 set -euo pipefail
 

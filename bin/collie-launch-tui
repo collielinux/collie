@@ -2,6 +2,7 @@
 
 # collie:summary=Launch a TUI command in the default terminal with Collie styling
 # collie:args=[--app-id=<app-id>] <command> [args...]
+# collie:hidden=true
 
 if [[ ${1:-} == --app-id=* ]]; then
   APP_ID="${1#--app-id=}"

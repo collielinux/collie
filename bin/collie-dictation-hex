@@ -2,6 +2,7 @@
 
 # collie:summary=Record dictation using Hex
 # collie:args=<start|stop|toggle>
+# collie:hidden=true
 
 # Hex's control commands exit 3 when no Hex is running and never launch it.
 not_running=3

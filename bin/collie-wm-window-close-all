@@ -2,6 +2,7 @@
 
 # collie:summary=Close all open windows
 # collie:args=[--wait]
+# collie:hidden=true
 
 source "$(dirname "$0")/collie-wm-common"
 

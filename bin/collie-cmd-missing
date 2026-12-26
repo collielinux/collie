@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Check whether any required commands are missing
+# collie:hidden=true
 
 for cmd in "$@"; do
   if ! command -v -- "$cmd" &>/dev/null; then

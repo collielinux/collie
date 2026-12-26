@@ -2,6 +2,7 @@
 
 # collie:summary=Print monitor panel state for the shell
 # collie:group=monitor
+# collie:hidden=true
 
 outputs=$(niri msg --json outputs 2>/dev/null) || outputs='{}'
 workspaces=$(niri msg --json workspaces 2>/dev/null) || workspaces='[]'

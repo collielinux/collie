@@ -2,6 +2,7 @@
 
 # collie:summary=Returns true if all of the named packages are installed on the system (or false if any of them are missing).
 # collie:args=<packages...>
+# collie:hidden=true
 
 for pkg in "$@"; do
   pacman -Q -- "$pkg" &>/dev/null || exit 1

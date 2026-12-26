@@ -53,7 +53,7 @@ trap cleanup EXIT
 
 output=$("$CLI" --help)
 assert_output_contains "main help renders" "$output" "Collie command center"
-assert_output_contains "main help includes hardware group" "$output" "hw"
+assert_output_contains "main help includes theme group" "$output" "theme"
 assert_output_contains "main help includes package group" "$output" "pkg"
 if grep -Eq '^  [a-z0-9-]+[[:space:]].*\([0-9]+\)$' <<<"$output"; then
   fail "main help does not show group counts"
@@ -102,7 +102,7 @@ pass "GeForce NOW installer keeps hyphenated canonical route"
 "$CLI" commands --json | jq -e '.commands[] | select(.binary == "collie-remove-gaming-geforce-now" and .route == "collie remove gaming geforce-now" and .filename_route == "collie remove gaming geforce now" and (.routes | index("collie remove gaming geforce now")))' >/dev/null
 pass "GeForce NOW remover keeps hyphenated canonical route"
 
-"$CLI" commands --json | jq -e '.commands[] | select(.binary == "collie-install-gaming-gpu-lib32" and .route == "collie install gaming gpu-lib32" and .filename_route == "collie install gaming gpu lib32" and (.routes | index("collie install gaming gpu lib32")))' >/dev/null
+"$CLI" commands --all --json | jq -e '.commands[] | select(.binary == "collie-install-gaming-gpu-lib32" and .route == "collie install gaming gpu-lib32" and .filename_route == "collie install gaming gpu lib32" and (.routes | index("collie install gaming gpu lib32")))' >/dev/null
 pass "GPU lib32 installer keeps hyphenated canonical route"
 
 "$CLI" commands --json | jq -e '.commands[] | select(.binary == "collie-refresh-pacman" and .requires_sudo == true)' >/dev/null
@@ -127,11 +127,11 @@ output=$("$CLI" pkg --help)
 assert_output_contains "package group includes pkg add fallback route" "$output" "collie pkg add <packages...>"
 
 output=$("$CLI" restart --help)
-assert_output_contains "restart group includes inferred commands" "$output" "collie restart btop"
+assert_output_contains "restart group includes inferred commands" "$output" "collie restart shell"
 assert_output_contains "restart group includes all restart commands" "$output" "collie restart wifi"
 
 output=$("$CLI" hw --help)
-assert_output_contains "hardware group help renders" "$output" "collie hw asus rog"
+assert_output_contains "a group of only hidden commands lists them when named" "$output" "collie hw asus rog"
 assert_output_contains "hardware group includes touchpad" "$output" "collie hw touchpad"
 
 output=$("$CLI" hw asus)

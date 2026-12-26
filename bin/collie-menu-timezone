@@ -3,6 +3,7 @@
 # collie:summary=Select and set the system timezone
 # collie:group=menu
 # collie:name=timezone
+# collie:hidden=true
 
 set -e
 

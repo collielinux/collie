@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Remove all TUIs installed via collie-tui-install.
+# collie:hidden=true
 
 set -e
 

@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Launch Files
+# collie:hidden=true
 
 exec setsid uwsm-app -- nautilus --new-window

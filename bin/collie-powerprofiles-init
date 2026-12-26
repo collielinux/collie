@@ -1,5 +1,6 @@
 #!/bin/bash
 
 # collie:summary=Set the correct power profile on boot based on current AC/battery state.
+# collie:hidden=true
 
 exec collie-powerprofiles-set autodetect

@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Returns true when an external monitor is physically connected.
+# collie:hidden=true
 
 drm_path="${COLLIE_DRM_PATH:-/sys/class/drm}"
 

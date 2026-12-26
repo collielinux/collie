@@ -4,6 +4,7 @@
 # collie:args=[--yes] [--reboot] [--dev] [--channel stable|rc|edge] [--user USER]
 # collie:examples=collie upgrade to quattro | collie upgrade to quattro --dev
 # collie:requires-sudo=true
+# collie:hidden=true
 
 set -euo pipefail
 

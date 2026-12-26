@@ -2,6 +2,7 @@
 
 # collie:summary=Update system packages with pacman
 # collie:requires-sudo=true
+# collie:hidden=true
 
 set -e
 

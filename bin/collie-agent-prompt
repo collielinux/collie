@@ -3,6 +3,7 @@
 # collie:summary=Launch the default coding agent with a prompt
 # collie:args=[--inline] <prompt...>
 # collie:examples=collie agent prompt "Review this project"
+# collie:hidden=true
 
 # Prompts live here rather than on `collie agent`, where a bare prompt would
 # shadow the subcommands under that group.

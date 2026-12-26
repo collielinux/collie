@@ -2,6 +2,7 @@
 
 # collie:summary=Set the mic-mute indicator LED on laptops that expose a platform::micmute LED node.
 # collie:args=<on|off>
+# collie:hidden=true
 
 if [[ -e /sys/class/leds/platform::micmute/brightness ]]; then
   case "$1" in

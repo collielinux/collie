@@ -2,6 +2,7 @@
 
 # collie:summary=List the user-installed themes that came from a git clone
 # collie:examples=collie theme extras
+# collie:hidden=true
 
 # Exits nonzero when there are none, so a caller can ask whether any exist
 # without reading the list. A symlinked theme is someone's working copy and a

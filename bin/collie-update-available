@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Check whether Collie updates are available.
+# collie:hidden=true
 
 set -euo pipefail
 
