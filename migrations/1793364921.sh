@@ -1,17 +1,15 @@
 echo "Give the ASUS Zenbook A16 (UX3607OA) its DSP firmware, Wi-Fi board data, text-console unlock and suspend to idle"
 
-# See install/hardware/asus/fix-asus-zenbook-a16-firmware.sh and
-# fix-asus-zenbook-a16-boot.sh.
+# See install/hardware/asus/fix-asus-zenbook-a16-boot.sh. The firmware is ASUS's,
+# with no licence to pass it on, so qualcomm/firmware.sh copies it from Windows.
 rebuild_marker="${COLLIE_LIMINE_REBUILD_MARKER:-/var/lib/collie/migrations/1793364921}"
 
 if ! collie-hw-aarch64-qualcomm || ! collie-hw-match "UX3607OA"; then
   exit 0
 fi
 
-collie-pkg-add asus-zenbook-a16-firmware
-
-# Setup kept the DSP driver off while its firmware was missing; with the
-# package in place the same step now lets it start. An install from before the
+# Setup keeps the DSP driver off while its firmware is missing; once the firmware
+# is there the same step lets it start. An install from before the
 # Glymur pin control and interconnect drivers joined the Qualcomm initramfs list
 # gets them too. The boot settings change the initramfs and the kernel command
 # line, so the image is rebuilt once. The root shell is as strict as this one,
