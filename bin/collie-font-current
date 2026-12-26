@@ -1,7 +1,19 @@
 #!/bin/bash
 
 # collie:summary=Show current monospace font
-# collie:examples=collie font current
+# collie:args=[--interface]
+# collie:examples=collie font current | collie font current --interface
+
+# --interface prints the font the Collie shell draws with instead, which
+# collie-font-set can set apart from the monospace one.
+if [[ ${1:-} == "--interface" ]]; then
+  interface_font=$(grep -sA8 '<string>quickshell</string>' ~/.config/fontconfig/fonts.conf |
+    sed -n '/<edit/,$s/.*<string>\(.*\)<\/string>.*/\1/p' | head -n1)
+  if [[ -n $interface_font ]]; then
+    echo "$interface_font"
+    exit 0
+  fi
+fi
 
 # fontconfig is the source of truth. fc-match returns a comma-separated
 # alias list (e.g. "JetBrainsMono Nerd Font,JetBrainsMono NF") so take

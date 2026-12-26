@@ -1,6 +1,9 @@
 #!/bin/bash
 
-# collie:summary=List available monospace fonts
+# collie:summary=List available monospace fonts, and Geist for the interface
 # collie:examples=collie font list | collie font set "CaskaydiaMono Nerd Font"
 
-fc-list :spacing=100 -f "%{family[0]}\n" | grep -v -i -E 'emoji|signwriting|collie' | sort -u
+{
+  fc-list :spacing=100 -f "%{family[0]}\n"
+  fc-list :family=Geist -f "%{family[0]}\n"
+} | grep -v -i -E 'emoji|signwriting|collie' | sort -u

@@ -286,6 +286,24 @@ pass "font set preserves alacritty size"
 grep -qx 'font-size = 12' "$FONT_TMPDIR/.config/ghostty/config" || fail "font set preserves ghostty size"
 pass "font set preserves ghostty size"
 
+# An interface font changes what the shell draws with and nothing else.
+cat >"$FONT_TMPDIR/fake-bin/fc-match" <<'EOF'
+#!/bin/bash
+echo "Test Font"
+EOF
+printf '#!/bin/bash\necho "Geist"\n' >"$FONT_TMPDIR/fake-bin/fc-list"
+chmod +x "$FONT_TMPDIR/fake-bin/fc-match"
+font_command() {
+  PATH="$FONT_TMPDIR/fake-bin:$ROOT/bin:$PATH" HOME="$FONT_TMPDIR" "$ROOT/bin/$@"
+}
+font_command collie-font-set Geist >/dev/null
+grep -qx 'font=Test Font:size=12' "$FONT_TMPDIR/.config/foot/foot.ini" || fail "an interface font leaves the terminal font alone"
+[[ $(font_command collie-font-current --interface) == "Geist" ]] || fail "font current reports the interface font"
+printf '#!/bin/bash\necho "Test Font"\n' >"$FONT_TMPDIR/fake-bin/fc-list"
+font_command collie-font-set "Test Font" >/dev/null
+[[ $(font_command collie-font-current --interface) == "Test Font" ]] || fail "a system font replaces the interface font"
+pass "font set keeps an interface font apart from the terminal font"
+
 make_tmpdir PI_TMPDIR
 NEXT_THEME="$PI_TMPDIR/.local/state/collie/current/next-theme"
 CURRENT_THEME="$PI_TMPDIR/.local/state/collie/current/theme"

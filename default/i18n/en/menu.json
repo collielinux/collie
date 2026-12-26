@@ -676,6 +676,12 @@
   "install.style.font.fira": {
     "label": "Fira Code"
   },
+  "install.style.font.geist-mono": {
+    "label": "Geist Mono"
+  },
+  "install.style.font.geist": {
+    "label": "Geist"
+  },
   "install.style.font.victor": {
     "label": "Victor Code"
   },

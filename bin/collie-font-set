@@ -1,12 +1,23 @@
 #!/bin/bash
 
-# collie:summary=Set the system monospace font
-# collie:args=<font-name>
-# collie:examples=collie font list | collie font set "CaskaydiaMono Nerd Font"
+# collie:summary=Set the system font, or only the interface font
+# collie:args=[--interface] <font-name>
+# collie:examples=collie font list | collie font set "CaskaydiaMono Nerd Font" | collie font set --interface Geist
+
+# --interface changes only what the Collie shell draws with, so it can be a
+# proportional font; terminals and editors keep the monospace one. Geist is
+# proportional, so it is always set that way. Setting a system font drops the
+# interface font again.
 
 usage() {
-  echo "Usage: collie-font-set <font-name>"
+  echo "Usage: collie-font-set [--interface] <font-name>"
 }
+
+interface=false
+if [[ ${1:-} == "--interface" ]]; then
+  interface=true
+  shift
+fi
 
 font_name="${1:-}"
 
@@ -24,6 +35,58 @@ esac
 if ! fc-list | grep -Fqi -- "$font_name"; then
   echo "Font '$font_name' not found."
   exit 1
+fi
+
+fontconfig_file="$HOME/.config/fontconfig/fonts.conf"
+
+# Prepends the given families to monospace, for the program named by $1, or for
+# every program when it is empty.
+monospace_rule() {
+  local program="$1" family
+  shift
+
+  echo '  <match target="pattern">'
+  if [[ -n $program ]]; then
+    printf '    <test name="prgname">\n      <string>%s</string>\n    </test>\n' "$program"
+  fi
+  printf '    <test name="family" qual="any">\n      <string>monospace</string>\n    </test>\n'
+  printf '    <edit name="family" mode="prepend_first" binding="strong">\n'
+  for family in "$@"; do
+    printf '      <string>%s</string>\n' "$family"
+  done
+  printf '    </edit>\n  </match>\n'
+}
+
+write_fontconfig() {
+  mkdir -p "$(dirname "$fontconfig_file")"
+  {
+    printf '<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n'
+    cat
+    echo '</fontconfig>'
+  } >"$fontconfig_file"
+}
+
+if [[ $font_name == "Geist" ]]; then
+  interface=true
+fi
+
+if $interface; then
+  # The name check above also passes on part of a name, like Geist Mono's.
+  if [[ -z $(fc-list ":family=$font_name") ]]; then
+    echo "Font '$font_name' not found."
+    exit 1
+  fi
+
+  # The shell draws icons from the monospace Nerd Font, so that stays right
+  # behind the interface font.
+  monospace=$(collie-font-current)
+  {
+    monospace_rule "" "$monospace"
+    monospace_rule quickshell "$font_name" "$monospace"
+  } | write_fontconfig
+  collie-restart-shell
+  collie-hook font-set "$font_name"
+  exit 0
 fi
 
 if [[ -f ~/.config/alacritty/alacritty.toml ]]; then
@@ -59,22 +122,7 @@ fi
 # and anything resolving "monospace" all read from here. This file is loaded
 # after the package-owned default, and prepend_first puts the chosen family at
 # the head of the list so it wins over the family that default prefers.
-fontconfig_file="$HOME/.config/fontconfig/fonts.conf"
-mkdir -p "$(dirname "$fontconfig_file")"
-cat >"$fontconfig_file" <<XML
-<?xml version="1.0"?>
-<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
-<fontconfig>
-  <match target="pattern">
-    <test name="family" qual="any">
-      <string>monospace</string>
-    </test>
-    <edit name="family" mode="prepend_first" binding="strong">
-      <string>$font_name</string>
-    </edit>
-  </match>
-</fontconfig>
-XML
+monospace_rule "" "$font_name" | write_fontconfig
 
 collie-restart-shell
 
