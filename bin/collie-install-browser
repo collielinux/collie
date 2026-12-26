@@ -16,7 +16,7 @@ setup_chromium_policy_directory() {
 
 announce_browser_installed() {
   echo ""
-  echo "$1 browser installed. Make it the default via Setup > Defaults > Browser."
+  echo "$1 browser installed. Make it the default via Settings > Defaults > Browser."
 }
 
 # The widevine package registers its CDM for Chromium and Firefox only; Brave

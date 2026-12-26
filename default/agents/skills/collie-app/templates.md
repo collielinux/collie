@@ -257,7 +257,7 @@ void Theme::reload() {
 
 ## `src/translator.h` and `src/translator.cpp`
 
-Follows the language picked under Collie's Setup > Language, live. QML
+Follows the language picked under Collie's Settings > Language, live. QML
 writes `qsTr("Save")` and C++ writes `tr("Save")`; the English text is the
 key, so an untranslated string simply shows in English. A counted string is
 `qsTr("%n clips", "", count)`, its forms picked by the language's plural
@@ -275,7 +275,7 @@ with a temp language file and catalog directory.
 #include <QTimer>
 #include <QTranslator>
 
-// Follows the language picked under Collie's Setup > Language. Catalogs are
+// Follows the language picked under Collie's Settings > Language. Catalogs are
 // flat JSON objects from English source text to translation, one per Collie
 // language code (i18n/da.json, i18n/pt-BR.json), so QML keeps plain
 // qsTr("Save") and C++ keeps tr("Save"). A counted string,

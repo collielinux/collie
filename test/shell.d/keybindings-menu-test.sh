@@ -60,3 +60,11 @@ pass "selecting a spawn-sh binding runs its command"
 run_menu 'Super + 3 → Switch to workspace 3'
 grep -qx 'msg action focus-workspace 3' "$test_tmp/niri.log" || fail "selecting a native binding sends the Niri action" "$(<"$test_tmp/niri.log")"
 pass "selecting a native binding sends the Niri action"
+
+collie_rows=$(run_menu "" --rows collie)
+niri_rows=$(run_menu "" --rows niri)
+grep -Fxq $'Launch editor\tSuper + E' <<<"$collie_rows" || fail "Collie's Learn rows list what starts a command" "$collie_rows"
+grep -Fxq $'Switch to workspace 3\tSuper + 3' <<<"$niri_rows" || fail "Niri's Learn rows list compositor actions" "$niri_rows"
+! grep -Fq 'Launch editor' <<<"$niri_rows" || fail "Niri's Learn rows leave commands to Collie's"
+grep -Fxq $'Close window\tSuper + W / Super + Q' <<<"$niri_rows" || fail "keys that do the same thing share a Learn row" "$niri_rows"
+pass "Learn splits the bindings between Collie and Niri"

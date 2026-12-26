@@ -15,7 +15,7 @@
     "label": "Trigger"
   },
   "setup": {
-    "label": "Setup"
+    "label": "Settings"
   },
   "install": {
     "label": "Install"
@@ -53,26 +53,38 @@
   "system.shutdown": {
     "label": "Shutdown"
   },
-  "learn.keybindings": {
-    "label": "Keybindings"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Documentation"
+  },
+  "learn.niri": {
+    "label": "Niri"
+  },
+  "learn.niri.docs": {
+    "label": "Documentation"
   },
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Documentation"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Documentation"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Documentation"
   },
-  "learn.community": {
-    "label": "Community"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Theme"
@@ -444,11 +456,11 @@
     "label": "Agent",
     "title": "Default Agent"
   },
-  "setup.default.agent.agy": {
-    "label": "Antigravity"
-  },
   "setup.default.agent.amp": {
     "label": "Amp"
+  },
+  "setup.default.agent.agy": {
+    "label": "Antigravity"
   },
   "setup.default.agent.claude": {
     "label": "Claude"
@@ -465,14 +477,11 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
+  "setup.default.agent.dsh": {
+    "label": "DeepSeek Harness"
   },
   "setup.default.agent.devin": {
     "label": "Devin CLI"
-  },
-  "setup.default.agent.dsh": {
-    "label": "DeepSeek Harness"
   },
   "setup.default.agent.freebuff": {
     "label": "Freebuff"
@@ -575,7 +584,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -591,24 +600,6 @@
   },
   "setup.default.editor.emacs": {
     "label": "Emacs"
-  },
-  "setup.plugin": {
-    "label": "Plugins"
-  },
-  "setup.plugin.enable": {
-    "label": "Enable Plugin"
-  },
-  "setup.plugin.disable": {
-    "label": "Disable Plugin"
-  },
-  "setup.plugin.add": {
-    "label": "Add Plugin"
-  },
-  "setup.plugin.clone": {
-    "label": "Clone Plugin"
-  },
-  "setup.plugin.remove": {
-    "label": "Remove Plugin"
   },
   "setup.security": {
     "label": "Security"
@@ -636,6 +627,9 @@
   },
   "setup.config.git": {
     "label": "Git"
+  },
+  "setup.config.niri": {
+    "label": "Niri"
   },
   "setup.config.xcompose": {
     "label": "XCompose"
@@ -715,6 +709,18 @@
   "install.preinstalls": {
     "label": "Preinstalls"
   },
+  "install.plugin": {
+    "label": "Plugins"
+  },
+  "install.plugin.add": {
+    "label": "Add Plugin"
+  },
+  "install.plugin.enable": {
+    "label": "Enable Plugin"
+  },
+  "install.plugin.clone": {
+    "label": "Clone Plugin"
+  },
   "install.browser.chrome": {
     "label": "Chrome"
   },
@@ -736,15 +742,6 @@
   "install.browser.helium": {
     "label": "Helium"
   },
-  "install.service.spotify": {
-    "label": "Spotify"
-  },
-  "install.service.tailscale": {
-    "label": "Tailscale"
-  },
-  "install.service.obsidian": {
-    "label": "Obsidian"
-  },
   "install.service.bitwarden": {
     "label": "Bitwarden"
   },
@@ -754,11 +751,20 @@
   "install.service.chromium-account": {
     "label": "Chromium Account"
   },
+  "install.service.obsidian": {
+    "label": "Obsidian"
+  },
+  "install.service.spotify": {
+    "label": "Spotify"
+  },
+  "install.service.tailscale": {
+    "label": "Tailscale"
+  },
   "install.editor.vscode": {
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -881,6 +887,15 @@
   },
   "remove.preinstalls": {
     "label": "Preinstalls"
+  },
+  "remove.plugin": {
+    "label": "Plugins"
+  },
+  "remove.plugin.remove": {
+    "label": "Remove Plugin"
+  },
+  "remove.plugin.disable": {
+    "label": "Disable Plugin"
   },
   "remove.security": {
     "label": "Security",
@@ -1093,6 +1108,9 @@
   "update.process.shell": {
     "label": "Shell"
   },
+  "update.config.niri": {
+    "label": "Niri"
+  },
   "update.config.plymouth": {
     "label": "Plymouth"
   },
@@ -1119,14 +1137,5 @@
   },
   "update.password.user": {
     "label": "User"
-  },
-  "learn.niri": {
-    "label": "Niri"
-  },
-  "setup.config.niri": {
-    "label": "Niri"
-  },
-  "update.config.niri": {
-    "label": "Niri"
   }
 }

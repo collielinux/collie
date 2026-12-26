@@ -67,7 +67,8 @@ collie plugin update                # fetches, shows a diff, fast-forwards
 collie plugin remove acme.weather
 ```
 
-**Setup › Plugins** offers Enable, Disable, Add, Clone, and Remove. Enable and
+**Install › Plugins** offers Add, Enable, and Clone, and **Remove › Plugins**
+offers Remove and Disable. Enable and
 Disable include built-ins as well as installed plugins. Clone is limited to
 built-ins, while Remove is limited to installed plugins since a built-in has
 no checkout to delete. Add, Clone, and Remove open a terminal so their warning,

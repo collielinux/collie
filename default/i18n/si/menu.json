@@ -15,7 +15,7 @@
     "label": "ක්‍රියාත්මක"
   },
   "setup": {
-    "label": "සැකසුම"
+    "label": "සැකසීම්"
   },
   "install": {
     "label": "ස්ථාපනය"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "වසන්න"
   },
-  "learn.keybindings": {
-    "label": "යතුරු බන්ධන"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "ලේඛන"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "ලේඛන"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "ලේඛන"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "ලේඛන"
   },
-  "learn.community": {
-    "label": "ප්‍රජාව"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "තේමාව"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "ප්ලගීන"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "ප්ලගීන"
+  },
+  "install.plugin.enable": {
     "label": "ප්ලගීනය සක්‍රිය කරන්න"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "ප්ලගීනය අක්‍රිය කරන්න"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "ප්ලගීනය එක් කරන්න"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "ප්ලගීනය ක්ලෝන කරන්න"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "ප්ලගීනය ඉවත් කරන්න"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "ලේඛන"
   }
 }

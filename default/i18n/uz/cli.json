@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "Tachpad yoqildi",
   "input.touchscreenDisabled": "Sensor ekran oʻchirildi",
   "input.touchscreenEnabled": "Sensor ekran yoqildi",
-  "kernel.directBoot": "Direct Boot yuklash menyusini oʻtkazib yuboradi. Yadrolarni almashtirish uchun uni Setup > Direct Boot boʻlimida oʻchiring.",
+  "kernel.directBoot": "Direct Boot yuklash menyusini oʻtkazib yuboradi. Yadrolarni almashtirish uchun uni Settings > Direct Boot boʻlimida oʻchiring.",
   "kernel.nowUsing": "Endi %1 ishlatilmoqda",
   "kernel.rebootToUse": "Yangi standart yadroni qoʻllash uchun qayta yuklang",
   "kernel.retryInTerminal": "Terminalda qayta urining",

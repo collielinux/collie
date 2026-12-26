@@ -15,7 +15,7 @@
     "label": "Покрени"
   },
   "setup": {
-    "label": "Подешавање"
+    "label": "Подешавања"
   },
   "install": {
     "label": "Инсталирај"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Искључи"
   },
-  "learn.keybindings": {
-    "label": "Пречице"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Документација"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Документација"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Документација"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Документација"
   },
-  "learn.community": {
-    "label": "Заједница"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Тема"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Додаци"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Додаци"
+  },
+  "install.plugin.enable": {
     "label": "Омогући додатак"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Онемогући додатак"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Додај додатак"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Клонирај додатак"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Уклони додатак"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Документација"
   }
 }

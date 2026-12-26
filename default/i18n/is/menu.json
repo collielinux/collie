@@ -15,7 +15,7 @@
     "label": "Kveikja"
   },
   "setup": {
-    "label": "Uppsetning"
+    "label": "Stillingar"
   },
   "install": {
     "label": "Setja upp"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Slökkva"
   },
-  "learn.keybindings": {
-    "label": "Flýtilyklar"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Handbók"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Handbók"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Handbók"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Handbók"
   },
-  "learn.community": {
-    "label": "Samfélag"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Þema"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Viðbætur"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Viðbætur"
+  },
+  "install.plugin.enable": {
     "label": "Virkja viðbót"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Slökkva á viðbót"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Bæta viðbót við"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Klóna viðbót"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Fjarlægja viðbót"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Handbók"
   }
 }

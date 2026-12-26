@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "關機"
   },
-  "learn.keybindings": {
-    "label": "快捷鍵"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "文件"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "文件"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "文件"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "文件"
   },
-  "learn.community": {
-    "label": "社群"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "主題"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "外掛"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "外掛"
+  },
+  "install.plugin.enable": {
     "label": "啟用外掛"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "停用外掛"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "新增外掛"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "複製外掛"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "移除外掛"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "文件"
   }
 }

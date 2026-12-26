@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "خاموش"
   },
-  "learn.keybindings": {
-    "label": "میانبرها"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "مستندات"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "مستندات"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "مستندات"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "مستندات"
   },
-  "learn.community": {
-    "label": "جامعه"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "تم"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "افزونه‌ها"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "افزونه‌ها"
+  },
+  "install.plugin.enable": {
     "label": "فعال کردن افزونه"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "غیرفعال کردن افزونه"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "افزودن افزونه"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "کپی افزونه"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "حذف افزونه"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "مستندات"
   }
 }

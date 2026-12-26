@@ -14,7 +14,7 @@ if ! efi_labels=$(efibootmgr | cut -f1); then
 fi
 
 if [[ ${1:-} == "--number" ]]; then
-  # The boot number of every Collie entry, active or not, for Setup > Direct
+  # The boot number of every Collie entry, active or not, for Settings > Direct
   # Boot to remove.
   numbers=$(sed -nE 's/^Boot([0-9A-Fa-f]+)\*?[[:space:]]+Collie[[:space:]]*$/\1/p' <<<"$efi_labels")
   [[ -n $numbers ]] || exit 1

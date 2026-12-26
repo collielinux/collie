@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "ٹچ پیڈ فعال",
   "input.touchscreenDisabled": "ٹچ اسکرین غیر فعال",
   "input.touchscreenEnabled": "ٹچ اسکرین فعال",
-  "kernel.directBoot": "Direct Boot بوٹ مینو چھوڑ دیتا ہے۔ کرنل تبدیل کرنے کے لیے Setup > Direct Boot میں اسے بند کریں۔",
+  "kernel.directBoot": "Direct Boot بوٹ مینو چھوڑ دیتا ہے۔ کرنل تبدیل کرنے کے لیے Settings > Direct Boot میں اسے بند کریں۔",
   "kernel.nowUsing": "اب %1 استعمال ہو رہا ہے",
   "kernel.rebootToUse": "نیا ڈیفالٹ کرنل استعمال کرنے کے لیے ری بوٹ کریں",
   "kernel.retryInTerminal": "ٹرمینل میں دوبارہ کوشش کریں",

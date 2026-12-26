@@ -1,0 +1,18 @@
+collie update	Update everything
+sudo pacman -S name	Install a package
+sudo pacman -Rns name	Remove a package and its leftovers
+pacman -Ss word	Search the package repositories
+pacman -Qs word	Search installed packages
+pacman -Si name	Show a package
+pacman -Qi name	Show an installed package
+pacman -Ql name	List a package's files
+pacman -Qo path	Find the package a file belongs to
+pacman -Qe	List packages you installed yourself
+pacman -Qdt	List packages nothing needs any more
+yay -S name	Install a package from the AUR
+yay -Ss word	Search the repositories and the AUR
+systemctl status name	Show how a service is doing
+sudo systemctl restart name	Restart a service
+journalctl -b -p err	Show errors since startup
+Ctrl + Alt + F3	Switch to a text console
+Ctrl + Alt + F1	Switch back from a text console

@@ -66,7 +66,7 @@ Item {
 
 ## Translations
 
-Collie runs in 50 languages, and a plugin should follow the one picked under Setup > Language the way the built-in plugins do: live, without a shell restart. Ship the plugin's strings as flat JSON catalogs in an `i18n/` directory beside its QML, one file per Collie language code (`en.json`, `da.json`, `pt-BR.json`; `$COLLIE_PATH/default/i18n/locales.json` lists all 50), and read them through `Commons.Translations`:
+Collie runs in 50 languages, and a plugin should follow the one picked under Settings > Language the way the built-in plugins do: live, without a shell restart. Ship the plugin's strings as flat JSON catalogs in an `i18n/` directory beside its QML, one file per Collie language code (`en.json`, `da.json`, `pt-BR.json`; `$COLLIE_PATH/default/i18n/locales.json` lists all 50), and read them through `Commons.Translations`:
 
 ```qml
 import qs.Commons as Commons

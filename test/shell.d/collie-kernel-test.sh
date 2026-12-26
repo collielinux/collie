@@ -145,7 +145,7 @@ if DIRECT_BOOT=1 "$command" set linux-omarchy < /dev/null 2> "$scratch/output"; 
   fail "a switch is refused while Direct Boot bypasses the boot menu"
 fi
 ! grep -Eq '^(pkexec|sudo|collie-state) ' "$CALL_LOG" || fail "Direct Boot refuses before any prompt or reboot request" "$(<"$CALL_LOG")"
-grep -Fq "Setup > Direct Boot" "$scratch/output" || fail "the refusal says how to turn Direct Boot off"
+grep -Fq "Settings > Direct Boot" "$scratch/output" || fail "the refusal says how to turn Direct Boot off"
 grep -q '^collie-notification-send .*-u critical' "$CALL_LOG" || fail "picked from the menu, the refusal is a notification"
 pass "Direct Boot systems are told to turn it off instead of getting a switch that does nothing"
 

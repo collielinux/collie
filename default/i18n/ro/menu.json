@@ -15,7 +15,7 @@
     "label": "Declanșator"
   },
   "setup": {
-    "label": "Configurare"
+    "label": "Setări"
   },
   "install": {
     "label": "Instalează"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Oprește"
   },
-  "learn.keybindings": {
-    "label": "Scurtături"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Documentație"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Documentație"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Documentație"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Documentație"
   },
-  "learn.community": {
-    "label": "Comunitate"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Temă"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Pluginuri"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Pluginuri"
+  },
+  "install.plugin.enable": {
     "label": "Activează plugin"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Dezactivează plugin"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Adaugă plugin"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Clonează plugin"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Elimină plugin"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Documentație"
   }
 }

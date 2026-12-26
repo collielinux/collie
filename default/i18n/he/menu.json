@@ -15,7 +15,7 @@
     "label": "הפעלה"
   },
   "setup": {
-    "label": "הגדרה"
+    "label": "הגדרות"
   },
   "install": {
     "label": "התקנה"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "כיבוי"
   },
-  "learn.keybindings": {
-    "label": "קיצורי מקלדת"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "תיעוד"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "תיעוד"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "תיעוד"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "תיעוד"
   },
-  "learn.community": {
-    "label": "קהילה"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "ערכת נושא"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "תוספים"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "תוספים"
+  },
+  "install.plugin.enable": {
     "label": "הפעלת תוסף"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "כיבוי תוסף"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "הוספת תוסף"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "שיבוט תוסף"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "הסרת תוסף"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "תיעוד"
   }
 }

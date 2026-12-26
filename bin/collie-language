@@ -109,7 +109,7 @@ generate_locale() {
 apply_session_locale() {
   local locale=$1
   mkdir -p "$(dirname "$session_env")"
-  printf '# The session language, set by collie-language (Setup > Language).\nexport LANG=%s\n' "$locale" >"$session_env"
+  printf '# The session language, set by collie-language (Settings > Language).\nexport LANG=%s\n' "$locale" >"$session_env"
 
   if systemctl --user set-environment "LANG=$locale" 2>/dev/null; then
     dbus-update-activation-environment --systemd LANG >/dev/null 2>&1 || true
@@ -174,7 +174,7 @@ seed)
   fi
   [[ -s $language_file ]] && exit 0
   mkdir -p "$(dirname "$session_env")" "$(dirname "$language_file")"
-  printf '# The session language, set by collie-language (Setup > Language).\nexport LANG=%s\n' "$(locale_for "$code")" >"$session_env"
+  printf '# The session language, set by collie-language (Settings > Language).\nexport LANG=%s\n' "$(locale_for "$code")" >"$session_env"
   echo "$code" >"$language_file"
   ;;
 locale)

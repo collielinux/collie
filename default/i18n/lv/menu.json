@@ -15,7 +15,7 @@
     "label": "Palaist"
   },
   "setup": {
-    "label": "Iestatīšana"
+    "label": "Iestatījumi"
   },
   "install": {
     "label": "Instalēt"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Izslēgt"
   },
-  "learn.keybindings": {
-    "label": "Taustiņu saīsnes"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Dokumentācija"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Dokumentācija"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Dokumentācija"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Dokumentācija"
   },
-  "learn.community": {
-    "label": "Kopiena"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Tēma"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Spraudņi"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Spraudņi"
+  },
+  "install.plugin.enable": {
     "label": "Ieslēgt spraudni"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Izslēgt spraudni"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Pievienot spraudni"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Klonēt spraudni"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Noņemt spraudni"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Dokumentācija"
   }
 }

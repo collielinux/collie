@@ -17,7 +17,7 @@ export ROOT
 # shared module from it.
 export COLLIE_PATH=$ROOT
 
-# Commands print user-facing text in the language picked under Setup >
+# Commands print user-facing text in the language picked under Settings >
 # Language, so pin tests to English (a missing file means English) rather than
 # whatever the machine running them is set to. Tests of other languages point
 # this at a file of their own.

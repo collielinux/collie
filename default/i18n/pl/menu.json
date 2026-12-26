@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Wyłącz"
   },
-  "learn.keybindings": {
-    "label": "Skróty"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Dokumentacja"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Dokumentacja"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Dokumentacja"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Dokumentacja"
   },
-  "learn.community": {
-    "label": "Społeczność"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Motyw"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Wtyczki"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Wtyczki"
+  },
+  "install.plugin.enable": {
     "label": "Włącz wtyczkę"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Wyłącz wtyczkę"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Dodaj wtyczkę"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Sklonuj wtyczkę"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Usuń wtyczkę"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Dokumentacja"
   }
 }

@@ -15,7 +15,7 @@
     "label": "Ishga tushirish"
   },
   "setup": {
-    "label": "Sozlash"
+    "label": "Sozlamalar"
   },
   "install": {
     "label": "Oʻrnatish"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Oʻchirish"
   },
-  "learn.keybindings": {
-    "label": "Tugmalar birikmasi"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Hujjatlar"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Hujjatlar"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Hujjatlar"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Hujjatlar"
   },
-  "learn.community": {
-    "label": "Hamjamiyat"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Mavzu"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Plaginlar"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Plaginlar"
+  },
+  "install.plugin.enable": {
     "label": "Plaginni yoqish"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Plaginni oʻchirish"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Plagin qoʻshish"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Plaginni klonlash"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Plaginni olib tashlash"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Hujjatlar"
   }
 }

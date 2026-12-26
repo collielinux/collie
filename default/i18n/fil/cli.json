@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "Naka-on na ang touchpad",
   "input.touchscreenDisabled": "Naka-off na ang touchscreen",
   "input.touchscreenEnabled": "Naka-on na ang touchscreen",
-  "kernel.directBoot": "Nilalaktawan ng Direct Boot ang boot menu. I-off ito sa Setup > Direct Boot para lumipat ng kernel.",
+  "kernel.directBoot": "Nilalaktawan ng Direct Boot ang boot menu. I-off ito sa Settings > Direct Boot para lumipat ng kernel.",
   "kernel.nowUsing": "Ginagamit na ngayon ang %1",
   "kernel.rebootToUse": "Mag-reboot para gamitin ang bagong default kernel",
   "kernel.retryInTerminal": "Subukan muli sa terminal",

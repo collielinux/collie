@@ -157,7 +157,7 @@
   "input.touchpadEnabled": "タッチパッドを有効にしました",
   "input.touchscreenDisabled": "タッチスクリーンを無効にしました",
   "input.touchscreenEnabled": "タッチスクリーンを有効にしました",
-  "kernel.directBoot": "Direct Boot ではブートメニューをスキップします。カーネルを切り替えるには Setup > Direct Boot でオフにしてください。",
+  "kernel.directBoot": "Direct Boot ではブートメニューをスキップします。カーネルを切り替えるには Settings > Direct Boot でオフにしてください。",
   "kernel.nowUsing": "現在 %1 を使用しています",
   "kernel.rebootToUse": "新しいデフォルトカーネルを使うには再起動してください",
   "kernel.retryInTerminal": "ターミナルで再試行",

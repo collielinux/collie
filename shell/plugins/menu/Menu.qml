@@ -71,6 +71,39 @@ Item {
   property bool defaultMenuSettled: false
   property bool userMenuSettled: false
   property bool opened: false
+  // Dismissing the menu fades it out, so it stays drawn a moment after it has
+  // closed. Picking a row does not: what the row starts may be a screenshot.
+  property bool fading: false
+  // How far the menu has arrived, 0 to 1: it grows and fades in, and fades
+  // out again faster.
+  property real reveal: root.opened && panel.contentRevealed ? 1 : 0
+  Behavior on reveal {
+    NumberAnimation {
+      duration: Style.duration(root.opened ? 180 : 120)
+      easing.type: Easing.Bezier
+      easing.bezierCurve: Style.easeOut
+    }
+  }
+  onRevealChanged: if (reveal === 0 && !opened) root.finishFade()
+  // The card moves and resizes only once it has arrived; until then it has
+  // nowhere to come from.
+  readonly property bool settled: root.opened && root.reveal === 1
+  // Where the rows come in from after moving between submenus: 1 from the
+  // side a submenu opens to, -1 from the side going back leads to.
+  property real rowsShift: 0
+  NumberAnimation {
+    id: rowsArrival
+    target: root
+    property: "rowsShift"
+    to: 0
+    duration: Style.duration(200)
+    easing.type: Easing.Bezier
+    easing.bezierCurve: Style.easeOut
+  }
+  // The row under the cursor, and whether the highlight glides to it or is
+  // simply there, as it is when the rows themselves changed.
+  property var cursorRow: null
+  property bool cursorGlides: false
   property string mode: "menu"
   readonly property bool dmenuActive: mode === "select" || mode === "input"
   property string dmenuPrompt: ""
@@ -135,7 +168,7 @@ Item {
   property int dividerHeight: Style.space(17)
   property bool searchDivider: false
   property int layoutSerial: 0
-  property int cardWidth: Math.min(root.dmenuActive ? Style.space(root.dmenuWidth) : ((root.activeMenu === "trigger.capture.screenrecord" || root.activeMenu === "appearance.font" || root.activeMenu === "update.kernel") ? Style.space(520) : Style.space(300)), panel.width - Style.gapsOut * 2)
+  property int cardWidth: Math.min(root.dmenuActive ? Style.space(root.dmenuWidth) : ((root.activeMenu === "trigger.capture.screenrecord" || root.activeMenu === "appearance.font" || root.activeMenu === "update.kernel" || root.keysProviderFor(root.activeMenu)) ? Style.space(520) : Style.space(300)), panel.width - Style.gapsOut * 2)
   property int visibleRowsHeight: root.dmenuActive ? dmenuRowListHeight(layoutSerial, displayModel.count, filterText) : rowListHeight(layoutSerial, displayModel.count, filterText, searchDivider)
   property int cardHeight: root.dmenuActive
     ? Math.min(contentMargin * 2 + headerHeight + (mode === "input" ? 0 : contentSpacing + visibleRowsHeight), panel.height - Style.gapsOut * 2)
@@ -355,8 +388,32 @@ Item {
       icon: "\uf1ab",
       volatile: true,
       actionFor: function(value) { return "collie-language " + Util.shellQuote(value) }
-    }
+    },
+    "keys-collie": root.keysProvider("collie"),
+    "keys-niri": root.keysProvider("niri"),
+    "keys-tmux": root.keysProvider("tmux"),
+    "keys-arch": root.keysProvider("arch"),
+    "keys-neovim": root.keysProvider("neovim"),
+    "keys-bash": root.keysProvider("bash")
   })
+
+  // The Learn submenus: what each key does, with the keys at the row's end.
+  // The rows are there to read, so picking one does nothing, and they stay out
+  // of a search made from anywhere but their own submenu.
+  function keysProvider(topic) {
+    return {
+      script: "collie-menu-keybindings --rows " + topic,
+      keys: true,
+      volatile: true,
+      actionFor: function() { return "" }
+    }
+  }
+
+  function keysProviderFor(id) {
+    var entry = root.item(id)
+    var spec = entry && entry.provider ? root.providers[entry.provider] : null
+    return !!spec && spec.keys === true
+  }
 
   function slugify(value) {
     return MenuModel.slugify(value)
@@ -452,7 +509,8 @@ Item {
       providerRows.push({
         id: rowId,
         parent: menuId,
-        kind: "action",
+        kind: spec.keys ? "keys" : "action",
+        keys: spec.keys ? value : "",
         icon: (value === current) ? "✓" : (spec.icon || ""),
         label: label,
         title: "",
@@ -461,7 +519,7 @@ Item {
         action: spec.actionFor(value),
         provider: "",
         aliases: [],
-        searchTerms: (parts[3] ? [parts[3]] : []).concat(label !== rawLabel ? [rawLabel] : []),
+        searchTerms: (parts[3] ? [parts[3]] : spec.keys ? [value] : []).concat(label !== rawLabel ? [rawLabel] : []),
         when: "",
         checked: "",
         disabled: "",
@@ -521,6 +579,7 @@ Item {
       var entry = root.item(root.itemOrder[i])
       if (!entry || !entry.provider || root.providersLoaded[entry.id]) continue
       if (active !== "root" && entry.id !== active && !root.isDescendantOf(entry.id, active)) continue
+      if (entry.id !== active && root.keysProviderFor(entry.id)) continue
 
       root.loadProviderForMenu(entry.id)
     }
@@ -632,6 +691,7 @@ Item {
   }
 
   function rebuildDmenuDisplay() {
+    root.cursorGlides = false
     displayModel.clear()
     root.searchDivider = false
 
@@ -644,7 +704,7 @@ Item {
       displayModel.append({
         itemId: "dmenu.apply", disabled: false, kind: "dmenu", icon: "", iconFont: "",
         appIcon: "", appId: "", label: Commons.I18n.t("common.apply"), target: "",
-        detail: Commons.I18n.tn("menu.selectedCount", root.dmenuSelected.length).arg(Commons.I18n.formatNumber(root.dmenuSelected.length)), path: "", childCount: 0,
+        detail: Commons.I18n.tn("menu.selectedCount", root.dmenuSelected.length).arg(Commons.I18n.formatNumber(root.dmenuSelected.length)), path: "", keys: "", childCount: 0,
         action: "", provider: "", score: -1, section: ""
       })
     }
@@ -672,6 +732,7 @@ Item {
         target: "",
         detail: detail,
         path: "",
+        keys: "",
         childCount: 0,
         action: "",
         provider: "",
@@ -709,6 +770,7 @@ Item {
       return
     }
 
+    root.cursorGlides = false
     displayModel.clear()
 
     if (!root.rowsLoaded) return
@@ -727,6 +789,7 @@ Item {
         var entry = root.item(root.itemOrder[i])
         if (!entry || entry.id === "root") continue
         if (!root.isDescendantOf(entry.id, active)) continue
+        if (entry.kind === "keys" && entry.parent !== active) continue
         if (!root.matchesQuery(entry, query)) continue
 
         var detail = root.parentPathFor(entry.id)
@@ -785,20 +848,21 @@ Item {
   // Contain alone parks the cursor row flush with the viewport edge, hiding
   // the neighbor entirely and losing the fold affordance. Keep the next
   // hidden row peeking past the cursor in the direction of travel.
-  function revealCursor() {
+  function revealCursor(row) {
     if (displayModel.count === 0) return
-    resultList.positionViewAtIndex(root.selectedIndex, ListView.Contain)
+    var index = row === undefined ? root.selectedIndex : row
+    resultList.positionViewAtIndex(index, ListView.Contain)
 
-    var item = resultList.itemAtIndex(root.selectedIndex)
+    var item = resultList.itemAtIndex(index)
     if (!item) return
 
     var reach = root.rowPeek + root.rowSpacing
-    if (root.selectedIndex < displayModel.count - 1) {
+    if (index < displayModel.count - 1) {
       var maxY = Math.max(resultList.originY, resultList.originY + resultList.contentHeight - resultList.height)
       var overhang = item.y + item.height + reach - (resultList.contentY + resultList.height)
       if (overhang > 0) resultList.contentY = Math.min(resultList.contentY + overhang, maxY)
     }
-    if (root.selectedIndex > 0) {
+    if (index > 0) {
       var underhang = resultList.contentY - (item.y - reach)
       if (underhang > 0) resultList.contentY = Math.max(resultList.contentY - underhang, resultList.originY)
     }
@@ -812,13 +876,18 @@ Item {
     var target = root.nextSelectable(from, delta)
     if (target < 0) return
 
+    // When the list has to scroll, the highlight stays where it is on screen
+    // and the rows move under it, so it must not glide as well.
+    var scrolledFrom = resultList.contentY
+    revealCursor(target)
+    root.cursorGlides = cursorActive && resultList.contentY === scrolledFrom
     cursorActive = true
     selectedIndex = target
-    revealCursor()
   }
 
   function setFilter(nextFilter) {
     panel.freezeCardTop()
+    root.cursorGlides = false
     root.filterText = nextFilter
     root.selectedIndex = 0
     root.cursorActive = root.mode !== "input"
@@ -829,6 +898,7 @@ Item {
 
   function setActiveMenu(id, pushHistory, fromPointer) {
     panel.freezeCardTop()
+    root.cursorGlides = false
     if (!root.item(id)) id = "root"
     if (pushHistory && id !== root.activeMenu) root.navStack = root.navStack.concat([root.activeMenu])
     root.activeMenu = id
@@ -840,21 +910,41 @@ Item {
     root.rebuildDisplay()
     root.invalidateVolatileProvider(id)
     root.loadProviderForMenu(id)
+    root.bringInRows(pushHistory ? 1 : -1)
+  }
+
+  function bringInRows(from) {
+    if (Style.reduceMotion) return
+    root.rowsShift = from
+    rowsArrival.restart()
   }
 
   function goBack() {
     if (root.activeMenu === "root") return false
 
+    var left = root.activeMenu
     if (root.navStack.length > 0) {
       var previous = root.navStack[root.navStack.length - 1]
       root.navStack = root.navStack.slice(0, root.navStack.length - 1)
       root.setActiveMenu(previous, false)
+      root.selectRowFor(left)
       return true
     }
 
     var active = root.item(root.activeMenu)
     root.setActiveMenu((active && active.parent) ? active.parent : "root", false)
+    root.selectRowFor(left)
     return true
+  }
+
+  // Going back lands on the row that led to the submenu.
+  function selectRowFor(menuId) {
+    for (var i = 0; i < displayModel.count; i++) {
+      if (displayModel.get(i).target !== menuId || !root.rowSelectable(i)) continue
+      root.selectedIndex = i
+      root.revealCursor()
+      return
+    }
   }
 
   function activateIndex(index, fromPointer) {
@@ -888,6 +978,7 @@ Item {
     if (!root.rowSelectable(index)) return
 
     var row = displayModel.get(index)
+    if (row.kind === "keys") return
     if (row.kind === "menu" || row.kind === "link") {
       root.setActiveMenu(row.target || row.itemId, true, fromPointer)
     } else if (row.kind === "app") {
@@ -945,8 +1036,16 @@ Item {
   }
 
   function cancel() {
+    fading = opened && reveal > 0
     if (root.dmenuActive) root.finishRequest(null)
     opened = false
+    // Clearing the search would change the rows still fading out.
+    if (!fading) filterText = ""
+  }
+
+  function finishFade() {
+    if (!fading) return
+    fading = false
     filterText = ""
   }
 
@@ -963,6 +1062,9 @@ Item {
     cursorActive = true
     root.disarmPointer()
     root.evaluateGuards()
+    fading = false
+    rowsArrival.stop()
+    rowsShift = 0
     opened = true
     rebuildDisplay()
     invalidateVolatileProvider(activeMenu)
@@ -998,6 +1100,9 @@ Item {
     selectedIndex = 0
     cursorActive = mode !== "input"
     root.disarmPointer()
+    fading = false
+    rowsArrival.stop()
+    rowsShift = 0
     opened = true
     rebuildDisplay()
 
@@ -1041,6 +1146,7 @@ Item {
   function selectFromPointer(index, item, mouse) {
     if (!pointerGate.moved(item, mouse)) return
     if (!root.rowSelectable(index)) return
+    root.cursorGlides = root.cursorActive
     root.cursorActive = true
     root.selectedIndex = index
   }
@@ -1272,7 +1378,11 @@ Item {
   }
   OverlayWindow {
     id: panel
-    shown: root.opened && root.rowsLoaded
+    shown: (root.opened || root.fading) && root.rowsLoaded
+    // A menu on its way out gives the keyboard and the pointer back at once.
+    shownKeyboardFocus: root.opened ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    mask: root.opened ? null : noInput
+    Region { id: noInput }
     WlrLayershell.namespace: "collie-menu"
 
     // The card opens centered exactly as always. The first search keystroke
@@ -1297,6 +1407,7 @@ Item {
     Rectangle {
       anchors.fill: parent
       color: root.scrim
+      opacity: root.reveal
     }
 
     MouseArea {
@@ -1306,14 +1417,22 @@ Item {
 
     BorderSurface {
       id: card
+      // The contents lay out at their final size, and the card crops them
+      // while it catches up.
       width: root.cardWidth
       height: Math.min(root.cardHeight, panel.height - Style.gapsOut - panel.effectiveCardTop)
+      opacity: root.reveal
+      scale: 0.97 + 0.03 * root.reveal
       radius: root.cornerRadius
       anchors.horizontalCenter: parent.horizontalCenter
       y: panel.effectiveCardTop
       color: root.background
       borderSpec: root.borderSpec
       padding: root.contentMargin
+
+      Behavior on width { enabled: root.settled; CardResize {} }
+      Behavior on height { enabled: root.settled; CardResize {} }
+      Behavior on y { enabled: root.settled; CardResize {} }
 
       MouseArea { anchors.fill: parent; onClicked: {} }
 
@@ -1387,15 +1506,18 @@ Item {
       }
 
       Column {
+        id: cardContents
+        readonly property real finalWidth: root.cardWidth - card.contentLeftInset - card.contentRightInset
         anchors.fill: parent
         anchors.topMargin: card.contentTopInset
         anchors.rightMargin: card.contentRightInset
-        anchors.bottomMargin: card.contentBottomInset
+        anchors.bottomMargin: card.borderBottom
         anchors.leftMargin: card.contentLeftInset
+        clip: true
         spacing: root.contentSpacing
 
         Rectangle {
-          width: parent.width
+          width: cardContents.finalWidth
           height: root.headerHeight
           radius: root.cornerRadius
           color: "transparent"
@@ -1430,8 +1552,10 @@ Item {
         }
 
         Item {
-          width: parent.width
+          width: cardContents.finalWidth
           height: root.visibleRowsHeight
+          opacity: 1 - 0.7 * Math.abs(root.rowsShift)
+          transform: Translate { x: root.rowsShift * Style.space(28) * (Commons.I18n.rightToLeft ? -1 : 1) }
 
           ListView {
             id: resultList
@@ -1441,9 +1565,41 @@ Item {
             spacing: root.rowSpacing
             boundsBehavior: Flickable.StopAtBounds
 
+            // One highlight for the list, under the rows, so it can travel
+            // from the row the cursor left to the one it is on.
+            BorderSurface {
+              id: highlight
+              readonly property Item row: root.cursorRow
+              visible: !!row && row.hasCursor
+              z: 0
+              width: resultList.width
+              y: row ? row.y : 0
+              height: row ? row.height : 0
+              radius: root.cornerRadius
+              color: root.selectedBackground
+              borderSpec: root.selectedBorderSpec
+
+              Behavior on y {
+                enabled: root.cursorGlides
+                NumberAnimation { duration: Style.duration(110); easing.type: Easing.Bezier; easing.bezierCurve: Style.easeOut }
+              }
+
+              // Collie marks the active row with a small accent bar.
+              Rectangle {
+                width: Style.space(3)
+                height: Math.max(Style.space(8), parent.height - Style.space(16))
+                radius: width / 2
+                color: Commons.Color.accent
+                anchors.left: parent.left
+                anchors.leftMargin: root.rowReservedBorderLeft + Style.space(3)
+                anchors.verticalCenter: parent.verticalCenter
+              }
+            }
+
             WheelHandler {
               target: null
               onWheel: function(event) {
+                root.cursorGlides = false
                 var delta = event.pixelDelta.y || event.angleDelta.y / 120 * root.rowHeightForDetail("") * 3
                 var bottom = resultList.originY + Math.max(0, resultList.contentHeight - resultList.height)
                 resultList.contentY = Math.max(resultList.originY, Math.min(bottom, resultList.contentY - delta))
@@ -1471,7 +1627,7 @@ Item {
               }
             }
 
-            delegate: BorderSurface {
+            delegate: Item {
               id: row
               required property int index
               required property string itemId
@@ -1485,10 +1641,18 @@ Item {
               required property string detail
               required property string path
               required property string action
+              required property string keys
               required property int childCount
               required property bool disabled
 
               readonly property bool hasCursor: root.cursorActive && row.index === root.selectedIndex
+              onHasCursorChanged: row.claimCursor()
+              Component.onCompleted: row.claimCursor()
+              Component.onDestruction: if (root.cursorRow === row) root.cursorRow = null
+              function claimCursor() {
+                if (row.hasCursor) root.cursorRow = row
+              }
+
               readonly property bool isApp: row.kind === "app"
               readonly property bool hasIcon: row.icon.length > 0 || row.isApp
 
@@ -1497,21 +1661,6 @@ Item {
               // Faded: the row is here to say the software is already
               // installed, not to be picked.
               opacity: row.disabled ? 0.4 : 1
-              radius: root.cornerRadius
-              color: row.hasCursor ? root.selectedBackground : "transparent"
-              borderSpec: row.hasCursor ? root.selectedBorderSpec : Border.none()
-
-              // Collie marks the active row with a small accent bar.
-              Rectangle {
-                visible: row.hasCursor
-                width: Style.space(3)
-                height: Math.max(Style.space(8), parent.height - Style.space(16))
-                radius: width / 2
-                color: Commons.Color.accent
-                anchors.left: parent.left
-                anchors.leftMargin: root.rowReservedBorderLeft + Style.space(3)
-                anchors.verticalCenter: parent.verticalCenter
-              }
 
               Text {
                 id: iconText
@@ -1583,18 +1732,19 @@ Item {
 
               Row {
                 id: trail
-                width: Style.space(14)
+                width: row.keys ? keysText.implicitWidth : Style.space(14)
                 anchors.right: parent.right
                 anchors.rightMargin: root.rowReservedBorderRight + Style.space(8)
                 y: contentColumn.y + labelText.y + (labelText.height - height) / 2
                 spacing: 0
 
                 Text {
+                  id: keysText
                   textFormat: Text.PlainText
-                  visible: false
-                  text: row.childCount
-                  color: root.foreground
-                  opacity: 0.45
+                  visible: row.keys.length > 0
+                  text: row.keys
+                  color: row.hasCursor ? root.selectedText : root.foreground
+                  opacity: 0.6
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.body
                   anchors.verticalCenter: parent.verticalCenter
@@ -1602,6 +1752,7 @@ Item {
 
                 Text {
                   textFormat: Text.PlainText
+                  visible: !row.keys
                   text: row.kind === "menu" || row.kind === "link" ? (Commons.I18n.rightToLeft ? "‹" : "›") : ""
                   color: row.hasCursor ? root.selectedText : root.foreground
                   opacity: row.kind === "menu" || row.kind === "link" ? 0.36 : 0
@@ -1699,10 +1850,16 @@ Item {
         }
 
         Item {
-          width: parent.width
+          width: cardContents.finalWidth
           height: 0
         }
       }
     }
+  }
+
+  component CardResize: NumberAnimation {
+    duration: Style.duration(180)
+    easing.type: Easing.Bezier
+    easing.bezierCurve: Style.easeOut
   }
 }

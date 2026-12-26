@@ -15,7 +15,7 @@
     "label": "Kích hoạt"
   },
   "setup": {
-    "label": "Thiết lập"
+    "label": "Cài đặt"
   },
   "install": {
     "label": "Cài đặt"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Tắt máy"
   },
-  "learn.keybindings": {
-    "label": "Phím tắt"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Tài liệu"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Tài liệu"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Tài liệu"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Tài liệu"
   },
-  "learn.community": {
-    "label": "Cộng đồng"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Chủ đề"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Plugin"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Plugin"
+  },
+  "install.plugin.enable": {
     "label": "Bật plugin"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Tắt plugin"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Thêm plugin"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Nhân bản plugin"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Gỡ plugin"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Tài liệu"
   }
 }

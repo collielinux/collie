@@ -159,7 +159,7 @@
   "input.touchpadEnabled": "Touchpad attivato",
   "input.touchscreenDisabled": "Touchscreen disattivato",
   "input.touchscreenEnabled": "Touchscreen attivato",
-  "kernel.directBoot": "Direct Boot salta il menu di avvio. Disattivalo in Setup > Direct Boot per cambiare kernel.",
+  "kernel.directBoot": "Direct Boot salta il menu di avvio. Disattivalo in Settings > Direct Boot per cambiare kernel.",
   "kernel.nowUsing": "Ora in uso %1",
   "kernel.rebootToUse": "Riavvia per usare il nuovo kernel predefinito",
   "kernel.retryInTerminal": "Riprova in un terminale",

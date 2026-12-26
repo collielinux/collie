@@ -15,7 +15,7 @@
     "label": "Udløs"
   },
   "setup": {
-    "label": "Opsætning"
+    "label": "Indstillinger"
   },
   "install": {
     "label": "Installer"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Sluk"
   },
-  "learn.keybindings": {
-    "label": "Tastaturgenveje"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Dokumentation"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Dokumentation"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Dokumentation"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Dokumentation"
   },
-  "learn.community": {
-    "label": "Fællesskab"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Tema"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Plugins"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Plugins"
+  },
+  "install.plugin.enable": {
     "label": "Aktiver plugin"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Deaktiver plugin"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Tilføj plugin"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Klon plugin"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Fjern plugin"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Dokumentation"
   }
 }

@@ -1,4 +1,4 @@
-# Picking a language under Setup > Language is a menu click, so generating its
+# Picking a language under Settings > Language is a menu click, so generating its
 # locale the first time must not stop for a password. The rule names each
 # registry code as the whole argument (no wildcard), and the helper reads the
 # locale only from the packaged registry, so the grant can do nothing but

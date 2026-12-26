@@ -15,7 +15,7 @@
     "label": "Задействай"
   },
   "setup": {
-    "label": "Настройка"
+    "label": "Настройки"
   },
   "install": {
     "label": "Инсталирай"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Изключи"
   },
-  "learn.keybindings": {
-    "label": "Клавишни комбинации"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Документация"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Документация"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Документация"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Документация"
   },
-  "learn.community": {
-    "label": "Общност"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Тема"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Добавки"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Добавки"
+  },
+  "install.plugin.enable": {
     "label": "Включи добавка"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Изключи добавка"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Добави добавка"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Клонирай добавка"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Премахни добавка"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Документация"
   }
 }

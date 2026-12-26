@@ -83,7 +83,7 @@ files committed.
   Fall back to `#FFD60A` when Collie isn't there. `templates.md` has the
   `Theme` class. Never change Collie's config.
 - **Speak the user's language.** Collie runs in 50 languages, and the app
-  follows the one picked under Setup > Language, live, like the theme. Write
+  follows the one picked under Settings > Language, live, like the theme. Write
   every visible string as `qsTr("Save")` in QML or `tr("Save")` in C++, with
   `%1` placeholders filled by `.arg()` rather than sentences glued together,
   and a counted string as `qsTr("%n clips", "", count)` so each language gets

@@ -157,7 +157,7 @@
   "input.touchpadEnabled": "Touchpad diaktifkan",
   "input.touchscreenDisabled": "Layar sentuh dinonaktifkan",
   "input.touchscreenEnabled": "Layar sentuh diaktifkan",
-  "kernel.directBoot": "Direct Boot melewati menu boot. Matikan di Setup > Direct Boot untuk berganti kernel.",
+  "kernel.directBoot": "Direct Boot melewati menu boot. Matikan di Settings > Direct Boot untuk berganti kernel.",
   "kernel.nowUsing": "Sekarang menggunakan %1",
   "kernel.rebootToUse": "Mulai ulang untuk menggunakan kernel default baru",
   "kernel.retryInTerminal": "Coba lagi di terminal",

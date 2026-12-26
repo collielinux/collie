@@ -6,7 +6,8 @@ Every animation needs a reason: it shows where something came from or went, it c
 
 ## Should it animate
 
-- Things opened many times a day by a single keystroke and gone in a moment don't animate: the menu, launcher, clipboard and emoji pickers have no open or close motion, and the volume/brightness OSD appears and disappears at once.
+- Things opened many times a day by a single keystroke and gone in a moment don't animate: the launcher, clipboard and emoji pickers have no open or close motion, and the volume/brightness OSD appears and disappears at once.
+- The menu is the exception, because people move around inside it: it grows and fades in, fades out when dismissed, resizes from one submenu to the next while the rows come in from the side they lead to, and its highlight glides between rows. It takes keys from the first frame, and closes at once when a row is picked, since what the row starts may be a screenshot.
 - A keystroke that acts and is done jumps: dismissing the newest notification, dismissing all, invoking the newest. They pass `instant` through `closeToasts()` in `shell/plugins/notifications/Service.qml`.
 - Inside something the user stays and watches, keys get the same motion as the pointer: panels opened or closed by hotkey grow and fade like a click, and notification keyboard mode closes the selected card with its normal exit. There the motion shows where things went.
 - Hover effects seen constantly stay small and quick, or don't animate.
@@ -32,6 +33,7 @@ Build on these rather than writing a new open/close animation:
 - `shell/Ui/KeyboardPanel.qml` - panels grow from 0.97 out of the point on their bar-facing edge nearest the icon they hang from (`growOrigin`), and fade. Switching between two panels in the same bar section morphs one card from the old place and size to the new (`morphFromLastCard`, `bar.popoutCardFor()`); across sections the old card fades and the new one grows in fresh. Content that arrives after opening, like a Wi-Fi scan, grows the card through `drawnHeight` and the card crops the new rows meanwhile.
 - `shell/Ui/PopupCard.qml` - the same grow and fade for tray and media popups.
 - `shell/Ui/Button.qml` - a button held down scales to 0.97. The `MouseArea` takes `1 / root.scale`, so only the drawing shrinks and a press near the edge still clicks.
+- `shell/plugins/menu/Menu.qml` - one highlight for the whole list travels to the row under the cursor (`cursorRow`), and only when the cursor moved rather than the rows (`cursorGlides`).
 - `shell/plugins/notifications/Service.qml` - one scene clock for the whole deck. A change snapshots where every card is now and retargets from there, so a move interrupted by another never jumps. A Behavior per card would restart from scratch on every retarget.
 
 ## Pitfalls

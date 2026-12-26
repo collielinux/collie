@@ -141,6 +141,7 @@ assertDeepEqual(
     label: 'Theme picker',
     target: 'style.theme',
     detail: 'Style',
+    keys: '',
     path: 'Style › Theme picker',
     childCount: 0,
     action: 'custom-theme',

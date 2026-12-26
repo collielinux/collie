@@ -1,0 +1,23 @@
+Up	Previous command that starts with what you typed
+Down	Next command that starts with what you typed
+Tab	Complete, then cycle through the matches
+Shift + Tab	Cycle back through the matches
+Ctrl + R	Search your command history
+Ctrl + T	Find a file and insert its path
+Alt + C	Find a folder and go to it
+Ctrl + C	Stop the running command
+Ctrl + Z	Pause the running command (fg brings it back)
+Ctrl + D	Close the shell, when the line is empty
+Ctrl + L	Clear the screen
+Ctrl + A	Go to the start of the line
+Ctrl + E	Go to the end of the line
+Alt + B	Go back a word
+Alt + F	Go forward a word
+Ctrl + W	Delete the word before the cursor
+Alt + D	Delete the word after the cursor
+Ctrl + U	Delete back to the start of the line
+Ctrl + K	Delete to the end of the line
+Ctrl + Y	Paste what you last deleted
+Ctrl + _	Undo
+Alt + .	Insert the last word of the previous command
+Ctrl + X, Ctrl + E	Edit the command in your editor

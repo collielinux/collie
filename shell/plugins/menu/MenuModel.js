@@ -401,6 +401,7 @@ function displayRow(items, itemOrder, checkedResults, disabledResults, entry, de
     label: labelFor(entry, checkedResults, disabledResults),
     target: target,
     detail: detail || "",
+    keys: entry.keys || "",
     path: pathFor(items, entry.id),
     childCount: (entry.kind === "menu" || entry.kind === "link") ? childCount(items, itemOrder, target) : 0,
     action: entry.action || "",

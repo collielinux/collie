@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "Puuteplaat sisse lülitatud",
   "input.touchscreenDisabled": "Puuteekraan välja lülitatud",
   "input.touchscreenEnabled": "Puuteekraan sisse lülitatud",
-  "kernel.directBoot": "Direct Boot jätab käivitusmenüü vahele. Kernelite vahetamiseks lülita see välja: Setup > Direct Boot.",
+  "kernel.directBoot": "Direct Boot jätab käivitusmenüü vahele. Kernelite vahetamiseks lülita see välja: Settings > Direct Boot.",
   "kernel.nowUsing": "Nüüd kasutuses %1",
   "kernel.rebootToUse": "Taaskäivita uue vaikekerneli kasutamiseks",
   "kernel.retryInTerminal": "Proovi uuesti terminalis",

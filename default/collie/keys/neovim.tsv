@@ -1,0 +1,35 @@
+Space	Show every shortcut that starts with Space
+Space Space	Find a file
+Space /	Search inside files
+Space ,	Switch between open files
+Space E	Show or hide the file tree
+Space F R	Open a recent file
+Space F N	New file
+Ctrl + S	Save
+Space Q Q	Quit
+Shift + H	Previous open file
+Shift + L	Next open file
+Space B D	Close this file
+Ctrl + H/J/K/L	Move between splits
+Space |	Split to the right
+Space -	Split below
+Space W D	Close this split
+Ctrl + /	Open a terminal
+Space G G	Open Lazygit
+G D	Go to definition
+G R	Find references
+K	Show documentation for what is under the cursor
+Space C A	Code actions
+Space C R	Rename
+Space C F	Format
+Space C D	Show the error on this line
+] D	Next error
+[ D	Previous error
+G C C	Comment or uncomment the line
+S	Jump to any place on screen
+Space S R	Search and replace
+Space S K	Search all shortcuts
+Space U C	Toggle hidden markup
+Space L	Manage plugins
+U	Undo
+Ctrl + R	Redo

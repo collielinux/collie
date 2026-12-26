@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "টাচপ্যাড চালু",
   "input.touchscreenDisabled": "টাচস্ক্রিন বন্ধ",
   "input.touchscreenEnabled": "টাচস্ক্রিন চালু",
-  "kernel.directBoot": "Direct Boot বুট মেনু এড়িয়ে যায়। কার্নেল বদলাতে Setup > Direct Boot-এ গিয়ে এটি বন্ধ করুন।",
+  "kernel.directBoot": "Direct Boot বুট মেনু এড়িয়ে যায়। কার্নেল বদলাতে Settings > Direct Boot-এ গিয়ে এটি বন্ধ করুন।",
   "kernel.nowUsing": "এখন %1 ব্যবহার হচ্ছে",
   "kernel.rebootToUse": "নতুন ডিফল্ট কার্নেল ব্যবহার করতে রিবুট করুন",
   "kernel.retryInTerminal": "টার্মিনালে আবার চেষ্টা করুন",

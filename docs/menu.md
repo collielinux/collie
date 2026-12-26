@@ -127,6 +127,8 @@ can point a submenu at an existing provider but cannot declare a new one:
   `<menuId>.<slugify(value)>`, with a `-` appended on collision so two values
   that slugify alike cannot silently drop a row.
 
+- `keys-collie`, `keys-niri`, `keys-tmux`, `keys-arch`, `keys-neovim` and `keys-bash` fill the Learn submenus from `collie-menu-keybindings --rows <topic>`, one `description\tkeys` line per row. Collie and Niri split the bindings Super+K lists in one go: what starts a command is Collie's, what is a compositor action is Niri's. Tmux is read from its config, and the rest from `default/collie/keys/<topic>.tsv`. The rows are for reading, so picking one does nothing, and only a search made inside their submenu finds them.
+
 A provider marked `volatile` re-runs every time its submenu is entered — a
 font installed since the shell started shows up without a restart — but not
 on search keystrokes, which would restart the same enumeration per key.

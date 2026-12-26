@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "Padi ya kugusa imewashwa",
   "input.touchscreenDisabled": "Skrini ya kugusa imezimwa",
   "input.touchscreenEnabled": "Skrini ya kugusa imewashwa",
-  "kernel.directBoot": "Direct Boot huruka menyu ya kuwasha. Izime katika Setup > Direct Boot ili kubadili kernel.",
+  "kernel.directBoot": "Direct Boot huruka menyu ya kuwasha. Izime katika Settings > Direct Boot ili kubadili kernel.",
   "kernel.nowUsing": "Sasa unatumia %1",
   "kernel.rebootToUse": "Washa upya ili kutumia kerneli mpya chaguo-msingi",
   "kernel.retryInTerminal": "Jaribu tena kwenye terminali",

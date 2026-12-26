@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Вимкнути"
   },
-  "learn.keybindings": {
-    "label": "Сполучення клавіш"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Документація"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Документація"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Документація"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Документація"
   },
-  "learn.community": {
-    "label": "Спільнота"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Тема"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Плагіни"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Плагіни"
+  },
+  "install.plugin.enable": {
     "label": "Увімкнути плагін"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Вимкнути плагін"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Додати плагін"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Клонувати плагін"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Видалити плагін"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Документація"
   }
 }

@@ -15,7 +15,7 @@
     "label": "Ενεργοποίηση"
   },
   "setup": {
-    "label": "Ρύθμιση"
+    "label": "Ρυθμίσεις"
   },
   "install": {
     "label": "Εγκατάσταση"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Απενεργοποίηση"
   },
-  "learn.keybindings": {
-    "label": "Συντομεύσεις"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Τεκμηρίωση"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Τεκμηρίωση"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Τεκμηρίωση"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Τεκμηρίωση"
   },
-  "learn.community": {
-    "label": "Κοινότητα"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Θέμα"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Πρόσθετα"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Πρόσθετα"
+  },
+  "install.plugin.enable": {
     "label": "Ενεργοποίηση προσθέτου"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Απενεργοποίηση προσθέτου"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Προσθήκη προσθέτου"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Κλωνοποίηση προσθέτου"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Αφαίρεση προσθέτου"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Τεκμηρίωση"
   }
 }

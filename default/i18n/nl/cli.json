@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "Touchpad ingeschakeld",
   "input.touchscreenDisabled": "Aanraakscherm uitgeschakeld",
   "input.touchscreenEnabled": "Aanraakscherm ingeschakeld",
-  "kernel.directBoot": "Direct Boot slaat het opstartmenu over. Schakel het uit in Setup > Direct Boot om van kernel te wisselen.",
+  "kernel.directBoot": "Direct Boot slaat het opstartmenu over. Schakel het uit in Settings > Direct Boot om van kernel te wisselen.",
   "kernel.nowUsing": "Nu in gebruik: %1",
   "kernel.rebootToUse": "Herstart om nieuwe standaardkernel te gebruiken",
   "kernel.retryInTerminal": "Probeer opnieuw in een terminal",

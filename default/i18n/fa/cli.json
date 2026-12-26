@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "تاچ‌پد فعال شد",
   "input.touchscreenDisabled": "صفحهٔ لمسی غیرفعال شد",
   "input.touchscreenEnabled": "صفحهٔ لمسی فعال شد",
-  "kernel.directBoot": "Direct Boot از منوی بوت رد می‌شود. برای تغییر کرنل، آن را در Setup > Direct Boot غیرفعال کنید.",
+  "kernel.directBoot": "Direct Boot از منوی بوت رد می‌شود. برای تغییر کرنل، آن را در Settings > Direct Boot غیرفعال کنید.",
   "kernel.nowUsing": "اکنون از %1 استفاده می‌شود",
   "kernel.rebootToUse": "برای استفاده از هسته پیش‌فرض جدید راه‌اندازی مجدد کنید",
   "kernel.retryInTerminal": "تلاش مجدد در ترمینال",

@@ -142,7 +142,7 @@ printf 'ENABLE_UKI=no\n' >"$scratch/menu/limine-entry-tool.d/$config_name"
 PATH="$scratch/bin:$PATH" bash -c "$when" && fail "Direct Boot is hidden on a Spark without a UKI"
 pass "the menu hides Direct Boot on a Spark that boots without a UKI"
 
-# Setup > Direct Boot finds the entry to remove through the same helper: any
+# Settings > Direct Boot finds the entry to remove through the same helper: any
 # Collie entry, active or not, and no label that merely starts with Collie.
 numbers() { TEST_EFI_ENTRIES="$1" PATH="$scratch/bin:$PATH" bash "$direct_boot" --number; }
 [[ $(numbers "Boot0002* Collie\t$uki_path") == 0002 ]] || fail "--number names an active Collie entry"
@@ -155,4 +155,4 @@ done
 status=0
 TEST_EFIBOOTMGR_STATUS=1 numbers 'Boot0002* Collie' >/dev/null || status=$?
 (( status == 2 )) || fail "--number reports an unreadable EFI list"
-pass "the Direct Boot helper names the Collie entry for Setup > Direct Boot"
+pass "the Direct Boot helper names the Collie entry for Settings > Direct Boot"

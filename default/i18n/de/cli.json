@@ -158,7 +158,7 @@
   "input.touchpadEnabled": "Touchpad aktiviert",
   "input.touchscreenDisabled": "Touchscreen deaktiviert",
   "input.touchscreenEnabled": "Touchscreen aktiviert",
-  "kernel.directBoot": "Direct Boot überspringt das Startmenü. Schalte es unter Setup > Direct Boot aus, um den Kernel zu wechseln.",
+  "kernel.directBoot": "Direct Boot überspringt das Startmenü. Schalte es unter Settings > Direct Boot aus, um den Kernel zu wechseln.",
   "kernel.nowUsing": "Jetzt wird %1 verwendet",
   "kernel.rebootToUse": "Neustart für neuen Standardkernel",
   "kernel.retryInTerminal": "Im Terminal erneut versuchen",

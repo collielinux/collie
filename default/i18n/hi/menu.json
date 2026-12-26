@@ -15,7 +15,7 @@
     "label": "ट्रिगर"
   },
   "setup": {
-    "label": "सेटअप"
+    "label": "सेटिंग्स"
   },
   "install": {
     "label": "इंस्टॉल करें"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "बंद करें"
   },
-  "learn.keybindings": {
-    "label": "कीबोर्ड शॉर्टकट"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "दस्तावेज़"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "दस्तावेज़"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "दस्तावेज़"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "दस्तावेज़"
   },
-  "learn.community": {
-    "label": "समुदाय"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "थीम"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "प्लगइन्स"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "प्लगइन्स"
+  },
+  "install.plugin.enable": {
     "label": "प्लगइन सक्षम करें"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "प्लगइन अक्षम करें"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "प्लगइन जोड़ें"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "प्लगइन क्लोन करें"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "प्लगइन हटाएं"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "दस्तावेज़"
   }
 }

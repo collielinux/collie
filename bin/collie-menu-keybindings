@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # collie:summary=Display Niri keybindings defined in your configuration using an interactive search menu.
+# collie:args=[--print|--rows <collie|niri|tmux|arch|bash|neovim>]
 
 set -euo pipefail
 
@@ -61,6 +62,30 @@ for key in order:
 PY
 }
 
+# The Learn menu's rows, in the menu's provider format (docs/menu.md): what a
+# key does, then the keys. Keys that do the same thing share a row.
+binding_rows() {
+  parse_bindings | python3 -c '
+import re, sys
+
+rows = {}
+for line in sys.stdin:
+    record, action = line.rstrip("\n").split("\t", 1)
+    keys, title = record.split(" → ", 1)
+    own = action.startswith("spawn")
+    if own != (sys.argv[1] == "collie"):
+        continue
+    parts = []
+    for part in keys.split(" + "):
+        part = part.removeprefix("XF86")
+        parts.append(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", part))
+    rows.setdefault((title, action), []).append(" + ".join(parts))
+
+for (title, _), keys in rows.items():
+    print(title, " / ".join(keys), sep="\t")
+' "$1"
+}
+
 run_action() {
   local action="$1"
   if [[ $action =~ ^spawn-sh\ \"(.*)\"\;?$ ]]; then
@@ -75,6 +100,19 @@ run_action() {
 
 if [[ ${1:-} == "--print" || ${1:-} == "-p" ]]; then
   parse_bindings | cut -f1
+  exit 0
+fi
+
+if [[ ${1:-} == "--rows" ]]; then
+  case "${2:-}" in
+  collie | niri) binding_rows "$2" ;;
+  tmux) collie-menu-tmux-keybindings --print | sed -E 's/^(.*[^ ]) *→ (.*)$/\2\t\1/' ;;
+  arch | bash | neovim) awk -F '\t' -v OFS='\t' '{ print $2, $1 }' "$COLLIE_PATH/default/collie/keys/$2.tsv" ;;
+  *)
+    echo "Usage: collie-menu-keybindings --rows <collie|niri|tmux|arch|bash|neovim>" >&2
+    exit 1
+    ;;
+  esac
   exit 0
 fi
 

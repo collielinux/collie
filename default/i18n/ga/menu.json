@@ -15,7 +15,7 @@
     "label": "Spreag"
   },
   "setup": {
-    "label": "Socrú"
+    "label": "Socruithe"
   },
   "install": {
     "label": "Suiteáil"
@@ -53,11 +53,11 @@
   "system.shutdown": {
     "label": "Múch"
   },
-  "learn.keybindings": {
-    "label": "Naisc eochrach"
-  },
   "learn.collie": {
     "label": "Collie"
+  },
+  "learn.collie.docs": {
+    "label": "Doiciméadú"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -65,17 +65,23 @@
   "learn.arch": {
     "label": "Arch"
   },
+  "learn.arch.docs": {
+    "label": "Doiciméadú"
+  },
   "learn.neovim": {
     "label": "Neovim"
+  },
+  "learn.neovim.docs": {
+    "label": "Doiciméadú"
   },
   "learn.bash": {
     "label": "Bash"
   },
-  "learn.tmux-keybindings": {
-    "label": "Tmux"
+  "learn.bash.docs": {
+    "label": "Doiciméadú"
   },
-  "learn.community": {
-    "label": "Pobal"
+  "learn.tmux": {
+    "label": "Tmux"
   },
   "appearance.theme": {
     "label": "Téama"
@@ -400,9 +406,6 @@
   "setup.default.agent.crush": {
     "label": "Crush"
   },
-  "setup.default.agent.cursor-agent": {
-    "label": "Cursor CLI"
-  },
   "setup.default.agent.grok": {
     "label": "Grok"
   },
@@ -486,7 +489,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -503,22 +506,25 @@
   "setup.default.editor.emacs": {
     "label": "Emacs"
   },
-  "setup.plugin": {
+  "install.plugin": {
     "label": "Forlíontáin"
   },
-  "setup.plugin.enable": {
+  "remove.plugin": {
+    "label": "Forlíontáin"
+  },
+  "install.plugin.enable": {
     "label": "Cumasaigh forlíontán"
   },
-  "setup.plugin.disable": {
+  "remove.plugin.disable": {
     "label": "Díchumasaigh forlíontán"
   },
-  "setup.plugin.add": {
+  "install.plugin.add": {
     "label": "Cuir forlíontán leis"
   },
-  "setup.plugin.clone": {
+  "install.plugin.clone": {
     "label": "Clónáil forlíontán"
   },
-  "setup.plugin.remove": {
+  "remove.plugin.remove": {
     "label": "Bain forlíontán"
   },
   "setup.security": {
@@ -669,7 +675,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Cursor"
+    "label": "Grok Build"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1177,5 +1183,8 @@
   },
   "install.service.obsidian": {
     "label": "Obsidian"
+  },
+  "learn.niri.docs": {
+    "label": "Doiciméadú"
   }
 }

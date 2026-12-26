@@ -143,7 +143,7 @@ set_kernel() {
     echo "Error: $kernel is not an installed kernel. Installed: $(installed_kernels | paste -sd ' ')" >&2
     exit 1
   elif direct_boot_active; then
-    echo "Error: Direct Boot skips the boot menu. Turn it off in Setup > Direct Boot to switch kernels." >&2
+    echo "Error: Direct Boot skips the boot menu. Turn it off in Settings > Direct Boot to switch kernels." >&2
     if (( EUID != 0 )) && [[ ! -t 0 ]]; then
       collie-notification-send -g  -u critical "$(collie-i18n kernel.directBoot)"
     fi
