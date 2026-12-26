@@ -62,16 +62,14 @@ for platform in $platforms; do
     server=$(sed -n '/^\[omarchy\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
     [[ $server == "https://pkgs.omarchy.org/$channel/\$arch" ]] ||
       fail "$platform $channel: Collie's $channel repository" "$server"
-    # x86 takes Arch from Arch's own mirrors on every channel. Arch Linux ARM's
-    # is the channel's: arm-<channel>-mirror, edge without the channel.
+    # Arch comes from Arch's own mirrors on every channel, and Arch Linux ARM
+    # from Collie's relay of its server.
     mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist-$channel")
     if [[ $platform == "x86" ]]; then
       [[ $mirror != *omarchy* && $mirror == 'https://geo.mirror.pkgbuild.com/$repo/os/$arch'* ]] ||
         fail "$platform $channel: Arch's own mirrors" "$mirror"
     else
-      host=arm-mirror.omarchy.org
-      [[ $channel == "edge" ]] || host=${host/mirror/$channel-mirror}
-      [[ $mirror == "https://$host/"'$arch/$repo' ]] || fail "$platform $channel: the $channel Arch mirror" "$mirror"
+      [[ $mirror == 'https://cpkgs.embie.tech/alarm/$arch/$repo' ]] || fail "$platform $channel: Collie's relay of Arch Linux ARM" "$mirror"
     fi
   done
 done
