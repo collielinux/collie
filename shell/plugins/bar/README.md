@@ -57,7 +57,7 @@ Example `shell.json` (bar subtree only shown):
 | Name | What it does | Interactions |
 |---|---|---|
 | `collie.menu` | Collie menu launcher | left = menu · right = terminal |
-| `collie.workspaces` | Niri workspace switcher; occupied workspaces stay visible and the active one is highlighted | left = focus workspace · scroll = workspace up/down |
+| `collie.workspaces` | Niri workspaces as squares: filled with the accent for the active one, filled dimly for one with windows, an outline for an empty one. At least five show | left = focus workspace · scroll = workspace up/down |
 | `collie.clock` | Date/time label + popup with a month grid, ISO week numbers, and month stepping | left = popup · right = cycle label format · middle = timezone selector |
 | `collie.media` | MPRIS now-playing — scrolling track + artist, cover-art popup | left = play/pause · middle = next · scroll = prev/next · right = popup |
 | `collie.indicators` | Manual state indicators | left = indicator action |
@@ -66,11 +66,12 @@ Example `shell.json` (bar subtree only shown):
 | `collie.weather` | Weather icon + popup with forecast | left = popup · right = full notification |
 | `collie.microphone` | Mic icon + scroll volume | left = mute toggle · middle = audio panel · scroll = source volume |
 
+| `collie.control-center` | One icon for Wi-Fi, Bluetooth, display and volume; hosts those four panels and opens them, so their hotkeys work without their own icons | left = popup · right = mute · scroll = volume |
 | `collie.audio` | Volume icon + popup with master slider, output-device picker, per-app mixer | left = popup · right = mute · middle = popup · scroll = volume |
-| `collie.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, DNS provider selection | left = popup |
+| `collie.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, IP and speed readings, a QR code to join from, DNS provider selection | left = popup |
 | `collie.tailscale` | Tailscale status, connection switcher, machine browser, and copy actions | left = popup · right = toggle · middle = refresh |
-| `collie.agents` | AI coding agent limits with pace, today, last week, and all-time model breakdown | left = panel · right = launch agent · middle = next subscription |
-| `collie.power` | Battery/AC icon + popup with battery stats, power profiles, and system info | left = popup · right = toggle percentage |
+| `collie.agents` | Icon and used percentage of the current limit for each signed-in AI provider (the plain agent icon without one) + popup with limits, pace, today, last week, and all-time model breakdown | left = panel · right = launch agent · middle = next subscription |
+| `collie.power` | Battery/AC icon + popup with battery stats, power profiles, and a stay-awake switch | left = popup · right = toggle percentage |
 | `collie.bluetooth` | Bluetooth icon + popup with device list, connect/disconnect, battery | left = popup · right = toggle radio |
 | `collie.monitor` | Brightness and laptop display controls | left = popup |
 
@@ -185,5 +186,7 @@ richer popup plugins live in feature directories such as `../panels/audio/`,
 `collie.menu` and `collie.media` declare their bar-widget entry points in their own
 `manifest.json`. Bar layout ids are namespaced, e.g. `collie.audio`,
 `collie.network`, and `collie.clock`.
+
+A widget can answer for other panels by exposing `hostedPanels`, an object of widget id to panel item. The bar then opens those ids from hotkeys, summons and Tab as if they were placed, and marks the host as open. A widget placed on the bar itself wins over a hosted one. `collie.control-center` works this way.
 
 Third-party widgets ship as separate plugins under `~/.config/collie/plugins/<plugin-id>/` with their own `manifest.json` declaring `kinds: ["bar-widget"]` and a `barWidget` entry point. See the [shell reference](../../../docs/collie-shell.md#plugin-manifest) for the manifest schema. Rescan, enable, and place third-party plugins with `collie-shell shell rescanPlugins`, `collie plugin enable`, and `collie bar move`.

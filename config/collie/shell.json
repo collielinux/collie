@@ -6,7 +6,7 @@
   },
   "bar": {
     "position": "top",
-    "background": "opaque",
+    "background": "none",
     "layout": {
       "left": [
         {
@@ -16,33 +16,18 @@
           "id": "collie.workspaces"
         }
       ],
-      "centerBegin": [
-        {
-          "id": "collie.indicators"
-        }
-      ],
-      "center": [
-        {
-          "id": "collie.clock",
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n\u2014\nmm"
-        }
-      ],
-      "centerEnd": [
-        {
-          "id": "collie.elsewhen"
-        },
-        {
-          "id": "collie.weather"
-        },
-        {
-          "id": "collie.system-update"
-        }
-      ],
+      "centerBegin": [],
+      "center": [],
+      "centerEnd": [],
       "right": [
         {
           "id": "collie.tray"
+        },
+        {
+          "id": "collie.indicators"
+        },
+        {
+          "id": "collie.system-update"
         },
         {
           "id": "collie.keyboard-layout"
@@ -51,19 +36,17 @@
           "id": "collie.agents"
         },
         {
-          "id": "collie.bluetooth"
+          "id": "collie.power",
+          "showPercentage": true
         },
         {
-          "id": "collie.network"
+          "id": "collie.control-center"
         },
         {
-          "id": "collie.audio"
-        },
-        {
-          "id": "collie.monitor"
-        },
-        {
-          "id": "collie.power"
+          "id": "collie.clock",
+          "format": "ddd MMM d  HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "verticalFormat": "HH\n\u2014\nmm"
         }
       ]
     }

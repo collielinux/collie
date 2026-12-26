@@ -22,6 +22,7 @@ User-installed plugins live alongside these conceptually but on disk under
 | Notifications | `collie.notifications`   | `service`               | `notifications/Service.qml`           |
 | Audio         | `collie.audio`           | `bar-widget`            | `panels/audio/Panel.qml`              |
 | Bluetooth     | `collie.bluetooth`       | `bar-widget`            | `panels/bluetooth/Panel.qml`          |
+| Control center | `collie.control-center` | `bar-widget`           | `panels/control-center/Panel.qml`     |
 | Clock         | `collie.clock`           | `bar-widget`            | `panels/clock/BarWidget.qml`          |
 | Elsewhen      | `collie.elsewhen`        | `bar-widget`            | `panels/elsewhen/Panel.qml`           |
 | Monitor       | `collie.monitor`         | `bar-widget`            | `panels/monitor/Panel.qml`            |
@@ -101,7 +102,7 @@ runs inside the long-lived `collie-shell` process, replacing the old
 
 ## Dock
 
-App dock shown on every workspace and hidden behind a fullscreen window. `collie-shell collie.dock apps` toggles its grid of every app.
+App dock with no background of its own. It shows on a workspace with no windows and slides away once one opens; the pointer at its screen edge brings it back. `collie dock` can keep it always on, and then it hides only behind a fullscreen window. `collie-shell collie.dock apps` toggles its grid of every app.
 
 Its settings live in the `dock:` subtree of `shell.json`: `position` (`top`, `bottom`, `left` or `right`) and `pinned` (desktop ids). A `shell.json` without pins uses the defaults. `collie dock` sets both.
 

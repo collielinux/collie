@@ -339,12 +339,12 @@ jq -e '.bar.background == "glassy" and (.bar | has("transparent") | not)' "$TMPD
   fail "setting a background drops the older transparent flag"
 pass "the older transparent form still sets and reads as the bar background"
 
-# Restoring the default bar also restores its opaque background, and the blur
+# Restoring the default bar also takes its background away again, and the blur
 # behind a glassy one goes with it.
 bar_background glassy >/dev/null
 [[ -f $glass_toggle ]] || fail "a glassy bar has its blur on before defaults"
 HOME="$TMPDIR/home" COLLIE_PATH="$ROOT" collie-bar defaults >/dev/null
-[[ $(bar_background) == "opaque" && ! -f $glass_toggle ]] || fail "collie bar defaults turns a glassy bar's blur off"
+[[ $(bar_background) == "none" && ! -f $glass_toggle ]] || fail "collie bar defaults turns a glassy bar's blur off"
 pass "restoring the default bar turns a glassy bar's blur off"
 
 # A background set by editing shell.json gets its blur when the shell syncs it.
@@ -366,7 +366,7 @@ if bar_background glassy >/dev/null 2>&1; then
   fail "a bar whose blur can't be turned on reports failure"
 fi
 chmod u+w "$toggles_dir"
-[[ $(bar_background) == "opaque" && ! -f $glass_toggle ]] || fail "a bar whose blur can't be turned on keeps its old background" "$(bar_background)"
+[[ $(bar_background) == "none" && ! -f $glass_toggle ]] || fail "a bar whose blur can't be turned on keeps its old background" "$(bar_background)"
 pass "a bar whose blur can't change keeps its old background"
 
 HOME="$TMPDIR/home" COLLIE_PATH="$ROOT" collie-bar set collie.bluetooth enabled false --json

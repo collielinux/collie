@@ -7,6 +7,14 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 WEATHER_FILE="$HOME/.local/state/collie/settings/weather.json"
 weather_backup=$(mktemp)
 weather_existed=0
+SHELL_CONFIG="$HOME/.config/collie/shell.json"
+shell_config_backup=$(mktemp)
+shell_config_existed=0
+
+if [[ -f $SHELL_CONFIG ]]; then
+  cp "$SHELL_CONFIG" "$shell_config_backup"
+  shell_config_existed=1
+fi
 
 if [[ -f $WEATHER_FILE ]]; then
   cp "$WEATHER_FILE" "$weather_backup"
@@ -32,6 +40,14 @@ restore_weather() {
   fi
 
   rm -f "$weather_backup"
+
+  if ((shell_config_existed)); then
+    cp "$shell_config_backup" "$SHELL_CONFIG"
+  else
+    rm -f "$SHELL_CONFIG"
+  fi
+
+  rm -f "$shell_config_backup"
 }
 
 trap restore_weather EXIT
@@ -47,6 +63,9 @@ open_and_capture_panel() {
   collie-shell shell hide "$plugin" >/dev/null
   wait_until "$name panel closes" 15 layer_absent "collie-keyboard-panel"
 }
+
+# Weather is not on the default bar, and its panel opens only from there.
+collie-bar put collie.weather >/dev/null
 
 # Give weather deterministic coordinates so this test exercises the real
 # Open-Meteo forecast instead of IP geolocation through wttr.in.
