@@ -149,6 +149,8 @@
   "gitSetup.intro": "اپنے git کمٹس کے لیے استعمال ہونے والا نام اور ای میل سیٹ کریں۔",
   "gitSetup.namePlaceholder": "آپ کا پورا نام",
   "gitSetup.namePrompt": "پورا نام> ",
+  "gitSetup.outcastSignIn": "Outcast میں سائن ان کریں؟",
+  "gitSetup.outcastSignedIn": "پہلے ہی Outcast میں سائن ان ہیں۔",
   "gpu.enableDedicated": "مخصوص GPU فعال کر کے ری بوٹ کریں؟",
   "gpu.useIntegrated": "صرف مربوط GPU استعمال کر کے ری بوٹ کریں؟",
   "hermes.deleteData": "~/.hermes اور ~/.config/Hermes بھی حذف کریں (%1: چیٹس، یادیں، سکلز، کنکشنز اور ٹوکنز)؟",

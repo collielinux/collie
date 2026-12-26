@@ -148,6 +148,8 @@
   "gitSetup.intro": "ตั้งชื่อและอีเมลที่ใช้สำหรับคอมมิต git ของคุณ",
   "gitSetup.namePlaceholder": "ชื่อเต็มของคุณ",
   "gitSetup.namePrompt": "ชื่อเต็ม> ",
+  "gitSetup.outcastSignIn": "ลงชื่อเข้าใช้ Outcast?",
+  "gitSetup.outcastSignedIn": "ลงชื่อเข้าใช้ Outcast แล้ว",
   "gpu.enableDedicated": "เปิดใช้ GPU แยกและรีบูต?",
   "gpu.useIntegrated": "ใช้ GPU ในตัวเท่านั้นและรีบูต?",
   "hermes.deleteData": "ลบ ~/.hermes และ ~/.config/Hermes ด้วยไหม (%1: แชท, ความจำ, สกิล, การเชื่อมต่อ และโทเค็น)?",

@@ -151,6 +151,8 @@
   "gitSetup.intro": "Nastavite ime in e-poštni naslov za vaše git commite.",
   "gitSetup.namePlaceholder": "Vaše polno ime",
   "gitSetup.namePrompt": "Polno ime> ",
+  "gitSetup.outcastSignIn": "Prijava v Outcast?",
+  "gitSetup.outcastSignedIn": "Že ste prijavljeni v Outcast.",
   "gpu.enableDedicated": "Omogočiti namensko GPU in znova zagnati?",
   "gpu.useIntegrated": "Uporabljati samo vgrajeno GPU in znova zagnati?",
   "hermes.deleteData": "Izbrisati tudi ~/.hermes in ~/.config/Hermes (%1: klepeti, spomini, veščine, povezave in žetoni)?",

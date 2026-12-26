@@ -150,6 +150,8 @@
   "gitSetup.intro": "Nustatykite vardą ir el. pašto adresą, naudojamus jūsų git įrašams.",
   "gitSetup.namePlaceholder": "Jūsų vardas ir pavardė",
   "gitSetup.namePrompt": "Vardas ir pavardė> ",
+  "gitSetup.outcastSignIn": "Prisijungti prie Outcast?",
+  "gitSetup.outcastSignedIn": "Jau prisijungta prie Outcast.",
   "gpu.enableDedicated": "Įjungti atskirą GPU ir perkrauti?",
   "gpu.useIntegrated": "Naudoti tik integruotą GPU ir paleisti iš naujo?",
   "hermes.deleteData": "Taip pat ištrinti ~/.hermes ir ~/.config/Hermes (%1: pokalbiai, prisiminimai, įgūdžiai, ryšiai ir prieigos raktai)?",

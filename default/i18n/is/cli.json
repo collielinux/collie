@@ -149,6 +149,8 @@
   "gitSetup.intro": "Settu nafn og netfang sem notuð verða fyrir git-commit þín.",
   "gitSetup.namePlaceholder": "Fullt nafn þitt",
   "gitSetup.namePrompt": "Fullt nafn> ",
+  "gitSetup.outcastSignIn": "Skrá inn á Outcast?",
+  "gitSetup.outcastSignedIn": "Þegar skráð inn á Outcast.",
   "gpu.enableDedicated": "Virkja sérstakt GPU og endurræsa?",
   "gpu.useIntegrated": "Nota aðeins innbyggða GPU og endurræsa?",
   "hermes.deleteData": "Eyða einnig ~/.hermes og ~/.config/Hermes (%1: spjöll, minningar, færni, tengingar og tókn)?",

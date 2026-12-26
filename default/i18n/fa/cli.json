@@ -149,6 +149,8 @@
   "gitSetup.intro": "نام و ایمیل مورد استفاده برای کامیت‌های git را تنظیم کنید.",
   "gitSetup.namePlaceholder": "نام کامل شما",
   "gitSetup.namePrompt": "نام کامل> ",
+  "gitSetup.outcastSignIn": "وارد Outcast شوید؟",
+  "gitSetup.outcastSignedIn": "قبلاً وارد Outcast شده‌اید.",
   "gpu.enableDedicated": "GPU اختصاصی فعال و راه‌اندازی مجدد شود؟",
   "gpu.useIntegrated": "فقط از GPU یکپارچه استفاده و راه‌اندازی مجدد شود؟",
   "hermes.deleteData": "~/.hermes و ~/.config/Hermes هم حذف شود (%1: گفت‌وگوها، حافظه‌ها، مهارت‌ها، اتصال‌ها و توکن‌ها)؟",

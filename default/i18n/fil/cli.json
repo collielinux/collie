@@ -149,6 +149,8 @@
   "gitSetup.intro": "Itakda ang pangalan at email na ginagamit para sa iyong git commits.",
   "gitSetup.namePlaceholder": "Buong pangalan mo",
   "gitSetup.namePrompt": "Buong pangalan> ",
+  "gitSetup.outcastSignIn": "Mag-sign in sa Outcast?",
+  "gitSetup.outcastSignedIn": "Naka-sign in na sa Outcast.",
   "gpu.enableDedicated": "Paganahin ang dedicated GPU at mag-reboot?",
   "gpu.useIntegrated": "Gamitin lang ang integrated GPU at mag-reboot?",
   "hermes.deleteData": "Tanggalin din ang ~/.hermes at ~/.config/Hermes (%1: mga chat, memory, skill, koneksyon, at token)?",

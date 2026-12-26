@@ -153,6 +153,8 @@
   "gitSetup.intro": "عيّن الاسم والبريد الإلكتروني المستخدَمين في إيداعات git الخاصة بك.",
   "gitSetup.namePlaceholder": "اسمك الكامل",
   "gitSetup.namePrompt": "الاسم الكامل> ",
+  "gitSetup.outcastSignIn": "تسجيل الدخول إلى Outcast؟",
+  "gitSetup.outcastSignedIn": "مسجّل الدخول إلى Outcast بالفعل.",
   "gpu.enableDedicated": "تمكين GPU المخصص وإعادة التشغيل؟",
   "gpu.useIntegrated": "استخدام GPU المدمج فقط وإعادة التشغيل؟",
   "hermes.deleteData": "حذف ~/.hermes و~/.config/Hermes أيضًا (%1: المحادثات والذكريات والمهارات والاتصالات والرموز)؟",

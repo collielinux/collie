@@ -148,6 +148,8 @@
   "gitSetup.intro": "设置用于 git 提交的姓名和邮箱。",
   "gitSetup.namePlaceholder": "你的全名",
   "gitSetup.namePrompt": "全名> ",
+  "gitSetup.outcastSignIn": "登录 Outcast？",
+  "gitSetup.outcastSignedIn": "已登录 Outcast。",
   "gpu.enableDedicated": "启用独立 GPU 并重启？",
   "gpu.useIntegrated": "仅使用集成 GPU 并重启？",
   "hermes.deleteData": "同时删除 ~/.hermes 和 ~/.config/Hermes（%1：聊天、记忆、技能、连接和令牌）？",

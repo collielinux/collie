@@ -150,6 +150,8 @@
   "gitSetup.intro": "הגדירו את השם וכתובת הדוא\"ל שישמשו לקומיטים שלכם ב-git.",
   "gitSetup.namePlaceholder": "השם המלא שלך",
   "gitSetup.namePrompt": "שם מלא> ",
+  "gitSetup.outcastSignIn": "להתחבר ל-Outcast?",
+  "gitSetup.outcastSignedIn": "כבר מחוברים ל-Outcast.",
   "gpu.enableDedicated": "להפעיל GPU ייעודי ולאתחל?",
   "gpu.useIntegrated": "להשתמש רק ב-GPU המובנה ולאתחל?",
   "hermes.deleteData": "למחוק גם את ~/.hermes ואת ~/.config/Hermes (%1: שיחות, זיכרונות, כישורים, חיבורים וטוקנים)?",

@@ -149,6 +149,8 @@
   "gitSetup.intro": "Weka jina na barua pepe inayotumiwa kwa commits zako za git.",
   "gitSetup.namePlaceholder": "Jina lako kamili",
   "gitSetup.namePrompt": "Jina kamili> ",
+  "gitSetup.outcastSignIn": "Ingia kwenye Outcast?",
+  "gitSetup.outcastSignedIn": "Tayari umeingia kwenye Outcast.",
   "gpu.enableDedicated": "Washa GPU maalum na uanzishe upya?",
   "gpu.useIntegrated": "Tumia tu GPU iliyojumuishwa na uanzishe upya?",
   "hermes.deleteData": "Futa pia ~/.hermes na ~/.config/Hermes (%1: mazungumzo, kumbukumbu, ujuzi, miunganisho na tokeni)?",

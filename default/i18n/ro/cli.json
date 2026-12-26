@@ -150,6 +150,8 @@
   "gitSetup.intro": "Setează numele și e-mailul folosite pentru commiturile git.",
   "gitSetup.namePlaceholder": "Numele tău complet",
   "gitSetup.namePrompt": "Nume complet> ",
+  "gitSetup.outcastSignIn": "Te autentifici pe Outcast?",
+  "gitSetup.outcastSignedIn": "Ești deja autentificat pe Outcast.",
   "gpu.enableDedicated": "Activezi GPU-ul dedicat și repornești?",
   "gpu.useIntegrated": "Utilizați doar GPU-ul integrat și reporniți?",
   "hermes.deleteData": "Ștergeți și ~/.hermes și ~/.config/Hermes (%1: conversații, amintiri, abilități, conexiuni și tokenuri)?",

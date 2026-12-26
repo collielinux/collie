@@ -149,6 +149,8 @@
   "gitSetup.intro": "Määritä git-commiteissa käytettävä nimesi ja sähköpostisi.",
   "gitSetup.namePlaceholder": "Koko nimesi",
   "gitSetup.namePrompt": "Koko nimi> ",
+  "gitSetup.outcastSignIn": "Kirjaudutaanko Outcastiin?",
+  "gitSetup.outcastSignedIn": "Olet jo kirjautunut Outcastiin.",
   "gpu.enableDedicated": "Otetaanko erillinen GPU käyttöön ja käynnistetään uudelleen?",
   "gpu.useIntegrated": "Käytetäänkö vain integroitua GPU:ta ja käynnistetään uudelleen?",
   "hermes.deleteData": "Poistetaanko myös ~/.hermes ja ~/.config/Hermes (%1: keskustelut, muistit, taidot, yhteydet ja tokenit)?",

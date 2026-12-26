@@ -151,6 +151,8 @@
   "gitSetup.intro": "Вкажіть ім’я та електронну пошту для ваших комітів git.",
   "gitSetup.namePlaceholder": "Ваше повне ім’я",
   "gitSetup.namePrompt": "Повне ім’я> ",
+  "gitSetup.outcastSignIn": "Увійти до Outcast?",
+  "gitSetup.outcastSignedIn": "Ви вже увійшли до Outcast.",
   "gpu.enableDedicated": "Увімкнути дискретний GPU і перезавантажити?",
   "gpu.useIntegrated": "Використовувати лише вбудований GPU і перезавантажити?",
   "hermes.deleteData": "Також видалити ~/.hermes і ~/.config/Hermes (%1: чати, спогади, навички, підключення та токени)?",

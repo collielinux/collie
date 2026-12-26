@@ -149,6 +149,8 @@
   "gitSetup.intro": "Állítsd be a git commitokhoz használt nevet és e-mail-címet.",
   "gitSetup.namePlaceholder": "Teljes neved",
   "gitSetup.namePrompt": "Teljes név> ",
+  "gitSetup.outcastSignIn": "Bejelentkezés a Outcastra?",
+  "gitSetup.outcastSignedIn": "Már bejelentkeztél a Outcastra.",
   "gpu.enableDedicated": "Engedélyezed a dedikált GPU-t és újraindítasz?",
   "gpu.useIntegrated": "Csak az integrált GPU-t használod és újraindítasz?",
   "hermes.deleteData": "A ~/.hermes és a ~/.config/Hermes is törlődjön? (%1: csevegések, emlékek, készségek, kapcsolatok és tokenek)",

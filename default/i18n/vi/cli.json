@@ -148,6 +148,8 @@
   "gitSetup.intro": "Đặt tên và email dùng cho các commit git của bạn.",
   "gitSetup.namePlaceholder": "Họ và tên đầy đủ",
   "gitSetup.namePrompt": "Họ tên> ",
+  "gitSetup.outcastSignIn": "Đăng nhập Outcast?",
+  "gitSetup.outcastSignedIn": "Đã đăng nhập Outcast.",
   "gpu.enableDedicated": "Bật GPU rời và khởi động lại?",
   "gpu.useIntegrated": "Chỉ dùng GPU tích hợp và khởi động lại?",
   "hermes.deleteData": "Xóa cả ~/.hermes và ~/.config/Hermes (%1: trò chuyện, bộ nhớ, kỹ năng, kết nối và token)?",

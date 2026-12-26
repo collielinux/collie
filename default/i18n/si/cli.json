@@ -149,6 +149,8 @@
   "gitSetup.intro": "ඔබේ git commits සඳහා භාවිතා වන නම සහ විද්‍යුත් තැපෑල සකසන්න.",
   "gitSetup.namePlaceholder": "ඔබේ සම්පූර්ණ නම",
   "gitSetup.namePrompt": "සම්පූර්ණ නම> ",
+  "gitSetup.outcastSignIn": "Outcast වෙත පිවිසෙන්නද?",
+  "gitSetup.outcastSignedIn": "දැනටමත් Outcast වෙත පිවිසී ඇත.",
   "gpu.enableDedicated": "කැපිත GPU සබල කර නැවත අරඹන්නද?",
   "gpu.useIntegrated": "ඒකාබද්ධ GPU පමණක් භාවිතා කර නැවත අරඹන්නද?",
   "hermes.deleteData": "~/.hermes සහ ~/.config/Hermes ද මකන්නද (%1: චැට්, මතකයන්, කුසලතා, සම්බන්ධතා සහ ටෝකන)?",

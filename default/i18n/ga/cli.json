@@ -152,6 +152,8 @@
   "gitSetup.intro": "Socraigh an t-ainm agus an ríomhphost a úsáidtear do do chuid coimití git.",
   "gitSetup.namePlaceholder": "D'ainm iomlán",
   "gitSetup.namePrompt": "Ainm iomlán> ",
+  "gitSetup.outcastSignIn": "Logáil isteach ar Outcast?",
+  "gitSetup.outcastSignedIn": "Logáilte isteach ar Outcast cheana.",
   "gpu.enableDedicated": "GPU tiomnaithe a chumasú agus atosú?",
   "gpu.useIntegrated": "GPU comhtháite amháin a úsáid agus atosú?",
   "hermes.deleteData": "An scriosfar ~/.hermes agus ~/.config/Hermes freisin (%1: comhráite, cuimhní, scileanna, ceangail agus comharthaí)?",

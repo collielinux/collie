@@ -149,6 +149,8 @@
   "gitSetup.intro": "உங்கள் git கமிட்களுக்குப் பயன்படும் பெயர் மற்றும் மின்னஞ்சலை அமைக்கவும்.",
   "gitSetup.namePlaceholder": "உங்கள் முழுப் பெயர்",
   "gitSetup.namePrompt": "முழுப் பெயர்> ",
+  "gitSetup.outcastSignIn": "Outcast இல் உள்நுழையவா?",
+  "gitSetup.outcastSignedIn": "ஏற்கனவே Outcast இல் உள்நுழைந்துள்ளீர்கள்.",
   "gpu.enableDedicated": "தனியான GPU-ஐ இயக்கி மறுதொடக்கம் செய்யவா?",
   "gpu.useIntegrated": "ஒருங்கிணைந்த GPU-ஐ மட்டும் பயன்படுத்தி மறுதொடக்கம் செய்யவா?",
   "hermes.deleteData": "~/.hermes மற்றும் ~/.config/Hermes-ஐயும் நீக்கவா (%1: அரட்டைகள், நினைவகங்கள், திறன்கள், இணைப்புகள் மற்றும் டோக்கன்கள்)?",

@@ -149,6 +149,8 @@
   "gitSetup.intro": "Git commit'lerinizde kullanılacak adı ve e-postayı ayarlayın.",
   "gitSetup.namePlaceholder": "Tam adınız",
   "gitSetup.namePrompt": "Tam ad> ",
+  "gitSetup.outcastSignIn": "Outcast'da oturum açılsın mı?",
+  "gitSetup.outcastSignedIn": "Outcast'da zaten oturum açılmış.",
   "gpu.enableDedicated": "Harici GPU etkinleştirilsin ve yeniden başlatılsın mı?",
   "gpu.useIntegrated": "Yalnızca tümleşik GPU kullanılsın ve yeniden başlatılsın mı?",
   "hermes.deleteData": "~/.hermes ve ~/.config/Hermes de silinsin mi (%1: sohbetler, anılar, beceriler, bağlantılar ve tokenlar)?",

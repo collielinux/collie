@@ -148,6 +148,8 @@
   "gitSetup.intro": "Tetapkan nama dan email yang digunakan untuk commit git Anda.",
   "gitSetup.namePlaceholder": "Nama lengkap Anda",
   "gitSetup.namePrompt": "Nama lengkap> ",
+  "gitSetup.outcastSignIn": "Masuk ke Outcast?",
+  "gitSetup.outcastSignedIn": "Sudah masuk ke Outcast.",
   "gpu.enableDedicated": "Aktifkan GPU khusus dan mulai ulang?",
   "gpu.useIntegrated": "Gunakan hanya GPU terintegrasi dan reboot?",
   "hermes.deleteData": "Hapus juga ~/.hermes dan ~/.config/Hermes (%1: obrolan, memori, skills, koneksi, dan token)?",

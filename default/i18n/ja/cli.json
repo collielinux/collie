@@ -148,6 +148,8 @@
   "gitSetup.intro": "git コミットに使用する名前とメールアドレスを設定します。",
   "gitSetup.namePlaceholder": "フルネーム",
   "gitSetup.namePrompt": "フルネーム> ",
+  "gitSetup.outcastSignIn": "Outcast にサインインしますか？",
+  "gitSetup.outcastSignedIn": "すでに Outcast にサインインしています。",
   "gpu.enableDedicated": "専用 GPU を有効にして再起動しますか？",
   "gpu.useIntegrated": "統合GPUのみを使用して再起動しますか？",
   "hermes.deleteData": "~/.hermes と ~/.config/Hermes (%1: チャット、メモリー、スキル、接続、トークン) も削除しますか？",

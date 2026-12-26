@@ -150,6 +150,8 @@
   "gitSetup.intro": "Iestati vārdu un e-pastu, ko izmantosi git komitiem.",
   "gitSetup.namePlaceholder": "Tavs pilnais vārds",
   "gitSetup.namePrompt": "Pilnais vārds> ",
+  "gitSetup.outcastSignIn": "Pieteikties Outcast?",
+  "gitSetup.outcastSignedIn": "Jau esi pieteicies Outcast.",
   "gpu.enableDedicated": "Iespējot diskrēto GPU un restartēt?",
   "gpu.useIntegrated": "Izmantot tikai integrēto GPU un restartēt?",
   "hermes.deleteData": "Dzēst arī ~/.hermes un ~/.config/Hermes (%1: tērzēšana, atmiņa, prasmes, savienojumi un tokeni)?",

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# collie:summary=Set the name and email for your git commits, and sign in to GitHub
+# collie:summary=Set the name and email for your git commits, and sign in to GitHub and Outcast
 # collie:args=[--name <name>] [--email <email>]
 # collie:examples=collie setup git | collie setup git --name "Jane Doe" --email jane@example.com
 
@@ -11,7 +11,8 @@ usage() {
 Usage: collie-setup-git [--name <name>] [--email <email>]
 
 Without options, asks for the name and email used for git commits and offers
-to sign in to GitHub. With either option, sets what was given and asks nothing.
+to sign in to GitHub and, where its CLI is installed, to Outcast. With either
+option, sets what was given and asks nothing.
 USAGE
 }
 
@@ -94,6 +95,21 @@ if (( interactive )); then
     gh auth status --hostname github.com >/dev/null 2>&1; then
     collie-i18n gitSetup.ghSignedIn
   elif gum confirm --no-show-help --affirmative "$(collie-i18n common.yes)" --negative "$(collie-i18n common.no)" "$(collie-i18n gitSetup.ghSignIn)"; then
-    gh auth login
+    # Backing out of this one still gets to the next question.
+    gh auth login || true
+  fi
+
+  # Optional, unlike gh, so a machine without it is not told so.
+  if collie-cmd-present outcast; then
+    if casts=$(outcast status 2>/dev/null) && [[ $casts != *"not signed in anywhere"* ]]; then
+      collie-i18n gitSetup.outcastSignedIn
+    elif gum confirm --no-show-help --default=false --affirmative "$(collie-i18n common.yes)" --negative "$(collie-i18n common.no)" "$(collie-i18n gitSetup.outcastSignIn)"; then
+      cast=$(gum input --no-show-help --placeholder "cast.example.com" --prompt "Cast> ")
+      cast=${cast//[[:space:]]/}
+      # Its parser takes no "--", so an address cannot be told from an option.
+      if [[ -n $cast && $cast != -* ]]; then
+        outcast login "$cast"
+      fi
+    fi
   fi
 fi

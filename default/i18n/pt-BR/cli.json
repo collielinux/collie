@@ -150,6 +150,8 @@
   "gitSetup.intro": "Defina o nome e o e-mail usados nos seus commits do git.",
   "gitSetup.namePlaceholder": "Seu nome completo",
   "gitSetup.namePrompt": "Nome completo> ",
+  "gitSetup.outcastSignIn": "Entrar no Outcast?",
+  "gitSetup.outcastSignedIn": "Já conectado ao Outcast.",
   "gpu.enableDedicated": "Ativar GPU dedicada e reiniciar?",
   "gpu.useIntegrated": "Usar apenas a GPU integrada e reiniciar?",
   "hermes.deleteData": "Também excluir ~/.hermes e ~/.config/Hermes (%1: conversas, memórias, habilidades, conexões e tokens)?",

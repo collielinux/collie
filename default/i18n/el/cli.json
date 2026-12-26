@@ -149,6 +149,8 @@
   "gitSetup.intro": "Όρισε το όνομα και το email που χρησιμοποιούνται για τα git commits σου.",
   "gitSetup.namePlaceholder": "Το πλήρες όνομά σου",
   "gitSetup.namePrompt": "Πλήρες όνομα> ",
+  "gitSetup.outcastSignIn": "Σύνδεση στο Outcast;",
+  "gitSetup.outcastSignedIn": "Έχεις ήδη συνδεθεί στο Outcast.",
   "gpu.enableDedicated": "Ενεργοποίηση αποκλειστικής GPU και επανεκκίνηση;",
   "gpu.useIntegrated": "Χρήση μόνο της ενσωματωμένης GPU και επανεκκίνηση;",
   "hermes.deleteData": "Να διαγραφούν επίσης τα ~/.hermes και ~/.config/Hermes (%1: συζητήσεις, μνήμες, δεξιότητες, συνδέσεις και tokens);",

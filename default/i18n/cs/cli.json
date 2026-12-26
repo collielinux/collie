@@ -150,6 +150,8 @@
   "gitSetup.intro": "Nastavte jméno a e-mail pro vaše gitové commity.",
   "gitSetup.namePlaceholder": "Vaše celé jméno",
   "gitSetup.namePrompt": "Celé jméno> ",
+  "gitSetup.outcastSignIn": "Přihlásit se ke Outcastu?",
+  "gitSetup.outcastSignedIn": "Ke Outcastu už jste přihlášeni.",
   "gpu.enableDedicated": "Povolit dedikovanou GPU a restartovat?",
   "gpu.useIntegrated": "Používat pouze integrovanou GPU a restartovat?",
   "hermes.deleteData": "Smazat také ~/.hermes a ~/.config/Hermes (%1: chaty, vzpomínky, dovednosti, připojení a tokeny)?",
