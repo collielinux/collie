@@ -28,6 +28,7 @@ Rectangle {
   property var status: ({ network: "", signal: 0, layout: "", battery: null })
 
   readonly property var menuRows: [
+    { icon: "\u{F1104}", label: status.screensaver || "", available: !!status.screensaver, run: startScreensaver },
     { icon: "\u{F04B2}", label: textConstants.suspend, available: sddm.canSuspend, run: function() { sddm.suspend() } },
     { icon: "\u{F0901}", label: textConstants.hibernate, available: sddm.canHibernate, run: function() { sddm.hibernate() } },
     { icon: "\u{F0709}", label: textConstants.reboot, available: sddm.canReboot, run: function() { sddm.reboot() } },
@@ -44,6 +45,13 @@ Rectangle {
   function runMenuRow(row) {
     menuOpen = false
     if (row) row.run()
+  }
+
+  // collie-sddm-status starts it: the greeter itself can only write a file.
+  function startScreensaver() {
+    var request = new XMLHttpRequest()
+    request.open("PUT", "file:///run/collie-login/screensaver")
+    request.send("1")
   }
 
   function loadStatus() {

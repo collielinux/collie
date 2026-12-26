@@ -1,14 +1,17 @@
 #!/bin/bash
 
-# collie:summary=Keep the login screen's battery, network and keyboard readings current
+# collie:summary=Keep the login screen's readings current and start its screensaver
 # collie:hidden=true
 
 # SDDM's greeter can run nothing itself and reports none of these on Wayland, so
 # Niri starts this beside it. Writes one JSON file the login screen reads, in the
-# directory etc/tmpfiles.d/collie-login.conf makes, and ends with that Niri.
+# directory etc/tmpfiles.d/collie-login.conf makes, starts the screensaver when
+# the login screen leaves a file asking for it, and ends with that Niri.
 
 COLLIE_ROOT=${COLLIE_PATH:-/usr/share/collie}
 status_dir=${COLLIE_LOGIN_STATUS_DIR:-/run/collie-login}
+screensaver=/usr/lib/collie-screensaver/collie-screensaver
+screensaver_request=$status_dir/screensaver
 power_supply_path=${COLLIE_POWER_SUPPLY_PATH:-/sys/class/power_supply}
 
 # The first battery that powers the machine; a wireless mouse has one too, and
@@ -25,27 +28,46 @@ battery_json() {
   printf 'null'
 }
 
+# The menu's own label, in the language the login screen speaks.
+screensaver_label() {
+  local catalog="$COLLIE_ROOT/default/i18n/${LANG%%[_.]*}/menu.json"
+  [[ -x $screensaver ]] || return 0
+  [[ -f $catalog ]] || catalog="$COLLIE_ROOT/default/i18n/en/menu.json"
+  jq -r '."system.screensaver".label // "Screensaver"' "$catalog"
+}
+
 write_status() {
   local kind signal layout staged
   IFS=$'\t' read -r kind signal < <("$COLLIE_ROOT/bin/collie-network-status" | awk -F'\t' '{ print $1 "\t" $3 }')
   layout=$(niri msg --json keyboard-layouts 2>/dev/null | jq -r '.names[.current_idx] // ""')
   staged=$(mktemp "$status_dir/.status.XXXXXX") || return
-  jq -cn --arg network "$kind" --arg signal "${signal:-0}" --arg layout "$layout" --argjson battery "$(battery_json)" \
-    '{$network, signal: ($signal | tonumber? // 0), $layout, $battery}' >"$staged" &&
+  jq -cn --arg network "$kind" --arg signal "${signal:-0}" --arg layout "$layout" --arg screensaver "$screensaver_label" --argjson battery "$(battery_json)" \
+    '{$screensaver, $network, signal: ($signal | tonumber? // 0), $layout, $battery}' >"$staged" &&
     chmod 0644 "$staged" && mv -f "$staged" "$status_dir/status.json"
 }
 
+screensaver_label=$(screensaver_label)
+rm -f "$screensaver_request"
 write_status
 [[ ${1:-} == "--once" ]] && exit
 
 # A layout change is an event. The battery and network have none a login screen
-# can hear without a session, so those are read again every ten seconds.
+# can hear without a session, so those are read again every ten seconds. The
+# request file is only looked at in between, which starts no process.
 exec {events}< <(niri msg --json event-stream)
+ticks=0
 while :; do
-  if read -r -t 10 -u "$events" event; then
+  if read -r -t 0.5 -u "$events" event; then
     [[ $event == *KeyboardLayout* ]] && write_status
   elif (( $? > 128 )); then
-    write_status
+    if [[ -e $screensaver_request ]]; then
+      rm -f "$screensaver_request"
+      "$screensaver" force &
+    fi
+    if (( ++ticks >= 20 )); then
+      ticks=0
+      write_status
+    fi
   else
     break
   fi
