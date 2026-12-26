@@ -19,6 +19,7 @@ svg() {
 svg square '<rect width="100" height="100" fill="#0000ff"/>'
 svg round '<circle cx="50" cy="50" r="48" fill="#0000ff"/>'
 svg white '<circle cx="50" cy="50" r="48" fill="#ffffff"/>'
+svg purple '<rect width="100" height="100" fill="#6b77f7"/><circle cx="50" cy="50" r="25" fill="#ffffff"/>'
 echo "not an image" >"$work/broken.png"
 
 declare -A styled
@@ -27,7 +28,7 @@ draw() {
   styled=()
   while IFS=$'\t' read -r source out; do
     styled[${source##*/}]=$out
-  done < <(bash "$ROOT/bin/collie-icons" render "$1" '#ff0000' "$work"/{square,round,white}.svg "$work/broken.png")
+  done < <(bash "$ROOT/bin/collie-icons" render "$1" '#ff0000' "$work"/{square,round,white,purple}.svg "$work/broken.png")
 }
 # Red, green, blue and alpha from 0 to 9 at a point of the 256 pixel icon.
 at() {
@@ -46,6 +47,7 @@ draw dark
 [[ $(at round.svg 128,30) == [0-2][0-2][0-2]9 && $(at round.svg 128,128) == 00[89]9 ]] || fail "dark turns the tile and keeps the logo's color" "$(at round.svg 128,30) $(at round.svg 128,128)"
 draw glass
 [[ $(at round.svg 128,40) == 999[1-3] && $(at round.svg 128,128) == 999[789] ]] || fail "glass is white, see-through around the logo" "$(at round.svg 128,40) $(at round.svg 128,128)"
+[[ $(at purple.svg 128,128) == 999[789] && $(at purple.svg 128,40) == 999[1-4] ]] || fail "a white logo on a colored tile stays the bright part" "$(at purple.svg 128,40) $(at purple.svg 128,128)"
 draw tinted
 [[ $(at round.svg 128,128) == [89][01][01]9 ]] || fail "tinted draws the logo in the accent" "$(at round.svg 128,128)"
 pass "dark, glass and tinted icons follow the picked style"

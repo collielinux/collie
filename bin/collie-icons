@@ -27,7 +27,7 @@ USAGE
 # An icon that cannot be drawn prints nothing, and the shell shows it as it is.
 
 # Part of the cache's path: raise it when a change here should redraw everything.
-RENDER_VERSION=1
+RENDER_VERSION=2
 TILE=232
 CANVAS=256
 
@@ -88,7 +88,8 @@ render_icon() {
     magick "$work/raw.png" -crop "$((width - 6))x$((height - 6))+$((x + 2))+$((y + 2))" +repage -resize ${TILE}x$TILE! "$work/art.png"
     edge=$(magick "$work/art.png" -crop 100x8+$(((TILE - 100) / 2))+4 +repage -scale 1x1! -alpha off -format '%[hex:p{0,0}]' info:)
     magick "$work/art.png" -background "#${edge:0:6}" -flatten -alpha off "$work/base.png"
-    light=$(magick "xc:#${edge:0:6}" -format '%[fx:lightness>0.6]' info:)
+    # How bright it looks: a strong blue or purple counts as dark.
+    light=$(magick "xc:#${edge:0:6}" -format '%[fx:luma>0.6]' info:)
   else
     # A white logo needs a dark tile to be seen.
     light=$(magick "$work/raw.png" -scale 1x1! -alpha off -format '%[fx:lightness<0.86]' info:)
