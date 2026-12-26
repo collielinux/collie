@@ -44,6 +44,7 @@ Item {
   signal passwordTextEdited(string password)
   signal clearFailureRequested()
   signal wakeRequested()
+  signal systemActionRequested(string command)
 
   function forcePasswordFocus() {
     passwordInput.forceActiveFocus()
@@ -71,7 +72,7 @@ Item {
   // The field loses focus while a password is checked (it is disabled then),
   // and forcing focus onto it would not stick until the check ends.
   function restorePasswordFocus() {
-    if (inputEnabled && passwordInput.enabled && !passwordInput.activeFocus) forcePasswordFocus()
+    if (inputEnabled && passwordInput.enabled && !passwordInput.activeFocus && !systemMenu.opened) forcePasswordFocus()
   }
 
   onPasswordTextChanged: syncPasswordText()
@@ -176,7 +177,7 @@ Item {
     MouseArea {
       anchors.fill: parent
       hoverEnabled: true
-      onClicked: { root.wakeRequested(); root.forcePasswordFocus() }
+      onClicked: { root.wakeRequested(); systemMenu.close(); root.forcePasswordFocus() }
       onPositionChanged: root.wakeRequested()
     }
 
@@ -243,7 +244,11 @@ Item {
             event.accepted = true
             return
           }
-          if (event.key === Qt.Key_Escape || (event.modifiers & Qt.ControlModifier && event.key === Qt.Key_U)) {
+          // The same keys as the System menu's on the desktop.
+          if (event.key === Qt.Key_Escape && event.modifiers & Qt.MetaModifier) {
+            systemMenu.open()
+            event.accepted = true
+          } else if (event.key === Qt.Key_Escape || (event.modifiers & Qt.ControlModifier && event.key === Qt.Key_U)) {
             root.passwordTextEdited("")
             event.accepted = true
           }
@@ -302,6 +307,23 @@ Item {
       font.pixelSize: Style.font.subtitle
       font.italic: true
       horizontalAlignment: Text.AlignHCenter
+    }
+
+    LockStatus {
+      anchors.top: parent.top
+      anchors.topMargin: Style.space(24)
+      anchors.right: parent.right
+      anchors.rightMargin: Style.space(28)
+    }
+
+    LockMenu {
+      id: systemMenu
+      anchors.top: parent.top
+      anchors.topMargin: Style.space(16)
+      anchors.left: parent.left
+      anchors.leftMargin: Style.space(18)
+      onClosed: root.restorePasswordFocus()
+      onActionRequested: function(command) { root.systemActionRequested(command) }
     }
   }
 }

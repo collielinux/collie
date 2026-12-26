@@ -472,6 +472,7 @@ Item {
         onSubmitPassword: function(password) { root.submitPassword(password) }
         onClearFailureRequested: root.failureMessage = ""
         onWakeRequested: root.runWake()
+        onSystemActionRequested: function(command) { Util.execDetached(command) }
       }
 
     }
