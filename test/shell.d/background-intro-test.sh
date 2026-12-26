@@ -64,12 +64,11 @@ case ${1:-} in
 esac
 SH
 chmod +x "$command_bin/owe"
-cat >"$command_bin/hyprctl" <<'SH'
+cat >"$command_bin/collie-wm-animations-off" <<'SH'
 #!/bin/bash
-printf '{"option":"animations:enabled","int":%s,"bool":%s}\n' \
-  "$([[ ${ANIMATIONS:-on} == on ]] && echo 1 || echo 0)" "$([[ ${ANIMATIONS:-on} == on ]] && echo true || echo false)"
+[[ ${ANIMATIONS:-on} == "off" ]]
 SH
-chmod +x "$command_bin/hyprctl"
+chmod +x "$command_bin/collie-wm-animations-off"
 
 mkdir -p "$(dirname "$toggle")"
 resolved=$(PATH="$command_bin:$PATH" HOME="$intro_home" "$ROOT/bin/collie-theme-bg-boot-intro" --resolve-startup)

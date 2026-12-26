@@ -151,8 +151,9 @@ binds {
     Super+F hotkey-overlay-title="Full screen" { fullscreen-window; }
     Super+Ctrl+F hotkey-overlay-title="Tiled full screen" { toggle-windowed-fullscreen; }
     Super+Alt+F hotkey-overlay-title="Full width" { maximize-column; }
-    Super+Alt+Home hotkey-overlay-title="Save window width" { switch-preset-column-width-back; }
-    Super+Home hotkey-overlay-title="Restore window width" { switch-preset-column-width; }
+    Super+L hotkey-overlay-title="Toggle sharing the screen width" { spawn-sh "collie-wm-window-fit-toggle"; }
+    Super+Alt+Home hotkey-overlay-title="Previous window width" { switch-preset-column-width-back; }
+    Super+Home hotkey-overlay-title="Next window width" { switch-preset-column-width; }
 
     // Focus
     Super+Left hotkey-overlay-title="Focus on left window" { focus-column-left; }
@@ -220,18 +221,18 @@ binds {
     Ctrl+Alt+Shift+Tab hotkey-overlay-title="Focus on previous monitor" { focus-monitor-previous; }
 
     // Resize
-    Super+Minus hotkey-overlay-title="Expand window left" { set-column-width "-100"; }
-    Super+Equal hotkey-overlay-title="Shrink window left" { set-column-width "+100"; }
+    Super+Minus hotkey-overlay-title="Shrink window left" { set-column-width "-100"; }
+    Super+Equal hotkey-overlay-title="Expand window left" { set-column-width "+100"; }
     Super+Shift+Minus hotkey-overlay-title="Shrink window up" { set-window-height "-100"; }
     Super+Shift+Equal hotkey-overlay-title="Expand window down" { set-window-height "+100"; }
 
-    Super+Alt+Minus hotkey-overlay-title="Expand window left a little" { set-column-width "-25"; }
-    Super+Alt+Equal hotkey-overlay-title="Shrink window left a little" { set-column-width "+25"; }
+    Super+Alt+Minus hotkey-overlay-title="Shrink window left a little" { set-column-width "-25"; }
+    Super+Alt+Equal hotkey-overlay-title="Expand window left a little" { set-column-width "+25"; }
     Super+Shift+Alt+Minus hotkey-overlay-title="Shrink window up a little" { set-window-height "-25"; }
     Super+Shift+Alt+Equal hotkey-overlay-title="Expand window down a little" { set-window-height "+25"; }
 
-    Super+Ctrl+Minus hotkey-overlay-title="Expand window left a lot" { set-column-width "-300"; }
-    Super+Ctrl+Equal hotkey-overlay-title="Shrink window left a lot" { set-column-width "+300"; }
+    Super+Ctrl+Minus hotkey-overlay-title="Shrink window left a lot" { set-column-width "-300"; }
+    Super+Ctrl+Equal hotkey-overlay-title="Expand window left a lot" { set-column-width "+300"; }
     Super+Ctrl+Shift+Minus hotkey-overlay-title="Shrink window up a lot" { set-window-height "-300"; }
     Super+Ctrl+Shift+Equal hotkey-overlay-title="Expand window down a lot" { set-window-height "+300"; }
 

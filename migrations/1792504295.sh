@@ -4,7 +4,7 @@ echo "Build the lazy shims for the newly declared default coding agents"
 # MiniMax Code, Kiro CLI, Freebuff, Kilo, Devin CLI, Amp, and Command Code.
 # Until it has, stay pending so the shims are built once they arrive.
 if ! collie-mise-default-tools list | grep -qxF qwen; then
-  echo "Waiting for the omarchy-settings package that declares the new coding agents" >&2
+  echo "Waiting for the collie-settings package that declares the new coding agents" >&2
   exit 1
 fi
 

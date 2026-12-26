@@ -94,8 +94,8 @@ write_stub pacman '#!/bin/bash
 [[ $1 == "-Q" ]] || exit 1
 shift
 case "${COLLIE_TEST_PACKAGES:-}" in
-  stable) [[ $* == "collie omarchy-settings" ]] ;;
-  dev) [[ $* == "omarchy-dev omarchy-settings-dev" ]] ;;
+  stable) [[ $* == "collie-desktop collie-settings" ]] ;;
+  dev) [[ $* == "collie-desktop-dev collie-settings-dev" ]] ;;
   *) exit 1 ;;
 esac
 '
@@ -120,7 +120,7 @@ assert_log_line() {
 
 run_channel stable
 assert_log_line $'refresh\tstable' "stable refreshes the stable pacman channel"
-assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie\tomarchy-settings' "stable installs stable Collie packages"
+assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie-desktop\tcollie-settings' "stable installs stable Collie packages"
 assert_log_line $'unlink\t--no-reboot' "stable restores the package-backed Collie path without an early reboot prompt"
 assert_log_line $'update\t-y\tCOLLIE_PATH='"$package_root" "stable runs the normal update pipeline from the package-backed path"
 if grep -q $'^state\tset\treboot-required$' "$log_file"; then
@@ -130,7 +130,7 @@ pass "stable does not require reboot when already package-backed"
 
 run_channel rc
 assert_log_line $'refresh\trc' "rc refreshes the rc pacman channel"
-assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie\tomarchy-settings' "rc installs rc Collie packages"
+assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie-desktop\tcollie-settings' "rc installs rc Collie packages"
 assert_log_line $'unlink\t--no-reboot' "rc restores the package-backed Collie path without an early reboot prompt"
 assert_log_line $'update\t-y\tCOLLIE_PATH='"$package_root" "rc runs the normal update pipeline from the package-backed path"
 
@@ -140,7 +140,7 @@ active_checkout="$test_tmp/active-checkout"
 # with a trailing slash.
 COLLIE_TEST_PATH="$active_checkout" COLLIE_TEST_PATH_PREFIX="$active_checkout/bin:$active_checkout/bin/:$active_checkout/bin" run_channel edge
 assert_log_line $'refresh\tedge' "edge refreshes the edge pacman channel"
-assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy-dev\tomarchy-settings-dev' "edge installs development Collie packages"
+assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie-desktop-dev\tcollie-settings-dev' "edge installs development Collie packages"
 assert_log_line $'unlink\t--no-reboot' "edge unlinks dev without an early reboot prompt"
 assert_log_line $'state\tset\treboot-required' "edge marks reboot required when leaving dev"
 assert_log_line $'update\t-y\tCOLLIE_PATH='"$package_root" "edge runs the normal update pipeline from the package-backed path"
@@ -168,12 +168,12 @@ rmdir "$checkout"
 run_channel dev
 assert_log_line $'gum\tconfirm\t--default=false\tSwitch to dev channel?' "dev asks for confirmation"
 assert_log_line $'refresh\tedge' "dev refreshes the edge pacman channel"
-assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy-dev\tomarchy-settings-dev' "dev installs development Collie packages"
+assert_log_line $'sudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie-desktop-dev\tcollie-settings-dev' "dev installs development Collie packages"
 assert_log_line $'git\tclone\t--filter=blob:none\thttps://github.com/collielinux/collie.git\t'"$checkout" "dev clones the source checkout to ~/collie"
 assert_log_line $'link\t'"$checkout"$'\t--no-reboot' "dev links ~/collie without an early reboot prompt"
 assert_log_line $'state\tset\treboot-required' "dev defers the reboot prompt to the update pipeline"
 assert_log_line $'update\t-y\tCOLLIE_PATH='"$checkout" "dev runs the normal update pipeline from the source checkout"
-[[ $(grep -E '^(git|link|state|refresh|sudo|update)' "$log_file") == $'git\tclone\t--filter=blob:none\thttps://github.com/collielinux/collie.git\t'"$checkout"$'\nlink\t'"$checkout"$'\t--no-reboot\nstate\tset\treboot-required\nrefresh\tedge\nsudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy-dev\tomarchy-settings-dev\nupdate\t-y\tCOLLIE_PATH='"$checkout" ]] ||
+[[ $(grep -E '^(git|link|state|refresh|sudo|update)' "$log_file") == $'git\tclone\t--filter=blob:none\thttps://github.com/collielinux/collie.git\t'"$checkout"$'\nlink\t'"$checkout"$'\t--no-reboot\nstate\tset\treboot-required\nrefresh\tedge\nsudo\tenv\tCOLLIE_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tcollie-desktop-dev\tcollie-settings-dev\nupdate\t-y\tCOLLIE_PATH='"$checkout" ]] ||
   fail "dev activates the checkout before changing or updating packages" "$(cat "$log_file")"
 pass "dev activates the checkout before changing or updating packages"
 

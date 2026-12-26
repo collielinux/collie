@@ -426,7 +426,7 @@ scratch_shell_cleanup() {
   return 0
 }
 
-# Finds the pkgbuilds/ directory of the omarchy-pkgs checkout, which some tests
+# Finds the pkgbuilds/ directory of the collie-pkgs checkout, which some tests
 # hold Collie's scripts against, and sets COLLIE_PKGS_ROOT to it. The checkout
 # lives in its own repository, wherever this machine keeps it.
 #
@@ -443,12 +443,12 @@ find_collie_pkgs() {
     candidates=("$COLLIE_PKGS_PATH/pkgbuilds" "$COLLIE_PKGS_PATH")
   else
     candidates=(
-      "$ROOT/../omarchy-pkgs/pkgbuilds"
-      "$ROOT/../collie/omarchy-pkgs/pkgbuilds"
-      "$ROOT/../../omarchy-pkgs/pkgbuilds"
-      "$ROOT/../omacom/omarchy-pkgs/pkgbuilds"
-      "$ROOT/../../omacom/omarchy-pkgs/pkgbuilds"
-      "$HOME/Work/omacom/omarchy-pkgs/pkgbuilds"
+      "$ROOT/../collie-pkgs/pkgbuilds"
+      "$ROOT/../collie/collie-pkgs/pkgbuilds"
+      "$ROOT/../../collie-pkgs/pkgbuilds"
+      "$ROOT/../collielinux/collie-pkgs/pkgbuilds"
+      "$ROOT/../../collielinux/collie-pkgs/pkgbuilds"
+      "$HOME/Work/collielinux/collie-pkgs/pkgbuilds"
     )
   fi
 
@@ -462,7 +462,7 @@ find_collie_pkgs() {
   done
 
   [[ -z ${COLLIE_PKGS_PATH:-} ]] ||
-    fail "COLLIE_PKGS_PATH names an omarchy-pkgs checkout" "no */PKGBUILD under $COLLIE_PKGS_PATH or its pkgbuilds/"
+    fail "COLLIE_PKGS_PATH names an collie-pkgs checkout" "no */PKGBUILD under $COLLIE_PKGS_PATH or its pkgbuilds/"
   return 1
 }
 
@@ -506,16 +506,16 @@ require_platform_fixtures() {
 }
 
 # A script reads the installed platform package's files from the fixed
-# /usr/share/omarchy-platform, which nothing in its environment moves. Copies
+# /usr/share/collie-platform, which nothing in its environment moves. Copies
 # script $1 to $2 reading fixture root $3 instead (a directory that doesn't
 # exist stands for no platform package), the way the security tests rewrite
 # other fixed paths.
 platform_root_copy() {
   local script="$1" copy="$2" fixture="$3"
 
-  sed -e "s|/usr/share/omarchy-platform|$fixture|g" "$script" >"$copy" &&
+  sed -e "s|/usr/share/collie-platform|$fixture|g" "$script" >"$copy" &&
     chmod +x "$copy" || fail "copy $script for a fixture platform root"
-  grep -qF -- "$fixture" "$copy" && ! grep -qF /usr/share/omarchy-platform "$copy" ||
+  grep -qF -- "$fixture" "$copy" && ! grep -qF /usr/share/collie-platform "$copy" ||
     fail "$(basename -- "$script") reads the platform root from the fixture"
 }
 

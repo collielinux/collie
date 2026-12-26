@@ -1,6 +1,9 @@
 // Collie's default window rules. Rules are evaluated top to bottom, so later
 // rules override earlier ones. Personal rules belong in ~/.config/niri/
 // looknfeel.kdl, included after this file.
+//
+// Several match lines in one rule mean any of them, so an app-id and a title
+// that must both match go on the same line.
 
 // Collie's soft shape language: windows have rounded corners by default.
 // The sharp-corners toggle and personal rules load later and override this.
@@ -25,7 +28,7 @@ window-rule {
 
 // Apps that float and centre with Collie's standard float size.
 window-rule {
-    match app-id="(org.collie.btop|org.collie.terminal|org.collie.bash|org.gnome.NautilusPreviewer|org.gnome.Evince|Collie|About|TUI.float|imv|mpv|1Password|com.onepassword.OnePassword|1password|Bitwarden|bitwarden)"
+    match app-id="(org.collie.btop|org.collie.terminal|org.collie.bash|org.gnome.NautilusPreviewer|org.gnome.Papers|Collie|About|TUI.float|imv|mpv|1Password|com.onepassword.OnePassword|1password|Bitwarden|bitwarden)"
     open-floating true
     default-column-width { fixed 875; }
     default-window-height { fixed 600; }
@@ -37,15 +40,13 @@ window-rule {
     default-window-height { fixed 600; }
 }
 window-rule {
-    match app-id="^(sublime_text|DesktopEditors|org.gnome.Nautilus)$"
-    match title="^(Open.*Files?|Open [F|f]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to [open|save].*|[C|c]hoose.*)"
+    match app-id="^(sublime_text|DesktopEditors|org.gnome.Nautilus)$" title="^(Open.*Files?|Open [F|f]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to [open|save].*|[C|c]hoose.*)"
     open-floating true
     default-column-width { fixed 875; }
     default-window-height { fixed 600; }
 }
 window-rule {
-    match app-id="^org\\.inkscape\\.Inkscape$"
-    match title="^Select file to (import|open|save to|save a copy to)$"
+    match app-id="^org\\.inkscape\\.Inkscape$" title="^Select file to (import|open|save to|save a copy to)$"
     open-floating true
     default-column-width { fixed 875; }
     default-window-height { fixed 600; }
@@ -73,29 +74,25 @@ window-rule {
     open-floating true
 }
 window-rule {
-    match app-id="^steam$"
-    match title="^Steam$"
+    match app-id="^steam$" title="^Steam$"
     default-column-width { fixed 1100; }
     default-window-height { fixed 700; }
 }
 window-rule {
-    match app-id="^steam$"
-    match title="^Friends List$"
+    match app-id="^steam$" title="^Friends List$"
     default-column-width { fixed 460; }
     default-window-height { fixed 800; }
 }
 
 // Battle.net under Proton
 window-rule {
-    match app-id="^steam_app_battlenet$"
-    match title="^Battle\\.net$"
+    match app-id="^steam_app_battlenet$" title="^Battle\\.net$"
     open-floating true
     default-column-width { fixed 1280; }
     default-window-height { fixed 800; }
 }
 window-rule {
-    match app-id="^steam_app_battlenet$"
-    match title="^Battle\\.net Setup$"
+    match app-id="^steam_app_battlenet$" title="^Battle\\.net Setup$"
     border {
         off
     }
@@ -111,8 +108,7 @@ window-rule {
 
 // Hermes Desktop's frameless HUD manages its own geometry.
 window-rule {
-    match app-id="^Hermes$"
-    match title="^Hermes HUD$"
+    match app-id="^Hermes$" title="^Hermes HUD$"
     open-floating true
     border {
         off
@@ -125,8 +121,7 @@ window-rule {
     open-floating true
 }
 window-rule {
-    match app-id=".*[Rr]esolve.*"
-    match title="^DaVinci Resolve( Studio)? - .+$"
+    match app-id=".*[Rr]esolve.*" title="^DaVinci Resolve( Studio)? - .+$"
     open-fullscreen true
 }
 
@@ -156,8 +151,7 @@ window-rule {
     }
 }
 window-rule {
-    match app-id="((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)"
-    match title="^Meet - .+"
+    match app-id="((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)" title="^Meet - .+"
     open-floating true
     default-column-width { fixed 600; }
     default-window-height { fixed 338; }
@@ -177,15 +171,39 @@ window-rule {
     }
 }
 
-// Telegram should not steal focus on new messages.
-window-rule {
-    match app-id="org.telegram.desktop"
-    on-xdg-activate "ignore"
-}
-
 // Dev gallery opens maximized, like SUPER+ALT+F.
 window-rule {
-    match app-id="^org.quickshell$"
-    match title="^Collie shell – dev gallery$"
+    match app-id="^org.quickshell$" title="^Collie shell – dev gallery$"
     open-maximized true
+}
+
+// -------------------------------------------------------------------- snip
+// The annotation editor and its Save As dialog.
+window-rule {
+    match app-id="^snip$" title="^snip( .+)?$"
+    match app-id="^snip$" title="^Save screenshot as$"
+    open-floating true
+    opacity 1.0
+}
+
+// Screenshot previews stack up in the corner and draw their own frame. Snip
+// measures the work area from this position, so keep it in step with
+// kCornerMargin there.
+window-rule {
+    match app-id="^snip$" title="^snip-pin [0-9]+$"
+    open-floating true
+    open-focused false
+    default-floating-position x=14 y=14 relative-to="bottom-right"
+    geometry-corner-radius 0
+    clip-to-geometry false
+    opacity 1.0
+    border {
+        off
+    }
+    focus-ring {
+        off
+    }
+    shadow {
+        off
+    }
 }

@@ -8,24 +8,24 @@ trap 'rm -rf "$tmpdir"' EXIT
 home="$tmpdir/home"
 collie_path="$tmpdir/collie"
 
-mkdir -p "$home/.config/niri" "$collie_path/config/hypr"
+mkdir -p "$home/.config/niri" "$collie_path/config/niri"
 
-cat >"$collie_path/config/hypr/bindings.lua" <<'EOF'
--- refreshed from COLLIE_PATH
+cat >"$collie_path/config/niri/bindings.kdl" <<'EOF'
+// refreshed from COLLIE_PATH
 EOF
 
-cat >"$home/.config/niri/bindings.lua" <<'EOF'
--- existing user config
+cat >"$home/.config/niri/bindings.kdl" <<'EOF'
+// existing user config
 EOF
 
-HOME="$home" COLLIE_PATH="$collie_path" "$ROOT/bin/collie-refresh-config" hypr/bindings.lua >/dev/null
+HOME="$home" COLLIE_PATH="$collie_path" "$ROOT/bin/collie-refresh-config" niri/bindings.kdl >/dev/null
 
-cmp -s "$collie_path/config/hypr/bindings.lua" "$home/.config/niri/bindings.lua" ||
+cmp -s "$collie_path/config/niri/bindings.kdl" "$home/.config/niri/bindings.kdl" ||
   fail "refresh-config copies from COLLIE_PATH/config"
 
-backup=$(find "$home/.config/niri" -name 'bindings.lua.bak.*' -print -quit)
+backup=$(find "$home/.config/niri" -name 'bindings.kdl.bak.*' -print -quit)
 [[ -n $backup ]] || fail "refresh-config backs up replaced user config"
-grep -Fq -- '-- existing user config' "$backup" ||
+grep -Fq -- '// existing user config' "$backup" ||
   fail "refresh-config backup contains previous user config"
 
 pass "refresh-config copies from COLLIE_PATH/config and backs up existing files"

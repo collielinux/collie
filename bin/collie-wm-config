@@ -200,22 +200,14 @@ HEADER
     printf '    XF86Calculator hotkey-overlay-title="Calculator" { spawn-sh "tally"; }\n'
     printf '    Super+Shift+M hotkey-overlay-title="Music" { spawn-sh "collie-launch-spotify"; }\n'
     printf '    Super+Shift+Alt+M hotkey-overlay-title="Music TUI" { spawn-sh "collie-launch-or-focus-tui cliamp"; }\n'
-    if command -v lazydocker >/dev/null 2>&1; then
+    if collie-cmd-present lazydocker; then
       printf '    Super+Shift+D hotkey-overlay-title="Docker" { spawn-sh "collie-launch-docker-tui"; }\n'
     fi
-    printf '    Super+Shift+A hotkey-overlay-title="ChatGPT" { spawn-sh "collie-launch-webapp \x27https://chatgpt.com\x27"; }\n'
-    printf '    Super+Shift+Alt+A hotkey-overlay-title="Grok" { spawn-sh "collie-launch-webapp \x27https://grok.com\x27"; }\n'
-    printf '    Super+Shift+Y hotkey-overlay-title="YouTube" { spawn-sh "collie-launch-webapp \x27https://youtube.com/\x27"; }\n'
-    printf '    Super+Shift+Alt+G hotkey-overlay-title="WhatsApp" { spawn-sh "collie-launch-or-focus-webapp \x27WhatsApp\x27 \x27https://web.whatsapp.com/\x27"; }\n'
-    printf '    Super+Shift+Ctrl+G hotkey-overlay-title="Google Messages" { spawn-sh "collie-launch-or-focus-webapp \x27Google Messages\x27 \x27https://messages.google.com/web/conversations\x27"; }\n'
-    printf '    Super+Shift+P hotkey-overlay-title="Google Photos" { spawn-sh "collie-launch-or-focus-webapp \x27Google Photos\x27 \x27https://photos.google.com/\x27"; }\n'
-    printf '    Super+Shift+S hotkey-overlay-title="Google Maps" { spawn-sh "collie-launch-or-focus-webapp \x27Google Maps\x27 \x27https://maps.google.com/\x27"; }\n'
-    printf '    Super+Shift+X hotkey-overlay-title="X" { spawn-sh "collie-launch-webapp \x27https://x.com/\x27"; }\n'
-    printf '    Super+Shift+Alt+X hotkey-overlay-title="X Post" { spawn-sh "collie-launch-webapp \x27https://x.com/compose/post\x27"; }\n'
+    printf '    Super+Shift+A hotkey-overlay-title="Claude" { spawn-sh "collie-launch-webapp \x27https://claude.ai\x27"; }\n'
   fi
 
   dictation_backend=$(collie-default-dictation 2>/dev/null || true)
-  if [[ $dictation_backend =~ ^[A-Za-z0-9_-]+$ ]] && command -v "$dictation_backend" >/dev/null 2>&1; then
+  if [[ $dictation_backend =~ ^[A-Za-z0-9_-]+$ ]] && collie-cmd-present "$dictation_backend"; then
     printf '    Alt+Space hotkey-overlay-title="Toggle dictation" { spawn-sh "collie-dictation toggle"; }\n'
   fi
 

@@ -1,3 +1,4 @@
+module qs.Commons
 singleton AudioNodes 1.0 AudioNodes.qml
 singleton Border 1.0 Border.qml
 singleton Color 1.0 Color.qml
@@ -11,4 +12,3 @@ singleton Style 1.0 Style.qml
 Translations 1.0 Translations.qml
 singleton UntypedInput 1.0 UntypedInput.qml
 singleton Util 1.0 Util.qml
-module qs.Commons

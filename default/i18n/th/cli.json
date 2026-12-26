@@ -268,7 +268,7 @@
   "setupForm.passwordPrompt": "รหัสผ่าน> ",
   "setupForm.timezoneHeader": "เขตเวลา",
   "setupForm.usernameInvalid": "ชื่อผู้ใช้ต้องเป็นตัวอักษรและตัวเลข ไม่มีช่องว่าง",
-  "setupForm.usernamePlaceholder": "ตัวอักษรและตัวเลข ไม่มีช่องว่าง (เช่น dhh)",
+  "setupForm.usernamePlaceholder": "ตัวอักษรและตัวเลข ไม่มีช่องว่าง (เช่น rex)",
   "setupForm.usernamePrompt": "ชื่อผู้ใช้> ",
   "setupForm.usernameReserved": "ชื่อผู้ใช้นี้สงวนไว้สำหรับระบบ",
   "setupForm.usernameTaken": "ชื่อผู้ใช้นี้มีอยู่แล้วบนเครื่องนี้",

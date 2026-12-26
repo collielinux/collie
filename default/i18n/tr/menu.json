@@ -455,6 +455,9 @@
   "setup.default.browser.zen": {
     "label": "Zen"
   },
+  "setup.default.browser.helium": {
+    "label": "Helium"
+  },
   "setup.default.dictation": {
     "label": "Dikte",
     "title": "Varsayılan Dikte"
@@ -650,17 +653,20 @@
   "install.browser.zen": {
     "label": "Zen"
   },
+  "install.browser.helium": {
+    "label": "Helium"
+  },
   "install.service.spotify": {
     "label": "Spotify"
   },
   "install.service.tailscale": {
     "label": "Tailscale"
   },
-  "install.service.once": {
-    "label": "ONCE"
-  },
   "install.service.bitwarden": {
     "label": "Bitwarden"
+  },
+  "install.service.proton-pass": {
+    "label": "Proton Pass"
   },
   "install.service.chromium-account": {
     "label": "Chromium Hesabı"
@@ -682,12 +688,6 @@
   },
   "install.editor.vim": {
     "label": "Vim"
-  },
-  "install.editor.emacs": {
-    "label": "Emacs"
-  },
-  "install.terminal.alacritty": {
-    "label": "Alacritty"
   },
   "install.terminal.foot": {
     "label": "Foot"
@@ -716,41 +716,14 @@
   "install.ai.ollama": {
     "label": "Ollama"
   },
-  "install.ai.perplexity": {
-    "label": "Perplexity"
-  },
   "install.gaming.steam": {
     "label": "Steam"
-  },
-  "install.gaming.retroarch": {
-    "label": "RetroArch"
-  },
-  "install.gaming.minecraft": {
-    "label": "Minecraft"
-  },
-  "install.gaming.geforce-now": {
-    "label": "NVIDIA GeForce NOW"
-  },
-  "install.gaming.xbox-cloud": {
-    "label": "Xbox Cloud Gaming"
   },
   "install.gaming.xbox-controllers": {
     "label": "Xbox Kontrolcüleri"
   },
-  "install.gaming.battlenet": {
-    "label": "Battle.net"
-  },
-  "install.gaming.lutris": {
-    "label": "Lutris"
-  },
   "install.gaming.heroic": {
     "label": "Heroic (Epic Games)"
-  },
-  "install.gaming.retro-launcher": {
-    "label": "RetroArch Oyun Başlatıcı"
-  },
-  "install.development.rails": {
-    "label": "Ruby on Rails"
   },
   "install.development.docker-dbs": {
     "label": "Docker DB"
@@ -761,14 +734,8 @@
   "install.development.go": {
     "label": "Go"
   },
-  "install.development.php": {
-    "label": "PHP"
-  },
   "install.development.python": {
     "label": "Python"
-  },
-  "install.development.elixir": {
-    "label": "Elixir"
   },
   "install.development.zig": {
     "label": "Zig"
@@ -782,12 +749,6 @@
   "install.development.dotnet": {
     "label": ".NET"
   },
-  "install.development.ocaml": {
-    "label": "OCaml"
-  },
-  "install.development.clojure": {
-    "label": "Clojure"
-  },
   "install.development.scala": {
     "label": "Scala"
   },
@@ -796,24 +757,6 @@
   },
   "install.development.javascript.bun": {
     "label": "Bun"
-  },
-  "install.development.javascript.deno": {
-    "label": "Deno"
-  },
-  "install.development.php.php": {
-    "label": "PHP"
-  },
-  "install.development.php.laravel": {
-    "label": "Laravel"
-  },
-  "install.development.php.symfony": {
-    "label": "Symfony"
-  },
-  "install.development.elixir.elixir": {
-    "label": "Elixir"
-  },
-  "install.development.elixir.phoenix": {
-    "label": "Phoenix"
   },
   "remove.package": {
     "label": "Paket"
@@ -892,6 +835,9 @@
   },
   "remove.browser.zen": {
     "label": "Zen"
+  },
+  "remove.browser.helium": {
+    "label": "Helium"
   },
   "remove.service.tailscale": {
     "label": "Tailscale"
@@ -1238,13 +1184,10 @@
   "setup.keyboard.input-methods": {
     "label": "Girdi Yöntemleri"
   },
-  "install.ai.amp": {
-    "label": "Amp Desktop"
-  },
   "remove.ai.amp": {
     "label": "Amp Desktop"
   },
-  "install.service.notion": {
-    "label": "Notion"
+  "install.service.obsidian": {
+    "label": "Obsidian"
   }
 }

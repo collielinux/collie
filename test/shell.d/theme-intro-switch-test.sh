@@ -14,7 +14,7 @@ log="$test_tmp/commands"
 mkdir -p "$state" "$commands" "$home/.local/state/collie/theme-backgrounds"
 for theme in alpha beta; do
   mkdir -p "$themes/$theme/backgrounds/intros"
-  cp "$ROOT/themes/tokyo-night/colors.toml" "$themes/$theme/colors.toml"
+  cp "$ROOT/themes/puppy/colors.toml" "$themes/$theme/colors.toml"
   printf 'still\n' >"$themes/$theme/backgrounds/1-sky.webp"
   printf 'still\n' >"$themes/$theme/backgrounds/2-road.webp"
   printf 'intro\n' >"$themes/$theme/backgrounds/intros/2-road.mp4"
@@ -40,9 +40,9 @@ cat >"$commands/collie-restart-niri" <<'STUB'
 #!/bin/bash
 echo "hypr-reload" >>"$TEST_LOG"
 STUB
-cat >"$commands/hyprctl" <<'STUB'
+cat >"$commands/collie-wm-animations-off" <<'STUB'
 #!/bin/bash
-printf '{"bool":%s}\n' "${TEST_ANIMATIONS:-true}"
+[[ ${TEST_ANIMATIONS:-true} == false ]]
 STUB
 cat >"$commands/collie-shell" <<'STUB'
 #!/bin/bash
@@ -106,7 +106,7 @@ if [[ $1 == intro && -n ${TEST_RELEASE:-} ]]; then
   exit 1
 fi
 STUB
-chmod +x "$commands/collie-restart-niri" "$commands/hyprctl" "$commands/collie-shell" "$commands/owe"
+chmod +x "$commands/collie-restart-niri" "$commands/collie-wm-animations-off" "$commands/collie-shell" "$commands/owe"
 
 # COLLIE_THEME_WAIT=1 keeps the retints from running on behind the switch,
 # where they would still be writing into $test_tmp as it is removed.

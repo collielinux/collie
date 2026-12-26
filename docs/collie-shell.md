@@ -74,7 +74,7 @@ no checkout to delete. Add, Clone, and Remove open a terminal so their warning,
 editor, confirmation, and output stay visible.
 
 Cloning `collie.clock`, for example, creates and switches to
-`~/.config/collie/plugins/<username>.clock/` (e.g. `dhh.clock`), names it
+`~/.config/collie/plugins/<username>.clock/` (e.g. `rex.clock`), names it
 `My Clock`, and preserves the built-in IPC identity so existing shortcuts keep
 working. The username prefix keeps a shared clone from colliding with anyone
 else's. Saving files in any installed plugin reloads its code automatically,
@@ -403,7 +403,7 @@ size-vertical   = 30   # left/right bar width at base-size 12
 
 Set `scale-with-font = false` to keep those bar sizes as fixed pixels.
 
-A panel with a camera cutout (a notch) at its top keeps a top bar out of it: the bar is never shorter than the cutout, and its three center sections sit beside the right one. Collie knows no panel's cutout itself; the platform's own package describes them in `/usr/share/omarchy-platform/display-cutouts.json`, a fixed path no environment variable moves (see [file-layout.md](file-layout.md#platform-root)):
+A panel with a camera cutout (a notch) at its top keeps a top bar out of it: the bar is never shorter than the cutout, and its three center sections sit beside the right one. Collie knows no panel's cutout itself; the platform's own package describes them in `/usr/share/collie-platform/display-cutouts.json`, a fixed path no environment variable moves (see [file-layout.md](file-layout.md#platform-root)):
 
 ```json
 { "panels": [ { "connector": "eDP", "width": 3024, "height": 1964, "top": 64 } ] }

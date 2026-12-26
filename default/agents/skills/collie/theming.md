@@ -7,7 +7,7 @@ Read this before changing themes, backgrounds, fonts, or theme colors.
 ```bash
 collie theme list              # Show available themes
 collie theme current           # Show current theme
-collie theme set <name>        # Apply theme ("Tokyo Night" and "tokyo-night" both work)
+collie theme set <name>        # Apply theme ("Catppuccin Latte" and "catppuccin-latte" both work)
 collie theme bg next           # Cycle background
 collie theme install <url>     # Install from git repo
 ```

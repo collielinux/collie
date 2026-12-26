@@ -22,8 +22,7 @@ PROGRESS_ICON_ESCAPE=$'\033''\[[0-9;?]*[A-Za-z]'
 
 # The icon uses half-block glyphs, scaled to the terminal's actual cell aspect
 # ratio so its square silhouette stays square. No graphics protocol is needed.
-# Coordinates follow the 15 x 15 grid of Collie's icon.svg. Each segment
-# paints the full stroke width, starting at the bottom middle of the outer ring.
+# Coordinates are on a 15 x 15 grid that holds the C of Collie's icon.txt.
 ICON_WIDTH=30
 ICON_COLUMN=2
 ICON_HEIGHT=15
@@ -128,48 +127,42 @@ progress_icon_pixel() {
 }
 
 progress_icon_build() {
-  local scale="$1" x y row
+  local scale="$1" x y row inset
   local -a mask=(
-    111111111111111
-    100000010000001
-    101111110001101
-    101000000000101
-    101000000000101
-    101000000000101
-    101000000000101
-    111000000000101
-    101000000000101
-    101000000000101
-    101000000000101
-    101000000000101
-    101111111111101
-    100000010000001
-    111111110111111
+    000011111111000
+    000011111111000
+    001111111111110
+    001111111111110
+    001111000000000
+    001111000000000
+    001111000000000
+    001111000000000
+    001111000000000
+    001111000000000
+    001111111111110
+    001111111111110
+    000011111111000
+    000011111111000
+    000000000000000
   )
   progress_icon_column "$scale"
   ICON_WIDTH=$((15 * ICON_COLUMN))
   ICON_HEIGHT=$(((15 * scale + 1) / 2))
   ICON_ORDER=() ICON_TRACE=() ICON_FILL=()
   ICON_DRAWN=0
-  # Start at the bottom middle, follow the outer left edge to the top cross,
-  # then descend into the inner shape. Fill its two bridges as we reach them.
-  progress_icon_segment "$scale" 7 14 0 14
-  progress_icon_segment "$scale" 0 14 0 0
-  progress_icon_segment "$scale" 0 0 7 0
-  progress_icon_segment "$scale" 7 0 7 2
-  progress_icon_segment "$scale" 7 2 2 2
-  progress_icon_segment "$scale" 2 2 2 7
-  progress_icon_segment "$scale" 2 7 0 7
-  progress_icon_segment "$scale" 2 7 2 12
-  progress_icon_segment "$scale" 2 12 7 12
-  progress_icon_segment "$scale" 7 12 7 14
-  progress_icon_segment "$scale" 7 12 12 12
-  progress_icon_segment "$scale" 12 12 12 2
-  progress_icon_segment "$scale" 12 2 11 2
-  # Finish from the top cross: right along the outside, down, then left.
-  progress_icon_segment "$scale" 7 0 14 0
-  progress_icon_segment "$scale" 14 0 14 14
-  progress_icon_segment "$scale" 14 14 9 14
+  # Sweep the thick stroke as a pen would draw a C: along the top arm to the
+  # left, down the back, then along the bottom arm. The arms' ends are cut in.
+  for ((x=13; x>=2; x--)); do
+    inset=$((x < 4 || x > 11 ? 2 : 0))
+    progress_icon_segment "$scale" "$x" "$inset" "$x" 3
+  done
+  for ((y=4; y<10; y++)); do
+    progress_icon_segment "$scale" 2 "$y" 5 "$y"
+  done
+  for ((x=2; x<=13; x++)); do
+    inset=$((x < 4 || x > 11 ? 2 : 0))
+    progress_icon_segment "$scale" "$x" 10 "$x" "$((13 - inset))"
+  done
   ICON_STEPS=${#ICON_ORDER[@]}
   for ((y=0; y<15 * scale; y++)); do
     row=${mask[y / scale]}
@@ -180,19 +173,19 @@ progress_icon_build() {
 }
 
 # Append one cell with independently colored upper/lower pixels. This also
-# handles a green tracing tip sharing a cell with the still-dark outline.
+# handles an orange tracing tip sharing a cell with the still-dark outline.
 progress_icon_cell() {
   local pixel="$1" drawn="$2" solid="$3" upper=0 lower=0 step
   if (( solid )); then
-    (( ICON_FILL[pixel] )) && upper=32
-    (( ${ICON_FILL[pixel + ICON_WIDTH]:-0} )) && lower=32
+    (( ICON_FILL[pixel] )) && upper=34
+    (( ${ICON_FILL[pixel + ICON_WIDTH]:-0} )) && lower=34
   else
     step=${ICON_TRACE[pixel]:-0}
     (( step > 0 )) && upper=90
-    (( step > 0 && step <= drawn )) && upper=32
+    (( step > 0 && step <= drawn )) && upper=34
     step=${ICON_TRACE[pixel + ICON_WIDTH]:-0}
     (( step > 0 )) && lower=90
-    (( step > 0 && step <= drawn )) && lower=32
+    (( step > 0 && step <= drawn )) && lower=34
   fi
   if (( upper == 0 && lower == 0 )); then
     ICON_FRAME+="${PROGRESS_ICON_RESET} "
@@ -206,8 +199,8 @@ progress_icon_cell() {
     ICON_FRAME+="${PROGRESS_ICON_CSI}${upper};$((lower + 10))m▀"
   else
     # The VT reads bright backgrounds (100-107) as normal ones (40-47), so the
-    # grey half under a green tip would vanish. The bright half is always the
-    # foreground: green over grey is grey ▄ on green.
+    # grey half under an orange tip would vanish. The bright half is always the
+    # foreground: orange over grey is grey ▄ on orange.
     ICON_FRAME+="${PROGRESS_ICON_CSI}${lower};$((upper + 10))m▄"
   fi
 }
@@ -319,7 +312,7 @@ progress_icon_frame() {
   progress_icon_render "$ICON_DISPLAY_PM"
 
   printf '%s%d;1H' "$PROGRESS_ICON_CSI" "$((ICON_TOP + ICON_HEIGHT + 1))"
-  progress_icon_line "${PROGRESS_ICON_CSI}32m$((ICON_DISPLAY_PM / 10))%"
+  progress_icon_line "${PROGRESS_ICON_CSI}34m$((ICON_DISPLAY_PM / 10))%"
   progress_icon_line ""
   if [[ -n $status ]]; then
     progress_icon_truncate shown_status "$status"

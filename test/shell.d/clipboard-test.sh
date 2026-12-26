@@ -96,13 +96,13 @@ assertDeepEqual(
 )
 
 assertDeepEqual(
-  clipboard.displayRows([{ type: 'text', text: 'file:///home/dhh/Videos/screenrecording-2026-05-29_13-56-43-720p.gif\n' }], '', 50)[0],
+  clipboard.displayRows([{ type: 'text', text: 'file:///home/rex/Videos/screenrecording-2026-05-29_13-56-43-720p.gif\n' }], '', 50)[0],
   {
     entryType: 'file',
-    fullText: '/home/dhh/Videos/screenrecording-2026-05-29_13-56-43-720p.gif',
+    fullText: '/home/rex/Videos/screenrecording-2026-05-29_13-56-43-720p.gif',
     previewText: 'screenrecording-2026-05-29_13-56-43-720p.gif',
-    previewImage: '/home/dhh/Videos/screenrecording-2026-05-29_13-56-43-720p.gif',
-    path: '/home/dhh/Videos/screenrecording-2026-05-29_13-56-43-720p.gif',
+    previewImage: '/home/rex/Videos/screenrecording-2026-05-29_13-56-43-720p.gif',
+    path: '/home/rex/Videos/screenrecording-2026-05-29_13-56-43-720p.gif',
     mime: 'text/plain',
     index: 0
   },
@@ -110,13 +110,13 @@ assertDeepEqual(
 )
 
 assertDeepEqual(
-  clipboard.displayRows([{ type: 'text', text: 'file:///home/dhh/One.txt\nfile:///home/dhh/Two.txt\n' }], '', 50)[0].previewText,
+  clipboard.displayRows([{ type: 'text', text: 'file:///home/rex/One.txt\nfile:///home/rex/Two.txt\n' }], '', 50)[0].previewText,
   '2 files',
   'clipboard display rows summarize multiple file uri entries'
 )
 
 assertDeepEqual(
-  clipboard.displayRows([{ type: 'text', text: 'file:///home/dhh/Videos/demo.mp4\n' }], '', 50)[0].previewImage,
+  clipboard.displayRows([{ type: 'text', text: 'file:///home/rex/Videos/demo.mp4\n' }], '', 50)[0].previewImage,
   '',
   'clipboard display rows do not preview video file uri entries inline'
 )
@@ -143,7 +143,7 @@ assert(
 )
 
 const hugeFileList = []
-for (let i = 0; i < 5000; i++) hugeFileList.push('file:///home/dhh/clip-' + i + '.mp4')
+for (let i = 0; i < 5000; i++) hugeFileList.push('file:///home/rex/clip-' + i + '.mp4')
 const hugeFileRow = clipboard.displayRows([{ type: 'text', text: hugeFileList.join('\n') + '\n' }], '', 50)[0]
 assert(
   hugeFileRow.entryType === 'file' && hugeFileRow.fullText.split('\n').every(path => path.endsWith('.mp4')),
@@ -207,7 +207,7 @@ SH
 
 cat >"$TMPDIR/bin/snip" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >"$OMASNAP_OUT"
+printf '%s\n' "$*" >"$SNIP_OUT"
 SH
 
 chmod +x "$TMPDIR/bin/wl-copy" "$TMPDIR/bin/wl-paste" "$TMPDIR/bin/wtype" "$TMPDIR/bin/collie-launch-browser" "$TMPDIR/bin/collie-launch-editor" "$TMPDIR/bin/snip"
@@ -428,8 +428,8 @@ pass "clipboard open helper opens text entries in editor"
 [[ $(<"$TMPDIR/editor-path") == "$TMPDIR"/state/collie/clipboard-open/clipboard.*.txt ]] || fail "clipboard open helper writes text entries to a temporary file"
 pass "clipboard open helper writes text entries to a temporary file"
 
-OMASNAP_OUT="$TMPDIR/snip" HOME="$TMPDIR/home" PATH="$TMPDIR/bin:$PATH" \
+SNIP_OUT="$TMPDIR/snip" HOME="$TMPDIR/home" PATH="$TMPDIR/bin:$PATH" \
   "$ROOT/bin/collie-clipboard-open" --history-index 2
 
-[[ $(<"$TMPDIR/snip") == "--notify $TMPDIR/image.png" ]] || fail "clipboard open helper opens image entries in Omasnap"
-pass "clipboard open helper opens image entries in Omasnap"
+[[ $(<"$TMPDIR/snip") == "--notify $TMPDIR/image.png" ]] || fail "clipboard open helper opens image entries in Snip"
+pass "clipboard open helper opens image entries in Snip"

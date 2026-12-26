@@ -81,13 +81,13 @@ A new family is named `aarch64-<family>` (e.g. `aarch64-qualcomm`, `aarch64-n1x`
 Ask a helper; don't read `uname -m` or the device tree in feature code:
 
 - `collie-hw-x86` / `collie-hw-aarch64` - the CPU architecture. Use them for binary and ABI availability: a package with no aarch64 build, an x86 guest VM, multilib.
-- `collie-hw-aarch64-apple`, `collie-hw-aarch64-qualcomm`, `collie-hw-aarch64-n1x`, `collie-hw-aarch64-gb10` (one per family) - built on `collie-hw-platform`, image-build aware. Use them for hardware behaviour that the whole family shares; a single model's quirks stay behind `collie-hw-match` on its DMI name, or behind `collie-hw-match-device-tree` on its device-tree compatible string where models share a DMI name. `collie-hw-apple-silicon` and `collie-hw-n1x` are hidden aliases kept for the omarchy-mac packages and older N1x images; don't use them in new code.
+- `collie-hw-aarch64-apple`, `collie-hw-aarch64-qualcomm`, `collie-hw-aarch64-n1x`, `collie-hw-aarch64-gb10` (one per family) - built on `collie-hw-platform`, image-build aware. Use them for hardware behaviour that the whole family shares; a single model's quirks stay behind `collie-hw-match` on its DMI name, or behind `collie-hw-match-device-tree` on its device-tree compatible string where models share a DMI name. `collie-hw-apple-silicon` and `collie-hw-n1x` are hidden aliases kept for the collie-mac packages and older N1x images; don't use them in new code.
 
 Where platform code lives:
 
 - Packages: `install/collie-base.packages` for everyone, `install/collie-aarch64.packages` for every ARM machine, `install/collie-<platform>.packages` for one family, and base packages with no aarch64 build in `install/collie-x86_64-only.packages`. `collie-pkg-defaults` composes them.
 - Pacman templates: `default/pacman/` for x86, `default/pacman/<platform>/` for each ARM platform.
-- Hardware setup: `install/hardware/<vendor-or-family>/`, gated by a predicate. `install/hardware/apple/` holds Intel Mac quirks; Apple Silicon's own setup ships in the omarchy-mac packages.
+- Hardware setup: `install/hardware/<vendor-or-family>/`, gated by a predicate. `install/hardware/apple/` holds Intel Mac quirks; Apple Silicon's own setup ships in the collie-mac packages.
 - Boot chains Collie can't drive generically: a platform package behind `collie-lifecycle-dispatch` ([`docs/lifecycle-dispatch.md`](docs/lifecycle-dispatch.md)). Platforms that boot Limine with UKIs like x86 keep the generic path.
 
 The experience should be the same on every platform. When a package or feature is missing or broken on one, the default is to get it fixed upstream (an aarch64 build, a bug report, a patch to the maintainer) and leave the gap visible meanwhile, not to paper over it. When asked for a platform workaround, say so and propose the upstream fix first. Hiding a menu entry or skipping a package is fine only for things that can't exist there (an x86 guest VM, an x86-only proprietary binary). Alternative packages and platform-only replacements are a last resort, used only when upstream can't or won't fix it, with the reason written next to the code.
@@ -132,7 +132,7 @@ Exceptions are allowed for migration and package-helper scripts where the helper
 
 # Keybindings
 
-- Default hotkeys follow the planes described in the Collie manual's hotkey chapter (`https://omarchy.org/manual/`). Pick the plane from what the binding does, never move an existing binding to make room for a new one, and use `Alt` only for a variant of the same binding without it. Hold new and changed bindings in review to the same rules.
+- Default hotkeys follow the planes of the Omarchy manual's hotkey chapter (`https://omarchy.org/manual/`), which Collie inherited. Pick the plane from what the binding does, never move an existing binding to make room for a new one, and use `Alt` only for a variant of the same binding without it. Hold new and changed bindings in review to the same rules.
 
 # Config Structure
 

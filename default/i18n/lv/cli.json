@@ -280,7 +280,7 @@
   "setupForm.passwordPrompt": "Parole> ",
   "setupForm.timezoneHeader": "Laika josla",
   "setupForm.usernameInvalid": "Lietotājvārdā drīkst būt tikai burti un cipari, bez atstarpēm",
-  "setupForm.usernamePlaceholder": "Burti un cipari bez atstarpēm (piem., dhh)",
+  "setupForm.usernamePlaceholder": "Burti un cipari bez atstarpēm (piem., rex)",
   "setupForm.usernamePrompt": "Lietotājvārds> ",
   "setupForm.usernameReserved": "Šis lietotājvārds ir rezervēts sistēmai",
   "setupForm.usernameTaken": "Šāds lietotājvārds šajā datorā jau ir",

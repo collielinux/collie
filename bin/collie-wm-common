@@ -20,7 +20,7 @@ wm_kdl_quote() {
 }
 
 wm_niri_running() {
-  [[ -n ${NIRI_SOCKET:-} ]] && command -v niri >/dev/null 2>&1
+  [[ -n ${NIRI_SOCKET:-} ]] && collie-cmd-present niri
 }
 
 wm_outputs_json() {

@@ -2,7 +2,7 @@
 
 # collie:summary=Apply an Collie theme
 # collie:args=<theme-name>
-# collie:examples=collie theme list | collie theme set "Tokyo Night"
+# collie:examples=collie theme list | collie theme set "Catppuccin Latte"
 
 if [[ -z $1 ]]; then
   echo "Usage: collie-theme-set <theme-name>"

@@ -50,7 +50,7 @@ PACKAGED_PATH=/usr/bin/collie-dns
 # %wheel rule answers yes to for everything; the long listing prints the matched
 # entry's tags, so !authenticate is the grant in etc/sudoers.d/collie-dns and
 # nothing else. Listing runs nothing and, under -n, prompts for nothing, so a
-# machine whose omarchy-settings predates that file falls through to polkit
+# machine whose collie-settings predates that file falls through to polkit
 # instead of dying on a password prompt it has no terminal to show.
 sudo_grants_passwordless() {
   sudo -n -l -l "$PACKAGED_PATH" "$@" 2>/dev/null | grep -q '!authenticate'

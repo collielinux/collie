@@ -424,7 +424,7 @@ if in_world on-a-mac "$ROOT/bin/collie-hw-aarch64-apple"; then
 fi
 pass "the Apple predicate follows the image target"
 
-# omarchy-mac's packages and units still call the predicate by its old name.
+# collie-mac's packages and units still call the predicate by its old name.
 in_world x86-host "$ROOT/bin/collie-hw-apple-silicon" || fail "the old Apple predicate name accepts an Apple image build"
 if in_world on-a-mac "$ROOT/bin/collie-hw-apple-silicon"; then
   fail "the old Apple predicate name rejects a plain aarch64 image built on a Mac"

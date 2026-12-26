@@ -76,7 +76,7 @@ for platform in x86 aarch64; do
 done
 rm -f "$tmp/fail-with"
 
-# Apple with omarchy-mac-boot: each operation runs its entrypoint with the
+# Apple with collie-mac-boot: each operation runs its entrypoint with the
 # caller's arguments, a cleared environment and a fixed PATH.
 export CALLER_SECRET=leak
 for operation in "${operations[@]}"; do
@@ -96,7 +96,7 @@ on aarch64-apple "$full" provision-commit || status=$?
 rm -f "$tmp/fail-with"
 pass "apple: each operation runs the boot package's entrypoint with its arguments and status"
 
-# Apple without omarchy-mac-boot: required operations fail naming the package
+# Apple without collie-mac-boot: required operations fail naming the package
 # and entrypoint; optional ones are no-ops.
 for operation in "${operations[@]}"; do
   status=0
@@ -107,27 +107,27 @@ for operation in "${operations[@]}"; do
       fail "apple: optional $operation resolves to nothing without the boot package" "$output"
   else
     (( status == 3 )) || fail "apple: required $operation fails with status 3 without the boot package" "status: $status"
-    [[ $output == "Error: $operation on aarch64-apple needs omarchy-mac-boot, which provides /usr/lib/omarchy/mac-boot/$operation; it is not installed" ]] ||
+    [[ $output == "Error: $operation on aarch64-apple needs collie-mac-boot, which provides /usr/lib/collie/mac-boot/$operation; it is not installed" ]] ||
       fail "apple: required $operation names the missing package and entrypoint" "$output"
     status=0
     on aarch64-apple "$empty" --resolve "$operation" >/dev/null 2>&1 || status=$?
     (( status == 3 )) || fail "apple: required $operation does not resolve without the boot package" "status: $status"
   fi
 done
-pass "apple: without omarchy-mac-boot required operations fail with a clear message and optional ones are no-ops"
+pass "apple: without collie-mac-boot required operations fail with a clear message and optional ones are no-ops"
 
-# An installed omarchy-mac-boot that predates an operation is named with its
+# An installed collie-mac-boot that predates an operation is named with its
 # version, as an update away rather than missing.
 older=$tmp/older
-mkdir -p "$older/usr/lib/omarchy/mac-boot" "$older/var/lib/pacman/local/omarchy-mac-boot-20260921-10"
+mkdir -p "$older/usr/lib/collie/mac-boot" "$older/var/lib/pacman/local/collie-mac-boot-20260921-10"
 for operation in "${operations[@]}"; do
   [[ " ${apple_optional[*]} " == *" $operation "* ]] && continue
   status=0
   output=$(on aarch64-apple "$older" "$operation" 2>&1) || status=$?
-  (( status == 1 )) && [[ $output == "Error: $operation on aarch64-apple needs /usr/lib/omarchy/mac-boot/$operation, which omarchy-mac-boot 20260921-10 does not provide; update omarchy-mac-boot" ]] ||
-    fail "apple: an omarchy-mac-boot without $operation is named with its version" "status $status: $output"
+  (( status == 1 )) && [[ $output == "Error: $operation on aarch64-apple needs /usr/lib/collie/mac-boot/$operation, which collie-mac-boot 20260921-10 does not provide; update collie-mac-boot" ]] ||
+    fail "apple: a collie-mac-boot without $operation is named with its version" "status $status: $output"
 done
-pass "apple: an installed omarchy-mac-boot that lacks a required operation fails asking for its update"
+pass "apple: an installed collie-mac-boot that lacks a required operation fails asking for its update"
 
 # An entrypoint anyone but root could have changed never runs, optional or not.
 untrusted() {
@@ -137,7 +137,7 @@ untrusted() {
     fail "apple: $description is refused"
   fi
   [[ ! -e $tmp/ran ]] || fail "apple: $description never runs"
-  [[ $output == *"refusing /usr/lib/omarchy/mac-boot/$operation"* ]] || fail "apple: $description is named" "$output"
+  [[ $output == *"refusing /usr/lib/collie/mac-boot/$operation"* ]] || fail "apple: $description is named" "$output"
   if on aarch64-apple "$full" --resolve "$operation" >/dev/null 2>&1; then
     fail "apple: $description does not resolve"
   fi
@@ -152,7 +152,7 @@ chmod o+w "$full/$implementation/provision-commit"
 untrusted "a world-writable entrypoint" provision-commit
 
 install_implementation "$full"
-chmod o+w "$full/usr/lib/omarchy"
+chmod o+w "$full/usr/lib/collie"
 untrusted "an entrypoint in a world-writable directory" provision-verify
 
 install_implementation "$full"
@@ -212,7 +212,7 @@ if unshare --user --map-root-user true 2>/dev/null; then
   status=0
   output=$(COLLIE_LIFECYCLE_ROOT="$full" unshare --user --map-root-user "$tmp/rootbin/collie-lifecycle-dispatch" reset-prepare 2>&1) ||
     status=$?
-  (( status != 0 )) && [[ ! -e $tmp/ran && $output != *"$tmp"* && $output == *" /usr/lib/omarchy/mac-boot/reset-prepare"* ]] ||
+  (( status != 0 )) && [[ ! -e $tmp/ran && $output != *"$tmp"* && $output == *" /usr/lib/collie/mac-boot/reset-prepare"* ]] ||
     fail "root ignores a fixture root in its environment" "status $status: $output"
   pass "root ignores fixture roots when resolving an operation"
 
@@ -230,7 +230,7 @@ fi
 # ── setup and app-install operations ─────────────────────────────────────────
 
 # System and user setup, the app-install hooks and the fingerprint hooks resolve
-# in omarchy-mac's directory on a Mac, never in omarchy-mac-boot's, and are
+# in collie-mac's directory on a Mac, never in collie-mac-boot's, and are
 # optional everywhere.
 setup_operations=(setup-system setup-user post-install pre-remove enable-fingerprint disable-fingerprint)
 user_operations=(setup-user post-install pre-remove)
@@ -273,13 +273,13 @@ pass "x86 and plain aarch64: setup and app-install operations are no-ops, even w
 for operation in "${setup_operations[@]}"; do
   rm -f "$tmp/ran"
   resolved=$(on aarch64-apple "$with_mac" --resolve "$operation") && [[ $resolved == "$with_mac/$setup_implementation/$operation" ]] ||
-    fail "apple: $operation resolves to omarchy-mac's entrypoint" "$resolved"
+    fail "apple: $operation resolves to collie-mac's entrypoint" "$resolved"
   output=$(on aarch64-apple "$empty" "$operation" 2>&1) && [[ -z $output ]] ||
-    fail "apple: $operation is a no-op without omarchy-mac" "$output"
+    fail "apple: $operation is a no-op without collie-mac" "$output"
   output=$(on aarch64-apple "$boot_only" "$operation" 2>&1) && [[ -z $output && ! -e $tmp/ran ]] ||
-    fail "apple: $operation never runs from omarchy-mac-boot's directory" "$output"
+    fail "apple: $operation never runs from collie-mac-boot's directory" "$output"
 done
-pass "apple: setup and the app-install hooks resolve in omarchy-mac's directory, and are no-ops without omarchy-mac"
+pass "apple: setup and the app-install hooks resolve in collie-mac's directory, and are no-ops without collie-mac"
 
 session=(CALLER_SECRET=leak HOME=/home/owner USER=owner XDG_RUNTIME_DIR=/run/user/1000 XDG_CONFIG_HOME=/home/owner/.cfg
   XDG_STATE_HOME=/home/owner/.st XDG_DATA_HOME=/home/owner/.data DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus COLLIE_PATH=/usr/share/collie)
@@ -290,7 +290,7 @@ env -u WAYLAND_DISPLAY "${session[@]}" COLLIE_PROC_ROOT="$tmp/aarch64-apple/proc
 [[ $(grep -Ev '^(_|PWD|OLDPWD|SHLVL)=' "$tmp/env" | sort) == "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin" ]] ||
   fail "apple: setup-system gets PATH alone" "$(cat "$tmp/env")"
 expected=$(printf '%s\n' DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus HOME=/home/owner COLLIE_PATH=/usr/share/collie \
-  PATH=/usr/local/sbin:/usr/local/bin:/usr/bin USER=owner XDG_CONFIG_HOME=/home/owner/.cfg XDG_RUNTIME_DIR=/run/user/1000 XDG_STATE_HOME=/home/owner/.st)
+  PATH=/usr/local/sbin:/usr/local/bin:/usr/bin USER=owner XDG_CONFIG_HOME=/home/owner/.cfg XDG_RUNTIME_DIR=/run/user/1000 XDG_STATE_HOME=/home/owner/.st | sort)
 for invocation in "setup-user" "post-install steam" "pre-remove steam"; do
   rm -f "$tmp/ran"
   env -u WAYLAND_DISPLAY "${session[@]}" COLLIE_PROC_ROOT="$tmp/aarch64-apple/proc" COLLIE_LIFECYCLE_ROOT="$with_mac" \
@@ -311,7 +311,7 @@ rm -f "$tmp/ran"
 if output=$(on aarch64-apple "$with_mac" setup-user 2>&1); then
   fail "apple: a world-writable setup entrypoint is refused"
 fi
-[[ ! -e $tmp/ran && $output == *"refusing /usr/lib/omarchy/mac/setup-user"* ]] ||
+[[ ! -e $tmp/ran && $output == *"refusing /usr/lib/collie/mac/setup-user"* ]] ||
   fail "apple: a world-writable setup entrypoint never runs" "$output"
 chmod o-w "$with_mac/$setup_implementation/setup-user"
 pass "apple: a setup entrypoint that fails the trust rules never runs"

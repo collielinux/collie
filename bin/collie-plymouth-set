@@ -205,8 +205,8 @@ run_root_transaction() {
       progress_box.png
     )
     plymouth_default_assets=("${plymouth_theme_assets[@]}" logos/collie.png)
-    sddm_theme_assets=(Main.qml bullet.png entry-failed.png entry.png lock-failed.png lock.png logo.png)
-    sddm_default_assets=("${sddm_theme_assets[@]}" metadata.desktop theme.conf)
+    sddm_theme_assets=(Main.qml logo.png)
+    sddm_default_assets=("${sddm_theme_assets[@]}" background.jpg metadata.desktop theme.conf)
 
     plymouth_assets=()
     sddm_assets=()
@@ -293,18 +293,12 @@ run_root_transaction() {
 
       copy_trusted_file "$source_root/default/sddm/collie/Main.qml" "$sddm_stage/Main.qml"
       sed -i \
-        -e "s/#1a1b26/#__COLLIE_SDDM_BG__/g" \
+        -e "s/#2c2525/#__COLLIE_SDDM_BG__/g" \
         -e "s/#ffffff/#__COLLIE_SDDM_TEXT__/g" \
         -e "s/#__COLLIE_SDDM_BG__/#$bg_hex/g" \
         -e "s/#__COLLIE_SDDM_TEXT__/#$text_hex/g" \
         "$sddm_stage/Main.qml"
 
-      for asset in bullet.png entry.png lock.png; do
-        cp --reflink=never -- "$plymouth_stage/$asset" "$sddm_stage/$asset"
-      done
-      for asset in entry lock; do
-        magick "$plymouth_stage/$asset.png" -channel RGB +level-colors "#f7768e","#f7768e" "$sddm_stage/$asset-failed.png"
-      done
       chown -R 0:0 -- "$staging_dir"
       find "$staging_dir" -type f -exec chmod 0600 -- {} +
     elif (( ${#sddm_assets[@]} )); then

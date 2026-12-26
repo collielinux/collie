@@ -6,13 +6,11 @@ contribute a fix upstream.
 Collie lives at https://github.com/collielinux/collie. Route requests to the
 right place:
 
-- **Verified bugs** -> GitHub issues. Issues are for validated bugs only, not
-  support requests.
-- **Feature ideas and suggestions** ->
-  https://github.com/omacom/omarchy/discussions/categories/suggestions
-- **Support and "is this a bug?" questions** -> the Discord community at
-  https://omarchy.org/discord. Start here when the problem isn't clearly a bug
-  in Collie itself.
+- **Bugs, ideas and support questions** -> GitHub issues at
+  https://github.com/collielinux/collie/issues. Say plainly when it isn't clear that
+  the problem is a bug in Collie itself.
+- **Security vulnerabilities** -> privately, at
+  https://github.com/collielinux/collie/security/advisories/new.
 
 ## Filing a Good Bug Report
 

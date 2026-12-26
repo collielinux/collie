@@ -67,7 +67,7 @@ if [[ -z $state ]]; then
 fi
 
 if collie-hw-aarch64-apple; then
-  echo "On Apple Silicon the omarchy-mac package sets the keyboard's mode." >&2
+  echo "On Apple Silicon the collie-mac package sets the keyboard's mode." >&2
   exit 1
 fi
 

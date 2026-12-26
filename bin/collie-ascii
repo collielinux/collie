@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# collie:summary=Render text as ASCII art in the font the Collie logo is drawn in
+# collie:summary=Render text as ASCII art in the Delta Corps Priest 1 font
 # collie:args=[text...]
 # collie:examples=collie ascii Collie | collie ascii "Hello there"
 
@@ -10,8 +10,8 @@ usage() {
   cat <<'EOF'
 Usage: collie-ascii [text...]
 
-Renders text as ASCII art in Delta Corps Priest 1, the FIGlet font the Collie
-logo is drawn in. Reads the text from stdin when given none.
+Renders text as ASCII art in Delta Corps Priest 1, a FIGlet font. Reads
+the text from stdin when given none.
 
 Options:
       --help  Show this help

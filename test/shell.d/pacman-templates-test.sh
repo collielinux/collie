@@ -53,9 +53,9 @@ for platform in $platforms; do
       fail "$platform has a $channel template and mirrorlist"
     list=$(repos "$templates" "$channel") || fail "$platform $channel: pacman reads the template"
     case $platform in
-      x86) expected="collie core extra multilib " ;;
-      aarch64) expected="collie core extra alarm " ;;
-      aarch64-apple) expected="collie asahi-alarm core extra alarm " ;;
+      x86) expected="collie omarchy core extra multilib " ;;
+      aarch64) expected="collie omarchy core extra alarm " ;;
+      aarch64-apple) expected="collie omarchy core extra alarm " ;;
     esac
     [[ $list == "$expected" ]] || fail "$platform $channel: repositories in order" "$list"
     # $arch stays literal: pacman fills it in on the machine.
@@ -191,7 +191,7 @@ upgrade = 'step:pacman -Syyuu --noconfirm'
 if channel in ('stable', 'rc'):
   # The -dev pair is edge's: an old build of it in a stable or rc repository is
   # left to the channel switch's swap.
-  upgrade += ' --ignore omarchy-dev,omarchy-settings-dev'
+  upgrade += ' --ignore collie-desktop-dev,collie-settings-dev'
 transaction = events.index(upgrade)
 assert events.index(expected[-1]) < hook < transaction, events
 PY

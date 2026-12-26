@@ -15,7 +15,7 @@ cat >"$stub_bin/checkupdates" <<'SH'
 #!/bin/bash
 case "${TEST_CHECKUPDATES:-updates}" in
   updates)
-    printf 'linux 6.1-1 -> 6.1-2\ncollie 4.0.0-1 -> 4.0.1-1\nomarchy-settings 4.0.0-1 -> 4.0.1-1\nomarchy-dev 4.1.0-1 -> 4.1.1-1\nomarchy-settings-dev 4.1.0-1 -> 4.1.1-1\n'
+    printf 'linux 6.1-1 -> 6.1-2\ncollie-desktop 4.0.0-1 -> 4.0.1-1\ncollie-settings 4.0.0-1 -> 4.0.1-1\ncollie-desktop-dev 4.1.0-1 -> 4.1.1-1\ncollie-settings-dev 4.1.0-1 -> 4.1.1-1\n'
     exit 0
     ;;
   none)
@@ -33,15 +33,15 @@ cat >"$stub_bin/pacman" <<'SH'
 #!/bin/bash
 case "$1" in
   -Qq)
-    case "${TEST_INSTALLED_PACKAGE:-collie}" in
-      collie)
-        [[ $2 == "collie" ]]; exit $?
+    case "${TEST_INSTALLED_PACKAGE:-collie-desktop}" in
+      collie-desktop)
+        [[ $2 == "collie-desktop" ]]; exit $?
         ;;
-      omarchy-dev)
-        [[ $2 == "omarchy-dev" ]]; exit $?
+      collie-desktop-dev)
+        [[ $2 == "collie-desktop-dev" ]]; exit $?
         ;;
       both)
-        [[ $2 == "collie" || $2 == "omarchy-dev" ]]; exit $?
+        [[ $2 == "collie-desktop" || $2 == "collie-desktop-dev" ]]; exit $?
         ;;
       none)
         exit 1
@@ -115,38 +115,38 @@ capture_checker() {
 stdout="$test_tmp/stdout"
 stderr="$test_tmp/stderr"
 
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=omarchy; then
+if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=collie-desktop; then
   status=0
 else
   status=$?
 fi
 [[ $status -eq 0 ]] || fail "update checker exits successfully when collie update is available"
-grep -q '^collie ' "$stdout" || fail "update checker prints collie updates"
-! grep -q '^omarchy-settings ' "$stdout" || fail "update checker ignores omarchy-settings updates"
+grep -q '^collie-desktop ' "$stdout" || fail "update checker prints collie updates"
+! grep -q '^collie-settings ' "$stdout" || fail "update checker ignores collie-settings updates"
 ! grep -q '^linux ' "$stdout" || fail "update checker ignores non-Collie package updates"
-! grep -q '^omarchy-dev ' "$stdout" || fail "update checker ignores omarchy-dev when collie is installed"
-pass "update checker detects installed omarchy package updates"
+! grep -q '^collie-desktop-dev ' "$stdout" || fail "update checker ignores collie-desktop-dev when collie is installed"
+pass "update checker detects installed collie-desktop package updates"
 
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=omarchy-dev; then
+if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=collie-desktop-dev; then
   status=0
 else
   status=$?
 fi
-[[ $status -eq 0 ]] || fail "update checker exits successfully when omarchy-dev update is available"
-grep -q '^omarchy-dev ' "$stdout" || fail "update checker prints omarchy-dev updates"
-! grep -q '^omarchy-settings-dev ' "$stdout" || fail "update checker ignores omarchy-settings-dev updates"
-! grep -q '^collie ' "$stdout" || fail "update checker ignores collie when omarchy-dev is installed"
-pass "update checker detects installed omarchy-dev package updates"
+[[ $status -eq 0 ]] || fail "update checker exits successfully when collie-desktop-dev update is available"
+grep -q '^collie-desktop-dev ' "$stdout" || fail "update checker prints collie-desktop-dev updates"
+! grep -q '^collie-settings-dev ' "$stdout" || fail "update checker ignores collie-settings-dev updates"
+! grep -q '^collie-desktop ' "$stdout" || fail "update checker ignores collie-desktop when collie-desktop-dev is installed"
+pass "update checker detects installed collie-desktop-dev package updates"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=both; then
   status=0
 else
   status=$?
 fi
-[[ $status -eq 0 ]] || fail "update checker prefers omarchy-dev when both packages are installed"
-grep -q '^omarchy-dev ' "$stdout" || fail "update checker prints omarchy-dev when both packages are installed"
-! grep -q '^collie ' "$stdout" || fail "update checker ignores collie when omarchy-dev is installed"
-pass "update checker prefers omarchy-dev over collie"
+[[ $status -eq 0 ]] || fail "update checker prefers collie-desktop-dev when both packages are installed"
+grep -q '^collie-desktop-dev ' "$stdout" || fail "update checker prints collie-desktop-dev when both packages are installed"
+! grep -q '^collie-desktop ' "$stdout" || fail "update checker ignores collie-desktop when collie-desktop-dev is installed"
+pass "update checker prefers collie-desktop-dev over collie"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=none; then
   status=0
@@ -155,9 +155,9 @@ else
 fi
 [[ $status -eq 1 ]] || fail "update checker exits non-zero when no Collie package is installed"
 [[ ! -s $stderr ]] || fail "update checker is quiet when no Collie package is installed"
-pass "update checker ignores systems without collie or omarchy-dev installed"
+pass "update checker ignores systems without collie or collie-desktop-dev installed"
 
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=none TEST_INSTALLED_PACKAGE=omarchy; then
+if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=none TEST_INSTALLED_PACKAGE=collie-desktop; then
   status=0
 else
   status=$?

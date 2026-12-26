@@ -15,7 +15,7 @@
 # by default.
 #
 # AVAILABLE VARIABLES:
-#   {{ background }}            - Main background color (e.g., "#1a1b26")
+#   {{ background }}            - Main background color (e.g., "#2c2525")
 #   {{ foreground }}            - Main foreground/text color
 #   {{ bright_foreground }}     - Bright foreground / cursor color
 #   {{ accent }}                - Theme accent color
@@ -32,12 +32,12 @@
 #   bin/collie-theme-set-templates.
 #
 # VARIABLE MODIFIERS:
-#   {{ variable_strip }} - Hex color without the # prefix (e.g., "1a1b26")
+#   {{ variable_strip }} - Hex color without the # prefix (e.g., "2c2525")
 #   {{ variable_rgb }}   - Decimal RGB values (e.g., "26,27,38")
 #
 # Example using modifiers:
-#   background = "{{ background }}"       -> background = "#1a1b26"
-#   background = "{{ background_strip }}" -> background = "1a1b26"
+#   background = "{{ background }}"       -> background = "#2c2525"
+#   background = "{{ background_strip }}" -> background = "2c2525"
 #   background = "rgb({{ background_rgb }})" -> background = "rgb(26,27,38)"
 #
 # ---------------------------------------------------------------------------

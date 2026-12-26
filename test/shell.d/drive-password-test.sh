@@ -231,8 +231,8 @@ chmod +x "$tmp"/bin/* "$tmp/real/cryptsetup"
 # records its arguments and is a crash point like the rest.
 fake_platform "$tmp/x86" x86
 fake_platform "$tmp/apple" aarch64-apple
-mkdir -p "$tmp/lifecycle/usr/lib/omarchy/mac-boot"
-cat >"$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots" <<SH
+mkdir -p "$tmp/lifecycle/usr/lib/collie/mac-boot"
+cat >"$tmp/lifecycle/usr/lib/collie/mac-boot/luks-slots" <<SH
 #!/bin/bash
 # --owner names the recorded owner slot, read-only; setup recorded slot 0. A Mac
 # set up before slots were recorded has none (4); a record the header doesn't
@@ -256,7 +256,7 @@ if (( count == \$(cat "$tmp/crash-at") )); then
   kill -9 \$\$
 fi
 SH
-chmod 755 "$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots"
+chmod 755 "$tmp/lifecycle/usr/lib/collie/mac-boot/luks-slots"
 chmod -R go-w "$tmp/lifecycle"
 
 export TEST_TMP=$tmp COLLIE_PATH=$ROOT XDG_STATE_HOME=$tmp/state SUDO_USER=owner COLLIE_LIFECYCLE_ROOT=$tmp/lifecycle
@@ -871,10 +871,10 @@ pass "apple: the change finishes only once the boot package recorded the owner's
 # An installed boot package older than luks-slots could not record the slot, so
 # the system disk does not change; a data drive still does.
 fixture
-mv "$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots" "$tmp/luks-slots.off"
-mkdir -p "$tmp/lifecycle/var/lib/pacman/local/omarchy-mac-boot-20260925-2"
+mv "$tmp/lifecycle/usr/lib/collie/mac-boot/luks-slots" "$tmp/luks-slots.off"
+mkdir -p "$tmp/lifecycle/var/lib/pacman/local/collie-mac-boot-20260925-2"
 if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "an Apple boot package without luks-slots fails the command"; fi
-said "which omarchy-mac-boot 20260925-2 does not provide; update omarchy-mac-boot"
+said "which collie-mac-boot 20260925-2 does not provide; update collie-mac-boot"
 said "The system disk password did not change."
 ! grep -q 'luksChangeKey\|chpasswd' "$tmp/sudo-calls" && [[ ! -e $journal ]] || fail "a boot package without luks-slots changes nothing"
 consistent "boot package without luks-slots" "$old_password"
@@ -892,7 +892,7 @@ platform=x86
 consistent "no boot package" "$new_password"
 platform=apple
 ! grep -q 'Error:' "$tmp/output" || fail "without the boot package nothing is reported" "$(cat "$tmp/output")"
-mv "$tmp/luks-slots.off" "$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots"
+mv "$tmp/luks-slots.off" "$tmp/lifecycle/usr/lib/collie/mac-boot/luks-slots"
 pass "apple: a Mac without its boot package changes its disk password and records no slot"
 
 fixture

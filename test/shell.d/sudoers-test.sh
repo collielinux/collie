@@ -237,7 +237,7 @@ chmod +x "$stub_bin/pkexec"
 # sudo answers listings the way it would with STUB_DROPIN installed beside
 # Collie's blanket %wheel rule: every command is permitted, and only the long
 # listing (-l -l) prints the tags that show the drop-in's passwordless grant.
-# STUB_DROPIN empty stands for an install whose omarchy-settings predates it,
+# STUB_DROPIN empty stands for an install whose collie-settings predates it,
 # or a user outside %wheel. Anything else is the elevation itself, logged.
 {
   echo '#!/bin/bash'

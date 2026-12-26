@@ -34,9 +34,10 @@ elif lspci | grep -qi 'nvidia'; then
 options nvidia_drm modeset=1
 EOF
 
-  # Configure mkinitcpio for early loading
+  # Configure mkinitcpio for early loading. The name has to sort before
+  # collie_hooks.conf, which reads MODULES to decide whether to drop kms.
   mkdir -p /etc/mkinitcpio.conf.d
-  cat > /etc/mkinitcpio.conf.d/nvidia.conf <<'EOF'
+  cat > /etc/mkinitcpio.conf.d/50-nvidia.conf <<'EOF'
 MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 EOF
 fi

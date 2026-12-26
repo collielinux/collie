@@ -12,7 +12,7 @@ windows=$(wm_windows_json) || exit 1
 if [[ ${1:-} == "--wait" ]]; then
   pids=$(jq -r '[.[].pid | select(. > 0)] | unique | join(",")' <<<"$windows")
   if [[ -n $pids ]]; then
-    if command -v pidwait >/dev/null 2>&1; then
+    if collie-cmd-present pidwait; then
       pidwait --euid "$UID" --pid "$pids" &
     else
       (

@@ -2,7 +2,7 @@
 
 # collie:summary=Send files to a machine on your tailnet with Taildrop
 # collie:args=<machine> [file...]
-# collie:examples=collie tailscale send dhh-fd | collie tailscale send dhh-fd ~/Downloads/notes.pdf
+# collie:examples=collie tailscale send rex-laptop | collie tailscale send rex-laptop ~/Downloads/notes.pdf
 
 set -euo pipefail
 

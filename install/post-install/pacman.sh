@@ -35,7 +35,7 @@ if (( alarm_keyring )); then
   fi
 fi
 
-# Wait for CUPS to own the file, the way omarchy-settings does, so pacman does
+# Wait for CUPS to own the file, the way collie-settings does, so pacman does
 # not turn the override into a .pacnew during ISO package installation.
 if [[ -f $COLLIE_PATH/etc-overrides/cups-cups-files.conf && -f /etc/cups/cups-files.conf ]]; then
   install -m 0640 -o root -g cups "$COLLIE_PATH/etc-overrides/cups-cups-files.conf" /etc/cups/cups-files.conf

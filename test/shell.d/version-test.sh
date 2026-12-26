@@ -10,8 +10,8 @@ trap 'rm -rf "$test_tmp"' EXIT
 stub_bin="$test_tmp/bin"
 mkdir -p "$stub_bin"
 
-# The edge channel installs collie-dev. Older builds did not declare
-# provides=(omarchy), so a query for plain collie finds nothing there.
+# The edge channel installs collie-desktop-dev. Older builds did not declare
+# provides=(collie-desktop), so a query for plain collie-desktop finds nothing there.
 cat >"$stub_bin/pacman" <<'STUB'
 #!/bin/bash
 [[ $1 == "-Q" ]] || exit 1
@@ -36,10 +36,10 @@ version() {
     "$ROOT/bin/collie-version"
 }
 
-[[ $(version omarchy) == "4.0.0-1" ]] || fail "version reports the stable package"
+[[ $(version collie-desktop) == "4.0.0-1" ]] || fail "version reports the stable package"
 pass "version reports the stable package"
 
-[[ $(version omarchy-dev) == "4.0.0-1" ]] || fail "version reports the edge package"
+[[ $(version collie-desktop-dev) == "4.0.0-1" ]] || fail "version reports the edge package"
 pass "version reports the edge package"
 
 # A checkout reports its hash instead, so packages are irrelevant there.

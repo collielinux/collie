@@ -16,7 +16,7 @@ fi
 export COLLIE_PATH
 
 # Only prepend in dev-link mode. On a production install, the binaries are
-# already on PATH as /usr/bin/collie-* via the omarchy package — prepending
+# already on PATH as /usr/bin/collie-* via the collie-desktop package — prepending
 # /usr/share/collie/bin would just be noise.
 if [ "$COLLIE_PATH" != /usr/share/collie ]; then
   case ":$PATH:" in

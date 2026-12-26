@@ -29,16 +29,16 @@ done
 boot_package() {
   local lifecycle=$1 verify=$2
   rm -rf "$lifecycle"
-  mkdir -p "$lifecycle/usr/lib/omarchy/mac-boot"
+  mkdir -p "$lifecycle/usr/lib/collie/mac-boot"
   printf '#!/bin/bash\necho update-verify >>%q\necho "the boot files do not match" >&2\nexit %s\n' "$tmp/boot-ran" "$verify" \
-    >"$lifecycle/usr/lib/omarchy/mac-boot/update-verify"
-  chmod 755 "$lifecycle"/usr/lib/omarchy/mac-boot/*
+    >"$lifecycle/usr/lib/collie/mac-boot/update-verify"
+  chmod 755 "$lifecycle"/usr/lib/collie/mac-boot/*
   chmod -R go-w "$lifecycle"
 }
 boot_package "$tmp/passing" 0
 boot_package "$tmp/failing" 9
 boot_package "$tmp/unverified" 1
-mkdir -p "$tmp/none" "$tmp/older/usr/lib/omarchy/mac-boot" "$tmp/older/var/lib/pacman/local/omarchy-mac-boot-20260921-10"
+mkdir -p "$tmp/none" "$tmp/older/usr/lib/collie/mac-boot" "$tmp/older/var/lib/pacman/local/collie-mac-boot-20260921-10"
 
 # collie update -y on platform $1 with the boot package in lifecycle root $2.
 # The platform's uname goes beside the stubbed steps, first on the PATH.
@@ -109,7 +109,7 @@ pass "apple: a failed verification fails the update, explained, with no reboot o
 # boot files were not verified and finishes, asking for no root.
 run_update aarch64-apple "$tmp/none"
 (( status == 0 )) && reboot_offered || fail "apple without the boot package: the update finishes and offers the reboot" "status $status: $(cat "$tmp/err")"
-grep -q 'update-verify on aarch64-apple needs omarchy-mac-boot' "$tmp/err" && grep -q 'The boot files were not verified' "$tmp/err" ||
+grep -q 'update-verify on aarch64-apple needs collie-mac-boot' "$tmp/err" && grep -q 'The boot files were not verified' "$tmp/err" ||
   fail "apple without the boot package: the update says the boot files were not verified" "$(cat "$tmp/err")"
 ! grep -q 'collie-lifecycle-dispatch' "$SUDO_TEST_LOG" || fail "apple without the boot package: nothing asks for root"
 pass "apple: without the boot package the update warns that the boot files were not verified"
@@ -117,6 +117,6 @@ pass "apple: without the boot package the update warns that the boot files were 
 # A boot package from before update-verify is one package update away.
 run_update aarch64-apple "$tmp/older"
 (( status == 1 )) && ! reboot_offered || fail "apple: a boot package without update-verify fails the update" "status $status: $(cat "$tmp/err")"
-grep -q 'which omarchy-mac-boot 20260921-10 does not provide; update omarchy-mac-boot' "$tmp/err" ||
+grep -q 'which collie-mac-boot 20260921-10 does not provide; update collie-mac-boot' "$tmp/err" ||
   fail "apple: a boot package without update-verify is named with its version" "$(cat "$tmp/err")"
 pass "apple: a boot package without update-verify fails the update and asks for its update"

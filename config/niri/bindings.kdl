@@ -8,7 +8,7 @@
 //
 //   binds {
 //       Super+Shift+R hotkey-overlay-title="SSH" { spawn-sh "alacritty -e ssh your-server"; }
-//       Super+Shift+F hotkey-overlay-title="File manager" { spawn-sh "collie-launch-flea"; }
+//       Super+Shift+F hotkey-overlay-title="File manager" { spawn-sh "nautilus"; }
 //   }
 //
 // Every bindable action is listed by `niri msg action --help`.

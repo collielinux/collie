@@ -20,12 +20,12 @@ cups
 cups-filters
 cups-pk-helper
 ddcutil
+discord
 disktree-bin
 docker
 docker-buildx
 docker-compose
 dosfstools
-evince
 exfatprogs
 expac
 eza
@@ -46,7 +46,6 @@ fontconfig
 ghostty
 fzf
 git
-gliff
 gnome-keyring
 gnome-themes-extra
 grim
@@ -73,7 +72,6 @@ man-db
 mariadb-libs
 mise-bin
 monologue
-moonlight-qt
 mpv
 mpv-mpris
 nautilus
@@ -99,6 +97,7 @@ collie-screensaver
 owe
 pacman-contrib
 pamixer
+papers
 pinta
 plocate
 plymouth

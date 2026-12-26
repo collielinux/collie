@@ -134,12 +134,11 @@ run_theme_set() {
 # themes the way a user would.
 run_theme_set "Catppuccin" || fail "theme set runs in a scratch home" "$(cat "$sandbox/theme-set.log")"
 
-# Each theme is held to the budget on its own: the two take different paths
-# through the hooks (Tokyo Night's VS Code extension is installed, Catppuccin's
-# is not), and a fast one must not cover for a slow one.
+# Each theme is held to the budget on its own, so a fast one does not cover for a
+# slow one: Puppy generates its VS Code theme, Catppuccin names an extension.
 declare -A best=()
 slowest_theme=""
-for theme in "Tokyo Night" "Catppuccin" "Tokyo Night" "Catppuccin"; do
+for theme in "Puppy" "Catppuccin" "Puppy" "Catppuccin"; do
   : >"$calls"
   start=$EPOCHREALTIME
   run_theme_set "$theme" || fail "theme set switches to $theme in a scratch home" "$(cat "$sandbox/theme-set.log")"

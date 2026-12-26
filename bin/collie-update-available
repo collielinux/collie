@@ -21,10 +21,10 @@ if [[ $COLLIE_PATH != "/usr/share/collie" ]]; then
 fi
 
 package=""
-if pacman -Qq omarchy-dev >/dev/null 2>&1; then
-  package=omarchy-dev
-elif pacman -Qq omarchy >/dev/null 2>&1; then
-  package=omarchy
+if pacman -Qq collie-desktop-dev >/dev/null 2>&1; then
+  package=collie-desktop-dev
+elif pacman -Qq collie-desktop >/dev/null 2>&1; then
+  package=collie-desktop
 fi
 
 if [[ -n $package ]]; then

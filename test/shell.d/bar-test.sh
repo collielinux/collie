@@ -502,15 +502,15 @@ assertDeepEqual(bar.roomLengths(40, { 2: 0.5 }), { 2: 20 }, 'a half open room is
 
 assertEqual(bar.moduleString({ id: 'custom', label: 42 }, 'label', 'fallback'), '42', 'bar stringifies module settings')
 
-assertEqual(bar.expandPath('~/module.qml', '/home/dhh'), '/home/dhh/module.qml', 'bar expands tilde paths')
-assertEqual(bar.expandPath('$HOME/module.qml', '/home/dhh'), '/home/dhh/module.qml', 'bar expands HOME paths')
+assertEqual(bar.expandPath('~/module.qml', '/home/rex'), '/home/rex/module.qml', 'bar expands tilde paths')
+assertEqual(bar.expandPath('$HOME/module.qml', '/home/rex'), '/home/rex/module.qml', 'bar expands HOME paths')
 assert(bar.customModuleSafeName('local.weather'), 'bar accepts safe custom module names')
 assert(!bar.customModuleSafeName('../escape'), 'bar rejects path traversal custom module names')
 assertEqual(bar.customModuleType({ id: 'custom', exec: 'date' }), 'command', 'bar infers command custom modules')
 assertEqual(bar.customModuleType({ id: 'custom', source: '~/Custom.qml' }), 'qml', 'bar infers qml custom modules')
 assertEqual(
-  bar.customModulePath({ id: 'local.weather' }, '/home/dhh', '/home/dhh/.config/collie'),
-  '/home/dhh/.config/collie/bar/modules/local.weather.qml',
+  bar.customModulePath({ id: 'local.weather' }, '/home/rex', '/home/rex/.config/collie'),
+  '/home/rex/.config/collie/bar/modules/local.weather.qml',
   'bar builds default custom module paths'
 )
 JS

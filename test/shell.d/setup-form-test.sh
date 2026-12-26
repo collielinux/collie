@@ -9,7 +9,7 @@ trap 'rm -r "$tmp_dir"' EXIT
 
 # gum reads its scripted answers from GUM_SCRIPT, one "status:output" line per
 # invocation, so a test spells out exactly what the human did at each screen:
-# "0:dhh" answers, "1:" is Esc, "130:" is Ctrl+C. Only the widgets that take a
+# "0:rex" answers, "1:" is Esc, "130:" is Ctrl+C. Only the widgets that take a
 # list drain stdin, matching the real ones, so the piped layouts and timezones
 # can be asserted.
 cat >"$tmp_dir/gum" <<'EOF'
@@ -194,7 +194,7 @@ pass "keyboard prompt propagates Esc and Ctrl+C without dying under set -e"
 
 # Username
 
-TAKEN_USERS=dhh run_prompt collie_prompt_username "0:Not A Username" "0:root" "0:cups-browsed" "0:dhh" "0:david"
+TAKEN_USERS=rex run_prompt collie_prompt_username "0:Not A Username" "0:root" "0:cups-browsed" "0:rex" "0:david"
 assert_status 0 "username prompt accepts a valid name"
 [[ $(field username) == "david" ]] || fail "username prompt keeps re-asking until the name is valid"
 assert_notices "username prompt explains each rejection" "Username must be alphanumeric with no spaces
@@ -265,10 +265,10 @@ catalogs="$tmp_dir/collie/default/i18n"
 mkdir -p "$catalogs/en" "$catalogs/da"
 jq '{"setupForm.usernamePrompt": .["setupForm.usernamePrompt"], "setupForm.usernameInvalid": .["setupForm.usernameInvalid"]}' "$ROOT/default/i18n/en/cli.json" >"$catalogs/en/cli.json"
 printf '{"setupForm.usernamePrompt": "Brugernavn> "}\n' >"$catalogs/da/cli.json"
-COLLIE_PATH="$tmp_dir/collie" COLLIE_FORM_LANGUAGE=da run_prompt collie_prompt_username "0:Bad Name" "0:dhh"
+COLLIE_PATH="$tmp_dir/collie" COLLIE_FORM_LANGUAGE=da run_prompt collie_prompt_username "0:Bad Name" "0:rex"
 grep -qF -- '--prompt Brugernavn> ' "$GUM_ARGS" || fail "the form speaks the caller's language" "$(cat "$GUM_ARGS")"
 assert_notices "a string the language lacks falls back to English" "Username must be alphanumeric with no spaces"
-COLLIE_PATH="$tmp_dir/collie" COLLIE_FORM_LANGUAGE=../da run_prompt collie_prompt_username "0:dhh"
+COLLIE_PATH="$tmp_dir/collie" COLLIE_FORM_LANGUAGE=../da run_prompt collie_prompt_username "0:rex"
 grep -qF -- '--prompt Username> ' "$GUM_ARGS" || fail "a language that is not a registry code means English" "$(cat "$GUM_ARGS")"
 pass "the form's text comes from Collie's catalogs in the caller's language, English filling in"
 

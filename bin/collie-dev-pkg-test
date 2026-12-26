@@ -3,7 +3,7 @@
 # collie:summary=Build and install an Collie package from a local checkout
 # collie:group=dev
 # collie:args=[package-name] [path-to-checkout]
-# collie:examples=collie dev pkg-test | collie dev pkg-test omarchy-dev ~/Work/collie/omarchy-installer
+# collie:examples=collie dev pkg-test | collie dev pkg-test collie-desktop-dev ~/Work/collie/collie
 
 set -euo pipefail
 
@@ -17,18 +17,18 @@ checkout. Use when changes need to land at fixed system paths (/etc/,
 can't shadow.
 
 Defaults:
-  packages          omarchy-settings-dev omarchy-dev
-  path-to-checkout  ~/Work/collie/omarchy-installer
+  packages          collie-settings-dev collie-desktop-dev
+  path-to-checkout  ~/Work/collie/collie
 
 Examples:
   collie dev pkg-test
-  collie dev pkg-test omarchy-settings-dev
-  collie dev pkg-test omarchy-dev ~/Work/collie/omarchy-installer
+  collie dev pkg-test collie-settings-dev
+  collie dev pkg-test collie-desktop-dev ~/Work/collie/collie
 
 The pkgver of the built package is tagged 'dev.<short-sha>[.dirty]' so
 'pacman -Q' makes it obvious where the installed version came from.
 
-PKGBUILDs are read from \${COLLIE_PKGBUILDS_DIR:-~/Work/collie/omarchy-pkgs/pkgbuilds}/<package-name>/.
+PKGBUILDs are read from \${COLLIE_PKGBUILDS_DIR:-~/Work/collie/collie-pkgs/pkgbuilds}/<package-name>/.
 USAGE
   exit 0
 fi
@@ -62,7 +62,7 @@ dev_package_name() {
   local pkg="$1"
 
   case "$pkg" in
-    collie | omarchy-settings)
+    collie-desktop | collie-settings)
       printf '%s-dev\n' "$pkg"
       ;;
     *)
@@ -72,15 +72,15 @@ dev_package_name() {
 }
 
 if (( $# == 0 )); then
-  PKGS=(omarchy-settings-dev omarchy-dev)
-  CHECKOUT="$HOME/Work/collie/omarchy-installer"
+  PKGS=(collie-settings-dev collie-desktop-dev)
+  CHECKOUT="$HOME/Work/collie/collie"
   MAKEPKG_ARGS=()
 else
   PKGS=("$(dev_package_name "$1")")
-  CHECKOUT="${2:-$HOME/Work/collie/omarchy-installer}"
+  CHECKOUT="${2:-$HOME/Work/collie/collie}"
   MAKEPKG_ARGS=("${@:3}")
 fi
-PKGBUILDS_ROOT="${COLLIE_PKGBUILDS_DIR:-$HOME/Work/collie/omarchy-pkgs/pkgbuilds}"
+PKGBUILDS_ROOT="${COLLIE_PKGBUILDS_DIR:-$HOME/Work/collie/collie-pkgs/pkgbuilds}"
 
 if [[ ! -d "$CHECKOUT" ]]; then
   echo "Error: checkout not found at $CHECKOUT" >&2

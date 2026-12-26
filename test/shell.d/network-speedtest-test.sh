@@ -8,7 +8,7 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 # the test, and must be told which process launched it.
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-printf '#!/bin/bash\necho "args=$* ppid=$PPID parent=$COLLIE_SPEEDTEST_PARENT_PID"\n' > "$tmp/speedtest"
+printf '#!/bin/bash\necho "args=$* ppid=$PPID parent=$OMARCHY_SPEEDTEST_PARENT_PID"\n' > "$tmp/speedtest"
 chmod +x "$tmp/speedtest"
 export COLLIE_SPEEDTEST_BINARY=$tmp/speedtest
 launcher=$ROOT/bin/collie-network-speedtest
@@ -29,5 +29,5 @@ done
 
 status=0
 out=$(COLLIE_SPEEDTEST_BINARY=$tmp/missing "$launcher" down 2>&1) || status=$?
-(( status == 1 )) && [[ $out == *collie-speedtest* ]] || fail "names the package when the client is missing" "status $status: $out"
+(( status == 1 )) && [[ $out == *omarchy-speedtest* ]] || fail "names the package when the client is missing" "status $status: $out"
 pass "names the package when the client is missing"

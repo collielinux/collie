@@ -92,6 +92,14 @@ output "DP-2" {
 
 List monitors and supported modes: `niri msg --json outputs`
 
+## Window Widths
+
+The tiled windows of a workspace share the screen: one takes all of it, two half
+each, three a third, down to 400 logical pixels, after which the workspace
+scrolls. Widths are set when a column opens or closes, so one changed by hand
+(`Super+-`, `Super+=`, or `Super+Home` for a third, half and two thirds) stays
+until then. `Super+L` or `collie wm window fit toggle` turns the sharing off and on.
+
 ## Window Rules
 
 Window rules live in `~/.config/niri/looknfeel.kdl` (or Collie's defaults in

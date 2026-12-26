@@ -1,7 +1,7 @@
 # The Spark profile installs these optional applications; Workbench account
 # access is requested on first launch.
 if collie-pkg-present nvidia-ai-workbench; then
-  # This edits omarchy-settings' daemon.json; later defaults arrive as .pacnew.
+  # This edits collie-settings' daemon.json; later defaults arrive as .pacnew.
   nvidia-ctk runtime configure --runtime=docker
 fi
 

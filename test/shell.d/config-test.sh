@@ -75,7 +75,7 @@ if missing or bad:
 PY
 pass "default bar widget ids resolve to manifests and entry points"
 
-# The PKGBUILDs live in the omarchy-pkgs checkout, wherever this machine keeps it.
+# The PKGBUILDs live in the collie-pkgs checkout, wherever this machine keeps it.
 if find_collie_pkgs; then
   ROOT="$ROOT" COLLIE_PKGS_ROOT="$COLLIE_PKGS_ROOT" python3 <<'PY'
 import os
@@ -85,12 +85,12 @@ from pathlib import Path
 
 root = Path(os.environ["ROOT"])
 pkgs_root = Path(os.environ["COLLIE_PKGS_ROOT"])
-settings_pkgbuild_path = pkgs_root / "omarchy-settings/PKGBUILD"
+settings_pkgbuild_path = pkgs_root / "collie-settings/PKGBUILD"
 collie_pkgbuild_path = pkgs_root / "collie/PKGBUILD"
 if not settings_pkgbuild_path.exists():
-  settings_pkgbuild_path = pkgs_root / "omarchy-settings-dev/PKGBUILD"
+  settings_pkgbuild_path = pkgs_root / "collie-settings-dev/PKGBUILD"
 if not collie_pkgbuild_path.exists():
-  collie_pkgbuild_path = pkgs_root / "omarchy-dev/PKGBUILD"
+  collie_pkgbuild_path = pkgs_root / "collie-desktop-dev/PKGBUILD"
 pkgbuild = settings_pkgbuild_path.read_text()
 collie_pkgbuild = collie_pkgbuild_path.read_text()
 errors = []
@@ -163,8 +163,6 @@ if notify_alias not in pkgbuild:
 
 alpm_hooks = [
   "00-collie-update-guard.hook",
-  "10-collie-wm-reload-pause.hook",
-  "90-collie-wm-reload-resume.hook",
 ]
 for hook in alpm_hooks:
   source = f"default/libalpm/hooks/{hook}"
@@ -172,7 +170,7 @@ for hook in alpm_hooks:
   if not (root / source).exists():
     errors.append(f"missing package default source: {source}")
   if source not in collie_pkgbuild or destination not in collie_pkgbuild:
-    errors.append(f"omarchy PKGBUILD does not install {source} -> {destination}")
+    errors.append(f"collie-desktop PKGBUILD does not install {source} -> {destination}")
 
 if errors:
   print("\n".join(errors), file=sys.stderr)
@@ -180,7 +178,7 @@ if errors:
 PY
   pass "package-owned defaults live outside config"
 else
-  skip "package-owned defaults live outside config: needs the omarchy-pkgs checkout; set COLLIE_PKGS_PATH to it"
+  skip "package-owned defaults live outside config: needs the collie-pkgs checkout; set COLLIE_PKGS_PATH to it"
 fi
 
 # collie-wm-config writes the Niri entry point and generated fragments from

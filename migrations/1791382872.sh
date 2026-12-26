@@ -51,7 +51,7 @@ remove_legacy_wrapper() {
 # The settings package ships the tool declarations. Until it has, stay pending
 # and leave the old wrappers working.
 if [[ ! -f ${COLLIE_MISE_CONFIG_PATH:-/etc/mise/conf.d/collie-tools.toml} ]]; then
-  echo "Waiting for the omarchy-settings package that declares the default mise tools" >&2
+  echo "Waiting for the collie-settings package that declares the default mise tools" >&2
   exit 1
 fi
 

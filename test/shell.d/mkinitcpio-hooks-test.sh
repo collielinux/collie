@@ -12,7 +12,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 for platform in aarch64-apple aarch64-qualcomm aarch64 x86; do
   fake_platform "$test_tmp/platforms/$platform" "$platform"
 done
-# omarchy-settings without the runtime package: no detector on PATH.
+# collie-settings without the runtime package: no detector on PATH.
 mkdir -p "$test_tmp/platforms/no-detector/bin"
 # A device tree naming both Apple and Qualcomm, which the detector refuses.
 fake_platform "$test_tmp/platforms/contradiction" aarch64-apple
@@ -165,7 +165,7 @@ sed -i "s/^HOOKS=.*/HOOKS=(base udev autodetect modconf kms keyboard keymap cons
 assert_hooks "a Mac with a stock busybox line and no asahi hook gets the systemd baseline" aarch64-apple "$apple_hooks"
 
 # A platform fragment sorts after the baseline and before collie_hooks.conf,
-# as omarchy-mac-boot's 90- drop-ins do. Its hooks must reach the image.
+# as collie-mac-boot's 90- drop-ins do. Its hooks must reach the image.
 new_etc
 drop_in 90-platform-fragment.conf <<'CONF'
 _fragment_hooks=()
@@ -184,7 +184,7 @@ assert_hooks "a platform fragment's hooks survive on x86" x86 \
   "base udev plymouth keyboard autodetect microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck btrfs-overlayfs platform-late"
 
 # The NVIDIA filter still runs after the fragment and removes only kms.
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 50-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 pci_devices 0x10de:0x030000
 assert_hooks "the NVIDIA filter keeps a platform fragment's hooks" x86 \
   "base udev plymouth keyboard autodetect microcode modconf keymap consolefont block encrypt platform-firmware filesystems fsck btrfs-overlayfs platform-late"
@@ -196,13 +196,13 @@ assert_composed "a machine without hardware drop-ins is unchanged" x86 \
   "$collie_hooks" "thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 50-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 pci_devices 0x10de:0x030000
 assert_composed "NVIDIA-only drops only kms" x86 \
   "$collie_hooks_without_kms" "$nvidia_modules thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 50-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 pci_devices 0x8086:0x030000 0x10de:0x030200
 assert_composed "hybrid graphics keeps kms for the iGPU" x86 \
   "$collie_hooks" "$nvidia_modules thunderbolt" ""
@@ -213,7 +213,7 @@ assert_composed "NVIDIA-only without early nvidia_drm keeps kms" x86 \
   "$collie_hooks" "thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 50-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 drop_in collie_resume.conf <<<"HOOKS+=(resume)"
 drop_in 99-collie-provisioning-key.conf <<<"FILES+=(/etc/collie/provisioning.key)"
 pci_devices 0x10de:0x030000
@@ -231,7 +231,7 @@ assert_composed "an SPI keyboard MacBook is unchanged" x86 \
   "$collie_hooks" "applespi intel_lpss_pci spi_pxa2xx_platform thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 50-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 drop_in surface_device_modules.conf <<<"MODULES=(pinctrl_tigerlake surface_aggregator surface_aggregator_registry surface_aggregator_hub surface_hid_core surface_hid surface_kbd intel_lpss_pci 8250_dw)"
 pci_devices 0x8086:0x030000
 assert_composed "a Surface is unchanged" x86 \
@@ -286,16 +286,16 @@ KERNEL_MODULES="" KERNEL_BUILTINS=thunderbolt assert_composed "a kernel with thu
 
 # Apple Silicon's boot package ships mkinitcpio drop-ins 90- to 94- that sort
 # after the HOOKS baseline and add the Asahi firmware and systemd unlock hooks
-# to it. The fixtures are the drop-ins omarchy-mac-boot 20260926-1.45 installs,
+# to it. The fixtures are the drop-ins collie-mac-boot 20260926-1.45 installs,
 # as read from an encrypted M1 Pro, byte for byte the same as
-# omarchy-mac-boot/files/etc/mkinitcpio.conf.d in omacom/omarchy-mac-pkgs at
+# collie-mac-boot/files/etc/mkinitcpio.conf.d in collielinux/collie-silicon-pkgs at
 # 4399105 (MIT). The encryption drop-in leaves a line carrying busybox encrypt
 # alone, since that is a Mac unlocked through cryptdevice=, so the baseline must
 # give a Mac the systemd line. No kernel modules here: the HID drop-in adds
 # only what modinfo finds.
 mac_etc() {
   new_etc
-  cp "$ROOT"/test/shell.d/fixtures/omarchy-mac-boot-mkinitcpio/*.conf "$etc/mkinitcpio.conf.d/"
+  cp "$ROOT"/test/shell.d/fixtures/collie-mac-boot-mkinitcpio/*.conf "$etc/mkinitcpio.conf.d/"
   sed -i "s/^HOOKS=.*/HOOKS=($1)/" "$etc/mkinitcpio.conf"
 }
 
@@ -304,7 +304,7 @@ mac_files() {
 }
 
 # The HOOKS the M1 Pro builds its encrypted image from today.
-mac_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block asahi omarchy-vendorfw omarchy-mac-encrypt sd-encrypt filesystems fsck"
+mac_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block asahi collie-vendorfw collie-mac-encrypt sd-encrypt filesystems fsck"
 alarm_systemd="base systemd autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
 alarm_busybox="base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck"
 

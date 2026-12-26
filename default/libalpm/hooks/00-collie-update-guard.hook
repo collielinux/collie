@@ -6,6 +6,6 @@ Target = *
 [Action]
 Description = Checking Collie update entrypoint...
 When = PreTransaction
-Depends = omarchy
+Depends = collie-desktop
 Exec = /usr/bin/collie-update-pacman-guard
 AbortOnFail

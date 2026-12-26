@@ -19,7 +19,7 @@ on:
       - 'applications/**'
       - 'install/*.packages'
       - 'default/themed/**'
-      - 'default/hypr/**'
+      - 'default/niri/**'
       - 'default/collie/**'
       - 'default/applications/**'
       - 'default/fonts/**'

@@ -1,6 +1,6 @@
 [SddmGreeterTheme]
 Name=Collie
-Description=Minimal terminal-style login theme matching the Limine bootloader aesthetic
+Description=Login screen matching the Collie lock screen
 Author=Collie
 Type=sddm-theme
 Version=1.0

@@ -59,7 +59,7 @@ cat >"$test_tmp/bin/collie-lifecycle-dispatch" <<'SH'
 #!/bin/bash
 printf 'resolve %s\n' "${*:2}" >>"$TEST_LOG"
 (( ${TEST_RESOLVE_FAIL:-0} == 0 )) || { echo "Error: cannot resolve" >&2; exit 1; }
-printf '%s\n' "${TEST_DISABLE_HOOK-/usr/lib/omarchy/mac/disable-fingerprint}"
+printf '%s\n' "${TEST_DISABLE_HOOK-/usr/lib/collie/mac/disable-fingerprint}"
 SH
 cat >"$test_tmp/bin/collie-cmd-present" <<'SH'
 #!/bin/bash
@@ -98,7 +98,7 @@ run_remove() {
     "TEST_PACKAGE_FAIL=${package_fail:-0}" "TEST_PRINTS_FAIL=${prints_fail:-0}" "TEST_FPRINTD=${fprintd:-1}"
     "TEST_PRINTS_OUTPUT=${prints_output:-}" "TEST_SUDO_CACHED=${sudo_cached:-0}" "TEST_SUDO_V_FAIL=${sudo_v_fail:-0}"
     "TEST_HOOK_FAIL=${hook_fail:-0}" "TEST_RESOLVE_FAIL=${resolve_fail:-0}"
-    "TEST_DISABLE_HOOK=${disable_hook-/usr/lib/omarchy/mac/disable-fingerprint}"
+    "TEST_DISABLE_HOOK=${disable_hook-/usr/lib/collie/mac/disable-fingerprint}"
     "USER=spoofed" "SUDO_USER=spoofed"
     "PATH=$test_tmp/bin:/usr/bin:/bin"
   )

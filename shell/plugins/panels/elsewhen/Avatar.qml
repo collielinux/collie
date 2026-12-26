@@ -21,7 +21,7 @@ Item {
   property string fontFamily: Style.font.family
 
   readonly property bool pictured: picture.status === Image.Ready
-  readonly property real edge: Math.max(1, Math.round(size / 12))
+  property real edge: Math.max(1, Math.round(size / 12))
 
   implicitWidth: size
   implicitHeight: size

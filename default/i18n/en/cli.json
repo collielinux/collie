@@ -262,7 +262,7 @@
   "setupForm.passwordPrompt": "Password> ",
   "setupForm.timezoneHeader": "Timezone",
   "setupForm.usernameInvalid": "Username must be alphanumeric with no spaces",
-  "setupForm.usernamePlaceholder": "Alphanumeric without spaces (like dhh)",
+  "setupForm.usernamePlaceholder": "Alphanumeric without spaces (like rex)",
   "setupForm.usernamePrompt": "Username> ",
   "setupForm.usernameReserved": "Username is reserved for system",
   "setupForm.usernameTaken": "That username already exists on this machine",
@@ -361,5 +361,7 @@
   "windowsVm.usernamePlaceholder": "Username (Press enter to use default: %1)",
   "xbox.rebootNeeded": "Reboot needed to finish setup. Reboot now?",
   "update.niriReboot": "Niri has been updated. Reboot?",
-  "share.chooserClosed": "The file chooser could not be opened"
+  "share.chooserClosed": "The file chooser could not be opened",
+  "windows.fitOff": "Windows keep their own width",
+  "windows.fitOn": "Windows share the screen width"
 }

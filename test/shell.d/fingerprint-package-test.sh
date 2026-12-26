@@ -81,7 +81,7 @@ cat > "$scratch/bin/collie-lifecycle-dispatch" <<'STUB'
 #!/bin/bash
 echo "resolve ${*:2}" >> "$CALL_LOG"
 [[ ${RESOLVE_STATUS:-0} == 0 ]] || exit "$RESOLVE_STATUS"
-printf '%s\n' "${ENABLE_HOOK-/usr/lib/omarchy/mac/enable-fingerprint}"
+printf '%s\n' "${ENABLE_HOOK-/usr/lib/collie/mac/enable-fingerprint}"
 STUB
 chmod +x "$scratch/bin/"*
 

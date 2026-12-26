@@ -5,7 +5,7 @@
 # Refresh generated fragments first so the reload sees current state.
 collie-wm-config >/dev/null 2>&1 || true
 
-if command -v niri >/dev/null 2>&1 && ! niri validate >/dev/null 2>&1; then
+if collie-cmd-present niri && ! niri validate >/dev/null 2>&1; then
   niri validate >&2 || true
   exit 1
 fi

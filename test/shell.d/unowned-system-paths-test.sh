@@ -16,7 +16,7 @@ set -euo pipefail
 
 source "$(dirname "$0")/base-test.sh"
 
-# The PKGBUILDs live in the omarchy-pkgs checkout, wherever this machine keeps it.
+# The PKGBUILDs live in the collie-pkgs checkout, wherever this machine keeps it.
 if find_collie_pkgs; then
   python3 - "$ROOT" "$COLLIE_PKGS_ROOT" <<'PYTHON'
 import os, re, sys
@@ -34,13 +34,13 @@ allowed = {
   "/usr/lib/systemd/system-sleep",
   # Written through a variable, so the scan below cannot see them at the point
   # they are written. These drop configuration into another project's tree
-  # rather than Collie's and are not candidates for omarchy-settings.
+  # rather than Collie's and are not candidates for collie-settings.
   "/usr/share/chromium/extensions",
   "/usr/lib/firefox/distribution",
   # Claude's extension is registered only when the user selects Claude.
   "/usr/share/google-chrome/extensions",
   "/usr/share/microsoft-edge/extensions",
-  # Static content that belongs in omarchy-settings. It cannot move there in the
+  # Static content that belongs in collie-settings. It cannot move there in the
   # same release that first ships collie-update-system-pkgs-when-conflicted: the
   # upgrade carrying the handler is the one that would hit the conflict, and the
   # handler only helps once it is on disk. Package it the release after.
@@ -135,7 +135,7 @@ if problems:
 PYTHON
   pass "no Collie script writes a path under /usr that no package owns"
 else
-  skip "no Collie script writes a path under /usr that no package owns: needs the omarchy-pkgs checkout; set COLLIE_PKGS_PATH to it"
+  skip "no Collie script writes a path under /usr that no package owns: needs the collie-pkgs checkout; set COLLIE_PKGS_PATH to it"
 fi
 
 for script in bin/collie-hibernation-setup bin/collie-toggle-hybrid-gpu; do

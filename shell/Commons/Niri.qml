@@ -20,11 +20,10 @@ Singleton {
   property var _windowsRaw: []
   property var _outputsRaw: ({})
 
-  signal workspacesChanged()
+  // workspacesChanged, monitorsChanged and keyboardLayoutsChanged come with the
+  // properties above; declaring them again keeps the whole shell from loading.
   signal windowsChanged()
-  signal monitorsChanged()
   signal focusChanged()
-  signal keyboardLayoutsChanged()
   signal castChanged()
 
   readonly property var focusedMonitor: {
@@ -104,7 +103,7 @@ Singleton {
     var list = workspaces.values
     for (var i = 0; i < list.length; i++) {
       if (list[i].id === id) {
-        runAction(["focus-workspace", list[i].name || String(list[i].index + 1)])
+        runAction(["focus-workspace", list[i].name || String(list[i].index)])
         return
       }
     }
@@ -126,7 +125,8 @@ Singleton {
     var list = []
     for (var i = 0; i < raw.length; i++) {
       var w = raw[i]
-      var index = Number(w.idx || 0) + 1
+      // Niri counts workspaces from 1.
+      var index = Number(w.idx || 1)
       list.push({
         id: w.id,
         idx: w.idx,
@@ -148,7 +148,6 @@ Singleton {
   function _setWorkspaces(raw) {
     _workspacesRaw = raw || []
     workspaces = ({ values: _workspaceList(_workspacesRaw) })
-    workspacesChanged()
     _remapWindows()
   }
 
@@ -241,7 +240,6 @@ Singleton {
 
   function _setKeyboardLayouts(layouts) {
     keyboardLayouts = layouts || ({ names: [], current_idx: 0 })
-    keyboardLayoutsChanged()
   }
 
   function _transformNumber(transform) {
@@ -279,7 +277,8 @@ Singleton {
       for (var j = 0; j < _workspacesRaw.length; j++) {
         var w = _workspacesRaw[j]
         if (w.output === name && w.is_active) {
-          var index = Number(w.idx || 0) + 1
+          // Niri counts workspaces from 1.
+      var index = Number(w.idx || 1)
           activeWorkspace = {
             id: w.id,
             idx: w.idx,
@@ -331,7 +330,6 @@ Singleton {
       list.push(entry)
     }
     monitors = ({ values: list })
-    monitorsChanged()
     _remapWindows()
   }
 
@@ -378,7 +376,6 @@ Singleton {
         return copy
       })
       workspaces = ({ values: _workspaceList(_workspacesRaw) })
-      workspacesChanged()
     } else if (event.WorkspaceUrgencyChanged) {
       var wu = event.WorkspaceUrgencyChanged
       _workspacesRaw = _workspacesRaw.map(function(w) {
@@ -387,7 +384,6 @@ Singleton {
         return copy
       })
       workspaces = ({ values: _workspaceList(_workspacesRaw) })
-      workspacesChanged()
     } else if (event.WindowsChanged) {
       _setWindows(event.WindowsChanged.windows)
     } else if (event.WindowOpenedOrChanged) {

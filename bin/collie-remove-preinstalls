@@ -40,10 +40,10 @@ if gum confirm --affirmative "$(collie-i18n common.yes)" --negative "$(collie-i1
   fi
 
   collie-pkg-drop \
+    discord \
     aether \
     cliamp \
     pinta \
-    moonlight-qt \
     shear \
     monologue \
     tally \

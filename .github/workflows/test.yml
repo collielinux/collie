@@ -9,7 +9,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [quattro]
+    branches: [main]
 
 permissions:
   contents: read
@@ -31,8 +31,8 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: omacom/omarchy-pkgs
-          path: src/omarchy-pkgs
+          repository: collielinux/collie-pkgs
+          path: src/collie-pkgs
           persist-credentials: false
 
       - name: Install the fetch tools
@@ -41,7 +41,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends aria2 jq
 
       # The image of the current release: an installed Collie with user
-      # collie, built and boot-tested by omarchy-iso. It is fetched from
+      # collie, built and boot-tested by collie-iso. It is fetched from
       # Cloudflare on every run, into RAM: runners write their disk at 200
       # or 400 MB/s, which bound the fetch to 15-31 s, and /dev/shm took it
       # in 7-12 s on eight runners. Restoring it from the Actions cache took
@@ -63,14 +63,14 @@ jobs:
 
       # QEMU runs in an Arch container on the runner's KVM: Arch's current
       # QEMU (11) instead of the runner's older one, the same as
-      # omarchy-iso's install test and an Collie workstation.
+      # collie-iso's install test and an Collie workstation.
       - name: Run the tests in the VM
         run: |
           sudo chmod 0666 /dev/kvm
           docker run --rm --device /dev/kvm -v "$PWD:/w" -v /dev/shm/image:/image:ro -w /w -e VM_STATE_DIR=/tmp -e MEM=6G \
             ghcr.io/archlinux/archlinux:latest bash -euo pipefail -c '
               # pacman 7 fails every sync on a kernel without Landlock, which
-              # these runners have; omarchy-iso does the same.
+              # these runners have; collie-iso does the same.
               if ! grep -qw landlock /sys/kernel/security/lsm 2>/dev/null; then
                 printf "#!/bin/sh\nexec /usr/bin/pacman --disable-sandbox \"\$@\"\n" >/usr/local/bin/pacman
                 chmod 0755 /usr/local/bin/pacman

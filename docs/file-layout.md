@@ -6,13 +6,13 @@ system.
 ## Mental model
 
 Two Arch packages are built from this one repo (PKGBUILDs live in the
-separate `omarchy-pkgs` repository, under `pkgbuilds/`):
+separate `collie-pkgs` repository, under `pkgbuilds/`):
 
-- **`collie`** — runtime binaries (`bin/`, including `bin/collie-dev-*`),
+- **`collie-desktop`** — runtime binaries (`bin/`, including `bin/collie-dev-*`),
   install/finalize scripts (`install/`), migrations, themes, and the
-  Quickshell desktop (`shell/`). Depends on `omarchy-settings`.
-- **`omarchy-settings`** — everything that has to be on the target *before*
-  the omarchy package installs (specifically before `useradd -m` and the
+  Quickshell desktop (`shell/`). Depends on `collie-settings`.
+- **`collie-settings`** — everything that has to be on the target *before*
+  the collie-desktop package installs (specifically before `useradd -m` and the
   limine bootloader install): all `/etc/skel/**`, `/etc/` drop-ins,
   package-owned system files under `/usr/share` and `/usr/lib`, fonts,
   plymouth theme, sddm theme, branding, plus the limine/snapper configs
@@ -22,7 +22,7 @@ separate `omarchy-pkgs` repository, under `pkgbuilds/`):
   (`collie-debug`, `collie-debug-idle`, `collie-upload-log`) needed by
   the live ISO env.
 
-Two other packages live in `omarchy-pkgs` but stand alone:
+Two other packages live in `collie-pkgs` but stand alone:
 `omarchy-keyring` (GPG keys for pacman) and `collie-nvim` (the Neovim
 setup; independently seeds `/etc/skel`).
 
@@ -31,7 +31,7 @@ Some trees ship in neither package and exist only in the repo: `agents/skills/` 
 
 Three layers populate `$HOME`:
 
-1. **Seed** — `omarchy-settings` ships static defaults to `/etc/skel/`.
+1. **Seed** — `collie-settings` ships static defaults to `/etc/skel/`.
    Arch's `useradd -m` copies that tree into a new user's `$HOME` at user
    creation. This is the only mechanism that touches a brand-new user's home
    for these files.
@@ -74,7 +74,7 @@ bin/collie-*                  ──►  collie             /usr/bin/collie-*
                                                         (and symlinks in /usr/share/collie/bin/)
 bin/collie-debug,
 bin/collie-debug-idle,
-bin/collie-upload-log         ──►  omarchy-settings    /usr/bin/  (needed before collie is installed)
+bin/collie-upload-log         ──►  collie-settings    /usr/bin/  (needed before collie is installed)
 
 default/libalpm/hooks/*.hook
                                 ──►  collie             /usr/share/libalpm/hooks/*.hook
@@ -86,22 +86,22 @@ shell/**                       ──►  collie             /usr/share/collie/s
 version                        ──►  collie             /usr/share/collie/version
                                                         + /etc/skel/.local/state/collie/migrations/*
 
-config/**                      ──►  omarchy-settings    /etc/skel/.config/**         (seeds new users)
+config/**                      ──►  collie-settings    /etc/skel/.config/**         (seeds new users)
                                                         /usr/share/collie/config/** (resync source)
-etc/fastfetch/config.jsonc     ──►  omarchy-settings    /etc/fastfetch/config.jsonc
-etc/xdg/kitty/kitty.conf       ──►  omarchy-settings    /etc/xdg/kitty/kitty.conf
-etc/mpv/mpv.conf               ──►  omarchy-settings    /etc/mpv/mpv.conf            (hardware decoding; ~/.config/mpv wins)
+etc/fastfetch/config.jsonc     ──►  collie-settings    /etc/fastfetch/config.jsonc
+etc/xdg/kitty/kitty.conf       ──►  collie-settings    /etc/xdg/kitty/kitty.conf
+etc/mpv/mpv.conf               ──►  collie-settings    /etc/mpv/mpv.conf            (hardware decoding; ~/.config/mpv wins)
 etc/xkb/{rules/evdev,symbols/collie}
-                               ──►  omarchy-settings    /etc/xkb/                    (Shift + Caps Lock compose option)
+                               ──►  collie-settings    /etc/xkb/                    (Shift + Caps Lock compose option)
 
-applications/*.desktop         ──►  omarchy-settings    /etc/skel/.local/share/applications/
+applications/*.desktop         ──►  collie-settings    /etc/skel/.local/share/applications/
                                                         /usr/share/collie/applications/
 default/applications/*.desktop
-                                ──►  omarchy-settings    /usr/share/collie/default/applications/
+                                ──►  collie-settings    /usr/share/collie/default/applications/
                                                         (optional and legacy launcher templates)
-applications/icons/*           ──►  omarchy-settings    /usr/share/icons/hicolor/{48,256,scalable}/apps/
+applications/icons/*           ──►  collie-settings    /usr/share/icons/hicolor/{48,256,scalable}/apps/
 
-etc/**                         ──►  omarchy-settings    /etc/**           (drop-ins we own outright)
+etc/**                         ──►  collie-settings    /etc/**           (drop-ins we own outright)
   ├─ mkinitcpio.conf.d/{00-collie-hooks,collie_hooks,thunderbolt_module}.conf
   ├─ limine-entry-tool.d/{collie-defaults,collie-uki}.conf
   ├─ mise/conf.d/{collie,collie-tools,collie-agent-accounts}.toml
@@ -111,13 +111,13 @@ etc/**                         ──►  omarchy-settings    /etc/**           
      cups/cups-browsed.conf, plymouth/plymouthd.conf    /usr/share/collie/etc-overrides/
                                                           → /etc/* (post_install cp -f, see below)
 
-default/limine/limine.conf     ──►  omarchy-settings    /usr/share/collie/default/limine/limine.conf
-default/limine/default.conf    ──►  omarchy-settings    /usr/share/collie/default/limine/default.conf
+default/limine/limine.conf     ──►  collie-settings    /usr/share/collie/default/limine/limine.conf
+default/limine/default.conf    ──►  collie-settings    /usr/share/collie/default/limine/default.conf
                                                         (template; ISO substitutes @@CMDLINE@@ → /etc/default/limine)
-default/snapper/root           ──►  omarchy-settings    /etc/snapper/config-templates/collie
+default/snapper/root           ──►  collie-settings    /etc/snapper/config-templates/collie
                                                         (+ /usr/share/collie/default/snapper/root)
 
-default/**                     ──►  omarchy-settings    /usr/share/collie/default/
+default/**                     ──►  collie-settings    /usr/share/collie/default/
   ├─ bash/env-bootstrap                                 /usr/share/collie/default/bash/env-bootstrap
   │                                                       (sourced by every shell/session entry point; see "Env bootstrap")
   ├─ bashrc                                             /usr/share/collie/etc-overrides/dot.bashrc
@@ -143,20 +143,20 @@ default/**                     ──►  omarchy-settings    /usr/share/collie/
   ├─ wayland-sessions/collie.desktop                   /usr/local/share/wayland-sessions/
   └─ plymouth/                                          /usr/share/plymouth/themes/collie/
 
-logo.{txt,svg}, icon.{txt,png}  ──► omarchy-settings    /usr/share/collie/  (resync source)
+logo.{txt,svg}, icon.{txt,png}  ──► collie-settings    /usr/share/collie/  (resync source)
                                                         /usr/share/pixmaps/collie.png
                                                         /usr/share/icons/hicolor/256x256/apps/collie.png
                                                         /etc/skel/.config/collie/branding/{about,screensaver}.txt
 ```
 
-The hardware-conditional `force-igpu` and `keyboard-backlight` sources also live under `default/systemd/system-sleep/`, but their setup commands publish root-owned copies only on machines that need them; they are not installed by `omarchy-settings`.
+The hardware-conditional `force-igpu` and `keyboard-backlight` sources also live under `default/systemd/system-sleep/`, but their setup commands publish root-owned copies only on machines that need them; they are not installed by `collie-settings`.
 
 ### Platform root
 
-A platform's runtime package (omarchy-mac on Apple Silicon, say) adds its desktop files under a fixed root that only the one installed platform package owns. Collie ships nothing there, and a missing root or file means no platform additions. No environment variable moves it; tests reach fixtures through test-only seams, never through a desktop session's environment.
+A platform's runtime package (collie-mac on Apple Silicon, say) adds its desktop files under a fixed root that only the one installed platform package owns. Collie ships nothing there, and a missing root or file means no platform additions. No environment variable moves it; tests reach fixtures through test-only seams, never through a desktop session's environment.
 
 ```
-/usr/share/omarchy-platform/
+/usr/share/collie-platform/
   displays.conf                backlight and DDC hints for the display commands (below)
   key-names                    "<keysym> <name>" lines the keybindings menu shows in place of keysyms
   display-cutouts.json         camera cutouts the top bar keeps out of (see collie-shell.md)
@@ -167,11 +167,11 @@ A platform's runtime package (omarchy-mac on Apple Silicon, say) adds its deskto
 
 See [lifecycle-dispatch.md](lifecycle-dispatch.md#platform-files).
 
-`collie-update-keyring` refreshes each installed package `keyrings` names (`#` comments and blank lines skipped, and a line that isn't a `*-keyring` package name skipped with a warning) along with Arch's, before the system upgrade, installing any newer version the repository has, so a key rotation in the platform's own repository never fails that upgrade's signature checks. On Apple Silicon, omarchy-mac names `asahi-alarm-keyring` there.
+`collie-update-keyring` refreshes each installed package `keyrings` names (`#` comments and blank lines skipped, and a line that isn't a `*-keyring` package name skipped with a warning) along with Arch's, before the system upgrade, installing any newer version the repository has, so a key rotation in the platform's own repository never fails that upgrade's signature checks. No platform names one today: Apple Silicon's default packages all come from Collie, Omarchy and Arch Linux ARM.
 
 #### Display hints (`displays.conf`)
 
-`collie-hw-display` picks the built-in panel's backlight by name (`gmux_backlight`, then `amdgpu_bl*`, `intel_backlight`, `acpi_video*`, else the first one listed, never a T2 Touch Bar's `appletb_backlight`), and `collie-brightness-display` probes every external monitor over DDC. Where a platform's names or display driver differ, its platform package says so in `/usr/share/omarchy-platform/displays.conf`; Collie ships none, and without it both behave as above. One directive per line, whitespace-separated; blank lines, whole-line `#` comments, unknown directives, and lines with a wrong word count or a name that is `.`, `..` or has a `/` are ignored:
+`collie-hw-display` picks the built-in panel's backlight by name (`gmux_backlight`, then `amdgpu_bl*`, `intel_backlight`, `acpi_video*`, else the first one listed, never a T2 Touch Bar's `appletb_backlight`), and `collie-brightness-display` probes every external monitor over DDC. Where a platform's names or display driver differ, its platform package says so in `/usr/share/collie-platform/displays.conf`; Collie ships none, and without it both behave as above. One directive per line, whitespace-separated; blank lines, whole-line `#` comments, unknown directives, and lines with a wrong word count or a name that is `.`, `..` or has a `/` are ignored:
 
 - `backlight-skip <glob>`: a `/sys/class/backlight` name (a shell glob) that never drives the built-in panel, such as a Touch Bar's. It is never picked, not even when a later directive or the built-in order names it.
 - `backlight-prefer <name>`: the built-in panel's backlight, a literal name, tried after `gmux_backlight` and before the GPU and ACPI ones, in file order.
@@ -181,13 +181,13 @@ No environment variable moves the file: these commands also run under `sudo` and
 
 #### Fingerprint readers (`fingerprint-readers`)
 
-`collie-hw-fingerprint` finds USB readers by their product string or vendor. A reader the kernel drives some other way (a Mac's Touch ID sensor, behind its Secure Enclave) is named by the platform package in `/usr/share/omarchy-platform/fingerprint-readers`; Collie ships none. Each line is an absolute path, a shell glob, then the value that file reads once the reader is usable; the reader is present when any file the glob matches reads that value. The value must be the file's whole content, not part of it (Touch ID reads `not-ready` before it reads `ready`). Three details decide a match: the file's trailing newlines are dropped before comparing (sysfs ends every value with one), fields are split on whitespace (so neither the glob nor the value can contain a space), and the file is read as the user running the check, the session user, so it must be readable by that user and not only by root. Blank lines, whole-line `#` comments, relative paths and lines with a missing or extra word are ignored. A platform file never hides a USB reader: when no platform-named file matches, the USB scan still runs. On Apple Silicon, omarchy-mac names `/run/omarchy-mac/touchid` twice, with `ready` and with `available`. Its own units write that file (`0644`): `available` at boot on a Mac that can set up Touch ID but whose owner hasn't turned it on, since nothing loads the Secure Enclave driver before the owner agrees, and `ready` once the driver's attributes say Touch ID can enrol and match; anything else is a reason, which no line names. A reader that is only `available` is turned on by setup's `enable-fingerprint` hook ([lifecycle-dispatch.md](lifecycle-dispatch.md)), which asks the owner first. The file follows the kernel's names for the Secure Enclave driver (`apple_sep`) and its `diag` attributes, read by omarchy-mac, so a kernel rename is that package's to follow.
+`collie-hw-fingerprint` finds USB readers by their product string or vendor. A reader the kernel drives some other way (a Mac's Touch ID sensor, behind its Secure Enclave) is named by the platform package in `/usr/share/collie-platform/fingerprint-readers`; Collie ships none. Each line is an absolute path, a shell glob, then the value that file reads once the reader is usable; the reader is present when any file the glob matches reads that value. The value must be the file's whole content, not part of it (Touch ID reads `not-ready` before it reads `ready`). Three details decide a match: the file's trailing newlines are dropped before comparing (sysfs ends every value with one), fields are split on whitespace (so neither the glob nor the value can contain a space), and the file is read as the user running the check, the session user, so it must be readable by that user and not only by root. Blank lines, whole-line `#` comments, relative paths and lines with a missing or extra word are ignored. A platform file never hides a USB reader: when no platform-named file matches, the USB scan still runs. On Apple Silicon, collie-mac names `/run/collie-mac/touchid` twice, with `ready` and with `available`. Its own units write that file (`0644`): `available` at boot on a Mac that can set up Touch ID but whose owner hasn't turned it on, since nothing loads the Secure Enclave driver before the owner agrees, and `ready` once the driver's attributes say Touch ID can enrol and match; anything else is a reason, which no line names. A reader that is only `available` is turned on by setup's `enable-fingerprint` hook ([lifecycle-dispatch.md](lifecycle-dispatch.md)), which asks the owner first. The file follows the kernel's names for the Secure Enclave driver (`apple_sep`) and its `diag` attributes, read by collie-mac, so a kernel rename is that package's to follow.
 
 The rest of the fingerprint path is the same for every reader: the setup's first-run invitation follows `collie-hw-fingerprint`, so it reaches a machine once its platform's reader is usable or can be turned on, and `collie-setup-security-fingerprint` installs `libfprint-git`, runs the platform's `enable-fingerprint` hook (a no-op where there is none) and enrolls. Removal (`collie-remove-security-fingerprint`) authenticates `sudo` in view, then deletes the user's prints through `fprintd-delete` while fprintd still runs, since a match-on-chip reader (a Mac's Touch ID among them) keeps them in the device too; a delete that fails, or finds no reader, is reported and doesn't stop the removal. It runs `disable-fingerprint` before the packages go. Setup can only enroll a platform's reader once that package carries its driver; for a Mac's Touch ID that is the aarch64 build from omacom/omarchy-pkgs#806. `test/shell.d/hw-fingerprint-test.sh` runs a copy rewritten to read a fixture in place of the file.
 
 #### Audio hints (`audio.json`)
 
-The audio panel lists every output, input and playback stream PipeWire has, and the microphone widget counts every recording as the microphone in use (the shell's own level meters never count). A platform whose audio runs through its own processing (DSP filter graphs in front of raw devices, say) has nodes that are neither devices nor apps, and its platform package names them in `/usr/share/omarchy-platform/audio.json`; Collie ships none, and without it nothing is left out.
+The audio panel lists every output, input and playback stream PipeWire has, and the microphone widget counts every recording as the microphone in use (the shell's own level meters never count). A platform whose audio runs through its own processing (DSP filter graphs in front of raw devices, say) has nodes that are neither devices nor apps, and its platform package names them in `/usr/share/collie-platform/audio.json`; Collie ships none, and without it nothing is left out.
 
 ```json
 {
@@ -207,15 +207,15 @@ Some files under `/etc/` (`.bashrc` in `/etc/skel`, `nsswitch.conf`,
 are owned by upstream Arch packages, so we can't install over them via pacman
 without a file conflict. Instead their sources (under `etc/` in the repo;
 `.bashrc` from `default/bashrc`) ship at
-`/usr/share/collie/etc-overrides/` and the `omarchy-settings` `post_install`
+`/usr/share/collie/etc-overrides/` and the `collie-settings` `post_install`
 / `post_upgrade` scriptlet `cp -f`'s them into place.
 
-Tradeoff: user edits to those files get clobbered on every `omarchy-settings`
+Tradeoff: user edits to those files get clobbered on every `collie-settings`
 upgrade. This is documented in the PKGBUILD.
 
 ## Locate indexing
 
-`default/systemd/system/plocate-updatedb.service.d/10-collie.conf` ships through `omarchy-settings` to `/usr/lib/systemd/system/plocate-updatedb.service.d/10-collie.conf`. It replaces the existing service's `ExecStart` with `updatedb --prune-bind-mounts=no --add-prunepaths=/.snapshots`, keeping Btrfs subvolume mounts searchable and excluding Snapper snapshots. The upstream service retains its timer, resource limits, and sandbox; Collie's existing AC-power condition still applies.
+`default/systemd/system/plocate-updatedb.service.d/10-collie.conf` ships through `collie-settings` to `/usr/lib/systemd/system/plocate-updatedb.service.d/10-collie.conf`. It replaces the existing service's `ExecStart` with `updatedb --prune-bind-mounts=no --add-prunepaths=/.snapshots`, keeping Btrfs subvolume mounts searchable and excluding Snapper snapshots. The upstream service retains its timer, resource limits, and sandbox; Collie's existing AC-power condition still applies.
 
 `/etc/updatedb.conf` remains owned by plocate and is never rewritten by Collie. The command-line options override bind-mount pruning and add to the administrator's existing path exclusions. Installer and AUR package refreshes pass the same options directly because installation may run without systemd and an explicitly requested refresh should work on battery.
 
@@ -231,7 +231,7 @@ Single source of truth for `COLLIE_PATH` and dev-link-aware `PATH`. It:
   an `collie-dev-unlink`.
 - Prepends `$COLLIE_PATH/bin` to `PATH` **only when** `COLLIE_PATH` is
   not `/usr/share/collie`. On a production install the binaries are
-  already on `PATH` as `/usr/bin/collie-*` via the `collie` package.
+  already on `PATH` as `/usr/bin/collie-*` via the `collie-desktop` package.
 - Prepends mise's `command-wrappers/bin` so subscription account dispatch runs before inherited tool binaries, then appends `~/.local/share/mise/shims` and `~/.local/bin` so login shells and the uwsm session find mise-managed tools. The existing mise tool shims also dispatch these wrappers for SSH commands that run no shell setup; the PAM path needs no additional entry. `etc/mise/conf.d/collie-agent-accounts.toml` declares the Claude, Codex, and Grok wrappers; `mise reshim` builds them during user setup and migration. Each invocation resolves the selected account through `collie-agent-account-exec`, while an explicit provider home takes precedence. Credentials and running sessions remain in their original account homes.
 
 Sourced by every entry point that needs the env set:
@@ -303,7 +303,7 @@ machine-wide repairs should no-op when another user already applied them.
 
 Each graphical user has `collie-migrate-notify.service`, started once per login
 through `WantedBy=graphical-session.target` and ordered after that target so
-notification actions can safely launch through UWSM. The `omarchy-pkgs`
+notification actions can safely launch through UWSM. The `collie-pkgs`
 PKGBUILD has shipped `collie-update-user-notify.service` as a symlink onto
 it, so users enabled under the old unit name keep working before they reach
 migration `1785095882`.
@@ -390,9 +390,9 @@ constructing its offline mirror.
 
 A platform's default package set is the base list, then its architecture's additions, then its own: `install/collie-aarch64.packages` on every aarch64 platform, then `install/collie-<platform>.packages` when that platform has one (`install/collie-aarch64-apple.packages` on Apple Silicon, `install/collie-aarch64-qualcomm.packages` on Snapdragon, `install/collie-aarch64-n1x.packages` on the N1x, `install/collie-aarch64-gb10.packages` on the GB10). x86 installs the base list alone. `collie-pkg-defaults [platform]` prints the composed set, for the running machine by default (via `collie-hw-platform`, so an image build gets its target's set), and `collie-reinstall-pkgs` installs it.
 
-## Platform display hints (`/usr/share/omarchy-platform/displays.conf`)
+## Platform display hints (`/usr/share/collie-platform/displays.conf`)
 
-`collie-hw-display` picks the built-in panel's backlight by name (`gmux_backlight`, then `amdgpu_bl*`, `intel_backlight`, `acpi_video*`, else the first one listed, never a T2 Touch Bar's `appletb_backlight`), and `collie-brightness-display` probes every external monitor over DDC. Where a platform's names or display driver differ, its platform package says so in `/usr/share/omarchy-platform/displays.conf`; Collie ships none, and without it both behave as above. One directive per line, whitespace-separated; blank lines, whole-line `#` comments, unknown directives, and lines with a wrong word count or a name that is `.`, `..` or has a `/` are ignored:
+`collie-hw-display` picks the built-in panel's backlight by name (`gmux_backlight`, then `amdgpu_bl*`, `intel_backlight`, `acpi_video*`, else the first one listed, never a T2 Touch Bar's `appletb_backlight`), and `collie-brightness-display` probes every external monitor over DDC. Where a platform's names or display driver differ, its platform package says so in `/usr/share/collie-platform/displays.conf`; Collie ships none, and without it both behave as above. One directive per line, whitespace-separated; blank lines, whole-line `#` comments, unknown directives, and lines with a wrong word count or a name that is `.`, `..` or has a `/` are ignored:
 
 - `backlight-skip <glob>`: a `/sys/class/backlight` name (a shell glob) that never drives the built-in panel, such as a Touch Bar's. It is never picked, not even when a later directive or the built-in order names it.
 - `backlight-prefer <name>`: the built-in panel's backlight, a literal name, tried after `gmux_backlight` and before the GPU and ACPI ones, in file order.
@@ -425,9 +425,9 @@ return to the packaged default.
 | --- | --- |
 | Default file at `~/.config/foo/` | `config/foo/` |
 | `/etc/` drop-in we own outright | `etc/` |
-| `/etc/` file owned by an upstream package | `etc/` (see `etc/security/faillock.conf`), then add to `etc-overrides` in `omarchy-settings` PKGBUILD + scriptlet |
-| Package-owned system file (e.g. systemd user service in `/usr/lib`) | `default/`, then add the `install -Dm644` line in `omarchy-settings` PKGBUILD |
-| Per-user file that's static but lives outside `~/.config` | `default/`, then add `install -Dm644 ... $pkgdir/etc/skel/...` in `omarchy-settings` PKGBUILD |
+| `/etc/` file owned by an upstream package | `etc/` (see `etc/security/faillock.conf`), then add to `etc-overrides` in `collie-settings` PKGBUILD + scriptlet |
+| Package-owned system file (e.g. systemd user service in `/usr/lib`) | `default/`, then add the `install -Dm644` line in `collie-settings` PKGBUILD |
+| Per-user file that's static but lives outside `~/.config` | `default/`, then add `install -Dm644 ... $pkgdir/etc/skel/...` in `collie-settings` PKGBUILD |
 | Runtime tweak that needs `$HOME` or live system state | extend `collie-provision-user`, or add a per-user leaf under `install/user/` and wire into `install/user/all.sh` |
 | One-time root-side setup step | `install/config/*.sh` or `install/hardware/*.sh`, wire into `install/config/all.sh` or `install/hardware/all.sh` |
 | One-time fix for existing installs | `migrations/<unix-timestamp>.sh` |
@@ -439,6 +439,6 @@ return to the packaged default.
 
 ## Kitty defaults and user overrides
 
-Kitty loads `/etc/xdg/kitty/kitty.conf` before `~/.config/kitty/kitty.conf`. The `omarchy-settings` package owns the system file; the user template contains only the active theme include and commented examples for personal overrides. Keeping the theme include in the user file lets users remove it without changing the packaged defaults. Individual inherited keybindings can be unmapped with an empty `map <shortcut>` directive, or all inherited bindings can be cleared with `clear_all_shortcuts yes`.
+Kitty loads `/etc/xdg/kitty/kitty.conf` before `~/.config/kitty/kitty.conf`. The `collie-settings` package owns the system file; the user template contains only the active theme include and commented examples for personal overrides. Keeping the theme include in the user file lets users remove it without changing the packaged defaults. Individual inherited keybindings can be unmapped with an empty `map <shortcut>` directive, or all inherited bindings can be cleared with `clear_all_shortcuts yes`.
 
 The system default uses `allow_remote_control socket-only` so Collie can query the active terminal directory over its Unix socket while Kitty rejects remote-control requests arriving through terminal output. Changing this setting requires restarting Kitty. The migration refreshes the exact previous stock config with a backup; customized configs retain their settings and ordering, with only explicit unrestricted `yes`, `y`, or `true` remote-control settings commented out.
