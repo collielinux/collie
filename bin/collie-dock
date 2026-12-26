@@ -15,9 +15,9 @@ Usage: collie dock <command> [args...]
 
   position [top|bottom|left|right]     Dock position; prints the current one
                                        when given none
-  autohide [on|off|toggle]             Hide the dock until the pointer reaches
-                                       its edge; prints on or off when given
-                                       none
+  autohide [on|off|toggle]             Hide the dock while windows are open,
+                                       until the pointer reaches its edge;
+                                       prints on or off when given none
   pinned [<desktop-id>...]             Pinned desktop ids in dock order; prints
                                        them one per line when given none
   pin <desktop-id>                     Keep an app in the dock
@@ -43,7 +43,7 @@ cmd_position() {
 }
 
 current_autohide() {
-  jq -r 'if .dock.autohide == true then "on" else "off" end' "$(source_file)"
+  jq -r 'if .dock.autohide == false then "off" else "on" end' "$(source_file)"
 }
 
 cmd_autohide() {

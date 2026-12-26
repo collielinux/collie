@@ -145,7 +145,9 @@ collie_dock pinned signal chromium.desktop signal >/dev/null
   fail "dock pin order is set in one go" "$(cat "$home/.config/collie/shell.json")"
 pass "dock pin order is set through collie-dock pinned"
 
-[[ $(collie_dock autohide) == "off" ]] || fail "dock auto-hide starts off"
+[[ $(collie_dock autohide) == "on" ]] || fail "dock auto-hide starts on"
+collie_dock autohide toggle >/dev/null
+jq -e '.dock.autohide == false' "$home/.config/collie/shell.json" >/dev/null || fail "dock auto-hide toggles off"
 collie_dock autohide toggle >/dev/null
 jq -e '.dock.autohide == true' "$home/.config/collie/shell.json" >/dev/null || fail "dock auto-hide toggles on"
 [[ $(collie_dock autohide) == "on" ]] || fail "dock auto-hide reads back"

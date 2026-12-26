@@ -23,9 +23,10 @@ PanelWindow {
   readonly property var monitor: Niri.monitorFor(screen)
   readonly property var workspace: monitor ? monitor.activeWorkspace : null
   readonly property int workspaceId: workspace ? workspace.id : -1
-  // The most fullscreen window on the workspace: 2 or 3 is fullscreen.
+  // The most fullscreen window on the workspace: 2 or 3 is fullscreen, and -1
+  // is no window at all.
   readonly property int fullscreenMode: {
-    var mode = 0
+    var mode = -1
     var toplevels = Niri.toplevels.values
     for (var i = 0; i < toplevels.length; i++) {
       var toplevel = toplevels[i]
@@ -36,13 +37,13 @@ PanelWindow {
     return mode
   }
   readonly property bool shown: !!dock && fullscreenMode < 2
-  // With auto-hide on, the dock waits off screen until the pointer reaches its
-  // edge, and stays while the pointer, a menu, or a drag still needs it. A
-  // maximized window hides the dock the same way, so it can still be called up.
+  // With auto-hide on, the dock shows on an empty workspace. Once a window is
+  // open there it waits off screen until the pointer reaches its edge, and
+  // stays while the pointer, a menu, or a drag still needs it.
   readonly property bool autohide: !!dock && dock.autohide
   property bool revealed: false
   readonly property bool menuOpen: menuItem !== null || settingsMenu
-  readonly property bool tucked: autohide && !(revealed || menuOpen || dragging || insertIndex >= 0)
+  readonly property bool tucked: autohide && fullscreenMode >= 0 && !(revealed || menuOpen || dragging || insertIndex >= 0)
   readonly property bool contentShown: shown && !tucked
 
   readonly property int gap: Style.spacing.xs
@@ -300,14 +301,6 @@ PanelWindow {
         var at = point.position
         if (Math.hypot(at.x - window.dropPoint.x, at.y - window.dropPoint.y) > Style.space(4)) window.hoverStale = false
       }
-    }
-
-    // Collie's dock sits on a rounded plate rather than floating bare icons.
-    BorderSurface {
-      anchors.fill: parent
-      radius: Style.cornerRadius
-      color: Commons.Color.popups.background
-      borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Style.normalBorderWidth)
     }
 
     Grid {
