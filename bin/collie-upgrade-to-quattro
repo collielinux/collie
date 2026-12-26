@@ -317,7 +317,7 @@ discover_hyprland_signature() {
 
 channel=$(normalize_channel "${channel_override:-stable}")
 
-collie_server='https://tsuchi.axolotl-alkaid.ts.net/collie/$arch'
+collie_server='https://cpkgs.embie.tech/collie/$arch'
 
 case "$channel" in
   stable)
