@@ -96,11 +96,7 @@ Two hard requirements:
 Measuring a laptop and fitting a filter-chain to it is a separate job with its own
 tools, in [omarchy-audio-tuner](https://github.com/omacom-io/omarchy-audio-tuner).
 It is not installed by default — almost nobody authoring a tuning, and it needs
-python, ffmpeg and mpv.
-
-```bash
-collie pkg add omarchy-audio-tuner
-```
+python, ffmpeg and mpv. Collie's repository does not carry it: build it from there.
 
 Its README is the walkthrough, and covers both cases: copying a reference that
 already sounds right (how the XPS 14 tuning was made, no microphone needed), and
