@@ -67,7 +67,14 @@
         "key": "alwaysShow",
         "type": "boolean",
         "label": "Always Show",
-        "description": "Show inactive indicators without waiting for hover.",
+        "description": "Show indicators even while they are off.",
+        "defaultValue": false
+      },
+      {
+        "key": "revealOnHover",
+        "type": "boolean",
+        "label": "Reveal on hover",
+        "description": "Show indicators that are off while the pointer is over the widget.",
         "defaultValue": false
       }
     ]

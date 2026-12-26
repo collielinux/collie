@@ -75,7 +75,7 @@ Example `shell.json` (bar subtree only shown):
 | `collie.bluetooth` | Bluetooth icon + popup with device list, connect/disconnect, battery | left = popup · right = toggle radio |
 | `collie.monitor` | Brightness and laptop display controls | left = popup |
 
-The `collie.indicators` widget loads individual bar indicators from `indicators/`. Omit `items` (or set it to an empty array) to show all indicators in the default order, or set `items` to a subset such as `["Dnd", "Reminder", "NightLight"]`. Set `alwaysShow` to `true` to keep inactive indicators visible instead of revealing them only on hover. Multiple `collie.indicators` instances are allowed, so different sections can show different subsets.
+The `collie.indicators` widget loads individual bar indicators from `indicators/`. Omit `items` (or set it to an empty array) to show all indicators in the default order, or set `items` to a subset such as `["Dnd", "Reminder", "NightLight"]`. Indicators show only while they are on. Set `revealOnHover` to `true` to reveal the inactive ones while the pointer is over the widget, or `alwaysShow` to keep them visible. Multiple `collie.indicators` instances are allowed, so different sections can show different subsets.
 
 ## Orientation
 
