@@ -28,4 +28,10 @@ assertDeepEqual(
   [33, 33, 33, 33],
   'a small screen scrolls rather than squeezing in a fourth column'
 )
+
+const sized = (width, focused) => [1, 2, 3].map(n =>
+  ({ ...tiled(n, n), focused: n === focused, layout: { ...tiled(n, n).layout, tile_size: [width, 1000] } }))
+assertDeepEqual(fit.reveal([1, 2, 3], sized(947, 3), 1920), null, 'windows still wider than the screen are not scrolled to')
+assertDeepEqual(fit.reveal([1, 2, 3], sized(629, 3), 1920), [1, 3, 3], 'windows that fit are all brought into view, keeping the focus')
+assertDeepEqual(fit.reveal([1, 2, 3], sized(629, 0), 1920), [], 'a workspace without the focus is not switched to')
 JS

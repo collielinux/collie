@@ -44,6 +44,27 @@ function resizes(columns, previous, screenWidths) {
   return out
 }
 
+// Niri scrolls to a new column at the width it opens with, and stays scrolled
+// once the columns shrink to fit. The windows to focus in turn so that all of
+// <ids> are in view again, ending on the focused one: null while they are still
+// wider than the screen, and none when the focus is on another workspace.
+function reveal(ids, windows, screenWidth) {
+  var byId = {}
+  var focused = null
+  for (var i = 0; i < windows.length; i++) {
+    byId[windows[i].id] = windows[i]
+    if (windows[i].focused) focused = windows[i]
+  }
+  var width = 0
+  for (var j = 0; j < ids.length; j++) {
+    var size = byId[ids[j]].layout.tile_size
+    width += size ? size[0] : 0
+  }
+  if (width > screenWidth) return null
+  if (ids.length < 2 || !focused || focused.workspaceId !== byId[ids[0]].workspaceId) return []
+  return [ids[0], ids[ids.length - 1], focused.id]
+}
+
 function counts(columns) {
   var out = {}
   for (var id in columns) out[id] = columns[id].length
@@ -55,6 +76,7 @@ if (typeof module !== "undefined") {
     columnsByWorkspace: columnsByWorkspace,
     columnShare: columnShare,
     resizes: resizes,
+    reveal: reveal,
     counts: counts
   }
 }
