@@ -28,8 +28,10 @@ entry "$scratch/system/applications/other-section.desktop" $'Name=Visible\n[Desk
 entry "$scratch/system/applications/quote\" app.desktop" 'NoDisplay=true'
 entry "$scratch/ven[dor]*/applications/vendor.desktop" 'Hidden=true'
 entry "$HOME/.nix-profile/share/applications/nix.desktop" 'NoDisplay=true'
+entry "$HOME/.local/share/applications/installed.desktop" 'TryExec=bash'
+entry "$HOME/.local/share/applications/not-installed.desktop" 'TryExec=no-such-program'
 
 actual=$(bash "$ROOT/shell/services/hidden-entries.sh" 'niri:Collie')
-expected=$'user-hidden\nnested-deeper-app\nnested-space name\nnot-hyprland\nquote" app\nvendor\nnix'
+expected=$'not-installed\nuser-hidden\nnested-deeper-app\nnested-space name\nnot-hyprland\nquote" app\nvendor\nnix'
 [[ $actual == "$expected" ]] || fail "hidden entries changed IDs, directory precedence, or desktop visibility: $actual"
-pass "hidden entries preserve nested IDs, unusual filenames, overrides, and desktop filters"
+pass "hidden entries preserve nested IDs, unusual filenames, overrides, desktop filters, and missing programs"
