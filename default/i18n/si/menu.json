@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "පැහැදිලි තීරුව"
   },
+  "appearance.top-bar.size": {
+    "label": "තීරු ප්‍රමාණය"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "සාමාන්‍ය තීරුව"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "විශාල තීරුව"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "ඉතා විශාල තීරුව"
+  },
   "appearance.top-bar.indicators": {
     "label": "තීරු දර්ශක"
   },

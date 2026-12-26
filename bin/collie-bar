@@ -2,7 +2,7 @@
 
 # collie:summary=Configure the bar and its widget layout
 # collie:group=bar
-# collie:args=use <id> | reset | defaults | position [top|bottom|left|right] | background [opaque|glassy|none|cycle] | put <id> [placement] | move <id> [placement] | set <id> <key> <value> [--json] [placement] | get <id> <key>
+# collie:args=use <id> | reset | defaults | position [top|bottom|left|right] | background [opaque|glassy|none|cycle] | size [normal|large|extra-large] | put <id> [placement] | move <id> [placement] | set <id> <key> <value> [--json] [placement] | get <id> <key>
 # collie:examples=collie bar use local.neon-bar | collie bar put collie.keyboard-layout --after collie.clock | collie bar move collie.weather --section centerBegin --index 0 | collie bar set collie.clock format HH:mm
 
 set -euo pipefail
@@ -23,6 +23,9 @@ Usage: collie bar <command> [args...]
                                        behind the bar blurred, cycle steps
                                        none, glassy, opaque; prints the
                                        current one when given none
+  size [normal|large|extra-large]      Size of the whole bar, text and icons
+                                       included; prints the current one when
+                                       given none
   put <id> [placement]                 Put a widget on the bar, leaving one
                                        that is already there where it is
   move <id> [placement]                Move a widget within or between sections
@@ -222,6 +225,19 @@ cmd_position() {
 # The bar background is opaque, glassy, or none. A shell.json from before it
 # had one says transparent instead, which is none, and setting a background
 # drops it.
+cmd_size() {
+  if (( $# == 0 )); then
+    jq -r '.bar.size // "normal"' "$(source_file)"
+    return
+  fi
+
+  local size="$1"
+  (( $# == 1 )) || fail "size takes a single value"
+  [[ $size =~ ^(normal|large|extra-large)$ ]] || fail "size must be normal, large, or extra-large"
+  commit "$NORMALIZE | .bar.size = \$size" --arg size "$size"
+  echo "Bar size set to $size"
+}
+
 current_background() {
   jq -r '.bar.background // (if .bar.transparent == true then "none" else "opaque" end)' "$(source_file)"
 }
@@ -494,6 +510,9 @@ case "$command" in
     ;;
   background)
     cmd_background "$@"
+    ;;
+  size)
+    cmd_size "$@"
     ;;
   # Internal: the shell runs this when it loads a bar background, so one set
   # by editing shell.json gets its blur too.

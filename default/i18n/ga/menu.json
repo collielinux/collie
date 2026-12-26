@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Barra glan"
   },
+  "appearance.top-bar.size": {
+    "label": "Méid an bharra"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Gnáthbharra"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Barra mór"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Barra an-mhór"
+  },
   "appearance.top-bar.indicators": {
     "label": "Táscairí barra"
   },

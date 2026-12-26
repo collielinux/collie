@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Tær stika"
   },
+  "appearance.top-bar.size": {
+    "label": "Stærð stiku"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Venjuleg stika"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Stór stika"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Mjög stór stika"
+  },
   "appearance.top-bar.indicators": {
     "label": "Vísar stiku"
   },

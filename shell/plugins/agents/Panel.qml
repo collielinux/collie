@@ -1112,7 +1112,7 @@ Panel {
     active: root.alarming
     // The providers' own marks take the plain agent glyph's place.
     iconComponent: root.showMeters ? noGlyph : null
-    slotSize: root.showMeters ? meters.implicitWidth + Style.space(14) : Style.bar.iconSlot
+    slotSize: root.showMeters ? meters.implicitWidth + Style.barSpace(14) : Style.bar.iconSlot
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.RightButton) root.launchAgent()
       else if (buttonCode === Qt.MiddleButton) root.refreshNow()
@@ -1123,7 +1123,7 @@ Panel {
       id: meters
       visible: root.showMeters
       anchors.centerIn: parent
-      spacing: Style.space(12)
+      spacing: Style.barSpace(12)
       scale: button.pressScale
 
       Repeater {
@@ -1134,7 +1134,7 @@ Panel {
           required property var modelData
           readonly property real used: root.bindingWindow(modelData).percent
 
-          spacing: Style.space(5)
+          spacing: Style.barSpace(5)
 
           ProviderIcon {
             anchors.verticalCenter: parent.verticalCenter
@@ -1151,7 +1151,7 @@ Panel {
             text: Commons.I18n.formatNumber(Math.round(meter.used * 100)) + "%"
             color: meter.used >= 0.9 ? button.activeColor : button.foreground
             font.family: button.fontFamily
-            font.pixelSize: Style.font.body
+            font.pixelSize: Style.bar.body
             renderType: Text.NativeRendering
           }
         }

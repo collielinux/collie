@@ -24,13 +24,13 @@ BarWidget {
   property real maxLabelWidth: 180
 
   visible: hasMedia
-  implicitWidth: hasMedia ? row.implicitWidth + Style.space(14) : 0
+  implicitWidth: hasMedia ? row.implicitWidth + Style.barSpace(14) : 0
   implicitHeight: barSize
 
   Row {
     id: row
     anchors.centerIn: parent
-    spacing: Style.space(6)
+    spacing: Style.barSpace(6)
 
     Text {
       id: glyph
@@ -39,7 +39,7 @@ BarWidget {
       text: root.playIcon
       color: activePlayer && activePlayer.isPlaying ? root.bar.barForeground : Qt.darker(root.bar.barForeground, 1.5)
       font.family: root.bar.fontFamily
-      font.pixelSize: Style.font.body
+      font.pixelSize: Style.bar.body
       Behavior on color {
         enabled: !root.bar || root.bar.foregroundAnimationEnabled
         ColorAnimation { duration: Style.duration(160) }
@@ -60,7 +60,7 @@ BarWidget {
         text: root.title + (root.artist ? "  ·  " + root.artist : "")
         color: root.bar.barForeground
         font.family: root.bar.fontFamily
-        font.pixelSize: Style.font.body
+        font.pixelSize: Style.bar.body
         anchors.verticalCenter: parent.verticalCenter
 
         property bool needsScroll: implicitWidth > scrollClip.width

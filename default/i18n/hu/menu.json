@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Átlátszó sáv"
   },
+  "appearance.top-bar.size": {
+    "label": "Sáv mérete"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Normál sáv"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Nagy sáv"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Extra nagy sáv"
+  },
   "appearance.top-bar.indicators": {
     "label": "Sávjelzők"
   },

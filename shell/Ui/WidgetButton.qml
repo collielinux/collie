@@ -8,7 +8,7 @@ Item {
   property var bar: null
   property string text: ""
   property string fontFamily: bar ? bar.fontFamily : Style.font.family
-  property real fontSize: Style.font.body
+  property real fontSize: Style.bar.body
   property color foreground: bar ? bar.barForeground : Commons.Color.foreground
   property color activeColor: bar ? bar.urgent : Commons.Color.urgent
   property bool active: false
@@ -65,8 +65,8 @@ Item {
 
   readonly property bool vertical: bar ? bar.vertical : false
   readonly property int barSize: bar ? bar.barSize : Style.bar.sizeHorizontal
-  readonly property real scaledHorizontalMargin: Style.spaceReal(horizontalMargin)
-  readonly property real scaledVerticalPadding: Style.spaceReal(verticalPadding)
+  readonly property real scaledHorizontalMargin: Style.barSpaceReal(horizontalMargin)
+  readonly property real scaledVerticalPadding: Style.barSpaceReal(verticalPadding)
   readonly property bool tooltipHovered: visible && interactive && !concealed && mouseArea.containsMouse
   // Width of the painted label, for bar chrome that wants to line up with the
   // text rather than with the slot it sits in. Zero on icon-only buttons.

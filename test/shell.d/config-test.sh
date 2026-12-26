@@ -309,6 +309,14 @@ jq -e '.bar.background == "none"' "$TMPDIR/home/.config/collie/shell.json" >/dev
 [[ ! -f $glass_toggle ]] || fail "a bar without a background turns Niri's blur off again"
 pass "shell config sets the bar background, and Niri's blur follows a glassy one"
 
+bar_size() { HOME="$TMPDIR/home" COLLIE_PATH="$ROOT" collie-bar size "$@"; }
+[[ $(bar_size) == "normal" ]] || fail "a bar without a size is reported as normal"
+bar_size extra-large >/dev/null
+[[ $(bar_size) == "extra-large" ]] || fail "a chosen bar size is reported"
+! bar_size huge >/dev/null 2>&1 || fail "an unknown bar size is refused"
+[[ $(bar_size) == "extra-large" ]] || fail "a refused bar size leaves the config alone"
+pass "shell config sets the bar size"
+
 seen=()
 for _ in 1 2 3; do
   bar_background cycle >/dev/null

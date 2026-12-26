@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Caurspīdīga josla"
   },
+  "appearance.top-bar.size": {
+    "label": "Joslas izmērs"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Parasta josla"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Liela josla"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Ļoti liela josla"
+  },
   "appearance.top-bar.indicators": {
     "label": "Joslas rādītāji"
   },

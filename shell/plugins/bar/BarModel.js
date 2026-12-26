@@ -14,6 +14,13 @@ function normalizePosition(value) {
   return /^(top|bottom|left|right)$/.test(next) ? next : "top"
 }
 
+// How much larger than normal the whole bar is drawn.
+function sizeScale(size) {
+  if (size === "large") return 7 / 6
+  if (size === "extra-large") return 4 / 3
+  return 1
+}
+
 function entrySettings(entry) {
   if (!isPlainObject(entry)) return {}
   var copy = {}
@@ -717,6 +724,7 @@ if (typeof module !== "undefined") {
     slotEdge: slotEdge,
     sections: sections,
     normalizePosition: normalizePosition,
+    sizeScale: sizeScale,
     entrySettings: entrySettings,
     entryId: entryId,
     moduleString: moduleString,

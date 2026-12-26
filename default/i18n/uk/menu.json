@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Прозора панель"
   },
+  "appearance.top-bar.size": {
+    "label": "Розмір панелі"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Звичайна панель"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Велика панель"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Дуже велика панель"
+  },
   "appearance.top-bar.indicators": {
     "label": "Індикатори панелі"
   },

@@ -29,7 +29,7 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     text: root.inputLabel
-    fontSize: Style.font.caption
+    fontSize: Style.bar.caption
     horizontalMargin: 6
     tooltipText: KeyboardLayoutModel.inputTooltip(root.inputState, root.layoutFull, root.multipleLayouts)
     onPressed: function(button) {

@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Barre transparente"
   },
+  "appearance.top-bar.size": {
+    "label": "Taille de la barre"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Barre normale"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Grande barre"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Très grande barre"
+  },
   "appearance.top-bar.indicators": {
     "label": "Indicateurs de barre"
   },

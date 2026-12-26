@@ -281,6 +281,9 @@ QtObject {
   property var fontOverrides: ({})
   property var barOverrides: ({})
   property bool barScaleWithFont: true
+  // The bar's own scale, from shell.json's bar.size: its text, icons, gaps and
+  // thickness grow together, while panels and menus keep their size.
+  property real barScale: 1
   readonly property real fontScale: Math.max(1 / 12, fontBaseSize / 12)
 
   function fontPx(mult) {
@@ -298,6 +301,7 @@ QtObject {
     var n = Number(v)
     var base = (isFinite(n) && n > 0) ? n : fallback
     if (barScaleWithFont) base *= fontScale
+    base *= barScale
     return Math.max(1, Math.round(base))
   }
 
@@ -353,6 +357,17 @@ QtObject {
     readonly property int iconFont:       root.barToken("icon-font",       13)
     readonly property int iconSize:       Math.min(iconCanvas, root.barToken("icon-size", 12))
     readonly property int statusSlot:     root.barToken("status-slot",     21)
+    readonly property int body:           Math.max(1, Math.round(root.font.body * root.barScale))
+    readonly property int caption:        Math.max(1, Math.round(root.font.caption * root.barScale))
+  }
+
+  // space() and spaceReal() for gaps drawn on the bar itself.
+  function barSpace(px) {
+    return Math.max(px > 0 ? 1 : 0, Math.round(spaceReal(px) * barScale))
+  }
+
+  function barSpaceReal(px) {
+    return spaceReal(px) * barScale
   }
 
   // Off with Niri's own animations, as `collie toggle animations` turns them

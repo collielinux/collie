@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Malinaw na Bar"
   },
+  "appearance.top-bar.size": {
+    "label": "Laki ng Bar"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Normal na Bar"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Malaking Bar"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Napakalaking Bar"
+  },
   "appearance.top-bar.indicators": {
     "label": "Mga Indikator ng Bar"
   },

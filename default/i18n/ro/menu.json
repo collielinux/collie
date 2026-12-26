@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Bară transparentă"
   },
+  "appearance.top-bar.size": {
+    "label": "Mărime bară"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Bară normală"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Bară mare"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Bară foarte mare"
+  },
   "appearance.top-bar.indicators": {
     "label": "Indicatori bară"
   },

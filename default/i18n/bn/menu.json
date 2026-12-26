@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "স্বচ্ছ বার"
   },
+  "appearance.top-bar.size": {
+    "label": "বারের আকার"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "সাধারণ বার"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "বড় বার"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "অতিরিক্ত বড় বার"
+  },
   "appearance.top-bar.indicators": {
     "label": "বারের সূচক"
   },

@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "透明バー"
   },
+  "appearance.top-bar.size": {
+    "label": "バーのサイズ"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "標準バー"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "大きいバー"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "特大バー"
+  },
   "appearance.top-bar.indicators": {
     "label": "バー表示"
   },

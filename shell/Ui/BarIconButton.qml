@@ -16,7 +16,7 @@ WidgetButton {
   // A label shifts the icon within the centered group.
   readonly property real opticalCenterErrorX:
     content.x + opticalCanvas.x + (glyph.visible ? glyph.paintedCenterX : customIcon.width / 2 + customIcon.centerErrorX) - root.width / 2
-      + (label.visible ? (label.implicitWidth + Style.space(4)) / 2 : 0)
+      + (label.visible ? (label.implicitWidth + Style.barSpace(4)) / 2 : 0)
   readonly property real opticalCenterErrorY:
     content.y + (glyph.visible ? glyph.paintedCenterY : customIcon.height / 2 + customIcon.centerErrorY) - root.height / 2
   readonly property real glyphPaintedWidth: glyph.visible ? glyph.paintedWidth : 0
@@ -41,7 +41,7 @@ WidgetButton {
     // The icon draws here rather than in WidgetButton's own label, so it takes
     // the press scale here too.
     scale: root.pressScale
-    width: root.canvasSize + (label.visible ? label.implicitWidth + Style.space(4) : 0)
+    width: root.canvasSize + (label.visible ? label.implicitWidth + Style.barSpace(4) : 0)
     height: root.canvasSize
 
     Text {
@@ -50,9 +50,9 @@ WidgetButton {
       textFormat: Text.PlainText
       text: root.labelText
       font.family: root.fontFamily
-      font.pixelSize: Style.font.body
+      font.pixelSize: Style.bar.body
       color: root.active && root.useActiveColor ? root.activeColor : root.foreground
-      x: root.canvasSize + Style.space(4)
+      x: root.canvasSize + Style.barSpace(4)
       y: (parent.height - height) / 2
         + (labelMetrics.descent - labelMetrics.ascent + labelMetrics.tightBoundingRect("0").height) / 2
       renderType: Text.NativeRendering

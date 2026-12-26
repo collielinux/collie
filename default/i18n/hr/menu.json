@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Prozirna traka"
   },
+  "appearance.top-bar.size": {
+    "label": "Veličina trake"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Normalna traka"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Velika traka"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Vrlo velika traka"
+  },
   "appearance.top-bar.indicators": {
     "label": "Pokazatelji trake"
   },

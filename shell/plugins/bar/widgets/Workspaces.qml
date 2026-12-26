@@ -54,7 +54,7 @@ BarWidget {
     Niri.runAction([steps > 0 ? "focus-workspace-down" : "focus-workspace-up"])
   }
 
-  readonly property real trailingGap: root.vertical ? 0 : Style.spaceReal(1.5)
+  readonly property real trailingGap: root.vertical ? 0 : Style.barSpaceReal(1.5)
 
   implicitWidth: grid.implicitWidth + trailingGap
   implicitHeight: grid.implicitHeight
@@ -64,8 +64,8 @@ BarWidget {
     anchors.fill: parent
     anchors.rightMargin: root.trailingGap
     columns: root.vertical ? 1 : root.shownCount
-    columnSpacing: root.vertical ? 0 : Style.space(1)
-    rowSpacing: root.vertical ? Style.space(2) : 0
+    columnSpacing: root.vertical ? 0 : Style.barSpace(1)
+    rowSpacing: root.vertical ? Style.barSpace(2) : 0
 
     Repeater {
       model: root.shownCount
@@ -81,8 +81,8 @@ BarWidget {
         bar: root.bar
         labelVisible: false
         hasVisualContent: true
-        fixedWidth: root.vertical ? root.barSize : Style.space(18)
-        fixedHeight: root.vertical ? Style.space(18) : root.barSize
+        fixedWidth: root.vertical ? root.barSize : Style.barSpace(18)
+        fixedHeight: root.vertical ? Style.barSpace(18) : root.barSize
         onPressed: function() {
           if (workspace) root.focusWorkspace(workspace.id)
           else Niri.focusWorkspaceIndex(index + 1)
@@ -91,7 +91,7 @@ BarWidget {
 
         Rectangle {
           anchors.centerIn: parent
-          width: Style.space(11)
+          width: Style.barSpace(11)
           height: width
           scale: button.pressScale
           color: button.shown ? Commons.Color.accent

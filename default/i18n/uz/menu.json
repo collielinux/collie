@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Shaffof panel"
   },
+  "appearance.top-bar.size": {
+    "label": "Panel oʻlchami"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Oddiy panel"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Katta panel"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Juda katta panel"
+  },
   "appearance.top-bar.indicators": {
     "label": "Panel koʻrsatkichlari"
   },

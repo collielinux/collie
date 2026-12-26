@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Прозирна трака"
   },
+  "appearance.top-bar.size": {
+    "label": "Величина траке"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Нормална трака"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Велика трака"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Веома велика трака"
+  },
   "appearance.top-bar.indicators": {
     "label": "Индикатори траке"
   },

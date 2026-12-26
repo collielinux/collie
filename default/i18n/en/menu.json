@@ -119,6 +119,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Clear Bar"
   },
+  "appearance.top-bar.size": {
+    "label": "Bar Size"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Normal Bar"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Large Bar"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Extra Large Bar"
+  },
   "appearance.top-bar.indicators": {
     "label": "Bar Indicators"
   },

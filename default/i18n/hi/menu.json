@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "साफ़ बार"
   },
+  "appearance.top-bar.size": {
+    "label": "बार आकार"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "सामान्य बार"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "बड़ा बार"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "बहुत बड़ा बार"
+  },
   "appearance.top-bar.indicators": {
     "label": "बार संकेतक"
   },

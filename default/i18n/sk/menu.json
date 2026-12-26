@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Priehľadná lišta"
   },
+  "appearance.top-bar.size": {
+    "label": "Veľkosť lišty"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Normálna lišta"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Veľká lišta"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Extra veľká lišta"
+  },
   "appearance.top-bar.indicators": {
     "label": "Ukazovatele lišty"
   },

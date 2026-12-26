@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "투명 막대"
   },
+  "appearance.top-bar.size": {
+    "label": "막대 크기"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "보통 막대"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "큰 막대"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "아주 큰 막대"
+  },
   "appearance.top-bar.indicators": {
     "label": "막대 표시기"
   },

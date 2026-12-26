@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Thanh trong"
   },
+  "appearance.top-bar.size": {
+    "label": "Cỡ thanh"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Thanh thường"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Thanh lớn"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Thanh cực lớn"
+  },
   "appearance.top-bar.indicators": {
     "label": "Chỉ báo thanh"
   },

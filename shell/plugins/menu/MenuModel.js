@@ -425,6 +425,7 @@ var GUARD_READERS = [
   "collie-bar get collie.clock format",
   "collie-bar get collie.clock verticalFormat",
   "collie-bar position",
+  "collie-bar size",
   "collie-channel-current",
   "collie-default-agent",
   "collie-default-browser",

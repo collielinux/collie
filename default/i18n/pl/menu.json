@@ -116,6 +116,18 @@
   "appearance.top-bar.background.clear": {
     "label": "Przezroczysty pasek"
   },
+  "appearance.top-bar.size": {
+    "label": "Rozmiar paska"
+  },
+  "appearance.top-bar.size.normal": {
+    "label": "Normalny pasek"
+  },
+  "appearance.top-bar.size.large": {
+    "label": "Duży pasek"
+  },
+  "appearance.top-bar.size.extra-large": {
+    "label": "Bardzo duży pasek"
+  },
   "appearance.top-bar.indicators": {
     "label": "Wskaźniki paska"
   },

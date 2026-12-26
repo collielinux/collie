@@ -16,7 +16,7 @@ the shell for its whole session.
 
 The bar config lives under the `bar:` key of [`~/.config/collie/shell.json`](../../../docs/collie-shell.md#shelljson). Out of the box the shell uses [`config/collie/shell.json`](../../../config/collie/shell.json). Once you customize anything via the bar gestures, `collie bar ...`, or by editing shell.json directly, your file is canonical — there is no deep-merge.
 
-The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. The `collie bar position`, `collie bar background`, `collie bar move`, and `collie bar set` commands do the same from scripts. Enable or disable widgets with `collie plugin enable` and `collie plugin disable` (widget ids come from `collie plugin list`).
+The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. `collie bar size` scales the whole bar, text and icons included (`normal`, `large` or `extra-large`). The `collie bar position`, `collie bar background`, `collie bar move`, and `collie bar set` commands do the same from scripts. Enable or disable widgets with `collie plugin enable` and `collie plugin disable` (widget ids come from `collie plugin list`).
 
 Example `shell.json` (bar subtree only shown):
 
@@ -85,7 +85,7 @@ All widgets work in `top`, `bottom`, `left`, and `right` positions. Popups ancho
 
 Use `BarIconButton` from `qs.Ui` for bar icons. It fits the visible glyph bounds to `Style.bar.iconSize` and centers them on both axes. It preserves each glyph's aspect ratio. Set `labelText` for an adjacent text label, such as the battery percentage.
 
-The `[bar]` section of a theme's `shell.toml` supplies the shared dimensions. `icon-size` sets the visual target, with a default of 12 logical pixels. `icon-canvas` sets the canvas, with a default of 16 logical pixels. `icon-slot` and `status-slot` set the button extent. These dimensions follow the font scale unless `scale-with-font` is false.
+The `[bar]` section of a theme's `shell.toml` supplies the shared dimensions. `icon-size` sets the visual target, with a default of 12 logical pixels. `icon-canvas` sets the canvas, with a default of 16 logical pixels. `icon-slot` and `status-slot` set the button extent. These dimensions follow the font scale unless `scale-with-font` is false, and `bar.size` in shell.json scales them too. Size a widget's own text with `Style.bar.body` and its gaps with `Style.barSpace(px)` so they follow.
 
 Custom `iconComponent` content also fits the shared target. Its source dimensions can be 15px or another size. The bar measures its glyph, image, or vector bounds and applies one scale without changing its aspect ratio. A source `iconSize` override does not change the rendered target. Image padding remains part of an application's tray asset.
 
@@ -142,6 +142,7 @@ Custom QML modules should be an `Item` with `implicitWidth` and `implicitHeight`
 
 ```qml
 import QtQuick
+import qs.Commons
 
 Item {
   property var bar
@@ -156,7 +157,7 @@ Item {
     text: "GPU"
     color: bar ? bar.foreground : "white"
     font.family: bar ? bar.fontFamily : "monospace"
-    font.pixelSize: 12
+    font.pixelSize: Style.bar.body
   }
 
   MouseArea {
