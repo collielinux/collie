@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# collie:summary=Sync the generated Collie theme to Zed
+# collie:args=[--activate]
+# collie:hidden=true
+
+set -euo pipefail
+
+source_theme="$HOME/.local/state/collie/current/theme/zed.json"
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/zed"
+theme="$config_dir/themes/collie.json"
+settings="$config_dir/settings.json"
+
+activate=false
+[[ ${1:-} == "--activate" ]] && activate=true
+
+# Only for someone who has Collie's theme in Zed already or is setting it up.
+[[ -f $source_theme ]] || exit 0
+[[ $activate == "true" || -f $theme ]] || exit 0
+
+# Zed reloads a theme when its file is written, which a link to the current
+# theme's own file never is.
+mkdir -p "$config_dir/themes"
+cat "$source_theme" >"$theme"
+
+# The settings are JSON with comments, which jq cannot read back, so the theme
+# goes in as a line of its own, and never over one already chosen.
+if [[ $activate == "true" ]]; then
+  if [[ ! -s $settings ]]; then
+    printf '{\n  "theme": "Collie"\n}\n' >"$settings"
+  elif ! grep -qE '^\s*"theme"\s*:' "$settings"; then
+    sed -i --follow-symlinks '0,/^\s*{/s//&\n  "theme": "Collie",/' "$settings"
+  fi
+fi

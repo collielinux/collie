@@ -543,6 +543,7 @@ other_theme_commands=(
   collie-theme-set-hermes
   collie-theme-set-browser
   collie-theme-set-vscode
+  collie-theme-set-zed
   collie-theme-set-obsidian
   collie-theme-set-keyboard
   collie-theme-set-fcitx5

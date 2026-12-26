@@ -23,7 +23,7 @@ cat >"$mock_bin/collie-font-set" <<'SH'
 printf 'font:%s\n' "$*" >>"$COLLIE_TEST_LOG"
 SH
 
-for command in collie-install-emacs omazed collie-theme-set-vscode collie-install-gaming-gpu-lib32 collie-lifecycle-dispatch; do
+for command in collie-install-emacs collie-theme-set-zed collie-theme-set-vscode collie-install-gaming-gpu-lib32 collie-lifecycle-dispatch; do
   cat >"$mock_bin/$command" <<'SH'
 #!/bin/bash
 exit 0

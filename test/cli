@@ -545,6 +545,16 @@ HOME="$PI_TMPDIR" "$ROOT/bin/collie-theme-set-pi" --activate
 jq -e '.theme == "collie-system" and .model == "keep-me"' "$PI_TMPDIR/.pi/agent/settings.json" >/dev/null
 pass "pi theme activation preserves existing settings"
 
+cp "$NEXT_THEME/zed.json" "$CURRENT_THEME/zed.json"
+mkdir -p "$PI_TMPDIR/.config/zed"
+printf '// mine\n{\n  "vim_mode": true // keep\n}\n' >"$PI_TMPDIR/.config/zed/settings.json"
+for _ in 1 2; do
+  HOME="$PI_TMPDIR" XDG_CONFIG_HOME="" "$ROOT/bin/collie-theme-set-zed" --activate
+done
+jq -e '.themes[0].name == "Collie" and .themes[0].appearance == "light"' "$PI_TMPDIR/.config/zed/themes/collie.json" >/dev/null
+[[ $(<"$PI_TMPDIR/.config/zed/settings.json") == $'// mine\n{\n  "theme": "Collie",\n  "vim_mode": true // keep\n}' ]]
+pass "zed theme is activated once, inside settings that have comments"
+
 jq -e '.name == "Collie" and .base == "light" and .overrides.text == "#ffffff" and .overrides.composerSidebarBackground == "#0d0d0d"' "$NEXT_THEME/claude.json" >/dev/null
 pass "claude theme template is generated from standard themed templates"
 cp "$NEXT_THEME/claude.json" "$CURRENT_THEME/claude.json"
