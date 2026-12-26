@@ -2,7 +2,7 @@
 
 # collie:summary=Show, list, or set the kernel Limine boots by default
 # collie:args=[get|list|set <kernel>]
-# collie:examples=collie kernel | collie kernel list | collie kernel set linux-omarchy
+# collie:examples=collie kernel | collie kernel list | collie kernel set linux-collie
 # collie:requires-sudo=true
 
 set -euo pipefail
@@ -81,7 +81,7 @@ write_boot_order() {
 }
 
 # The first installed kernel in the boot menu, read from the tree lines that
-# sit directly under an OS entry ("├─ linux-omarchy").
+# sit directly under an OS entry ("├─ linux-collie").
 first_menu_kernel() {
   local entry
   local -a kernels entries

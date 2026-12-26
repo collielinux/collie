@@ -21,13 +21,13 @@ limine
 limine-mkinitcpio-hook
 limine-snapper-sync
 linux-firmware
-linux-omarchy
-linux-omarchy-headers
+linux-collie
+linux-collie-headers
+linux-collie-nvidia-open
 macbook12-spi-driver-dkms
 nvidia-580xx-dkms
 nvidia-dkms
 nvidia-open-dkms
-linux-omarchy-nvidia-open
 nvidia-580xx-utils
 nvidia-utils
 lib32-nvidia-580xx-utils

@@ -6,9 +6,10 @@ if collie-hw-aarch64-n1x; then
 elif lspci | grep -qi 'nvidia'; then
   # The 32-bit libraries come from multilib, which only x86_64 has.
   if collie-hw-nvidia-gsp; then
-    PACKAGES=(linux-omarchy-nvidia-open nvidia-utils)
     if collie-hw-x86; then
-      PACKAGES+=(lib32-nvidia-utils)
+      PACKAGES=(linux-collie-nvidia-open nvidia-utils lib32-nvidia-utils)
+    else
+      PACKAGES=(linux-omarchy-nvidia-open nvidia-utils)
     fi
     PACKAGES+=(libva-nvidia-driver)
   elif collie-hw-nvidia-without-gsp; then
