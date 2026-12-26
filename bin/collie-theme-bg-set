@@ -28,4 +28,5 @@ INTRO=$(collie-theme-bg-boot-intro --resolve-enabled "$BACKGROUND")
 if [[ $(collie-shell shell switchBackground "$BACKGROUND" "$INTRO" 2>/dev/null) != "ok" ]]; then
   ln -nsf "$BACKGROUND" "$CURRENT_BACKGROUND_LINK"
   collie-shell -q background set "$BACKGROUND"
+  collie-theme-set-login >/dev/null 2>&1 9>&- &
 fi

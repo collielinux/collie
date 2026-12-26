@@ -4,16 +4,18 @@ import SddmComponents 2.0
 
 // The login screen, laid out like the lock screen in shell/plugins/lock: blurred
 // wallpaper, date and clock at the top, picture, name and password below. The
-// greeter runs as its own user and cannot read anyone's home, so the wallpaper
-// is a packaged picture, blurred ahead of time.
+// greeter runs as its own user and cannot read anyone's home, so it shows the
+// blurred copy collie-theme-set-login leaves for it, over a packaged picture for
+// someone who has none yet.
 Rectangle {
   id: root
   width: 640
   height: 480
   color: "#2c2525"
 
-  // collie-plymouth-set replaces both colors with the chosen theme's.
+  // collie-plymouth-set replaces both colors, and loadLook the user's theme's.
   property color textColor: "#ffffff"
+  property color accentColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.5)
   property color failedColor: "#fd6883"
   property string fontFamily: "JetBrainsMono Nerd Font"
 
@@ -45,6 +47,28 @@ Rectangle {
     }
   }
 
+  // The theme colors collie-theme-set-login left beside the wallpaper. Another
+  // user's file, so only plain hex colors are taken from it.
+  function loadLook() {
+    if (!currentUser) return
+    var request = new XMLHttpRequest()
+    request.onreadystatechange = function() {
+      if (request.readyState !== XMLHttpRequest.DONE) return
+      try {
+        var look = JSON.parse(request.responseText)
+        var valid = function(value) { return /^#[0-9a-fA-F]{6}$/.test(value) }
+        if (!valid(look.background) || !valid(look.foreground) || !valid(look.accent)) return
+        root.color = look.background
+        root.textColor = look.foreground
+        root.accentColor = look.accent
+      } catch (e) {
+        // Nothing saved yet: keep the packaged colors.
+      }
+    }
+    request.open("GET", "file:///var/lib/collie/login/" + currentUser + ".json")
+    request.send()
+  }
+
   Connections {
     target: sddm
     function onLoginFailed() {
@@ -71,6 +95,13 @@ Rectangle {
     smooth: true
   }
 
+  Image {
+    anchors.fill: parent
+    source: root.currentUser ? "file:///var/lib/collie/login/" + root.currentUser + ".jpg" : ""
+    fillMode: Image.PreserveAspectCrop
+    smooth: true
+  }
+
   // Keeps the text readable. A light theme's dark text needs far more of it over
   // this dark picture than light text does.
   Rectangle {
@@ -79,23 +110,34 @@ Rectangle {
     opacity: root.color.hslLightness > 0.5 ? 0.75 : 0.35
   }
 
+  // The date spans two thirds of the clock's width, whatever the language.
+  TextMetrics {
+    id: dateMetrics
+    font.family: root.fontFamily
+    font.pixelSize: 100
+    font.weight: Font.DemiBold
+    text: dateLabel.text
+  }
+
   Column {
     anchors.top: parent.top
     anchors.topMargin: parent.height * 0.1
     anchors.horizontalCenter: parent.horizontalCenter
 
     Text {
+      id: dateLabel
       anchors.horizontalCenter: parent.horizontalCenter
-      text: root.now.toLocaleDateString(Qt.locale(), "dddd, d MMMM")
+      text: root.now.toLocaleDateString(Qt.locale(), "ddd d MMM")
       color: root.textColor
       font.family: root.fontFamily
-      font.pixelSize: 20
+      font.pixelSize: Math.max(1, Math.round(100 * timeLabel.implicitWidth * 2 / 3 / Math.max(1, dateMetrics.advanceWidth)))
       font.weight: Font.DemiBold
     }
 
     Text {
+      id: timeLabel
       anchors.horizontalCenter: parent.horizontalCenter
-      text: root.now.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
+      text: Qt.formatTime(root.now, "HH:mm")
       color: root.textColor
       font.family: root.fontFamily
       font.pixelSize: 98
@@ -111,8 +153,8 @@ Rectangle {
 
     Item {
       anchors.horizontalCenter: parent.horizontalCenter
-      width: 88
-      height: 88
+      width: 68
+      height: 68
 
       Rectangle {
         anchors.fill: parent
@@ -125,7 +167,7 @@ Rectangle {
           text: root.displayName.charAt(0).toUpperCase()
           color: root.textColor
           font.family: root.fontFamily
-          font.pixelSize: 48
+          font.pixelSize: 37
           font.weight: Font.DemiBold
         }
       }
@@ -178,7 +220,7 @@ Rectangle {
     radius: height / 2
     color: Qt.rgba(root.color.r, root.color.g, root.color.b, 0.8)
     border.width: 2
-    border.color: root.loginFailed ? root.failedColor : Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.5)
+    border.color: root.loginFailed ? root.failedColor : root.accentColor
 
     TextInput {
       id: password
@@ -210,7 +252,7 @@ Rectangle {
     }
   }
 
-  // The mark of the theme picked with collie-plymouth-set.
+  // The mark, which collie-plymouth-set can replace.
   Image {
     source: "logo.png"
     anchors.horizontalCenter: parent.horizontalCenter
@@ -224,6 +266,7 @@ Rectangle {
 
   Component.onCompleted: {
     loadUser()
+    loadLook()
     password.forceActiveFocus()
   }
 }

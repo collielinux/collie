@@ -28,7 +28,7 @@ Item {
   property bool syncingPasswordText: false
 
   readonly property string placeholderText: Commons.I18n.t("lock.enterPassword")
-  readonly property int avatarSize: 88
+  readonly property int avatarSize: 68
   readonly property int fieldWidth: 300
   readonly property int fieldHeight: 46
   readonly property int outlineThickness: 2
@@ -153,9 +153,18 @@ Item {
     WallClock {
       id: lockClock
       readonly property var locale: Qt.locale(Commons.I18n.formatLocale)
-      readonly property string dateText: date.toLocaleDateString(locale, "dddd, d MMMM") // i18n: ignore
-      readonly property string timeText: date.toLocaleTimeString(locale, Locale.ShortFormat)
+      readonly property string dateText: date.toLocaleDateString(locale, "ddd d MMM") // i18n: ignore
+      readonly property string timeText: Qt.formatTime(date, "HH:mm")
       step: 1000
+    }
+
+    // The date spans two thirds of the clock's width, whatever the language.
+    TextMetrics {
+      id: dateMetrics
+      font.family: Style.font.family
+      font.pixelSize: 100
+      font.weight: Font.DemiBold
+      text: lockClock.dateText
     }
 
     Column {
@@ -170,12 +179,13 @@ Item {
         text: lockClock.dateText
         color: Commons.Color.lock.text
         font.family: Style.font.family
-        font.pixelSize: Math.round(Style.font.heading * 1.25)
+        font.pixelSize: Math.max(1, Math.round(100 * timeLabel.implicitWidth * 2 / 3 / Math.max(1, dateMetrics.advanceWidth)))
         font.weight: Font.DemiBold
         horizontalAlignment: Text.AlignHCenter
       }
 
       Text {
+        id: timeLabel
         textFormat: Text.PlainText
         width: parent.width
         text: lockClock.timeText
