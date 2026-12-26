@@ -18,6 +18,7 @@ Item {
   property string weatherIcon: ""
   property string weatherTemperature: ""
   property bool syncingPasswordText: false
+  property bool screensaverActive: false
 
   readonly property string placeholderText: Commons.I18n.t("lock.enterPassword")
   readonly property int fieldWidth: 300
@@ -45,6 +46,8 @@ Item {
   signal clearFailureRequested()
   signal wakeRequested()
   signal systemActionRequested(string command)
+  signal screensaverRequested()
+  signal screensaverDismissed()
 
   function forcePasswordFocus() {
     passwordInput.forceActiveFocus()
@@ -72,10 +75,11 @@ Item {
   // The field loses focus while a password is checked (it is disabled then),
   // and forcing focus onto it would not stick until the check ends.
   function restorePasswordFocus() {
-    if (inputEnabled && passwordInput.enabled && !passwordInput.activeFocus && !systemMenu.opened) forcePasswordFocus()
+    if (inputEnabled && passwordInput.enabled && !passwordInput.activeFocus && !systemMenu.opened && !screensaverActive) forcePasswordFocus()
   }
 
   onPasswordTextChanged: syncPasswordText()
+  onScreensaverActiveChanged: if (!screensaverActive) Qt.callLater(restorePasswordFocus)
   onInputEnabledChanged: {
     if (inputEnabled) Qt.callLater(forcePasswordFocus)
   }
@@ -324,6 +328,13 @@ Item {
       anchors.leftMargin: Style.space(18)
       onClosed: root.restorePasswordFocus()
       onActionRequested: function(command) { root.systemActionRequested(command) }
+      onScreensaverRequested: root.screensaverRequested()
+    }
+
+    LockScreensaver {
+      anchors.fill: parent
+      active: root.screensaverActive
+      onDismissed: root.screensaverDismissed()
     }
   }
 }

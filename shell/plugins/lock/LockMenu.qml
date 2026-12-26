@@ -14,7 +14,7 @@ import "../menu/MenuModel.js" as MenuModel
 Item {
   id: root
 
-  readonly property var allowedIds: ["system.suspend", "system.hibernate", "system.logout", "system.reboot", "system.shutdown"]
+  readonly property var allowedIds: ["system.screensaver", "system.suspend", "system.hibernate", "system.logout", "system.reboot", "system.shutdown"]
   property bool opened: false
   property int selected: -1
   property var whenResults: ({})
@@ -32,6 +32,7 @@ Item {
   // The menu is up, and later gone: the password field takes the keys again.
   signal closed()
   signal actionRequested(string command)
+  signal screensaverRequested()
 
   implicitWidth: mark.width
   implicitHeight: mark.height
@@ -61,7 +62,9 @@ Item {
 
   function trigger(entry) {
     close()
-    actionRequested(entry.action)
+    // The desktop's screensaver cannot show over a lock, so the lock has its own.
+    if (entry.id === "system.screensaver") screensaverRequested()
+    else actionRequested(entry.action)
   }
 
   FileView {

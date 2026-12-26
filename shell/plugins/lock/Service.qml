@@ -19,6 +19,9 @@ Item {
   readonly property string userName: Quickshell.env("USER") || Quickshell.env("LOGNAME")
 
   property bool lockRequested: false
+  // The screensaver picked from the lock's menu, on every display at once.
+  property bool screensaverActive: false
+  onLockRequestedChanged: if (!lockRequested) screensaverActive = false
   property bool pendingSessionLock: false
   property bool authenticatingPassword: false
   property bool fingerprintAuthenticating: false
@@ -199,7 +202,7 @@ Item {
   }
 
   function armBlankTimer(delayMs) {
-    idleBlankTimer.interval = delayMs || idleBlankTimer.idleMs
+    idleBlankTimer.interval = delayMs || (screensaverActive ? idleBlankTimer.screensaverMs : idleBlankTimer.idleMs)
     idleBlankTimer.armedAt = Date.now()
     idleBlankTimer.restart()
   }
@@ -299,7 +302,20 @@ Item {
     armFingerprintRetry(FingerprintModel.MATCH_RETRY_MS)
   }
 
+  function startScreensaver() {
+    if (!lockRequested) return
+    screensaverActive = true
+    armBlankTimer()
+  }
+
+  function stopScreensaver() {
+    if (!screensaverActive) return
+    screensaverActive = false
+    runWake()
+  }
+
   function runBlank() {
+    screensaverActive = false
     pauseFingerprint()
     if (!blankProcess.running) blankProcess.running = true
   }
@@ -472,6 +488,9 @@ Item {
         onSubmitPassword: function(password) { root.submitPassword(password) }
         onClearFailureRequested: root.failureMessage = ""
         onWakeRequested: root.runWake()
+        screensaverActive: root.screensaverActive
+        onScreensaverRequested: root.startScreensaver()
+        onScreensaverDismissed: root.stopScreensaver()
         onSystemActionRequested: function(command) { Util.execDetached(command) }
       }
 
@@ -645,6 +664,8 @@ Item {
     // panel lights (on NVIDIA it waits out a VT switch and a modeset), so the
     // idle run-up blanked the lock just as it appeared.
     readonly property int resumeMs: 15000
+    // A screensaver someone asked for gets time to be seen.
+    readonly property int screensaverMs: 10 * 60 * 1000
     interval: idleMs
     repeat: false
     property double armedAt: 0
