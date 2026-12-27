@@ -25,6 +25,13 @@ current_background_name() {
 theme_a="catppuccin-latte"
 theme_b="catppuccin"
 
+# Bundled themes ship one background each. A second one sorts after it in the
+# first theme and before it in the second.
+for extra in "$theme_a/backgrounds/z-extra.webp" "$theme_b/backgrounds/0-extra.webp"; do
+  mkdir -p "$test_home/.config/collie/themes/${extra%/*}"
+  cp "$ROOT/themes/${extra%/*}/collie.webp" "$test_home/.config/collie/themes/$extra"
+done
+
 set_theme "$theme_a"
 mapfile -t theme_a_backgrounds < <(find "$current_state/theme/backgrounds" -maxdepth 1 -type f -print | sort)
 (( ${#theme_a_backgrounds[@]} > 1 )) || fail "test theme has multiple backgrounds"
