@@ -46,6 +46,15 @@ function parseActiveApSignal(raw) {
 // login page. Never execute or automatically open an untrusted Location header.
 var captivePortalUrl = "http://ping.embie.tech/nm-check.txt"
 
+// Asked only when NetworkManager's own check fails, as that one server can be
+// down. An empty 204 is an answer no sign-in page gives.
+var backupCheckCommand = ["curl", "--silent", "--max-time", "5", "--output", "/dev/null", "--write-out", "%{http_code}",
+  "http://connectivitycheck.gstatic.com/generate_204"]
+
+function backupCheckOnline(status) {
+  return String(status || "").trim() === "204"
+}
+
 function connectivityState(kind, connectivity, states, checksEnabled) {
   if (kind === "disconnected") return "none"
   // Ignore stale cached results when the operator has disabled probing.
@@ -432,6 +441,7 @@ if (typeof module !== "undefined") {
     parseActiveApSignal: parseActiveApSignal,
     connectivityState: connectivityState,
     captivePortalUrl: captivePortalUrl,
+    backupCheckOnline: backupCheckOnline,
     formatHeaderSpeed: formatHeaderSpeed,
     formatHeaderFreq: formatHeaderFreq,
     headerDetail: headerDetail,

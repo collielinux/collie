@@ -20,6 +20,7 @@ stage_panel() {
   mkdir -p "$stage/network" "$stage/bin" "$stage/home"
   ln -s "$ROOT/shell/Ui" "$stage/Ui"
   ln -s "$ROOT/shell/Commons" "$stage/Commons"
+  ln -s "$ROOT/shell/plugins/panels/tailscale" "$stage/tailscale"
   cp -r "$fixtures/mocks" "$stage/mocks"
   cp "$fixtures/$1.qml" "$stage/shell.qml"
   cp "$ROOT/shell/plugins/panels/network/Model.js" "$stage/network/Model.js"
@@ -58,6 +59,8 @@ JS
   # Normal assertions keep the details empty to exercise missing-route handling.
   printf '#!/bin/bash\nif [[ -n ${NETWORK_TEST_PREVIEW:-} ]]; then\n  printf "type\\twifi\\niface\\ttest-wifi\\nssid\\tGuest Wi-Fi\\nip\\t192.0.2.10\\ngateway\\t192.0.2.1\\n"\nfi\n' >"$stage/bin/collie-network-status"
   chmod +x "$stage/bin/collie-network-status"
+  printf '#!/bin/bash\nprintf 000\nexit 7\n' >"$stage/bin/curl"
+  chmod +x "$stage/bin/curl"
   printf '#!/bin/bash\nprintf "%%s\\n" "$@" >> "$NETWORK_TEST_BROWSER_LOG"\n' >"$stage/bin/collie-network-captive-portal"
   chmod +x "$stage/bin/collie-network-captive-portal"
 }
@@ -79,6 +82,21 @@ run_panel "network portal"
 [[ -f $stage/browser.log ]] || fail "portal action launches the browser"
 [[ $(<"$stage/browser.log") == "http://ping.embie.tech/nm-check.txt" ]] || fail "portal opens exactly one fixed HTTP URL"
 pass "network portal, recovery, disabled checks, outage, disconnect, keyboard navigation, and browser argv work in QML"
+
+stage_panel backup-check
+# Online for the first three checks, then not.
+cat >"$stage/bin/curl" <<'SH'
+#!/bin/bash
+echo "${@: -1}" >>"$HOME/curl.log"
+if (( $(wc -l <"$HOME/curl.log") <= 3 )); then
+  printf 204
+else
+  printf 000
+  exit 7
+fi
+SH
+run_panel "backup connectivity check"
+pass "a second server keeps a working network from looking offline"
 
 stage_panel owe-transition
 # Answers in call order: 57, then a slow stale 11, then 33. Never touches the

@@ -550,12 +550,16 @@ Panel {
   // NetworkManager performs the HTTP probe (including unexpected page bodies,
   // not just redirects). Consume its native notifications rather than running
   // a second curl loop or mistaking an ordinary timeout for a captive portal.
+  // Only a failed probe is checked once more, against the backup.
   readonly property bool connectivityChecksEnabled: networkManagerAvailable
     && Networking.canCheckConnectivity && Networking.connectivityCheckEnabled
-  readonly property string connectivity: Model.connectivityState(kind, Networking.connectivity, {
+  readonly property string probedConnectivity: Model.connectivityState(kind, Networking.connectivity, {
     Portal: NetworkConnectivity.Portal, Limited: NetworkConnectivity.Limited,
     Full: NetworkConnectivity.Full, None: NetworkConnectivity.None
   }, connectivityChecksEnabled)
+  readonly property bool probeFailed: probedConnectivity === "portal" || probedConnectivity === "limited"
+  property bool backupOnline: false
+  readonly property string connectivity: probeFailed && backupOnline ? "full" : probedConnectivity
   readonly property bool hasCaptivePortal: connectivity === "portal"
   readonly property bool restricted: hasCaptivePortal || connectivity === "limited"
   readonly property string icon: Model.connectionIcon(kind, signalStrength, connectivity)
@@ -567,10 +571,16 @@ Panel {
     : (kind === "ethernet" && wiredDevice ? kind + ":" + wiredDevice.name : "")
 
   onConnectionKeyChanged: {
+    backupOnline = false
+    backupCheck.running = false
     hideWifiQr()
     Qt.callLater(checkConnectivity)
   }
   onConnectivityChecksEnabledChanged: Qt.callLater(checkConnectivity)
+  onProbeFailedChanged: {
+    backupOnline = false
+    backupCheck.running = probeFailed
+  }
   onHasCaptivePortalChanged: {
     if (hasCaptivePortal && opened && passwordSsid === "") {
       focusSection = "portal"
@@ -587,6 +597,16 @@ Panel {
 
   function checkConnectivity() {
     if (connectivityChecksEnabled && kind !== "disconnected") Networking.checkConnectivity()
+    if (probeFailed) backupCheck.running = true
+  }
+
+  Process {
+    id: backupCheck
+    command: Model.backupCheckCommand
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: root.backupOnline = root.probeFailed && Model.backupCheckOnline(text)
+    }
   }
 
   function openCaptivePortal() {
@@ -600,12 +620,13 @@ Panel {
   }
 
   // Keep checking while login is needed, even with the panel closed in favour
-  // of the browser. Normal connected operation relies on NM's own schedule.
+  // of the browser, and gently while only the backup says the network works.
+  // Normal connected operation relies on NM's own schedule.
   Timer {
     id: connectivityPoll
-    interval: 10000
+    interval: root.backupOnline ? 60000 : 10000
     repeat: true
-    running: root.restricted && root.connectivityChecksEnabled
+    running: root.probeFailed
     onTriggered: root.checkConnectivity()
   }
 
